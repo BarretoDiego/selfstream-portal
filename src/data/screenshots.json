@@ -827,6 +827,152 @@
       ]
     }
   ],
+  "dita": [
+    {
+      "file": "teclado-android-em-uso.png",
+      "feature": "Digitação e sugestões",
+      "platform": "Android",
+      "alt": "Teclado Dita aberto sob o campo com a frase Dita em teste e sugestões para a última palavra.",
+      "caption": "As teclas do Dita inseriram “Dita em teste” no campo de teste do próprio app.",
+      "variants": [
+        {
+          "file": "/screenshots/dita/503d711e207070530b44.webp",
+          "width": 480,
+          "height": 1067
+        },
+        {
+          "file": "/screenshots/dita/bbbb72cef01ea3fbdf6c.webp",
+          "width": 960,
+          "height": 2133
+        },
+        {
+          "file": "/screenshots/dita/0b2ee0390d44d6e9be3a.webp",
+          "width": 1080,
+          "height": 2400
+        }
+      ]
+    },
+    {
+      "file": "android-inserir-emoji.png",
+      "feature": "Inserir um emoji",
+      "platform": "Android",
+      "alt": "O emoji sorridente aparece após Dita em teste no campo e na seção Recentes do teclado.",
+      "caption": "Um toque na primeira carinha inseriu o emoji no campo em foco e o acrescentou aos recentes.",
+      "variants": [
+        {
+          "file": "/screenshots/dita/05abac4521bfa814dc28.webp",
+          "width": 480,
+          "height": 1067
+        },
+        {
+          "file": "/screenshots/dita/3ffdeff4f22f4b72f0d2.webp",
+          "width": 960,
+          "height": 2133
+        },
+        {
+          "file": "/screenshots/dita/d9b058800b417e72ba0b.webp",
+          "width": 1080,
+          "height": 2400
+        }
+      ]
+    },
+    {
+      "file": "android-organizar-atalhos.png",
+      "feature": "Reordenar atalhos",
+      "platform": "Android",
+      "alt": "Grade de atalhos em modo de organização, com Buscar na primeira posição, seguido de Colar e Copiados.",
+      "caption": "Na grade do teclado, Buscar foi movido da segunda linha para a primeira posição usando Organizar.",
+      "variants": [
+        {
+          "file": "/screenshots/dita/54d7299fcb67624fa330.webp",
+          "width": 480,
+          "height": 1067
+        },
+        {
+          "file": "/screenshots/dita/57bd39570f72edc34eab.webp",
+          "width": 960,
+          "height": 2133
+        },
+        {
+          "file": "/screenshots/dita/46e3cfe7300f5b487b8e.webp",
+          "width": 1080,
+          "height": 2400
+        }
+      ]
+    },
+    {
+      "file": "desktop-transcricao-e-copia.png",
+      "feature": "Transcrição local e área de transferência",
+      "platform": "Linux",
+      "alt": "Área de transferência com uma legenda enviada e a frase reconhecida pelo motor local no cartão de recebidos.",
+      "caption": "O relay transcreveu áudio sintético em português. Um cliente de teste enviou o resultado ao clipboard compartilhado. O Desktop também enviou uma segunda frase copiada na sessão gráfica.",
+      "variants": [
+        {
+          "file": "/screenshots/dita/605d82caf32855fe2258.webp",
+          "width": 480,
+          "height": 348
+        },
+        {
+          "file": "/screenshots/dita/5e0ac04badc4a7e6b23e.webp",
+          "width": 960,
+          "height": 697
+        },
+        {
+          "file": "/screenshots/dita/3bfa1cebe0ca9bc9d72c.webp",
+          "width": 1240,
+          "height": 900
+        }
+      ]
+    },
+    {
+      "file": "desktop-tema-e-ditado.png",
+      "feature": "Tema e motor de ditado",
+      "platform": "Linux",
+      "alt": "Tela Teclado com o tema Pulp selecionado, prévia das teclas e motor Local como primeira opção.",
+      "caption": "O Desktop salvou o tema Pulp e a preferência pelo motor Local no perfil do relay de demonstração.",
+      "variants": [
+        {
+          "file": "/screenshots/dita/8baef6a68ccc1f007d67.webp",
+          "width": 480,
+          "height": 348
+        },
+        {
+          "file": "/screenshots/dita/546a158f7eae06025112.webp",
+          "width": 960,
+          "height": 697
+        },
+        {
+          "file": "/screenshots/dita/fc2be2dae4768e547a3e.webp",
+          "width": 1240,
+          "height": 900
+        }
+      ]
+    },
+    {
+      "file": "desktop-fixar-reescrever.png",
+      "feature": "Fixar um atalho",
+      "platform": "Linux",
+      "alt": "Tela Atalhos com Reescrever fixado e quatro posições ocupadas na prévia da barra.",
+      "caption": "Fixar Reescrever acrescentou o lápis à barra do teclado na prévia do tema Néon 86.",
+      "variants": [
+        {
+          "file": "/screenshots/dita/c62207588b504901d6ef.webp",
+          "width": 480,
+          "height": 348
+        },
+        {
+          "file": "/screenshots/dita/e548112c3ce2313a1d91.webp",
+          "width": 960,
+          "height": 697
+        },
+        {
+          "file": "/screenshots/dita/a03fa5073baea4f30ab4.webp",
+          "width": 1240,
+          "height": 900
+        }
+      ]
+    }
+  ],
   "fototeca": [
     {
       "file": "web-galeria.png",

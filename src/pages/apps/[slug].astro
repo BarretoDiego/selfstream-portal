@@ -525,7 +525,7 @@ const jsonLd = [
 
   .split-grid {
     display: grid;
-    grid-template-columns: 1.1fr 0.9fr;
+    grid-template-columns: minmax(0, 1.1fr) minmax(0, 0.9fr);
     gap: 32px;
     align-items: start;
   }
@@ -567,6 +567,7 @@ const jsonLd = [
     padding: 0;
     margin: 0;
     display: grid;
+    grid-template-columns: minmax(0, 1fr);
     gap: 12px;
   }
 
@@ -603,6 +604,7 @@ const jsonLd = [
   .dep-item__ext {
     font-family: var(--font-mono);
     font-size: 0.78rem;
+    overflow-wrap: anywhere;
   }
 
   .integrations-grid {
@@ -658,7 +660,7 @@ const jsonLd = [
     .app-hero,
     .split-grid,
     .snippets-grid {
-      grid-template-columns: 1fr;
+      grid-template-columns: minmax(0, 1fr);
     }
     .integrations-grid {
       grid-template-columns: repeat(2, minmax(0, 1fr));

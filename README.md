@@ -36,8 +36,9 @@ A ficha do Núcleo no Portal servido localmente exibe seu catálogo, o pedido de
 | Caderno | `a77348b` | 4 |
 | Cinemateca | `97abc23` | 6 |
 | Discoteca | `aa80db6` | 8 |
+| Dita | `c09de60` e `2cbcd6c` | 6 |
 | Fototeca | `a80f999` | 7 |
 | Hemeroteca | `e3a0f6d` | 3 |
 | HomeLab | `1afc61e` | 2 |
-| Network Console | Fixtures `faf13eb` e manifesto de captura Web | 16 |
+| Network Console | `5d60046` | 16 |
 | Núcleo | `352a05e` | 3 |

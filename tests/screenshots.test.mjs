@@ -10,7 +10,8 @@ test('fichas declaram cobertura real e referenciam variantes responsivas válida
   for (const { name: slug } of apps.filter((entry) => entry.isDirectory())) {
     const html = await readFile(`dist/apps/${slug}/index.html`, 'utf8');
     const captures = index[slug] ?? [];
-    assert.equal(html.includes('Captura real deste fluxo pendente'), captures.length === 0, slug);
+    assert.ok(captures.length > 0, `A ficha de ${slug} precisa de uma captura real`);
+    assert.ok(!html.includes('Captura real deste fluxo pendente'), slug);
     for (const capture of captures) {
       assert.ok(capture.alt.trim() && capture.caption.trim());
       for (const { file, width, height } of capture.variants) {
