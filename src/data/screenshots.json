@@ -1,0 +1,148 @@
+{
+  "cinemateca": [
+    {
+      "file": "em-cartaz.png",
+      "feature": "Em Cartaz",
+      "platform": "Web",
+      "alt": "Destaque de Nosferatu com ficha técnica, sinopse e a opção de continuar a sessão.",
+      "caption": "A Sessão da Noite destaca Nosferatu e mostra o progresso de sessões de exemplo.",
+      "variants": [
+        {
+          "file": "/screenshots/cinemateca/c746ce3b5fea43cffcb7.webp",
+          "width": 480,
+          "height": 333
+        },
+        {
+          "file": "/screenshots/cinemateca/762bfaca764170642430.webp",
+          "width": 960,
+          "height": 667
+        },
+        {
+          "file": "/screenshots/cinemateca/1b5183af74a728207046.webp",
+          "width": 1440,
+          "height": 1000
+        }
+      ]
+    },
+    {
+      "file": "catalogo.png",
+      "feature": "Catálogo",
+      "platform": "Web",
+      "alt": "Cartões de cinco filmes clássicos, com ano, direção, formato e acesso ao dossiê.",
+      "caption": "Catálogo local de demonstração com os títulos disponíveis para explorar.",
+      "variants": [
+        {
+          "file": "/screenshots/cinemateca/7b3f3fabd637e7b75d88.webp",
+          "width": 480,
+          "height": 333
+        },
+        {
+          "file": "/screenshots/cinemateca/d330674314cea3d02596.webp",
+          "width": 960,
+          "height": 667
+        },
+        {
+          "file": "/screenshots/cinemateca/a7df0177c9f6157c4b2d.webp",
+          "width": 1440,
+          "height": 1000
+        }
+      ]
+    },
+    {
+      "file": "mostras-e-ciclos.png",
+      "feature": "Mostras & Ciclos",
+      "platform": "Web",
+      "alt": "Mostra Sombras de Weimar com duas sessões e início da linha do tempo A Invenção do Olhar.",
+      "caption": "A sessão dupla de demonstração apresenta horários e notas curatoriais para Nosferatu e Metrópolis.",
+      "variants": [
+        {
+          "file": "/screenshots/cinemateca/aaca90b8187412b4061f.webp",
+          "width": 480,
+          "height": 333
+        },
+        {
+          "file": "/screenshots/cinemateca/0d7f17a96d1d04a84382.webp",
+          "width": 960,
+          "height": 667
+        },
+        {
+          "file": "/screenshots/cinemateca/6bc8f72131f8bcf8f3ee.webp",
+          "width": 1440,
+          "height": 1000
+        }
+      ]
+    },
+    {
+      "file": "critica-e-dossie.png",
+      "feature": "Crítica & Dossiê",
+      "platform": "Web",
+      "alt": "Painel de Nosferatu aberto com notas, ficha técnica, créditos, elenco e links externos.",
+      "caption": "Dossiê expandido no modo demonstração. As notas são dados de exemplo, sem consulta ao vivo.",
+      "variants": [
+        {
+          "file": "/screenshots/cinemateca/5417c7d21b5563cd12ff.webp",
+          "width": 480,
+          "height": 333
+        },
+        {
+          "file": "/screenshots/cinemateca/8302654b00364a207aaa.webp",
+          "width": 960,
+          "height": 667
+        },
+        {
+          "file": "/screenshots/cinemateca/0d786a7dcae56ef174f5.webp",
+          "width": 1440,
+          "height": 1000
+        }
+      ]
+    },
+    {
+      "file": "sala-de-projecao.png",
+      "feature": "Sala de Projeção",
+      "platform": "Web",
+      "alt": "Big Buck Bunny em reprodução com Direct Play ativo, controles e caderno de notas com timecode.",
+      "caption": "Direct Play de um arquivo local no Hub de teste. Big Buck Bunny © 2008, Blender Foundation / www.bigbuckbunny.org, CC BY 3.0.",
+      "variants": [
+        {
+          "file": "/screenshots/cinemateca/89913e9ae0e00bb2bcc3.webp",
+          "width": 480,
+          "height": 333
+        },
+        {
+          "file": "/screenshots/cinemateca/c533be13d83797412ee2.webp",
+          "width": 960,
+          "height": 667
+        },
+        {
+          "file": "/screenshots/cinemateca/898a43e993769d3a015c.webp",
+          "width": 1440,
+          "height": 1000
+        }
+      ]
+    },
+    {
+      "file": "caderno-de-cinema.png",
+      "feature": "Caderno de Cinema",
+      "platform": "Web",
+      "alt": "Formulário de nova sessão ao lado de duas avaliações de demonstração.",
+      "caption": "Diário com duas sessões de exemplo, formulário de avaliação e acesso a notas com timecode, Quero Ver e coleções.",
+      "variants": [
+        {
+          "file": "/screenshots/cinemateca/8d330324758cdbaf38a9.webp",
+          "width": 480,
+          "height": 333
+        },
+        {
+          "file": "/screenshots/cinemateca/1aadacbc63b23b297690.webp",
+          "width": 960,
+          "height": 667
+        },
+        {
+          "file": "/screenshots/cinemateca/9f46f62af46e1d4d67c8.webp",
+          "width": 1440,
+          "height": 1000
+        }
+      ]
+    }
+  ]
+}
