@@ -1,0 +1,132 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import { DOCS_NAV, SITE } from '../../data/site';
+import { buildBreadcrumbSchema } from '../../lib/seo';
+
+const siteBase = Astro.site?.toString().replace(/\/+$/, '') || SITE.url;
+const jsonLd = buildBreadcrumbSchema(
+  [
+    { name: 'Início', path: '/' },
+    { name: 'Documentação', path: '/docs' },
+  ],
+  siteBase,
+);
+---
+
+<BaseLayout
+  title="Documentação Técnica"
+  description="Guias práticos e enxutos da Barreto Personal Suite: Início Rápido, Modo Easy (Tailscale), Modo Full Self-Hosted (Headscale + Caddy), Pareamento v2, Integração da Suite, Amigos e Licença AGPLv3."
+  canonicalPath="/docs"
+  keywords={[
+    'documentação barreto personal suite',
+    'tailscale serve',
+    'headscale caddy',
+    'pareamento v2',
+    'agplv3',
+  ]}
+  jsonLd={jsonLd}
+>
+  <section class="section section--hero">
+    <div class="container">
+      <nav aria-label="Navegação estrutural">
+        <ol class="breadcrumbs">
+          <li><a href="/">Início</a></li>
+          <li aria-hidden="true">/</li>
+          <li aria-current="page">Documentação</li>
+        </ol>
+      </nav>
+
+      <div class="docs-index-head">
+        <span class="eyebrow eyebrow--mesh">
+          <span class="eyebrow__dot" aria-hidden="true"></span>
+          Central de Documentação
+        </span>
+        <h1>Guias práticos para subir e conectar sua nuvem privada</h1>
+        <p class="docs-index-lead">
+          Sem jargão desnecessário: escolha entre <strong>Tailscale (Modo Easy)</strong> ou
+          <strong>Headscale + Caddy (100% Self-Hosted)</strong>, configure o Pareamento v2 e
+          compartilhe com amigos sem expor portas públicas.
+        </p>
+      </div>
+
+      <div class="docs-index-grid">
+        {DOCS_NAV.map((doc) => (
+          <a href={`/docs/${doc.slug}`} class="card card--interactive docs-index-card">
+            <span class="docs-index-num">0{doc.order}</span>
+            <h2>{doc.title}</h2>
+            <p>{doc.shortDesc}</p>
+            <span class="docs-index-go">Ler guia →</span>
+          </a>
+        ))}
+      </div>
+    </div>
+  </section>
+</BaseLayout>
+
+<style>
+  .docs-index-head {
+    max-width: 720px;
+    margin-bottom: 36px;
+  }
+
+  .docs-index-head h1 {
+    font-size: clamp(2rem, 4vw, 3rem);
+    margin-bottom: 14px;
+  }
+
+  .docs-index-lead {
+    font-size: 1.06rem;
+    margin: 0;
+  }
+
+  .docs-index-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 20px;
+  }
+
+  .docs-index-card {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    text-decoration: none;
+    color: var(--ink);
+  }
+
+  .docs-index-num {
+    font-family: var(--font-mono);
+    font-size: 0.82rem;
+    font-weight: 700;
+    color: var(--accent);
+  }
+
+  .docs-index-card h2 {
+    font-size: 1.25rem;
+  }
+
+  .docs-index-card p {
+    font-size: 0.92rem;
+    margin: 0;
+  }
+
+  .docs-index-go {
+    margin-top: auto;
+    padding-top: 10px;
+    font-family: var(--font-mono);
+    font-size: 0.82rem;
+    color: var(--accent);
+    font-weight: 600;
+  }
+
+  @media (max-width: 900px) {
+    .docs-index-grid {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+  }
+
+  @media (max-width: 600px) {
+    .docs-index-grid {
+      grid-template-columns: 1fr;
+    }
+  }
+</style>

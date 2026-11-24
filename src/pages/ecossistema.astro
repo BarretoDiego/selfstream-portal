@@ -1,0 +1,276 @@
+---
+import FilmSources from '../components/FilmSources.astro';
+import BaseLayout from '../layouts/BaseLayout.astro';
+import {
+  ECOSYSTEM_CATEGORIES,
+  ECOSYSTEM_PROJECTS,
+  type EcosystemCategory,
+} from '../data/ecosystem';
+import { getAppBySlug } from '../data/apps';
+import { SITE } from '../data/site';
+import { buildBreadcrumbSchema } from '../lib/seo';
+
+const siteBase = Astro.site?.toString().replace(/\/+$/, '') || SITE.url;
+const categoryOrder: EcosystemCategory[] = [
+  'rede',
+  'midia',
+  'ia-busca',
+  'clientes-infra',
+  'protocolos',
+];
+
+const jsonLd = buildBreadcrumbSchema(
+  [
+    { name: 'Início', path: '/' },
+    { name: 'Ecossistema & Dependências', path: '/ecossistema' },
+  ],
+  siteBase,
+);
+---
+
+<BaseLayout
+  title="Ecossistema & Dependências Open Source"
+  description="Créditos, licenças e papel arquitetural de todos os projetos open source e ferramentas que tornam a Barreto Personal Suite possível: Tailscale, Headscale, Caddy, Docker, Navidrome, Beets, Lidarr, FFmpeg, yt-dlp, Ollama, Tesseract OCR, rclone, Expo, Tauri, SQLite, DAVx⁵, KOReader e sing-box."
+  canonicalPath="/ecossistema"
+  keywords={[
+    'tailscale',
+    'headscale',
+    'caddy',
+    'navidrome',
+    'beets',
+    'lidarr',
+    'ffmpeg',
+    'yt-dlp',
+    'ollama',
+    'tesseract ocr',
+    'rclone',
+    'tauri',
+    'expo',
+    'sqlite fts5',
+    'davx5',
+    'koreader',
+    'sing-box',
+  ]}
+  jsonLd={jsonLd}
+>
+  <section class="section section--hero">
+    <div class="container">
+      <nav aria-label="Navegação estrutural">
+        <ol class="breadcrumbs">
+          <li><a href="/">Início</a></li>
+          <li aria-hidden="true">/</li>
+          <li aria-current="page">Ecossistema & Dependências</li>
+        </ol>
+      </nav>
+
+      <div class="eco-head">
+        <span class="eyebrow eyebrow--mesh">
+          <span class="eyebrow__dot" aria-hidden="true"></span>
+          Ombros de Gigantes · {ECOSYSTEM_PROJECTS.length} Projetos Creditados
+        </span>
+        <h1>Ecossistema Open Source que sustenta a suite</h1>
+        <p class="eco-lead">
+          Nenhuma nuvem privada nasce do zero. A Barreto Personal Suite integra, orquestra e
+          homenageia projetos open source de excelência em rede mesh, mídia, inteligência
+          artificial local, bancos embarcados e padrões abertos. Abaixo estão todos os créditos,
+          licenças e links oficiais.
+        </p>
+
+        <nav class="eco-jump" aria-label="Categorias do ecossistema">
+          {categoryOrder.map((catKey) => (
+            <a href={`#cat-${catKey}`} class="badge">
+              {ECOSYSTEM_CATEGORIES[catKey].label}
+            </a>
+          ))}
+        </nav>
+      </div>
+    </div>
+  </section>
+
+  {categoryOrder.map((catKey, idx) => {
+    const meta = ECOSYSTEM_CATEGORIES[catKey];
+    const items = ECOSYSTEM_PROJECTS.filter((p) => p.category === catKey);
+    return (
+      <section
+        id={`cat-${catKey}`}
+        class:list={['section', { 'section--subtle': idx % 2 === 0 }]}
+      >
+        <div class="container">
+          <div class="section-header">
+            <span class="eyebrow">
+              <span class="eyebrow__dot" aria-hidden="true"></span>
+              {items.length} projetos
+            </span>
+            <h2>{meta.label}</h2>
+            <p>{meta.description}</p>
+          </div>
+
+          <div class="eco-grid">
+            {items.map((project) => (
+              <article id={project.id} class="card eco-card">
+                <div class="eco-card__top">
+                  <h3>{project.name}</h3>
+                  <span class="badge">{project.license}</span>
+                </div>
+
+                <p class="eco-card__summary">{project.summary}</p>
+
+                <div class="eco-card__role">
+                  <span class="role-label">Papel na arquitetura</span>
+                  <p>{project.roleInSuite}</p>
+                </div>
+
+                <div class="eco-card__apps">
+                  <span class="role-label">Usado em</span>
+                  <div class="app-chips">
+                    {project.usedBy.map((slug) => {
+                      const app = getAppBySlug(slug);
+                      return app ? (
+                        <a href={`/apps/${app.slug}`} class="app-chip">
+                          {app.name}
+                        </a>
+                      ) : null;
+                    })}
+                  </div>
+                </div>
+
+                <div class="eco-card__links">
+                  <a href={project.url} target="_blank" rel="noopener noreferrer">
+                    Site oficial ↗
+                  </a>
+                  {project.repoUrl && project.repoUrl !== project.url && (
+                    <a href={project.repoUrl} target="_blank" rel="noopener noreferrer">
+                      Código-fonte ↗
+                    </a>
+                  )}
+                </div>
+              </article>
+            ))}
+          </div>
+        </div>
+      </section>
+    );
+  })}
+  <FilmSources />
+</BaseLayout>
+
+<style>
+  .eco-head {
+    max-width: 780px;
+  }
+
+  .eco-head h1 {
+    font-size: clamp(2rem, 4vw, 3.1rem);
+    margin-bottom: 14px;
+  }
+
+  .eco-lead {
+    font-size: 1.06rem;
+    margin-bottom: 22px;
+  }
+
+  .eco-jump {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+
+  .eco-jump a {
+    text-decoration: none;
+  }
+
+  .eco-jump a:hover {
+    border-color: var(--accent);
+    color: var(--accent);
+  }
+
+  .eco-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 20px;
+  }
+
+  .eco-card {
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+    scroll-margin-top: calc(var(--header-h) + 24px);
+  }
+
+  .eco-card:target {
+    border-color: var(--accent);
+    box-shadow: 0 0 0 2px var(--accent-soft);
+  }
+
+  .eco-card__top {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+  }
+
+  .eco-card__top h3 {
+    font-size: 1.32rem;
+  }
+
+  .eco-card__summary {
+    margin: 0;
+    font-size: 0.94rem;
+    color: var(--ink);
+    font-weight: 500;
+  }
+
+  .eco-card__role p {
+    margin: 4px 0 0;
+    font-size: 0.91rem;
+  }
+
+  .role-label {
+    display: block;
+    font-family: var(--font-mono);
+    font-size: 0.7rem;
+    text-transform: uppercase;
+    letter-spacing: 0.07em;
+    color: var(--ink-muted);
+    margin-bottom: 4px;
+  }
+
+  .app-chips {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+  }
+
+  .app-chip {
+    font-family: var(--font-mono);
+    font-size: 0.74rem;
+    padding: 3px 9px;
+    border-radius: var(--radius-sm);
+    background: var(--bg-subtle);
+    border: 1px solid var(--border);
+    color: var(--ink-secondary);
+    text-decoration: none;
+  }
+
+  .app-chip:hover {
+    border-color: var(--accent);
+    color: var(--accent);
+  }
+
+  .eco-card__links {
+    margin-top: auto;
+    padding-top: 12px;
+    border-top: 1px solid var(--border);
+    display: flex;
+    gap: 18px;
+    font-family: var(--font-mono);
+    font-size: 0.82rem;
+  }
+
+  @media (max-width: 800px) {
+    .eco-grid {
+      grid-template-columns: 1fr;
+    }
+  }
+</style>

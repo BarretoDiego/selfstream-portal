@@ -1,0 +1,45 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+---
+
+<BaseLayout
+  title="Página não encontrada (404)"
+  description="O endereço solicitado não existe no Portal da Barreto Personal Suite."
+  canonicalPath="/404.html"
+  noindex={true}
+>
+  <section class="section section--hero">
+    <div class="container not-found">
+      <span class="eyebrow">Erro 404</span>
+      <h1>Este endereço não foi encontrado na malha.</h1>
+      <p>
+        Talvez o link tenha sido movido ou digitado incorretamente. Use um dos atalhos abaixo para
+        continuar navegando pela Barreto Personal Suite.
+      </p>
+      <div class="not-found__actions">
+        <a href="/" class="btn btn--primary">Voltar para o Início</a>
+        <a href="/apps" class="btn btn--secondary">Ver os 12 aplicativos</a>
+        <a href="/docs/inicio-rapido" class="btn btn--ghost">Ir para a Documentação →</a>
+      </div>
+    </div>
+  </section>
+</BaseLayout>
+
+<style>
+  .not-found {
+    max-width: 640px;
+    padding: 40px 0;
+  }
+
+  .not-found h1 {
+    font-size: clamp(2rem, 4vw, 2.8rem);
+    margin-bottom: 14px;
+  }
+
+  .not-found__actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin-top: 24px;
+  }
+</style>

@@ -1,0 +1,30 @@
+---
+import { getCollection, render } from 'astro:content';
+import DocsLayout from '../../layouts/DocsLayout.astro';
+import IntegrationDiagram from '../../components/IntegrationDiagram.astro';
+
+export async function getStaticPaths() {
+  const entries = await getCollection('docs');
+  return entries.map((entry) => ({
+    params: { slug: entry.id },
+    props: { entry },
+  }));
+}
+
+const { entry } = Astro.props;
+const { Content, headings } = await render(entry);
+---
+
+<DocsLayout
+  slug={entry.id}
+  title={entry.data.title}
+  description={entry.data.description}
+  section={entry.data.section}
+  readingTime={entry.data.readingTime}
+  updatedAt={entry.data.updatedAt}
+  keywords={entry.data.keywords}
+  headings={headings}
+>
+  {entry.id === 'integracao' && <IntegrationDiagram />}
+  <Content />
+</DocsLayout>

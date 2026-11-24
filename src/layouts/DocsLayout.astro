@@ -1,0 +1,389 @@
+---
+import BaseLayout from './BaseLayout.astro';
+import { DOCS_NAV, SITE } from '../data/site';
+import { buildBreadcrumbSchema, buildTechArticleSchema } from '../lib/seo';
+
+interface Heading {
+  depth: number;
+  slug: string;
+  text: string;
+}
+
+interface Props {
+  slug: string;
+  title: string;
+  description: string;
+  section?: string;
+  readingTime?: string;
+  updatedAt?: string;
+  keywords?: string[];
+  headings: Heading[];
+}
+
+const {
+  slug,
+  title,
+  description,
+  section = 'Documentação',
+  readingTime = '5 min',
+  updatedAt = '2026-11-24',
+  keywords = [],
+  headings,
+} = Astro.props;
+
+const siteBase = Astro.site?.toString().replace(/\/+$/, '') || SITE.url;
+const canonicalPath = `/docs/${slug}`;
+
+const currentIndex = DOCS_NAV.findIndex((item) => item.slug === slug);
+const prevDoc = currentIndex > 0 ? DOCS_NAV[currentIndex - 1] : null;
+const nextDoc = currentIndex >= 0 && currentIndex < DOCS_NAV.length - 1 ? DOCS_NAV[currentIndex + 1] : null;
+
+const tocHeadings = headings.filter((h) => h.depth === 2 || h.depth === 3);
+
+const jsonLd = [
+  buildBreadcrumbSchema(
+    [
+      { name: 'Início', path: '/' },
+      { name: 'Documentação', path: '/docs' },
+      { name: title, path: canonicalPath },
+    ],
+    siteBase,
+  ),
+  buildTechArticleSchema({
+    title,
+    description,
+    path: canonicalPath,
+    updatedAt,
+    siteBase,
+  }),
+];
+---
+
+<BaseLayout
+  title={title}
+  description={description}
+  canonicalPath={canonicalPath}
+  ogType="article"
+  keywords={keywords}
+  jsonLd={jsonLd}
+>
+  <div class="container docs-shell">
+    <!-- Left Sidebar -->
+    <aside class="docs-sidebar" aria-label="Guias da documentação">
+      <div class="docs-sidebar__inner">
+        <a href="/docs" class="docs-sidebar__heading">Documentação</a>
+        <nav aria-label="Seções da documentação">
+          <ul class="docs-nav-list">
+            {DOCS_NAV.map((item) => (
+              <li>
+                <a
+                  href={`/docs/${item.slug}`}
+                  class:list={['docs-nav-link', { 'is-active': item.slug === slug }]}
+                  aria-current={item.slug === slug ? 'page' : undefined}
+                >
+                  <span class="docs-nav-num">0{item.order}</span>
+                  <span>{item.title}</span>
+                </a>
+              </li>
+            ))}
+          </ul>
+        </nav>
+
+        <div class="docs-sidebar__box">
+          <span class="badge badge--accent">GNU AGPLv3</span>
+          <p>
+            Todo código e documentação são livres. Consulte o
+            <a href="/apps">catálogo de 12 apps</a> e o
+            <a href="/ecossistema">ecossistema open source</a>.
+          </p>
+        </div>
+      </div>
+    </aside>
+
+    <!-- Main Article -->
+    <article class="docs-article">
+      <nav aria-label="Navegação estrutural">
+        <ol class="breadcrumbs">
+          <li><a href="/">Início</a></li>
+          <li aria-hidden="true">/</li>
+          <li><a href="/docs">Documentação</a></li>
+          <li aria-hidden="true">/</li>
+          <li aria-current="page">{title}</li>
+        </ol>
+      </nav>
+
+      <header class="docs-header">
+        <div class="docs-meta">
+          <span class="badge badge--mesh">{section}</span>
+          <span class="docs-meta__item">Leitura: {readingTime}</span>
+          <span class="docs-meta__item">Atualizado em {updatedAt}</span>
+        </div>
+        <h1>{title}</h1>
+        <p class="docs-lead">{description}</p>
+      </header>
+
+      <div class="prose">
+        <slot />
+      </div>
+
+      <nav class="docs-pager" aria-label="Próximo e anterior na documentação">
+        {prevDoc ? (
+          <a href={`/docs/${prevDoc.slug}`} class="card docs-pager__link">
+            <span class="docs-pager__dir">← Anterior</span>
+            <strong>{prevDoc.title}</strong>
+          </a>
+        ) : <span />}
+        {nextDoc ? (
+          <a href={`/docs/${nextDoc.slug}`} class="card docs-pager__link docs-pager__link--next">
+            <span class="docs-pager__dir">Próximo →</span>
+            <strong>{nextDoc.title}</strong>
+          </a>
+        ) : <span />}
+      </nav>
+    </article>
+
+    <!-- Right Table of Contents -->
+    {tocHeadings.length > 0 && (
+      <aside class="docs-toc" aria-label="Nesta página">
+        <div class="docs-toc__inner">
+          <span class="docs-toc__title">Nesta página</span>
+          <ul class="docs-toc__list">
+            {tocHeadings.map((h) => (
+              <li class:list={[`depth-${h.depth}`]}>
+                <a href={`#${h.slug}`}>{h.text}</a>
+              </li>
+            ))}
+          </ul>
+        </div>
+      </aside>
+    )}
+  </div>
+</BaseLayout>
+
+<style>
+  .docs-shell {
+    display: grid;
+    grid-template-columns: 245px minmax(0, 1fr) 210px;
+    gap: 36px;
+    padding-top: 40px;
+    padding-bottom: 64px;
+    align-items: start;
+  }
+
+  .docs-sidebar__inner,
+  .docs-toc__inner {
+    position: sticky;
+    top: calc(var(--header-h) + 28px);
+  }
+
+  .docs-sidebar__heading {
+    display: block;
+    font-family: var(--font-mono);
+    font-size: 0.74rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    color: var(--ink-muted);
+    text-decoration: none;
+    margin-bottom: 12px;
+  }
+
+  .docs-nav-list {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+  }
+
+  .docs-nav-link {
+    display: flex;
+    align-items: baseline;
+    gap: 10px;
+    padding: 9px 11px;
+    border-radius: var(--radius-sm);
+    font-size: 0.9rem;
+    color: var(--ink-secondary);
+    text-decoration: none;
+    border: 1px solid transparent;
+  }
+
+  .docs-nav-link:hover {
+    background: var(--bg-subtle);
+    color: var(--ink);
+  }
+
+  .docs-nav-link.is-active {
+    background: var(--bg-elevated);
+    border-color: var(--border);
+    color: var(--ink);
+    font-weight: 600;
+    box-shadow: var(--shadow-sm);
+  }
+
+  .docs-nav-num {
+    font-family: var(--font-mono);
+    font-size: 0.72rem;
+    color: var(--accent);
+    flex-shrink: 0;
+  }
+
+  .docs-sidebar__box {
+    margin-top: 24px;
+    padding: 16px;
+    border-radius: var(--radius-md);
+    background: var(--bg-subtle);
+    border: 1px solid var(--border);
+    font-size: 0.84rem;
+  }
+
+  .docs-sidebar__box p {
+    margin: 10px 0 0;
+    color: var(--ink-muted);
+  }
+
+  .docs-header {
+    margin-bottom: 32px;
+    padding-bottom: 24px;
+    border-bottom: 1px solid var(--border);
+  }
+
+  .docs-meta {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 14px;
+  }
+
+  .docs-meta__item {
+    font-family: var(--font-mono);
+    font-size: 0.76rem;
+    color: var(--ink-muted);
+  }
+
+  .docs-header h1 {
+    font-size: clamp(1.9rem, 3.6vw, 2.75rem);
+    margin-bottom: 12px;
+  }
+
+  .docs-lead {
+    font-size: 1.08rem;
+    margin: 0;
+    color: var(--ink-secondary);
+  }
+
+  .docs-pager {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 16px;
+    margin-top: 48px;
+    padding-top: 28px;
+    border-top: 1px solid var(--border);
+  }
+
+  .docs-pager__link {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    padding: 16px 18px;
+    text-decoration: none;
+    color: var(--ink);
+  }
+
+  .docs-pager__link:hover {
+    border-color: var(--accent);
+  }
+
+  .docs-pager__link--next {
+    text-align: right;
+    align-items: flex-end;
+  }
+
+  .docs-pager__dir {
+    font-family: var(--font-mono);
+    font-size: 0.74rem;
+    color: var(--ink-muted);
+  }
+
+  .docs-toc__title {
+    display: block;
+    font-family: var(--font-mono);
+    font-size: 0.72rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    color: var(--ink-muted);
+    margin-bottom: 10px;
+  }
+
+  .docs-toc__list {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+    border-left: 1px solid var(--border);
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+  }
+
+  .docs-toc__list li {
+    padding-left: 12px;
+  }
+
+  .docs-toc__list li.depth-3 {
+    padding-left: 22px;
+  }
+
+  .docs-toc__list a {
+    font-size: 0.82rem;
+    color: var(--ink-muted);
+    text-decoration: none;
+    line-height: 1.35;
+    display: block;
+  }
+
+  .docs-toc__list a:hover {
+    color: var(--accent);
+  }
+
+  @media (max-width: 1120px) {
+    .docs-shell {
+      grid-template-columns: 230px minmax(0, 1fr);
+    }
+    .docs-toc {
+      display: none;
+    }
+  }
+
+  @media (max-width: 840px) {
+    .docs-shell {
+      grid-template-columns: 1fr;
+      padding-top: 28px;
+    }
+    .docs-sidebar__inner {
+      position: static;
+    }
+    .docs-sidebar__box {
+      display: none;
+    }
+    .docs-nav-list {
+      flex-direction: row;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+    .docs-nav-link {
+      padding: 6px 10px;
+      font-size: 0.84rem;
+      background: var(--bg-subtle);
+    }
+    .docs-pager {
+      grid-template-columns: 1fr;
+    }
+    .docs-pager__link--next {
+      text-align: left;
+      align-items: flex-start;
+    }
+  }
+</style>

@@ -1,0 +1,221 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import AppCard from '../../components/AppCard.astro';
+import { APP_CATEGORIES, SUITE_APPS } from '../../data/apps';
+import { SITE } from '../../data/site';
+import { buildBreadcrumbSchema } from '../../lib/seo';
+
+const siteBase = Astro.site?.toString().replace(/\/+$/, '') || SITE.url;
+const jsonLd = buildBreadcrumbSchema(
+  [
+    { name: 'Início', path: '/' },
+    { name: 'Aplicativos', path: '/apps' },
+  ],
+  siteBase,
+);
+---
+
+<BaseLayout
+  title="Catálogo de Aplicativos (12 Apps)"
+  description="Explore todos os 12 aplicativos open source da Barreto Personal Suite: Núcleo, Fototeca, Cinemateca, Discoteca, Biblioteca, Dita, Arquivoteca, Caderno, Hemeroteca, Agenda, HomeLab e Network Console."
+  canonicalPath="/apps"
+  keywords={[
+    'catálogo barreto personal suite',
+    'fototeca',
+    'cinemateca',
+    'discoteca',
+    'biblioteca',
+    'dita',
+    'arquivoteca',
+    'caderno',
+    'hemeroteca',
+    'agenda',
+    'homelab',
+    'network console',
+  ]}
+  jsonLd={jsonLd}
+>
+  <section class="section section--hero">
+    <div class="container">
+      <nav aria-label="Navegação estrutural">
+        <ol class="breadcrumbs">
+          <li><a href="/">Início</a></li>
+          <li aria-hidden="true">/</li>
+          <li aria-current="page">Aplicativos</li>
+        </ol>
+      </nav>
+
+      <div class="page-head">
+        <span class="eyebrow">
+          <span class="eyebrow__dot" aria-hidden="true"></span>
+          Catálogo Oficial · GNU AGPL-3.0-or-later
+        </span>
+        <h1>12 aplicativos projetados para trabalhar juntos</h1>
+        <p class="page-lead">
+          Cada app funciona sozinho no seu homelab, mas todos compartilham o mesmo protocolo de
+          <a href="/docs/pareamento">Pareamento v2</a>, o contrato de descoberta
+          <code>/.well-known/suite-service.json</code> e uma tabela de portas sem colisões.
+        </p>
+      </div>
+
+      <div class="filter-bar" role="group" aria-label="Filtrar aplicativos por categoria">
+        {APP_CATEGORIES.map((cat, idx) => (
+          <button
+            type="button"
+            class:list={['filter-pill', { 'is-active': idx === 0 }]}
+            data-filter={cat.id}
+            aria-pressed={idx === 0 ? 'true' : 'false'}
+          >
+            {cat.label}
+          </button>
+        ))}
+      </div>
+
+      <div class="catalog-grid" id="apps-catalog-grid">
+        {SUITE_APPS.map((app) => (
+          <AppCard app={app} />
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- CANONICAL PORT MAP -->
+  <section class="section section--subtle" id="mapa-de-portas">
+    <div class="container">
+      <div class="section-header">
+        <span class="eyebrow eyebrow--mesh">
+          <span class="eyebrow__dot" aria-hidden="true"></span>
+          Registro Canônico sem Colisão
+        </span>
+        <h2>Mapa de portas Tailnet e Localhost</h2>
+        <p>
+          Todos os serviços escutam estritamente em <code>127.0.0.1</code> e são expostos apenas
+          dentro da sua malha privada via <code>tailscale serve</code> ou <strong>Caddy</strong>.
+          Portas administrativas jamais são compartilhadas com amigos.
+        </p>
+      </div>
+
+      <div class="table-wrap">
+        <table class="data-table">
+          <thead>
+            <tr>
+              <th>Aplicativo</th>
+              <th>Portas Tailnet (HTTPS)</th>
+              <th>Bind Local (<code>127.0.0.1</code>)</th>
+              <th>Deep Link</th>
+              <th>Acesso Amigos</th>
+            </tr>
+          </thead>
+          <tbody>
+            {SUITE_APPS.map((app) => (
+              <tr>
+                <td>
+                  <a href={`/apps/${app.slug}`}><strong>{app.name}</strong></a>
+                </td>
+                <td><code>{app.tailnetPorts}</code></td>
+                <td><code>{app.localEndpoint}</code></td>
+                <td><code>{app.scheme}</code></td>
+                <td>{app.friendAccessSummary}</td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+</BaseLayout>
+
+<script is:inline>
+  (function () {
+    var buttons = document.querySelectorAll('.filter-pill');
+    var cards = document.querySelectorAll('#apps-catalog-grid .app-card');
+    if (!buttons.length || !cards.length) return;
+
+    buttons.forEach(function (btn) {
+      btn.addEventListener('click', function () {
+        var filter = btn.getAttribute('data-filter');
+        buttons.forEach(function (b) {
+          var active = b === btn;
+          b.classList.toggle('is-active', active);
+          b.setAttribute('aria-pressed', String(active));
+        });
+        cards.forEach(function (card) {
+          var cat = card.getAttribute('data-category');
+          card.style.display = filter === 'all' || cat === filter ? '' : 'none';
+        });
+      });
+    });
+  })();
+</script>
+
+<style>
+  .page-head {
+    max-width: 740px;
+    margin-bottom: 32px;
+  }
+
+  .page-head h1 {
+    font-size: clamp(2rem, 4vw, 3rem);
+    margin-bottom: 14px;
+  }
+
+  .page-lead {
+    font-size: 1.06rem;
+    margin: 0;
+  }
+
+  .filter-bar {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-bottom: 28px;
+  }
+
+  .filter-pill {
+    padding: 8px 16px;
+    border-radius: var(--radius-pill);
+    border: 1px solid var(--border);
+    background: var(--bg-elevated);
+    color: var(--ink-secondary);
+    font-family: var(--font-sans);
+    font-size: 0.88rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.15s ease;
+  }
+
+  .filter-pill:hover {
+    border-color: var(--accent);
+    color: var(--ink);
+  }
+
+  .filter-pill.is-active {
+    background: var(--ink);
+    color: var(--bg);
+    border-color: var(--ink);
+  }
+
+  :global([data-theme='dark']) .filter-pill.is-active {
+    background: var(--accent);
+    color: var(--accent-ink);
+    border-color: var(--accent);
+  }
+
+  .catalog-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 20px;
+  }
+
+  @media (max-width: 980px) {
+    .catalog-grid {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+  }
+
+  @media (max-width: 640px) {
+    .catalog-grid {
+      grid-template-columns: 1fr;
+    }
+  }
+</style>

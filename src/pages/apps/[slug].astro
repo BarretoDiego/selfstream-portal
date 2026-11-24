@@ -1,0 +1,671 @@
+---
+import FilmSources from '../../components/FilmSources.astro';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import AppIcon from '../../components/AppIcon.astro';
+import { SUITE_APPS, getAppBySlug, type DistributionStatus, type SuiteApp } from '../../data/apps';
+import { getEcosystemById } from '../../data/ecosystem';
+import { SITE } from '../../data/site';
+import {
+  buildBreadcrumbSchema,
+  buildSoftwareAppSchema,
+  buildSoftwareSourceCodeSchema,
+} from '../../lib/seo';
+
+export function getStaticPaths() {
+  return SUITE_APPS.map((app) => ({
+    params: { slug: app.slug },
+    props: { app },
+  }));
+}
+
+interface Props {
+  app: SuiteApp;
+}
+
+const { app } = Astro.props;
+const siteBase = Astro.site?.toString().replace(/\/+$/, '') || SITE.url;
+
+const deps = app.dependencies
+  .map((id) => getEcosystemById(id))
+  .filter((d): d is NonNullable<typeof d> => Boolean(d));
+
+const appIndex = SUITE_APPS.findIndex((item) => item.slug === app.slug);
+const prevApp = appIndex > 0 ? SUITE_APPS[appIndex - 1] : null;
+const nextApp = appIndex < SUITE_APPS.length - 1 ? SUITE_APPS[appIndex + 1] : null;
+
+const statusLabels: Record<DistributionStatus, string> = {
+  disponivel: 'Publicação a confirmar',
+  beta: 'Beta a confirmar',
+  'em-preparacao': 'Em preparação',
+  'nao-aplicavel': 'Não aplicável',
+};
+
+const jsonLd = [
+  buildBreadcrumbSchema(
+    [
+      { name: 'Início', path: '/' },
+      { name: 'Aplicativos', path: '/apps' },
+      { name: app.name, path: `/apps/${app.slug}` },
+    ],
+    siteBase,
+  ),
+  buildSoftwareAppSchema(app, siteBase),
+  buildSoftwareSourceCodeSchema(app, siteBase),
+];
+---
+
+<BaseLayout
+  title={`${app.name} — ${app.tagline}`}
+  description={app.longDescription}
+  canonicalPath={`/apps/${app.slug}`}
+  keywords={[
+    app.name.toLowerCase(),
+    app.replaces.toLowerCase(),
+    'barreto personal suite',
+    'self-hosted',
+    'tailscale',
+    'headscale',
+    'agplv3',
+  ]}
+  jsonLd={jsonLd}
+>
+  <section class="section section--hero">
+    <div class="container">
+      <nav aria-label="Navegação estrutural">
+        <ol class="breadcrumbs">
+          <li><a href="/">Início</a></li>
+          <li aria-hidden="true">/</li>
+          <li><a href="/apps">Aplicativos</a></li>
+          <li aria-hidden="true">/</li>
+          <li aria-current="page">{app.name}</li>
+        </ol>
+      </nav>
+
+      <div class="app-hero">
+        <div class="app-hero__main">
+          <div class="app-hero__badges">
+            <span class="badge badge--accent">{app.categoryLabel}</span>
+            <span class="badge badge--mesh">Porta Tailnet: {app.tailnetPorts}</span>
+            <span class="badge">{SITE.license.spdx}</span>
+          </div>
+
+          <div class="app-hero__title-row">
+            <span class="app-hero__icon">
+              <AppIcon slug={app.slug} size={30} />
+            </span>
+            <div>
+              <h1>{app.name}</h1>
+              <p class="app-hero__replaces">Alternativa open source a {app.replaces}</p>
+            </div>
+          </div>
+
+          <p class="app-hero__tagline">{app.tagline}</p>
+          <p class="app-hero__desc">{app.longDescription}</p>
+
+          <div class="app-hero__actions">
+            <a
+              href={app.repoUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              class="btn btn--primary"
+            >
+              Repositório no GitHub ↗
+            </a>
+            <a
+              href={SITE.author.github}
+              target="_blank"
+              rel="noopener noreferrer"
+              class="btn btn--secondary"
+            >
+              Perfil BarretoDiego ↗
+            </a>
+            <a href="/docs/inicio-rapido" class="btn btn--ghost">Guia de instalação →</a>
+          </div>
+        </div>
+
+        <aside class="card app-spec" aria-label="Ficha técnica do aplicativo">
+          <h2>Ficha técnica</h2>
+          <dl class="spec-list">
+            <div>
+              <dt>Porta Tailnet padrão</dt>
+              <dd><code>{app.tailnetPorts}</code></dd>
+            </div>
+            <div>
+              <dt>Bind local (Homelab)</dt>
+              <dd><code>{app.localEndpoint}</code></dd>
+            </div>
+            <div>
+              <dt>Deep Link / Pareamento v2</dt>
+              <dd><code>{app.scheme}pair?v=2…</code></dd>
+            </div>
+            <div>
+              <dt>Identificador de pacote</dt>
+              <dd><code>{app.bundleId}</code></dd>
+            </div>
+            <div>
+              <dt>Plataformas</dt>
+              <dd class="spec-chips">
+                {app.platforms.map((platform) => (
+                  <span class="badge">{platform}</span>
+                ))}
+              </dd>
+            </div>
+            <div>
+              <dt>Compartilhamento com amigos</dt>
+              <dd>{app.friendAccessSummary}</dd>
+            </div>
+            <div>
+              <dt>Capacidades declaradas</dt>
+              <dd class="spec-chips">
+                {app.capabilities.map((cap) => (
+                  <code class="cap-chip">{cap}</code>
+                ))}
+              </dd>
+            </div>
+          </dl>
+        </aside>
+      </div>
+    </div>
+  </section>
+
+  <!-- FEATURES -->
+  <section class="section section--subtle">
+    <div class="container">
+      <div class="section-header">
+        <span class="eyebrow">
+          <span class="eyebrow__dot" aria-hidden="true"></span>
+          Recursos Principais
+        </span>
+        <h2>O que o {app.name} entrega no dia a dia</h2>
+      </div>
+
+      <div class="features-grid">
+        {app.features.map((feat) => (
+          <article class="card feature-card">
+            <h3>{feat.title}</h3>
+            <p>{feat.description}</p>
+          </article>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- NETWORK & DEPLOY SNIPPETS -->
+  <section class="section">
+    <div class="container">
+      <div class="section-header">
+        <span class="eyebrow eyebrow--mesh">
+          <span class="eyebrow__dot" aria-hidden="true"></span>
+          Portas & Publicação Privada
+        </span>
+        <h2>Como expor o {app.name} na sua rede</h2>
+        <p>
+          Nunca abra portas no roteador doméstico. Escolha entre o
+          <a href="/docs/tailscale-easy">Modo Easy (Tailscale)</a> ou o
+          <a href="/docs/headscale-self-hosted">Modo Full Self-Hosted (Headscale + Caddy)</a>.
+        </p>
+      </div>
+
+      <div class="table-wrap ports-table">
+        <table class="data-table">
+          <thead>
+            <tr>
+              <th>Porta Tailnet</th>
+              <th>Bind Local</th>
+              <th>Serviço</th>
+              <th>Acesso Amigos?</th>
+            </tr>
+          </thead>
+          <tbody>
+            {app.ports.map((entry) => (
+              <tr>
+                <td><code>{entry.tailnetPort}</code></td>
+                <td><code>{entry.localPort}</code></td>
+                <td>{entry.service}</td>
+                <td>{entry.friendAccess}</td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
+
+      <div class="snippets-grid">
+        <div class="card">
+          <span class="badge badge--mesh">Modo Easy · Tailscale Serve</span>
+          <h3 class="snippet-title">HTTPS automático em <code>*.ts.net</code></h3>
+          <pre class="code-block"><code>{app.tailscaleServeCmd}</code></pre>
+        </div>
+
+        <div class="card">
+          <span class="badge badge--accent">Full Self-Hosted · Headscale + Caddy</span>
+          <h3 class="snippet-title">Bloco <code>Caddyfile</code> no seu domínio</h3>
+          <pre class="code-block"><code>{app.caddySnippet}</code></pre>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- DISTRIBUTION & ECOSYSTEM DEPS -->
+  <section class="section section--subtle">
+    <div class="container split-grid">
+      <div>
+        <div class="section-header">
+          <span class="eyebrow">
+            <span class="eyebrow__dot" aria-hidden="true"></span>
+            Distribuição
+          </span>
+          <h2>Status nas lojas e pacotes</h2>
+          <p>
+            Consulte o repositório para confirmar quais pacotes e canais de distribuição estão ativos.
+          </p>
+        </div>
+
+        <div class="table-wrap">
+          <table class="data-table">
+            <thead>
+              <tr>
+                <th>Canal</th>
+                <th>Status</th>
+                <th>Detalhes</th>
+              </tr>
+            </thead>
+            <tbody>
+              {app.distribution.map((row) => (
+                <tr>
+                  <td><strong>{row.channel}</strong></td>
+                  <td>
+                    <span class:list={['status-pill', `status-pill--${row.status}`]}>
+                      {statusLabels[row.status]}
+                    </span>
+                  </td>
+                  <td>{row.note}</td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <div>
+        <div class="section-header">
+          <span class="eyebrow eyebrow--mesh">
+            <span class="eyebrow__dot" aria-hidden="true"></span>
+            Dependências Open Source
+          </span>
+          <h2>Construído sobre projetos abertos</h2>
+          <p>
+            Conheça e apoie os projetos da comunidade que tornam o {app.name} possível.
+          </p>
+        </div>
+
+        <ul class="deps-list">
+          {deps.map((dep) => (
+            <li class="card dep-item">
+              <div class="dep-item__head">
+                <a href={`/ecossistema#${dep.id}`} class="dep-item__name">{dep.name}</a>
+                <span class="badge">{dep.license}</span>
+              </div>
+              <p class="dep-item__summary">{dep.summary}</p>
+              <a href={dep.url} target="_blank" rel="noopener noreferrer" class="dep-item__ext">
+                Site oficial ↗
+              </a>
+            </li>
+          ))}
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- INTEGRATIONS & PAGER -->
+  <section class="section">
+    <div class="container">
+      <div class="section-header">
+        <span class="eyebrow">
+          <span class="eyebrow__dot" aria-hidden="true"></span>
+          Interoperabilidade
+        </span>
+        <h2>Integrações do {app.name} com a suite</h2>
+        <p>
+          Descoberta automática via <code>GET /.well-known/suite-service.json</code> — leia a
+          <a href="/docs/integracao">arquitetura completa de integrações</a>.
+        </p>
+      </div>
+
+      <div class="integrations-grid">
+        {app.integrations.map((intg) => {
+          const target = getAppBySlug(intg.targetSlug);
+          return (
+            <article class="card integration-card">
+              <span class="badge badge--accent">{intg.label}</span>
+              <h3>
+                {target ? (
+                  <a href={`/apps/${target.slug}`}>
+                    {app.name} ↔ {target.name}
+                  </a>
+                ) : (
+                  intg.targetSlug
+                )}
+              </h3>
+              <p>{intg.description}</p>
+            </article>
+          );
+        })}
+      </div>
+
+      <nav class="app-pager" aria-label="Navegação entre aplicativos">
+        {prevApp ? (
+          <a href={`/apps/${prevApp.slug}`} class="card pager-link">
+            <span class="pager-label">← Aplicativo anterior</span>
+            <strong>{prevApp.name}</strong>
+          </a>
+        ) : <span />}
+        {nextApp ? (
+          <a href={`/apps/${nextApp.slug}`} class="card pager-link pager-link--next">
+            <span class="pager-label">Próximo aplicativo →</span>
+            <strong>{nextApp.name}</strong>
+          </a>
+        ) : <span />}
+      </nav>
+    </div>
+  </section>
+  {app.slug === 'cinemateca' && <FilmSources />}
+</BaseLayout>
+
+<style>
+  .app-hero {
+    display: grid;
+    grid-template-columns: 1.25fr 0.85fr;
+    gap: 36px;
+    align-items: start;
+  }
+
+  .app-hero__badges {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-bottom: 18px;
+  }
+
+  .app-hero__title-row {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    margin-bottom: 16px;
+  }
+
+  .app-hero__icon {
+    width: 58px;
+    height: 58px;
+    border-radius: 14px;
+    display: grid;
+    place-items: center;
+    background: var(--bg-elevated);
+    border: 1px solid var(--border-strong);
+    color: var(--accent);
+    flex-shrink: 0;
+  }
+
+  .app-hero__title-row h1 {
+    font-size: clamp(2rem, 4vw, 3rem);
+  }
+
+  .app-hero__replaces {
+    margin: 4px 0 0;
+    font-family: var(--font-mono);
+    font-size: 0.82rem;
+    color: var(--ink-muted);
+  }
+
+  .app-hero__tagline {
+    font-family: var(--font-display);
+    font-size: 1.25rem;
+    font-weight: 600;
+    color: var(--ink);
+    margin-bottom: 12px;
+  }
+
+  .app-hero__desc {
+    font-size: 1.02rem;
+    margin-bottom: 24px;
+  }
+
+  .app-hero__actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    align-items: center;
+  }
+
+  .app-spec h2 {
+    font-size: 1.15rem;
+    margin-bottom: 16px;
+    padding-bottom: 10px;
+    border-bottom: 1px solid var(--border);
+  }
+
+  .spec-list {
+    margin: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+  }
+
+  .spec-list dt {
+    font-family: var(--font-mono);
+    font-size: 0.72rem;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    color: var(--ink-muted);
+    margin-bottom: 4px;
+  }
+
+  .spec-list dd {
+    margin: 0;
+    font-size: 0.92rem;
+    color: var(--ink);
+  }
+
+  .spec-chips {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+  }
+
+  .cap-chip {
+    font-size: 0.74rem;
+    background: var(--bg-code);
+    border: 1px solid var(--border);
+    padding: 2px 7px;
+    border-radius: 4px;
+  }
+
+  .features-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 20px;
+  }
+
+  .feature-card {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+  }
+
+  .feature-card h3 {
+    font-size: 1.18rem;
+  }
+
+  .feature-card p {
+    margin: 0;
+    font-size: 0.94rem;
+  }
+
+  .ports-table {
+    margin-bottom: 24px;
+  }
+
+  .snippets-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 20px;
+  }
+
+  .snippet-title {
+    font-size: 1.08rem;
+    margin: 12px 0 6px;
+  }
+
+  .split-grid {
+    display: grid;
+    grid-template-columns: 1.1fr 0.9fr;
+    gap: 32px;
+    align-items: start;
+  }
+
+  .status-pill {
+    display: inline-block;
+    padding: 3px 10px;
+    border-radius: var(--radius-pill);
+    font-family: var(--font-mono);
+    font-size: 0.72rem;
+    font-weight: 600;
+    white-space: nowrap;
+  }
+
+  .status-pill--disponivel {
+    background: var(--mesh-soft);
+    color: var(--mesh);
+  }
+
+  .status-pill--beta {
+    background: var(--accent-soft);
+    color: var(--accent);
+  }
+
+  .status-pill--em-preparacao {
+    background: var(--bg-subtle);
+    color: var(--ink-secondary);
+    border: 1px solid var(--border);
+  }
+
+  .status-pill--nao-aplicavel {
+    background: transparent;
+    color: var(--ink-muted);
+    border: 1px dashed var(--border);
+  }
+
+  .deps-list {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+    display: grid;
+    gap: 12px;
+  }
+
+  .dep-item {
+    padding: 16px 18px;
+  }
+
+  .dep-item__head {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    margin-bottom: 6px;
+  }
+
+  .dep-item__name {
+    font-family: var(--font-display);
+    font-weight: 700;
+    font-size: 1.05rem;
+    color: var(--ink);
+    text-decoration: none;
+  }
+
+  .dep-item__name:hover {
+    color: var(--accent);
+  }
+
+  .dep-item__summary {
+    font-size: 0.88rem;
+    margin: 0 0 8px;
+  }
+
+  .dep-item__ext {
+    font-family: var(--font-mono);
+    font-size: 0.78rem;
+  }
+
+  .integrations-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 18px;
+    margin-bottom: 40px;
+  }
+
+  .integration-card h3 {
+    font-size: 1.12rem;
+    margin: 10px 0 8px;
+  }
+
+  .integration-card p {
+    margin: 0;
+    font-size: 0.92rem;
+  }
+
+  .app-pager {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 18px;
+    padding-top: 28px;
+    border-top: 1px solid var(--border);
+  }
+
+  .pager-link {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    text-decoration: none;
+    color: var(--ink);
+    padding: 18px 20px;
+  }
+
+  .pager-link:hover {
+    border-color: var(--accent);
+  }
+
+  .pager-link--next {
+    text-align: right;
+    align-items: flex-end;
+  }
+
+  .pager-label {
+    font-family: var(--font-mono);
+    font-size: 0.76rem;
+    color: var(--ink-muted);
+  }
+
+  @media (max-width: 960px) {
+    .app-hero,
+    .split-grid,
+    .snippets-grid {
+      grid-template-columns: 1fr;
+    }
+    .integrations-grid {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+  }
+
+  @media (max-width: 640px) {
+    .features-grid,
+    .integrations-grid,
+    .app-pager {
+      grid-template-columns: 1fr;
+    }
+    .pager-link--next {
+      text-align: left;
+      align-items: flex-start;
+    }
+  }
+</style>

@@ -1,0 +1,108 @@
+---
+title: "Início Rápido — Visão Geral e Escolha do Modo de Rede"
+description: "Requisitos de hardware, filosofia de segurança sem portas públicas, tabela canônica de portas e como escolher entre Modo Easy (Tailscale) e Modo Full Self-Hosted (Headscale + Caddy)."
+section: "Fundamentos"
+order: 1
+readingTime: "5 min"
+updatedAt: "2026-11-24"
+keywords:
+  - inicio rapido barreto personal suite
+  - homelab linux raspberry pi
+  - tailscale vs headscale
+  - portas tailscale serve
+---
+
+## O que você precisa para começar
+
+A **Barreto Personal Suite** foi projetada para rodar em hardware comum que você já possui — sem exigir cluster Kubernetes nem servidores caros na nuvem.
+
+- **Servidor / Homelab:** qualquer PC Linux (`x86_64`), mini-PC, Raspberry Pi 4/5 (`arm64`) ou Mac ligado na sua casa.
+- **Armazenamento:** SSD/NVMe para bancos SQLite/FTS5 e previews + HD/NAS para originais de fotos, músicas lossless e filmes.
+- **Runtime:** Docker + Docker Compose (recomendado) ou Node.js `>= 22.18` / binários systemd.
+- **Rede privada:** **Tailscale** (Modo Easy) ou **Headscale + Caddy** (Modo Full Self-Hosted).
+
+> **Regra fundamental de segurança:** todos os servidores da suite fazem bind exclusivamente em `127.0.0.1`. Você **nunca** precisa abrir portas no roteador doméstico (port forwarding) nem expor painéis administrativos na internet pública.
+
+## Escolha o seu modo de rede
+
+Os 12 aplicativos da suite operam de forma idêntica nos dois modos. A diferença está apenas em quem coordena a troca de chaves WireGuard e emite os certificados HTTPS:
+
+| Aspecto | Modo Easy (Tailscale) | Modo Full Self-Hosted (Headscale + Caddy) |
+|---|---|---|
+| **Tempo de setup** | ~5 minutos | ~25–40 minutos |
+| **Exige domínio próprio?** | Não (`*.sua-tailnet.ts.net`) | Sim (`*.mesh.seudominio.com`) |
+| **Exige VPS ou IP fixo?** | Não | Sim, para hospedar o coordenador Headscale |
+| **HTTPS / TLS** | Automático via `tailscale serve` | Automático via **Caddy** + Let’s Encrypt |
+| **Dependência de terceiros** | Plano gratuito da Tailscale (controle) | Coordenação própria, com DNS e emissão de certificados conforme sua configuração |
+| **Guia completo** | [Modo Easy com Tailscale](/docs/tailscale-easy) | [Modo Full Self-Hosted com Headscale](/docs/headscale-self-hosted) |
+
+Você pode começar no **Modo Easy** hoje e migrar para o **Headscale** no futuro sem reinstalar seus bancos nem perder dados — basta apontar os clientes para `--login-server` e publicar os blocos no Caddy.
+
+## Arquitetura em 3 passos
+
+### 1. Conecte o Homelab e seus aparelhos à malha
+
+No **Modo Easy**, instale o Tailscale no homelab e no celular e execute:
+
+```bash
+tailscale up
+```
+
+No **Modo Full Self-Hosted**, aponte para o seu servidor Headscale:
+
+```bash
+tailscale up --login-server https://headscale.seudominio.com
+```
+
+### 2. Suba os aplicativos desejados em `127.0.0.1`
+
+Você não precisa subir os 12 apps de uma vez. Comece pelos mais úteis no seu dia a dia (por exemplo, [Núcleo](/apps/nucleo), [Fototeca](/apps/fototeca) e [Caderno](/apps/caderno)):
+
+```bash
+# Exemplo com Docker Compose na pasta do app escolhido
+cp .env.example .env
+docker compose up -d
+```
+
+Verifique localmente que o serviço responde em loopback:
+
+```bash
+curl -s http://127.0.0.1:4880/healthz
+# {"ok":true}
+
+curl -s http://127.0.0.1:4880/.well-known/suite-service.json
+```
+
+### 3. Exponha com HTTPS na malha e pareie via QR
+
+No Modo Easy:
+
+```bash
+tailscale serve --bg --https=8480 http://127.0.0.1:4880
+```
+
+Depois, abra o aplicativo no celular, toque em **Parear com QR Code** e confirme o código de 6 dígitos (veja [Protocolo de Pareamento v2](/docs/pareamento)).
+
+## Mapa canônico de portas da suite
+
+Consulte o registro oficial para evitar colisões ao subir múltiplos apps no mesmo homelab:
+
+| App | Porta HTTPS (Tailnet) | Porta Local (`127.0.0.1`) | Acesso a Amigos |
+|---|---:|---:|---|
+| [Dita](/apps/dita) | `8460` | `3140` | Opcional (token próprio) |
+| [Discoteca](/apps/discoteca) | `8470` / `8475` (`8471–8474` admin) | `4533` / `8475` | Sim (`8470` Navidrome) |
+| [Fototeca](/apps/fototeca) | `8480` (`8481–8482` workers) | `4880` | Sim (`8480`) |
+| [Cinemateca](/apps/cinemateca) | `8490` (`8491–8492` interno) | `4990` | Sim (`8490`) |
+| [Biblioteca](/apps/biblioteca) | `8500` (`8501–8502` workers) | `4500` | Sim (`8500`) |
+| [Núcleo](/apps/nucleo) | `8510` | `4510` | Opcional |
+| [Arquivoteca](/apps/arquivoteca) | `8520` (`8521–8522` workers) | `4520` | Sim (`8520`) |
+| [Caderno](/apps/caderno) | `8530` | `4530` | Sim (`8530`) |
+| [Hemeroteca](/apps/hemeroteca) | `8540` (`8541–8542` workers) | `4540` | Sim (`8540`) |
+| [Agenda](/apps/agenda) | `8550` (`8551–8552` workers) | `4550` | Sim (`8550`) |
+
+> Os aplicativos [HomeLab](/apps/homelab) e [Network Console](/apps/network-console) atuam na camada operacional e de roteamento local, permanecendo restritos aos dispositivos do proprietário.
+
+## Próximos passos
+
+- Quer o caminho mais rápido? Vá para [Modo Easy com Tailscale](/docs/tailscale-easy).
+- Quer independência total sem conta na Tailscale? Vá para [Modo Full Self-Hosted com Headscale](/docs/headscale-self-hosted).

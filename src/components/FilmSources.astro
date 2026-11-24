@@ -1,0 +1,39 @@
+---
+const sources = [
+  { name: 'MDBList', url: 'https://mdblist.com/', detail: 'Planejado como fonte principal para agregar notas de várias plataformas.' },
+  { name: 'IMDb', url: 'https://www.imdb.com/', detail: 'Planejado para identificadores e notas do público.' },
+  { name: 'Rotten Tomatoes', url: 'https://www.rottentomatoes.com/', detail: 'Planejado para índices da crítica e do público.' },
+  { name: 'Metacritic', url: 'https://www.metacritic.com/', detail: 'Planejado para o Metascore e avaliações do público.' },
+  { name: 'TMDb', url: 'https://www.themoviedb.org/', detail: 'Integração de metadados implementada no scanner. Fornece sinopse, títulos, ano e imagens com chave configurada. Notas planejadas.' },
+  { name: 'OMDb', url: 'https://www.omdbapi.com/', detail: 'Integração de metadados implementada no scanner como alternativa ao TMDb. Fornece dados de catálogo com chave configurada. Notas planejadas.' },
+  { name: 'Letterboxd', url: 'https://letterboxd.com/', detail: 'Planejado para avaliações da comunidade, sujeito às condições de acesso da plataforma.' },
+  { name: 'Wikidata', url: 'https://www.wikidata.org/', detail: 'Planejado para cruzar identificadores e complementar dados estruturados.' },
+];
+---
+
+<section id="fontes-cinemateca" class="section section--subtle">
+  <div class="container">
+    <h2>Metadados e avaliações da Cinemateca</h2>
+    <p>O scanner consulta TMDb e OMDb quando configurado. A agregação de notas pelo MDBList está planejada.</p>
+    <ul class="film-sources">
+      {sources.map(({ name, url, detail }) => (
+        <li><a href={url}>{name}</a><p>{detail}</p></li>
+      ))}
+    </ul>
+  </div>
+</section>
+
+<style>
+  .film-sources {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 16rem), 1fr));
+    gap: 1.25rem;
+    list-style: none;
+    padding: 0;
+  }
+
+  .film-sources li {
+    border-top: 1px solid var(--border);
+    padding-top: .75rem;
+  }
+</style>

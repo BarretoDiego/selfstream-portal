@@ -1,0 +1,237 @@
+---
+---
+
+<figure class="topology-figure">
+  <svg
+    viewBox="0 0 980 460"
+    role="img"
+    aria-labelledby="topology-title topology-desc"
+    class="topology-svg"
+  >
+    <title id="topology-title">Topologia da Barreto Personal Suite via Tailscale ou Headscale</title>
+    <desc id="topology-desc">
+      Diagrama mostrando dispositivos pessoais e amigos conectando-se por túnel criptografado WireGuard via Modo Easy (Tailscale) ou Modo Full Self-Hosted (Headscale + Caddy) ao Homelab central com todos os 12 aplicativos escutando em 127.0.0.1.
+    </desc>
+
+    <!-- Background subtle grid -->
+    <defs>
+      <pattern id="topo-grid" width="24" height="24" patternUnits="userSpaceOnUse">
+        <path d="M 24 0 L 0 0 0 24" fill="none" stroke="var(--border)" stroke-width="0.6" stroke-opacity="0.55" />
+      </pattern>
+      <marker id="arrow-mesh" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+        <path d="M 0 1 L 10 5 L 0 9 z" fill="var(--mesh)" />
+      </marker>
+      <marker id="arrow-accent" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+        <path d="M 0 1 L 10 5 L 0 9 z" fill="var(--accent)" />
+      </marker>
+    </defs>
+
+    <rect x="0" y="0" width="980" height="460" rx="14" fill="var(--bg-elevated)" stroke="var(--border)" />
+    <rect x="1" y="1" width="978" height="458" rx="13" fill="url(#topo-grid)" />
+
+    <!-- Column 1: Client Devices & Friends -->
+    <g transform="translate(24, 28)">
+      <text x="0" y="12" class="svg-eyebrow">1. SEUS DISPOSITIVOS</text>
+
+      <rect x="0" y="24" width="206" height="170" rx="10" fill="var(--bg)" stroke="var(--border-strong)" stroke-width="1.3" />
+      <text x="16" y="50" class="svg-heading">Aparelhos do Dono</text>
+      <text x="16" y="70" class="svg-muted">Pareamento v2 (QR + 6 dígitos)</text>
+
+      <rect x="16" y="84" width="174" height="26" rx="5" fill="var(--bg-subtle)" stroke="var(--border)" />
+      <text x="26" y="101" class="svg-mono">Android · iOS · iPad</text>
+
+      <rect x="16" y="118" width="174" height="26" rx="5" fill="var(--bg-subtle)" stroke="var(--border)" />
+      <text x="26" y="135" class="svg-mono">macOS · Linux · Web</text>
+
+      <rect x="16" y="152" width="174" height="26" rx="5" fill="var(--mesh-soft)" stroke="var(--mesh)" stroke-opacity="0.4" />
+      <text x="26" y="169" class="svg-mono svg-mesh">Network Console (sing-box)</text>
+
+      <!-- Friends box -->
+      <rect x="0" y="220" width="206" height="178" rx="10" fill="var(--bg)" stroke="var(--border-strong)" stroke-width="1.3" stroke-dasharray="5 4" />
+      <text x="16" y="246" class="svg-heading">Amigos & Família</text>
+      <text x="16" y="266" class="svg-muted">Tailscale Sharing / ACLs</text>
+
+      <rect x="16" y="282" width="174" height="46" rx="5" fill="var(--accent-soft)" />
+      <text x="26" y="301" class="svg-mono svg-accent">Somente portas de cliente</text>
+      <text x="26" y="318" class="svg-small">8470 · 8480 · 8490 · 8500 · 8530</text>
+
+      <text x="16" y="352" class="svg-small">✕ Sem acesso a admin/SSH</text>
+      <text x="16" y="370" class="svg-small">✓ Álbuns, Watch Party & Agendas</text>
+    </g>
+
+    <!-- Arrows Col 1 -> Col 2 -->
+    <path d="M 230 140 L 280 140" stroke="var(--mesh)" stroke-width="2" marker-end="url(#arrow-mesh)" />
+    <path d="M 230 315 L 280 315" stroke="var(--accent)" stroke-width="2" stroke-dasharray="5 3" marker-end="url(#arrow-accent)" />
+
+    <!-- Column 2: Encrypted Mesh Layer -->
+    <g transform="translate(286, 28)">
+      <text x="0" y="12" class="svg-eyebrow svg-mesh">2. MALHA CRIPTOGRAFADA (0 PORTAS PÚBLICAS)</text>
+
+      <!-- Mode Easy -->
+      <rect x="0" y="24" width="236" height="168" rx="10" fill="var(--bg)" stroke="var(--mesh)" stroke-width="1.6" />
+      <rect x="14" y="38" width="96" height="20" rx="10" fill="var(--mesh-soft)" />
+      <text x="24" y="52" class="svg-badge svg-mesh">MODO EASY</text>
+      <text x="14" y="78" class="svg-heading">Tailscale + Serve</text>
+      <text x="14" y="98" class="svg-mono">*.sua-tailnet.ts.net</text>
+      <text x="14" y="120" class="svg-small">• HTTPS automático nativo</text>
+      <text x="14" y="138" class="svg-small">• NAT traversal imediato</text>
+      <text x="14" y="156" class="svg-small">• Sharing & Grants por porta</text>
+      <text x="14" y="174" class="svg-small">• Pronto em ~5 minutos</text>
+
+      <!-- Divider OR -->
+      <circle cx="118" cy="208" r="14" fill="var(--bg-subtle)" stroke="var(--border-strong)" />
+      <text x="118" y="212" text-anchor="middle" class="svg-mono">OU</text>
+
+      <!-- Mode Headscale -->
+      <rect x="0" y="224" width="236" height="174" rx="10" fill="var(--bg)" stroke="var(--accent)" stroke-width="1.6" />
+      <rect x="14" y="238" width="142" height="20" rx="10" fill="var(--accent-soft)" />
+      <text x="24" y="252" class="svg-badge svg-accent">FULL SELF-HOSTED</text>
+      <text x="14" y="278" class="svg-heading">Headscale + Caddy</text>
+      <text x="14" y="298" class="svg-mono">*.mesh.seudominio.com</text>
+      <text x="14" y="320" class="svg-small">• Controle 100% no seu servidor</text>
+      <text x="14" y="338" class="svg-small">• TLS via Caddy + Let’s Encrypt</text>
+      <text x="14" y="356" class="svg-small">• MagicDNSSuffix e ACLs HuJSON</text>
+      <text x="14" y="374" class="svg-small">• Zero dependência de terceiros</text>
+    </g>
+
+    <!-- Arrows Col 2 -> Col 3 -->
+    <path d="M 522 140 L 570 140" stroke="var(--mesh)" stroke-width="2" marker-end="url(#arrow-mesh)" />
+    <path d="M 522 315 L 570 315" stroke="var(--accent)" stroke-width="2" marker-end="url(#arrow-accent)" />
+
+    <!-- Column 3: Homelab Central -->
+    <g transform="translate(576, 28)">
+      <text x="0" y="12" class="svg-eyebrow">3. SEU HOMELAB (BIND ESTRITO EM 127.0.0.1)</text>
+
+      <rect x="0" y="24" width="380" height="374" rx="12" fill="var(--bg)" stroke="var(--ink)" stroke-opacity="0.35" stroke-width="1.6" />
+
+      <!-- Nucleo & Discovery bar -->
+      <rect x="14" y="38" width="352" height="52" rx="8" fill="var(--accent-soft)" stroke="var(--accent)" stroke-opacity="0.45" />
+      <text x="26" y="59" class="svg-heading">Núcleo (:8510) · HomeLab (Agente Rust)</text>
+      <text x="26" y="78" class="svg-mono svg-accent">GET /.well-known/suite-service.json · Pareamento v2</text>
+
+      <!-- Group: Midia -->
+      <text x="16" y="114" class="svg-eyebrow">MÍDIA & CULTURA</text>
+      <g transform="translate(14, 122)">
+        <rect x="0" y="0" width="170" height="44" rx="6" fill="var(--bg-subtle)" stroke="var(--border)" />
+        <text x="10" y="18" class="svg-app">Fototeca</text>
+        <text x="10" y="34" class="svg-mono">:8480 · Originais + GPhotos</text>
+
+        <rect x="182" y="0" width="170" height="44" rx="6" fill="var(--bg-subtle)" stroke="var(--border)" />
+        <text x="192" y="18" class="svg-app">Cinemateca</text>
+        <text x="192" y="34" class="svg-mono">:8490 · HLS + WatchParty</text>
+
+        <rect x="0" y="54" width="170" height="44" rx="6" fill="var(--bg-subtle)" stroke="var(--border)" />
+        <text x="10" y="72" class="svg-app">Discoteca</text>
+        <text x="10" y="88" class="svg-mono">:8470 · FLAC / Navidrome</text>
+
+        <rect x="182" y="54" width="170" height="44" rx="6" fill="var(--bg-subtle)" stroke="var(--border)" />
+        <text x="192" y="72" class="svg-app">Biblioteca</text>
+        <text x="192" y="88" class="svg-mono">:8500 · EPUB + Kokoro</text>
+      </g>
+
+      <!-- Group: Produtividade -->
+      <text x="16" y="246" class="svg-eyebrow">PRODUTIVIDADE & CONHECIMENTO</text>
+      <g transform="translate(14, 254)">
+        <rect x="0" y="0" width="170" height="44" rx="6" fill="var(--bg-subtle)" stroke="var(--border)" />
+        <text x="10" y="18" class="svg-app">Dita Relay</text>
+        <text x="10" y="34" class="svg-mono">:8460 · Voz + Clipboard</text>
+
+        <rect x="182" y="0" width="170" height="44" rx="6" fill="var(--bg-subtle)" stroke="var(--border)" />
+        <text x="192" y="18" class="svg-app">Arquivoteca</text>
+        <text x="192" y="34" class="svg-mono">:8520 · Drive + OCR</text>
+
+        <rect x="0" y="54" width="112" height="44" rx="6" fill="var(--bg-subtle)" stroke="var(--border)" />
+        <text x="10" y="72" class="svg-app">Caderno</text>
+        <text x="10" y="88" class="svg-mono">:8530 · Ollama</text>
+
+        <rect x="120" y="54" width="116" height="44" rx="6" fill="var(--bg-subtle)" stroke="var(--border)" />
+        <text x="130" y="72" class="svg-app">Hemeroteca</text>
+        <text x="130" y="88" class="svg-mono">:8540 · yt-dlp</text>
+
+        <rect x="244" y="54" width="108" height="44" rx="6" fill="var(--bg-subtle)" stroke="var(--border)" />
+        <text x="254" y="72" class="svg-app">Agenda</text>
+        <text x="254" y="88" class="svg-mono">:8550 · DAV</text>
+      </g>
+
+      <text x="16" y="384" class="svg-small">SQLite FTS5 · Docker / systemd · Backups rclone cifrados</text>
+    </g>
+  </svg>
+  <figcaption class="topology-caption">
+    Arquitetura de rede da Barreto Personal Suite: nenhum serviço escuta em interfaces públicas. O tráfego trafega exclusivamente em túnel WireGuard via Tailscale ou Headscale + Caddy.
+  </figcaption>
+</figure>
+
+<style>
+  .topology-figure {
+    margin: 0;
+  }
+
+  .topology-svg {
+    width: 100%;
+    height: auto;
+    border-radius: var(--radius-md);
+    box-shadow: var(--shadow-md);
+  }
+
+  .topology-caption {
+    margin-top: 12px;
+    font-size: 0.86rem;
+    color: var(--ink-muted);
+    text-align: center;
+  }
+
+  .svg-eyebrow {
+    font-family: var(--font-mono);
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    fill: var(--ink-muted);
+  }
+
+  .svg-heading {
+    font-family: var(--font-display);
+    font-size: 15px;
+    font-weight: 700;
+    fill: var(--ink);
+  }
+
+  .svg-app {
+    font-family: var(--font-display);
+    font-size: 13px;
+    font-weight: 700;
+    fill: var(--ink);
+  }
+
+  .svg-muted {
+    font-family: var(--font-sans);
+    font-size: 11px;
+    fill: var(--ink-muted);
+  }
+
+  .svg-small {
+    font-family: var(--font-sans);
+    font-size: 11px;
+    fill: var(--ink-secondary);
+  }
+
+  .svg-mono {
+    font-family: var(--font-mono);
+    font-size: 10.5px;
+    fill: var(--ink-secondary);
+  }
+
+  .svg-badge {
+    font-family: var(--font-mono);
+    font-size: 9.5px;
+    font-weight: 700;
+    letter-spacing: 0.06em;
+  }
+
+  .svg-mesh {
+    fill: var(--mesh);
+  }
+
+  .svg-accent {
+    fill: var(--accent);
+  }
+</style>

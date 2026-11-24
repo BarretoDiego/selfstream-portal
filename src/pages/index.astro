@@ -1,0 +1,563 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import AppCard from '../components/AppCard.astro';
+import TopologyDiagram from '../components/TopologyDiagram.astro';
+import { SUITE_APPS } from '../data/apps';
+import { HOME_FAQ, SITE } from '../data/site';
+import { buildFaqSchema, buildWebSiteSchema } from '../lib/seo';
+
+const siteBase = Astro.site?.toString().replace(/\/+$/, '') || SITE.url;
+const jsonLd = [
+  buildWebSiteSchema(siteBase),
+  buildFaqSchema(HOME_FAQ),
+];
+---
+
+<BaseLayout
+  title={SITE.name}
+  description={SITE.description}
+  canonicalPath="/"
+  keywords={[
+    'nuvem privada open source',
+    'homelab',
+    'tailscale',
+    'headscale',
+    'caddy',
+    'self-hosted',
+    'alternativa google photos',
+    'navidrome',
+    'caldav',
+    'agplv3',
+    'barreto personal suite',
+  ]}
+  jsonLd={jsonLd}
+>
+  <!-- HERO -->
+  <section class="section section--hero">
+    <div class="container hero-grid">
+      <div class="hero-copy">
+        <span class="eyebrow">
+          <span class="eyebrow__dot" aria-hidden="true"></span>
+          GNU AGPL-3.0-or-later · 12 Aplicativos Integrados
+        </span>
+        <h1 class="hero-title">
+          Sua nuvem privada, gratuita e open source.
+        </h1>
+        <p class="hero-lead">
+          Fotos, cinema curado, música lossless, livros, notas com IA local, drive com OCR,
+          agenda CalDAV e teclado com ditado — rodando no seu próprio homelab, acessíveis de
+          qualquer lugar via <strong>Tailscale</strong> ou <strong>Headscale + Caddy</strong>,
+          sem abrir uma única porta pública.
+        </p>
+
+        <div class="hero-actions">
+          <a href="/docs/inicio-rapido" class="btn btn--primary">Começar em 3 passos</a>
+          <a href="/apps" class="btn btn--secondary">Explorar os 12 apps</a>
+          <a href="/ecossistema" class="btn btn--ghost">Ecossistema Open Source →</a>
+        </div>
+      </div>
+
+      <aside class="hero-manifesto card" aria-label="Princípios da arquitetura">
+        <div class="manifesto-head">
+          <span class="badge badge--mesh">0 Portas Públicas</span>
+          <span class="badge badge--accent">Pareamento v2</span>
+        </div>
+        <dl class="manifesto-list">
+          <div>
+            <dt>Bind estrito em <code>127.0.0.1</code></dt>
+            <dd>Nenhum serviço fica exposto na internet aberta. Todo acesso passa por túnel WireGuard criptografado.</dd>
+          </div>
+          <div>
+            <dt>Pareamento por QR + 6 dígitos</dt>
+            <dd>Zero segredos no QR. Confirmação HMAC-SHA256 e tokens revogáveis por aparelho gravados apenas como hash.</dd>
+          </div>
+          <div>
+            <dt>Dois modos de rede</dt>
+            <dd>Comece em 5 minutos com <strong>Tailscale (Modo Easy)</strong> ou hospede seu coordenador com <strong>Headscale + Caddy</strong>.</dd>
+          </div>
+          <div>
+            <dt>Compartilhamento seguro com amigos</dt>
+            <dd>Convites escopados por álbum, sala ou calendário com isolamento rígido contra rotas administrativas.</dd>
+          </div>
+        </dl>
+      </aside>
+    </div>
+  </section>
+
+  <!-- NETWORK MODES COMPARISON -->
+  <section class="section section--subtle" id="modos-de-rede">
+    <div class="container">
+      <div class="section-header">
+        <span class="eyebrow eyebrow--mesh">
+          <span class="eyebrow__dot" aria-hidden="true"></span>
+          Liberdade na Camada de Rede
+        </span>
+        <h2>Modo Easy (Tailscale) vs. Full Self-Hosted (Headscale + Caddy)</h2>
+        <p>
+          Os 12 aplicativos da suite funcionam de forma idêntica nos dois modos. Escolha pela
+          praticidade imediata ou pela independência total de infraestrutura — e migre quando quiser.
+        </p>
+      </div>
+
+      <div class="modes-grid">
+        <article class="card mode-card mode-card--easy">
+          <div class="mode-card__head">
+            <span class="badge badge--mesh">Recomendado para começar</span>
+            <h3>Modo Easy — Tailscale</h3>
+            <p class="mode-card__host"><code>https://homelab.sua-tailnet.ts.net:8480</code></p>
+          </div>
+          <ul class="mode-list">
+            <li><strong>Setup em ~5 minutos:</strong> um comando <code>tailscale serve</code> por aplicativo.</li>
+            <li><strong>HTTPS automático nativo:</strong> certificados Let’s Encrypt gerenciados para <code>*.ts.net</code> sem configurar proxy.</li>
+            <li><strong>NAT traversal transparente:</strong> funciona atrás de CGNAT e roteadores domésticos sem VPS.</li>
+            <li><strong>Tailscale Sharing & Grants:</strong> compartilhe apenas a porta do app com amigos sem adicioná-los à sua rede inteira.</li>
+          </ul>
+          <a href="/docs/tailscale-easy" class="btn btn--secondary">Ler guia do Modo Easy →</a>
+        </article>
+
+        <article class="card mode-card mode-card--self">
+          <div class="mode-card__head">
+            <span class="badge badge--accent">Coordenação própria</span>
+            <h3>Modo Full Self-Hosted — Headscale + Caddy</h3>
+            <p class="mode-card__host"><code>https://homelab.mesh.seudominio.com:8480</code></p>
+          </div>
+          <ul class="mode-list">
+            <li><strong>Controle da malha:</strong> servidor de coordenação <strong>Headscale</strong> rodando sob seu controle.</li>
+            <li><strong>Domínio e MagicDNS próprios:</strong> configure seu <code>MagicDNSSuffix</code> (ex.: <code>mesh.seudominio.com</code>).</li>
+            <li><strong>HTTPS via Caddy:</strong> certificados Let’s Encrypt automáticos (HTTP-01 ou DNS-01) fazendo proxy para <code>127.0.0.1</code>.</li>
+            <li><strong>ACLs em HuJSON:</strong> controle fino por usuário, tag e porta diretamente no seu servidor.</li>
+          </ul>
+          <a href="/docs/headscale-self-hosted" class="btn btn--secondary">Ler guia Full Self-Hosted →</a>
+        </article>
+      </div>
+
+      <div class="table-wrap comparison-table-wrap">
+        <table class="data-table">
+          <thead>
+            <tr>
+              <th>Critério</th>
+              <th>Modo Easy (Tailscale)</th>
+              <th>Modo Full Self-Hosted (Headscale + Caddy)</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>Servidor de coordenação</strong></td>
+              <td>Plano gratuito gerenciado pela Tailscale</td>
+              <td>Instância própria do <a href="/ecossistema#headscale">Headscale</a> (Docker/systemd)</td>
+            </tr>
+            <tr>
+              <td><strong>Certificados TLS / HTTPS</strong></td>
+              <td>Automático via <code>tailscale serve</code> (<code>*.ts.net</code>)</td>
+              <td>Automático via <a href="/ecossistema#caddy">Caddy</a> + Let’s Encrypt no seu domínio</td>
+            </tr>
+            <tr>
+              <td><strong>Domínio próprio / VPS</strong></td>
+              <td>Não exige domínio nem VPS</td>
+              <td>Exige domínio próprio + VPS leve (ou IP fixo) para coordenação</td>
+            </tr>
+            <tr>
+              <td><strong>Apps clientes (Mobile/Desktop)</strong></td>
+              <td>App oficial Tailscale com login padrão</td>
+              <td>Mesmo cliente oficial usando <code>--login-server https://headscale.seudominio.com</code></td>
+            </tr>
+            <tr>
+              <td><strong>Compartilhamento com amigos</strong></td>
+              <td>Tailscale Sharing + Grants por porta</td>
+              <td>Usuários/namespaces e ACLs HuJSON no Headscale</td>
+            </tr>
+            <tr>
+              <td><strong>Coordenação da rede</strong></td>
+              <td>Alta (plano de dados P2P cifrado, controle na Tailscale)</td>
+              <td>Headscale sob seu controle, com DNS e emissão de certificados conforme sua configuração</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <!-- TOPOLOGY DIAGRAM -->
+  <section class="section" id="arquitetura">
+    <div class="container">
+      <div class="section-header">
+        <span class="eyebrow">
+          <span class="eyebrow__dot" aria-hidden="true"></span>
+          Mapa da Suite Conectada
+        </span>
+        <h2>Um homelab, 12 aplicativos, zero exposição pública</h2>
+        <p>
+          Cada serviço opera isolado em <code>127.0.0.1</code> e publica o contrato
+          <code>/.well-known/suite-service.json</code> para descoberta automática pelo Núcleo e pelo HomeLab.
+        </p>
+      </div>
+
+      <TopologyDiagram />
+
+      <div class="diagram-links">
+        <a href="/docs/integracao" class="btn btn--secondary">Como os apps se integram →</a>
+        <a href="/docs/pareamento" class="btn btn--ghost">Especificação do Pareamento v2 →</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- 12 APPS SHOWCASE -->
+  <section class="section section--subtle" id="aplicativos">
+    <div class="container">
+      <div class="section-header section-header--row">
+        <div>
+          <span class="eyebrow">
+            <span class="eyebrow__dot" aria-hidden="true"></span>
+            Vitrine Completa
+          </span>
+          <h2>Os 12 aplicativos da Barreto Personal Suite</h2>
+          <p>
+            Instale apenas o que precisa hoje ou monte sua nuvem privada completa. Cada página
+            traz portas, plataformas, dependências open source e status nas lojas.
+          </p>
+        </div>
+        <a href="/apps" class="btn btn--secondary">Ver tabela de portas & filtros →</a>
+      </div>
+
+      <div class="apps-grid">
+        {SUITE_APPS.map((app) => (
+          <AppCard app={app} />
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- 3-STEP QUICKSTART -->
+  <section class="section" id="guia-rapido">
+    <div class="container">
+      <div class="section-header">
+        <span class="eyebrow eyebrow--mesh">
+          <span class="eyebrow__dot" aria-hidden="true"></span>
+          Do zero ao primeiro app
+        </span>
+        <h2>Guia rápido em 3 passos</h2>
+        <p>
+          Qualquer computador Linux, mini-PC, Mac ou Raspberry Pi já serve como homelab inicial.
+        </p>
+      </div>
+
+      <ol class="steps-grid">
+        <li class="card step-card">
+          <span class="step-num">01</span>
+          <h3>Suba sua malha privada</h3>
+          <p>
+            Instale o <strong>Tailscale</strong> no homelab e no celular (Modo Easy) ou aponte o
+            cliente para seu servidor <strong>Headscale</strong> (<code>--login-server</code>).
+          </p>
+          <pre class="code-block"><code># Modo Easy (Tailscale)
+tailscale up
+
+# Modo Full Self-Hosted (Headscale)
+tailscale up --login-server https://headscale.seudominio.com</code></pre>
+        </li>
+
+        <li class="card step-card">
+          <span class="step-num">02</span>
+          <h3>Inicie o app em <code>127.0.0.1</code> e publique na malha</h3>
+          <p>
+            Suba o contêiner Docker ou serviço systemd vinculado apenas ao loopback e exponha com
+            HTTPS automático na sua rede privada.
+          </p>
+          <pre class="code-block"><code># Exemplo: Fototeca (:4880 → HTTPS :8480)
+docker compose up -d
+tailscale serve --bg --https=8480 http://127.0.0.1:4880</code></pre>
+        </li>
+
+        <li class="card step-card">
+          <span class="step-num">03</span>
+          <h3>Pareie com QR + código de 6 dígitos</h3>
+          <p>
+            Abra o app no celular, aponte para o QR do servidor e confirme o código de 6 dígitos
+            (HMAC-SHA256). Nenhum IP, porta ou token precisa ser digitado.
+          </p>
+          <pre class="code-block"><code># Descoberta automática do serviço
+curl -s https://homelab.sua-tailnet.ts.net:8480/.well-known/suite-service.json</code></pre>
+        </li>
+      </ol>
+
+      <div class="quickstart-cta">
+        <a href="/docs/inicio-rapido" class="btn btn--primary">Abrir documentação completa</a>
+        <a href="/docs/amigos" class="btn btn--secondary">Compartilhar com amigos e família</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- FAQ -->
+  <section class="section section--subtle" id="faq">
+    <div class="container">
+      <div class="section-header">
+        <span class="eyebrow">
+          <span class="eyebrow__dot" aria-hidden="true"></span>
+          Perguntas Frequentes
+        </span>
+        <h2>Dúvidas comuns sobre arquitetura, privacidade e licença</h2>
+      </div>
+
+      <div class="faq-list">
+        {HOME_FAQ.map((item) => (
+          <details class="card faq-item">
+            <summary>{item.question}</summary>
+            <p>{item.answer}</p>
+          </details>
+        ))}
+      </div>
+    </div>
+  </section>
+</BaseLayout>
+
+<style>
+  .hero-grid {
+    display: grid;
+    grid-template-columns: 1.25fr 0.95fr;
+    gap: 44px;
+    align-items: start;
+  }
+
+  .hero-title {
+    font-size: clamp(2.4rem, 5vw, 3.7rem);
+    line-height: 1.06;
+    margin-bottom: 20px;
+    max-width: 16ch;
+  }
+
+  .hero-lead {
+    font-size: 1.12rem;
+    line-height: 1.65;
+    max-width: 56ch;
+    margin-bottom: 28px;
+  }
+
+  .hero-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+    align-items: center;
+  }
+
+  .hero-manifesto {
+    padding: 26px;
+  }
+
+  .manifesto-head {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-bottom: 18px;
+    padding-bottom: 14px;
+    border-bottom: 1px solid var(--border);
+  }
+
+  .manifesto-list {
+    margin: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+  }
+
+  .manifesto-list dt {
+    font-family: var(--font-display);
+    font-weight: 700;
+    font-size: 1.02rem;
+    color: var(--ink);
+    margin-bottom: 4px;
+  }
+
+  .manifesto-list dd {
+    margin: 0;
+    font-size: 0.9rem;
+    color: var(--ink-secondary);
+  }
+
+  .modes-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 24px;
+    margin-bottom: 28px;
+  }
+
+  .mode-card {
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    gap: 20px;
+  }
+
+  .mode-card--easy {
+    border-top: 3px solid var(--mesh);
+  }
+
+  .mode-card--self {
+    border-top: 3px solid var(--accent);
+  }
+
+  .mode-card__head h3 {
+    font-size: 1.45rem;
+    margin: 12px 0 6px;
+  }
+
+  .mode-card__host {
+    margin: 0;
+    font-size: 0.85rem;
+    color: var(--ink-muted);
+  }
+
+  .mode-card__host code {
+    background: var(--bg-code);
+    padding: 3px 7px;
+    border-radius: 4px;
+    border: 1px solid var(--border);
+  }
+
+  .mode-list {
+    margin: 0;
+    padding-left: 1.2rem;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    color: var(--ink-secondary);
+    font-size: 0.94rem;
+  }
+
+  .comparison-table-wrap {
+    margin-top: 8px;
+  }
+
+  .diagram-links {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+    justify-content: center;
+    margin-top: 24px;
+  }
+
+  .section-header--row {
+    max-width: none;
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: flex-end;
+    gap: 20px;
+  }
+
+  .section-header--row > div {
+    max-width: 680px;
+  }
+
+  .apps-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 20px;
+  }
+
+  .steps-grid {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 20px;
+  }
+
+  .step-card {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+  }
+
+  .step-num {
+    font-family: var(--font-mono);
+    font-size: 0.85rem;
+    font-weight: 700;
+    color: var(--accent);
+  }
+
+  .step-card h3 {
+    font-size: 1.22rem;
+  }
+
+  .step-card p {
+    font-size: 0.92rem;
+    margin: 0;
+  }
+
+  .step-card pre.code-block {
+    margin: auto 0 0;
+    font-size: 0.78rem;
+    padding: 14px;
+  }
+
+  .quickstart-cta {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin-top: 28px;
+  }
+
+  .faq-list {
+    display: grid;
+    gap: 14px;
+    max-width: 860px;
+  }
+
+  .faq-item {
+    padding: 0;
+  }
+
+  .faq-item summary {
+    padding: 20px 24px;
+    font-family: var(--font-display);
+    font-size: 1.08rem;
+    font-weight: 700;
+    cursor: pointer;
+    list-style: none;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 16px;
+  }
+
+  .faq-item summary::-webkit-details-marker {
+    display: none;
+  }
+
+  .faq-item summary::after {
+    content: '+';
+    font-family: var(--font-mono);
+    font-size: 1.25rem;
+    color: var(--accent);
+    flex-shrink: 0;
+  }
+
+  .faq-item[open] summary::after {
+    content: '−';
+  }
+
+  .faq-item p {
+    padding: 0 24px 20px;
+    margin: 0;
+    font-size: 0.95rem;
+  }
+
+  @media (max-width: 1020px) {
+    .hero-grid {
+      grid-template-columns: 1fr;
+    }
+    .apps-grid,
+    .steps-grid {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+  }
+
+  @media (max-width: 720px) {
+    .modes-grid,
+    .apps-grid,
+    .steps-grid {
+      grid-template-columns: 1fr;
+    }
+  }
+</style>
