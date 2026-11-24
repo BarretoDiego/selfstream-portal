@@ -1,139 +1,251 @@
 ---
 import type { SuiteApp } from '../data/apps';
+import { APP_LINES, APP_SHELF, appColor, callNumber, coverFor } from '../lib/catalog';
 import AppIcon from './AppIcon.astro';
+import Icon from './Icon.astro';
 
 interface Props {
   app: SuiteApp;
+  /** `folder`: cartão compacto de pasta. `showcase`: vitrine com captura real. */
+  variant?: 'folder' | 'showcase';
+  headingLevel?: 2 | 3;
 }
 
-const { app } = Astro.props;
+const { app, variant = 'folder', headingLevel = 3 } = Astro.props;
+const Heading = `h${headingLevel}` as 'h2' | 'h3';
+const line = APP_LINES[app.slug] ?? app.tagline;
+const cover = variant === 'showcase' ? coverFor(app.slug) : undefined;
+const img = cover?.variants.find((v) => v.width >= 900) ?? cover?.variants.at(-1);
+const port = callNumber(app);
 ---
 
-<article class="card card--interactive app-card" data-category={app.category}>
-  <div class="app-card__top">
-    <div class="app-card__icon">
-      <AppIcon slug={app.slug} size={22} />
+{variant === 'showcase' ? (
+  <article
+    class="showcase"
+    data-slug={app.slug}
+    data-shelf={APP_SHELF[app.slug]}
+    style={`--app:${appColor(app.slug)}`}
+  >
+    <div class="showcase__text">
+      <div class="showcase__id">
+        <AppIcon slug={app.slug} size={22} />
+        <span class="showcase__port">{port}</span>
+      </div>
+      <Heading class="showcase__name">
+        <a href={`/apps/${app.slug}`} class="card-link">{app.name}</a>
+      </Heading>
+      <p class="showcase__line">{app.tagline}</p>
     </div>
-    <span class="badge">{app.primaryPort ? `:${app.tailnetPorts}` : app.tailnetPorts}</span>
-  </div>
-
-  <div class="app-card__body">
-    <span class="app-card__replaces">Substitui {app.replaces}</span>
-    <h3 class="app-card__title">
-      <a href={`/apps/${app.slug}`} class="app-card__link">
-        {app.name}
-      </a>
-    </h3>
-    <p class="app-card__desc">{app.shortDescription}</p>
-  </div>
-
-  <div class="app-card__footer">
-    <div class="app-card__platforms" aria-label="Plataformas">
-      {app.platforms.slice(0, 4).map((p) => (
-        <span class="platform-chip">{p}</span>
-      ))}
-      {app.platforms.length > 4 && (
-        <span class="platform-chip">+{app.platforms.length - 4}</span>
-      )}
+    {cover && img && (
+      <div class="showcase__shot" aria-hidden="true">
+        <img
+          src={img.file}
+          srcset={cover.variants.map((v) => `${v.file} ${v.width}w`).join(', ')}
+          sizes="(max-width: 760px) 90vw, 400px"
+          width={img.width}
+          height={img.height}
+          alt=""
+          loading="lazy"
+          decoding="async"
+        />
+      </div>
+    )}
+  </article>
+) : (
+  <article
+    class="folder"
+    data-slug={app.slug}
+    data-shelf={APP_SHELF[app.slug]}
+    data-category={app.category}
+    style={`--app:${appColor(app.slug)}`}
+  >
+    <span class="folder__tab">{port}</span>
+    <div class="folder__body">
+      <AppIcon slug={app.slug} size={20} />
+      <div class="folder__text">
+        <Heading class="folder__name">
+          <a href={`/apps/${app.slug}`} class="card-link">{app.name}</a>
+        </Heading>
+        <p class="folder__line">{line}</p>
+      </div>
+      <span class="folder__go" aria-hidden="true"><Icon name="arrow" size={16} /></span>
     </div>
-    <span class="app-card__arrow" aria-hidden="true">→</span>
-  </div>
-</article>
+  </article>
+)}
 
 <style>
-  .app-card {
-    position: relative;
-    display: flex;
-    flex-direction: column;
-    justify-content: space-between;
-    gap: 16px;
-    padding: 22px;
-  }
-
-  .app-card__top {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    gap: 12px;
-  }
-
-  .app-card__icon {
-    width: 42px;
-    height: 42px;
-    border-radius: 10px;
-    display: grid;
-    place-items: center;
-    background: var(--bg-subtle);
-    border: 1px solid var(--border);
-    color: var(--accent);
-  }
-
-  .app-card__replaces {
-    display: block;
-    font-family: var(--font-mono);
-    font-size: 0.72rem;
-    color: var(--ink-muted);
-    margin-bottom: 6px;
-  }
-
-  .app-card__title {
-    font-size: 1.28rem;
-    margin-bottom: 8px;
-  }
-
-  .app-card__link {
+  .card-link {
     color: var(--ink);
     text-decoration: none;
   }
 
-  .app-card__link::after {
+  .card-link::after {
     content: '';
     position: absolute;
     inset: 0;
+    border-radius: inherit;
   }
 
-  .app-card:hover .app-card__link {
-    color: var(--accent);
+  .card-link:focus-visible {
+    outline: none;
   }
 
-  .app-card__desc {
-    font-size: 0.92rem;
-    margin: 0;
-    color: var(--ink-secondary);
+  /* Pasta compacta */
+  .folder {
+    position: relative;
+    padding-top: 21px;
+    min-width: 0;
   }
 
-  .app-card__footer {
+  .folder__tab {
+    position: absolute;
+    z-index: 1;
+    top: 0;
+    left: 14px;
+    height: 22px;
+    padding: 3px 12px 0;
+    line-height: 1.3;
+    border-radius: 8px 8px 0 0;
+    background: var(--app-tint);
+    box-shadow: inset 0 1px 0 color-mix(in srgb, var(--app-shape) 30%, transparent);
+    font-size: 0.74rem;
+    font-weight: 700;
+    letter-spacing: 0.01em;
+    font-variant-numeric: tabular-nums;
+    color: var(--ink-2);
+  }
+
+  .folder__body {
+    position: relative;
+    display: grid;
+    grid-template-columns: auto minmax(0, 1fr) auto;
+    align-items: center;
+    gap: 14px;
+    height: 100%;
+    padding: 16px 16px 16px 14px;
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-radius: 4px var(--radius-md) var(--radius-md) var(--radius-md);
+    box-shadow: var(--shadow-1);
+    transition: border-color 0.18s ease, box-shadow 0.18s ease, transform 0.18s ease;
+  }
+
+  .folder:hover .folder__body {
+    border-color: color-mix(in srgb, var(--app-shape) 45%, var(--line));
+    box-shadow: var(--shadow-2);
+    transform: translateY(-2px);
+  }
+
+  .folder:focus-within .folder__body {
+    outline: 2.5px solid var(--accent);
+    outline-offset: 3px;
+  }
+
+  .folder__name {
+    font-family: var(--font-display);
+    font-size: 1.08rem;
+    font-weight: 750;
+    line-height: 1.2;
+  }
+
+  .folder__line {
+    margin: 2px 0 0;
+    font-size: 0.86rem;
+    line-height: 1.35;
+    color: var(--ink-3);
+  }
+
+  .folder__go {
+    color: var(--ink-3);
+    opacity: 0;
+    transform: translateX(-4px);
+    transition: opacity 0.18s ease, transform 0.18s ease;
+  }
+
+  .folder:hover .folder__go {
+    opacity: 1;
+    transform: none;
+    color: var(--app-shape);
+  }
+
+  /* Vitrine */
+  .showcase {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    min-width: 0;
+    overflow: hidden;
+    border-radius: var(--radius-lg);
+    background: var(--app-wash);
+    border: 1px solid color-mix(in srgb, var(--app-shape) 18%, var(--line));
+    transition: box-shadow 0.2s ease, border-color 0.2s ease;
+  }
+
+  .showcase:hover {
+    box-shadow: var(--shadow-2);
+    border-color: color-mix(in srgb, var(--app-shape) 40%, var(--line));
+  }
+
+  .showcase:focus-within {
+    outline: 2.5px solid var(--accent);
+    outline-offset: 3px;
+  }
+
+  .showcase__text {
+    padding: 24px 24px 18px;
+  }
+
+  .showcase__id {
     display: flex;
     align-items: center;
     justify-content: space-between;
-    gap: 10px;
-    padding-top: 14px;
-    border-top: 1px solid var(--border);
+    margin-bottom: 16px;
   }
 
-  .app-card__platforms {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 5px;
+  .showcase__port {
+    font-size: 0.8rem;
+    font-weight: 700;
+    font-variant-numeric: tabular-nums;
+    color: var(--ink-2);
+    padding: 3px 10px;
+    border-radius: var(--radius-pill);
+    background: var(--surface);
+    border: 1px solid var(--line);
   }
 
-  .platform-chip {
-    font-family: var(--font-mono);
-    font-size: 0.69rem;
-    padding: 2px 7px;
-    border-radius: 4px;
-    background: var(--bg-subtle);
-    color: var(--ink-muted);
+  .showcase__name {
+    font-size: 1.6rem;
+    font-weight: 800;
+    margin-bottom: 6px;
   }
 
-  .app-card__arrow {
-    font-family: var(--font-mono);
-    color: var(--ink-muted);
-    transition: transform 0.15s ease, color 0.15s ease;
+  .showcase__line {
+    margin: 0;
+    font-size: 0.95rem;
+    color: var(--ink-2);
   }
 
-  .app-card:hover .app-card__arrow {
-    color: var(--accent);
-    transform: translateX(3px);
+  .showcase__shot {
+    margin-top: auto;
+    padding-left: 24px;
+  }
+
+  .showcase__shot img {
+    width: 100%;
+    height: auto;
+    aspect-ratio: 16 / 10;
+    object-fit: cover;
+    object-position: top left;
+    border-radius: 12px 0 0 0;
+    border: 1px solid color-mix(in srgb, var(--app-shape) 20%, var(--line));
+    border-right: 0;
+    border-bottom: 0;
+    box-shadow: var(--shadow-2);
+    transition: transform 0.35s ease;
+    transform-origin: top left;
+  }
+
+  .showcase:hover .showcase__shot img {
+    transform: translate(-4px, -4px);
   }
 </style>

@@ -2,7 +2,7 @@
 import { getCollection, render } from 'astro:content';
 import DocsLayout from '../../layouts/DocsLayout.astro';
 import ScreenshotGallery from '../../components/ScreenshotGallery.astro';
-import IntegrationDiagram from '../../components/IntegrationDiagram.astro';
+import Constellation from '../../components/Constellation.astro';
 
 export async function getStaticPaths() {
   const entries = await getCollection('docs');
@@ -16,10 +16,10 @@ const { entry } = Astro.props;
 const { Content, headings } = await render(entry);
 
 const examples: Record<string, { slug: string; feature: string; title: string }> = {
-  'inicio-rapido': { slug: 'nucleo', feature: 'Descoberta e catálogo da Suite', title: 'Explore o catálogo no Núcleo' },
-  integracao: { slug: 'nucleo', feature: 'Descoberta e catálogo da Suite', title: 'Veja os serviços no catálogo do Núcleo' },
-  pareamento: { slug: 'nucleo', feature: 'Pareamento v2', title: 'Confira um pedido no Núcleo' },
-  amigos: { slug: 'nucleo', feature: 'Amigos e convites', title: 'Escolha as permissões do convite no Núcleo' },
+  'inicio-rapido': { slug: 'lobby', feature: 'Descoberta e catálogo da Suite', title: 'Explore o catálogo no Lobby' },
+  integracao: { slug: 'lobby', feature: 'Descoberta e catálogo da Suite', title: 'Veja os serviços no catálogo do Lobby' },
+  pareamento: { slug: 'lobby', feature: 'Pareamento', title: 'Confira um pedido no Lobby' },
+  amigos: { slug: 'lobby', feature: 'Amigos e convites', title: 'Escolha as permissões do convite no Lobby' },
 };
 const example = examples[entry.id];
 ---
@@ -34,7 +34,7 @@ const example = examples[entry.id];
   keywords={entry.data.keywords}
   headings={headings}
 >
-  {entry.id === 'integracao' && <IntegrationDiagram />}
+  {entry.id === 'integracao' && <div class="docs-band"><Constellation idPrefix="guia" /></div>}
   <Content />
   {example && (
     <section id="exemplo-em-uso">
@@ -46,4 +46,16 @@ const example = examples[entry.id];
 
 <style>
   #exemplo-em-uso { scroll-margin-top: 6rem; }
+</style>
+<style>
+  .docs-band {
+    margin: 1.75rem 0 2.5rem;
+    padding: clamp(14px, 3vw, 28px);
+    border-radius: var(--radius-lg);
+    background: var(--band);
+  }
+
+  .docs-band :global(.constellation) {
+    grid-template-columns: minmax(0, 1fr);
+  }
 </style>

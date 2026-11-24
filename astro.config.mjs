@@ -1,7 +1,21 @@
 import { defineConfig } from 'astro/config';
+import { unified } from '@astrojs/markdown-remark';
 import sitemap from '@astrojs/sitemap';
+import { brandify } from './src/data/site.ts';
 
-const SITE_URL = process.env.SITE_URL || 'https://suite.barreto.dev';
+/** Troca {{marca}} e afins nos textos dos guias pela marca definida em src/data/site.ts. */
+function remarkBrand() {
+  const visit = (node) => {
+    if ((node.type === 'text' || node.type === 'inlineCode' || node.type === 'code') && typeof node.value === 'string') {
+      node.value = brandify(node.value);
+    }
+    if (node.type === 'link' && typeof node.title === 'string') node.title = brandify(node.title);
+    if (Array.isArray(node.children)) node.children.forEach(visit);
+  };
+  return (tree) => visit(tree);
+}
+
+const SITE_URL = process.env.SITE_URL || 'https://selfstream.org';
 
 export default defineConfig({
   site: SITE_URL,
@@ -9,6 +23,18 @@ export default defineConfig({
   trailingSlash: 'never',
   build: {
     format: 'directory',
+  },
+  redirects: {
+    '/apps/nucleo': '/apps/lobby',
+    '/apps/discoteca': '/apps/vitrola',
+    '/apps/cinemateca': '/apps/matine',
+    '/apps/fototeca': '/apps/revela-photos',
+    '/apps/biblioteca': '/apps/lume-books',
+    '/apps/hemeroteca': '/apps/folio',
+    '/apps/caderno': '/apps/nota-bene',
+    '/apps/arquivoteca': '/apps/bau-drive',
+    '/apps/agenda': '/apps/almanaque',
+    '/apps/homelab': '/apps/engine-room',
   },
   integrations: [
     sitemap({
@@ -21,6 +47,9 @@ export default defineConfig({
     }),
   ],
   markdown: {
+    processor: unified({
+      remarkPlugins: [remarkBrand],
+    }),
     shikiConfig: {
       themes: {
         light: 'github-light',

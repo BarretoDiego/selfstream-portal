@@ -1,10 +1,13 @@
 ---
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import AppCard from '../../components/AppCard.astro';
-import { APP_CATEGORIES, SUITE_APPS } from '../../data/apps';
+import AppIcon from '../../components/AppIcon.astro';
+import { APP_SHELF, SHELVES, appsByCallNumber } from '../../lib/catalog';
+import { SUITE_APPS } from '../../data/apps';
 import { SITE } from '../../data/site';
 import { buildBreadcrumbSchema } from '../../lib/seo';
 
+const byPort = appsByCallNumber(SUITE_APPS);
 const siteBase = Astro.site?.toString().replace(/\/+$/, '') || SITE.url;
 const jsonLd = buildBreadcrumbSchema(
   [
@@ -16,22 +19,22 @@ const jsonLd = buildBreadcrumbSchema(
 ---
 
 <BaseLayout
-  title="Catálogo de Aplicativos (12 Apps)"
-  description="Explore todos os 12 aplicativos open source da Barreto Personal Suite: Núcleo, Fototeca, Cinemateca, Discoteca, Biblioteca, Dita, Arquivoteca, Caderno, Hemeroteca, Agenda, HomeLab e Network Console."
+  title="Catálogo de Aplicativos (11 Apps)"
+  description={`Explore todos os 11 aplicativos open source do ${SITE.name}: Lobby, Revela Photos, Matinê, Vitrola, Lume Books, Dita Keyboard, Baú Drive, Nota Bene, Folio, Almanaque e Engine Room.`}
   canonicalPath="/apps"
   keywords={[
-    'catálogo barreto personal suite',
-    'fototeca',
-    'cinemateca',
-    'discoteca',
-    'biblioteca',
-    'dita',
-    'arquivoteca',
-    'caderno',
-    'hemeroteca',
-    'agenda',
-    'homelab',
-    'network console',
+    `catálogo ${SITE.name.toLowerCase()}`,
+    'lobby',
+    'revela photos',
+    'matinê',
+    'vitrola',
+    'lume books',
+    'dita keyboard',
+    'baú drive',
+    'nota bene',
+    'folio',
+    'almanaque',
+    'engine room',
   ]}
   jsonLd={jsonLd}
 >
@@ -46,35 +49,28 @@ const jsonLd = buildBreadcrumbSchema(
       </nav>
 
       <div class="page-head">
-        <span class="eyebrow">
-          <span class="eyebrow__dot" aria-hidden="true"></span>
-          Catálogo Oficial · GNU AGPL-3.0-or-later
-        </span>
-        <h1>12 aplicativos projetados para trabalhar juntos</h1>
+        <h1>Onze aplicativos, uma rede privada</h1>
         <p class="page-lead">
-          Cada app funciona sozinho no seu homelab, mas todos compartilham o mesmo protocolo de
-          <a href="/docs/pareamento">Pareamento v2</a>, o contrato de descoberta
+          Cada app funciona sozinho no seu homelab. Todos usam o mesmo
+          <a href="/docs/pareamento">Pareamento</a>, o contrato de descoberta
           <code>/.well-known/suite-service.json</code> e uma tabela de portas sem colisões.
         </p>
       </div>
 
-      <div class="filter-bar" role="group" aria-label="Filtrar aplicativos por categoria">
-        {APP_CATEGORIES.map((cat, idx) => (
-          <button
-            type="button"
-            class:list={['filter-pill', { 'is-active': idx === 0 }]}
-            data-filter={cat.id}
-            aria-pressed={idx === 0 ? 'true' : 'false'}
-          >
-            {cat.label}
+      <div class="pills filter" role="group" aria-label="Filtrar aplicativos">
+        <button type="button" class="pill" data-shelf-filter="all" aria-pressed="true">
+          Todos <span class="pill__count">{SUITE_APPS.length}</span>
+        </button>
+        {SHELVES.map((shelf) => (
+          <button type="button" class="pill" data-shelf-filter={shelf.id} aria-pressed="false">
+            {shelf.label}
+            <span class="pill__count">{SUITE_APPS.filter((a) => APP_SHELF[a.slug] === shelf.id).length}</span>
           </button>
         ))}
       </div>
 
       <div class="catalog-grid" id="apps-catalog-grid">
-        {SUITE_APPS.map((app) => (
-          <AppCard app={app} />
-        ))}
+        {byPort.map((app) => <AppCard app={app} variant="showcase" headingLevel={2} />)}
       </div>
     </div>
   </section>
@@ -83,11 +79,7 @@ const jsonLd = buildBreadcrumbSchema(
   <section class="section section--subtle" id="mapa-de-portas">
     <div class="container">
       <div class="section-header">
-        <span class="eyebrow eyebrow--mesh">
-          <span class="eyebrow__dot" aria-hidden="true"></span>
-          Registro Canônico sem Colisão
-        </span>
-        <h2>Mapa de portas Tailnet e Localhost</h2>
+        <h2>Mapa de portas</h2>
         <p>
           Todos os serviços escutam estritamente em <code>127.0.0.1</code> e são expostos apenas
           dentro da sua malha privada via <code>tailscale serve</code> ou <strong>Caddy</strong>.
@@ -99,19 +91,22 @@ const jsonLd = buildBreadcrumbSchema(
         <table class="data-table">
           <thead>
             <tr>
-              <th>Aplicativo</th>
-              <th>Portas Tailnet (HTTPS)</th>
-              <th>Bind Local (<code>127.0.0.1</code>)</th>
-              <th>Deep Link</th>
-              <th>Acesso Amigos</th>
+              <th scope="col">Aplicativo</th>
+              <th scope="col">Portas na malha (HTTPS)</th>
+              <th scope="col">Endereço local</th>
+              <th scope="col">Link do app</th>
+              <th scope="col">Amigos</th>
             </tr>
           </thead>
           <tbody>
-            {SUITE_APPS.map((app) => (
+            {byPort.map((app) => (
               <tr>
-                <td>
-                  <a href={`/apps/${app.slug}`}><strong>{app.name}</strong></a>
-                </td>
+                <th scope="row">
+                  <a href={`/apps/${app.slug}`} class="port-app">
+                    <AppIcon slug={app.slug} size={16} />
+                    <span>{app.name}</span>
+                  </a>
+                </th>
                 <td><code>{app.tailnetPorts}</code></td>
                 <td><code>{app.localEndpoint}</code></td>
                 <td><code>{app.scheme}</code></td>
@@ -127,21 +122,14 @@ const jsonLd = buildBreadcrumbSchema(
 
 <script is:inline>
   (function () {
-    var buttons = document.querySelectorAll('.filter-pill');
-    var cards = document.querySelectorAll('#apps-catalog-grid .app-card');
-    if (!buttons.length || !cards.length) return;
-
-    buttons.forEach(function (btn) {
-      btn.addEventListener('click', function () {
-        var filter = btn.getAttribute('data-filter');
-        buttons.forEach(function (b) {
-          var active = b === btn;
-          b.classList.toggle('is-active', active);
-          b.setAttribute('aria-pressed', String(active));
-        });
+    var pills = document.querySelectorAll('[data-shelf-filter]');
+    var cards = document.querySelectorAll('#apps-catalog-grid [data-shelf]');
+    pills.forEach(function (pill) {
+      pill.addEventListener('click', function () {
+        var shelf = pill.getAttribute('data-shelf-filter');
+        pills.forEach(function (p) { p.setAttribute('aria-pressed', String(p === pill)); });
         cards.forEach(function (card) {
-          var cat = card.getAttribute('data-category');
-          card.style.display = filter === 'all' || cat === filter ? '' : 'none';
+          card.hidden = !(shelf === 'all' || card.getAttribute('data-shelf') === shelf);
         });
       });
     });
@@ -150,61 +138,44 @@ const jsonLd = buildBreadcrumbSchema(
 
 <style>
   .page-head {
-    max-width: 740px;
+    max-width: 44rem;
     margin-bottom: 32px;
   }
 
   .page-head h1 {
-    font-size: clamp(2rem, 4vw, 3rem);
-    margin-bottom: 14px;
+    font-size: clamp(2.4rem, 5.6vw, 4.4rem);
+    font-weight: 800;
+    letter-spacing: -0.035em;
+    line-height: 1;
+    margin-bottom: 18px;
   }
 
   .page-lead {
-    font-size: 1.06rem;
+    font-size: 1.1rem;
     margin: 0;
   }
 
-  .filter-bar {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 10px;
+  .filter {
     margin-bottom: 28px;
-  }
-
-  .filter-pill {
-    padding: 8px 16px;
-    border-radius: var(--radius-pill);
-    border: 1px solid var(--border);
-    background: var(--bg-elevated);
-    color: var(--ink-secondary);
-    font-family: var(--font-sans);
-    font-size: 0.88rem;
-    font-weight: 600;
-    cursor: pointer;
-    transition: all 0.15s ease;
-  }
-
-  .filter-pill:hover {
-    border-color: var(--accent);
-    color: var(--ink);
-  }
-
-  .filter-pill.is-active {
-    background: var(--ink);
-    color: var(--bg);
-    border-color: var(--ink);
-  }
-
-  :global([data-theme='dark']) .filter-pill.is-active {
-    background: var(--accent);
-    color: var(--accent-ink);
-    border-color: var(--accent);
   }
 
   .catalog-grid {
     display: grid;
     grid-template-columns: repeat(3, minmax(0, 1fr));
     gap: 20px;
+  }
+
+  .port-app {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    font-weight: 650;
+    white-space: nowrap;
+    text-decoration: none;
+  }
+
+  #mapa-de-portas th[scope='row'] {
+    font-weight: inherit;
   }
 
   @media (max-width: 980px) {
@@ -215,7 +186,7 @@ const jsonLd = buildBreadcrumbSchema(
 
   @media (max-width: 640px) {
     .catalog-grid {
-      grid-template-columns: 1fr;
+      grid-template-columns: minmax(0, 1fr);
     }
   }
 </style>

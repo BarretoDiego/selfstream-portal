@@ -57,21 +57,23 @@ export interface SuiteApp {
   capabilities: string[];
 }
 
+import { BRAND } from './site';
+
 const GITHUB_ORG = 'https://github.com/BarretoDiego';
 
 export const SUITE_APPS: readonly SuiteApp[] = [
   {
-    slug: 'nucleo',
+    slug: 'lobby',
     order: 1,
-    name: 'Núcleo',
+    name: 'Lobby',
     tagline: 'Portal central, Pareamento Único (SSO) e descoberta da Tailnet.',
     shortDescription:
       'Hub central da suite: pareie uma única vez via QR, descubra serviços automaticamente na tailnet e gerencie convites para amigos.',
     longDescription:
-      'O Núcleo é a porta de entrada unificada da Barreto Personal Suite. Ele consulta /.well-known/suite-service.json em todos os nós da sua tailnet (ou malha Headscale), exibe saúde e versões dos serviços em tempo real, propaga sessões confiáveis via Pareamento Único e gera regras prontas de Tailscale Grants ou Headscale ACLs para compartilhar apps específicos com amigos.',
+      `O Lobby é a porta de entrada unificada do ${BRAND.name}. Ele consulta /.well-known/suite-service.json em todos os nós da sua tailnet (ou malha Headscale), exibe saúde e versões dos serviços em tempo real, propaga sessões confiáveis via Pareamento Único e gera regras prontas de Tailscale Grants ou Headscale ACLs para compartilhar apps específicos com amigos.`,
     replaces: 'Homepage / Authelia / Dashboards manuais',
     category: 'nucleo-infra',
-    categoryLabel: 'Núcleo & Infraestrutura',
+    categoryLabel: 'Hub & Infraestrutura',
     tailnetPorts: '8510',
     primaryPort: 8510,
     localEndpoint: '127.0.0.1:4510',
@@ -79,12 +81,12 @@ export const SUITE_APPS: readonly SuiteApp[] = [
       {
         tailnetPort: '8510',
         localPort: '127.0.0.1:4510',
-        service: 'Núcleo Hub (Descoberta, Pareamento Único / SSO, Gestão de Amigos)',
+        service: 'Lobby Hub (Descoberta, Pareamento Único / SSO, Gestão de Amigos)',
         friendAccess: 'Opcional (painel restrito ao escopo do amigo)',
       },
     ],
-    scheme: 'suite://',
-    bundleId: 'dev.barreto.nucleo',
+    scheme: 'lobby://',
+    bundleId: 'org.selfstream.lobby',
     friendAccessSummary: 'Opcional — exibe apenas os apps liberados ao convidado.',
     platforms: ['Web PWA', 'Android', 'iOS', 'macOS', 'Linux', 'Homelab'],
     repoName: 'nucleo',
@@ -93,7 +95,7 @@ export const SUITE_APPS: readonly SuiteApp[] = [
       {
         title: 'Pareamento Único (SSO da Suite)',
         description:
-          'Pareie seu celular ou computador uma única vez pelo protocolo v2 (QR + 6 dígitos) e propague acesso seguro aos demais aplicativos instalados.',
+          'Pareie seu celular ou computador uma única vez pelo protocolo de Pareamento (QR + 6 dígitos) e propague acesso seguro aos demais aplicativos instalados.',
       },
       {
         title: 'Descoberta Automática na Tailnet',
@@ -121,17 +123,17 @@ export const SUITE_APPS: readonly SuiteApp[] = [
     ],
     integrations: [
       {
-        targetSlug: 'homelab',
+        targetSlug: 'engine-room',
         label: 'Telemetria de nós',
-        description: 'Cruza descoberta de serviços com uso de disco, RAM e status systemd reportados pelo HomeLab.',
+        description: 'Cruza descoberta de serviços com uso de disco, RAM e status systemd reportados pelo Engine Room.',
       },
       {
-        targetSlug: 'fototeca',
+        targetSlug: 'revela-photos',
         label: 'Propagação de sessão',
         description: 'Autentica e convida amigos com acesso restrito à porta 8480 sem expor rotas de admin.',
       },
       {
-        targetSlug: 'cinemateca',
+        targetSlug: 'matine',
         label: 'Acesso a sessões',
         description: 'Entrega convites diretos para salas de Watch Party na porta 8490.',
       },
@@ -141,14 +143,14 @@ export const SUITE_APPS: readonly SuiteApp[] = [
     capabilities: ['suite-discovery', 'single-pairing', 'friend-invites', 'acl-generator'],
   },
   {
-    slug: 'fototeca',
+    slug: 'revela-photos',
     order: 2,
-    name: 'Fototeca',
+    name: 'Revela Photos',
     tagline: 'Google Photos privado com backup automático, streaming leve e redundância.',
     shortDescription:
       'Guarde 100% dos originais no homelab, navegue com thumbnails leves nos aparelhos e mantenha redundância automática para o Google Photos.',
     longDescription:
-      'A Fototeca substitui a dependência de planos pagos de nuvem de fotos sem sacrificar conveniência. Todos os originais (HEIC, RAW, JPEG, MP4, MOV e Live Photos) são deduplicados por SHA-256 no seu homelab, enquanto o celular recebe miniaturas e previews adaptativos para economizar armazenamento local — além de um worker dedicado que replica o acervo para o Google Photos como backup secundário.',
+      'O Revela Photos substitui a dependência de planos pagos de nuvem de fotos sem sacrificar conveniência. Todos os originais (HEIC, RAW, JPEG, MP4, MOV e Live Photos) são deduplicados por SHA-256 no seu homelab, enquanto o celular recebe miniaturas e previews adaptativos para economizar armazenamento local — além de um worker dedicado que replica o acervo para o Google Photos como backup secundário.',
     replaces: 'Google Photos / iCloud Photos',
     category: 'midia',
     categoryLabel: 'Mídia & Cultura',
@@ -159,24 +161,24 @@ export const SUITE_APPS: readonly SuiteApp[] = [
       {
         tailnetPort: '8480',
         localPort: '127.0.0.1:4880',
-        service: 'Fototeca Hub (API + Web PWA + Pareamento v2 + Streaming leve)',
+        service: 'Revela Photos Hub (API + Web PWA + Pareamento + Streaming leve)',
         friendAccess: 'Sim (contas e álbuns compartilhados)',
       },
       {
         tailnetPort: '8481',
         localPort: '127.0.0.1:4881',
-        service: 'Fototeca Media Worker (thumbnails, transcode HLS, EXIF)',
+        service: 'Revela Photos Media Worker (thumbnails, transcode HLS, EXIF)',
         friendAccess: 'Não (interno / admin)',
       },
       {
         tailnetPort: '8482',
         localPort: '127.0.0.1:4882',
-        service: 'Fototeca Redundancy Status (sync homelab → Google Photos)',
+        service: 'Revela Photos Redundancy Status (sync homelab → Google Photos)',
         friendAccess: 'Não (somente dono)',
       },
     ],
-    scheme: 'fototeca://',
-    bundleId: 'dev.barreto.fototeca',
+    scheme: 'revela-photos://',
+    bundleId: 'org.selfstream.revela-photos',
     friendAccessSummary: 'Sim — álbuns e contas isoladas exclusivamente na porta 8480.',
     platforms: ['Web PWA', 'Android', 'iOS', 'Homelab'],
     repoName: 'fototeca',
@@ -215,17 +217,17 @@ export const SUITE_APPS: readonly SuiteApp[] = [
       {
         targetSlug: 'dita',
         label: 'Transformar em figurinha',
-        description: 'Envia qualquer foto ou clipe curto direto para /v1/sticker do Dita criar uma figurinha WebP de WhatsApp.',
+        description: 'Envia qualquer foto ou clipe curto direto para /v1/sticker do Dita Keyboard criar uma figurinha WebP de WhatsApp.',
       },
       {
-        targetSlug: 'homelab',
+        targetSlug: 'engine-room',
         label: 'Alertas de disco',
         description: 'Consulta espaço livre do homelab antes de iniciar grandes lotes de backup do celular.',
       },
       {
-        targetSlug: 'nucleo',
+        targetSlug: 'lobby',
         label: 'Convites de álbum',
-        description: 'Reaproveita identidade e convites de amigos cadastrados no Núcleo.',
+        description: 'Reaproveita identidade e convites de amigos cadastrados no Lobby.',
       },
     ],
     tailscaleServeCmd: 'tailscale serve --bg --https=8480 http://127.0.0.1:4880',
@@ -233,14 +235,14 @@ export const SUITE_APPS: readonly SuiteApp[] = [
     capabilities: ['sync', 'streaming-preview', 'google-photos-redundancy', 'friend-sharing'],
   },
   {
-    slug: 'cinemateca',
+    slug: 'matine',
     order: 3,
-    name: 'Cinemateca',
+    name: 'Matinê',
     tagline: 'Cinema privado curado (anti-Netflix), HLS adaptativo e Watch Party.',
     shortDescription:
       'Mostras temáticas, dossiês de diretores, caderno de cinema, projeção adaptativa NVENC/VAAPI e sessões sincronizadas com amigos.',
     longDescription:
-      'A Cinemateca rejeita o visual genérico de carrosséis algorítmicos de streaming. Inspirada em cineclubes e arquivos cinematográficos, organiza seu acervo em mostras curadas, filmografias cronológicas e um caderno pessoal de críticas e citações. Na sala de projeção, combina Direct Play com transcodificação HLS por hardware e Watch Party sincronizado via WebSocket pela Tailscale.',
+      'O Matinê rejeita o visual genérico de carrosséis algorítmicos de streaming. Inspirado em cineclubes e arquivos cinematográficos, organiza seu acervo em mostras curadas, filmografias cronológicas e um caderno pessoal de críticas e citações. Na sala de projeção, combina Direct Play com transcodificação HLS por hardware e Watch Party sincronizado via WebSocket pela Tailscale.',
     replaces: 'Netflix / Plex / Jellyfin genérico',
     category: 'midia',
     categoryLabel: 'Mídia & Cultura',
@@ -251,24 +253,24 @@ export const SUITE_APPS: readonly SuiteApp[] = [
       {
         tailnetPort: '8490',
         localPort: '127.0.0.1:4990',
-        service: 'Cinemateca Hub (API + Web PWA + Pareamento v2 + Watch Party WS)',
+        service: 'Matinê Hub (API + Web PWA + Pareamento + Watch Party WS)',
         friendAccess: 'Sim (contas e salas compartilhadas)',
       },
       {
         tailnetPort: '8491',
         localPort: '127.0.0.1:4991',
-        service: 'Cinemateca Streamer / Transcoder HLS (NVENC/VAAPI)',
+        service: 'Matinê Streamer / Transcoder HLS (NVENC/VAAPI)',
         friendAccess: 'Via proxy autenticado na porta 8490',
       },
       {
         tailnetPort: '8492',
         localPort: '127.0.0.1:4992',
-        service: 'Cinemateca Cataloger / Importer (Admin)',
+        service: 'Matinê Cataloger / Importer (Admin)',
         friendAccess: 'Não (somente dono)',
       },
     ],
-    scheme: 'cinemateca://',
-    bundleId: 'dev.barreto.cinemateca',
+    scheme: 'matine://',
+    bundleId: 'org.selfstream.matine',
     friendAccessSummary: 'Sim — acesso ao catálogo liberado e salas de Watch Party na porta 8490.',
     platforms: ['Web PWA', 'Android', 'iOS', 'macOS', 'Linux', 'Homelab'],
     repoName: 'cinemateca',
@@ -305,19 +307,19 @@ export const SUITE_APPS: readonly SuiteApp[] = [
     ],
     integrations: [
       {
-        targetSlug: 'discoteca',
+        targetSlug: 'vitrola',
         label: 'Trilhas sonoras (OST)',
-        description: 'Vincula filmes diretamente ao álbum de trilha sonora lossless correspondente na Discoteca.',
+        description: 'Vincula filmes diretamente ao álbum de trilha sonora lossless correspondente no Vitrola.',
       },
       {
-        targetSlug: 'biblioteca',
+        targetSlug: 'lume-books',
         label: 'Baseado no livro…',
-        description: 'Referência cruzada que abre a obra literária original diretamente na Biblioteca.',
+        description: 'Referência cruzada que abre a obra literária original diretamente no Lume Books.',
       },
       {
-        targetSlug: 'hemeroteca',
+        targetSlug: 'folio',
         label: 'Documentários e ensaios',
-        description: 'Recebe vídeos longos e ensaios cinematográficos salvos offline pela Hemeroteca.',
+        description: 'Recebe vídeos longos e ensaios cinematográficos salvos offline pelo Folio.',
       },
     ],
     tailscaleServeCmd: 'tailscale serve --bg --https=8490 http://127.0.0.1:4990',
@@ -325,14 +327,14 @@ export const SUITE_APPS: readonly SuiteApp[] = [
     capabilities: ['hls-streaming', 'watch-party', 'editorial-curation', 'cinema-notebook'],
   },
   {
-    slug: 'discoteca',
+    slug: 'vitrola',
     order: 4,
-    name: 'Discoteca',
+    name: 'Vitrola',
     tagline: 'Música lossless FLAC/Hi-Res, podcasts, rádio e modo offline.',
     shortDescription:
       'Seu serviço pessoal de streaming de alta fidelidade sobre Navidrome/OpenSubsonic, com catalogação Beets, curadoria e downloads offline.',
     longDescription:
-      'A Discoteca combina a solidez do Navidrome (API OpenSubsonic) com uma interface autoral para web, mobile e macOS pensada para quem escuta álbuns inteiros, discografias lossless (FLAC 16/24-bit), podcasts e rádios independentes. Portas administrativas (Lidarr, Beets Web, FileBrowser e Music Importer) ficam rigorosamente isoladas das portas voltadas a clientes e amigos.',
+      'O Vitrola combina a solidez do Navidrome (API OpenSubsonic) com uma interface autoral para web, mobile e macOS pensada para quem escuta álbuns inteiros, discografias lossless (FLAC 16/24-bit), podcasts e rádios independentes. Portas administrativas (Lidarr, Beets Web, FileBrowser e Music Importer) ficam rigorosamente isoladas das portas voltadas a clientes e amigos.',
     replaces: 'Spotify / Apple Music / Tidal',
     category: 'midia',
     categoryLabel: 'Mídia & Cultura',
@@ -349,7 +351,7 @@ export const SUITE_APPS: readonly SuiteApp[] = [
       {
         tailnetPort: '8475',
         localPort: '127.0.0.1:8475',
-        service: 'Discoteca Web (Curadoria & Pareamento v2)',
+        service: 'Vitrola Web (Curadoria & Pareamento)',
         friendAccess: 'Opcional (somente leitura)',
       },
       {
@@ -359,8 +361,8 @@ export const SUITE_APPS: readonly SuiteApp[] = [
         friendAccess: 'Não (estritamente administrativo)',
       },
     ],
-    scheme: 'discoteca://',
-    bundleId: 'dev.barreto.discoteca',
+    scheme: 'vitrola://',
+    bundleId: 'org.selfstream.vitrola',
     friendAccessSummary: 'Sim — conta própria no Navidrome (8470); portas 8471–8474 jamais expostas a amigos.',
     platforms: ['Web PWA', 'Android', 'iOS', 'macOS', 'Homelab'],
     repoName: 'discoteca',
@@ -389,7 +391,7 @@ export const SUITE_APPS: readonly SuiteApp[] = [
     ],
     dependencies: ['tailscale', 'caddy', 'docker', 'navidrome', 'beets', 'lidarr', 'filebrowser', 'ffmpeg', 'expo'],
     distribution: [
-      { channel: 'Docker (GHCR)', status: 'disponivel', note: 'Stack Compose completa (Navidrome + Beets + Discoteca Web)' },
+      { channel: 'Docker (GHCR)', status: 'disponivel', note: 'Stack Compose completa (Navidrome + Beets + Vitrola Web)' },
       { channel: 'App Store', status: 'em-preparacao', note: 'App Expo/React Native com reprodução em segundo plano' },
       { channel: 'Google Play', status: 'em-preparacao', note: 'Android Auto e cache offline de faixas' },
       { channel: 'F-Droid', status: 'beta', note: 'APK livre + compatível com qualquer cliente OpenSubsonic' },
@@ -397,14 +399,14 @@ export const SUITE_APPS: readonly SuiteApp[] = [
     ],
     integrations: [
       {
-        targetSlug: 'cinemateca',
+        targetSlug: 'matine',
         label: 'Trilhas sonoras',
-        description: 'Atende links diretos de trilhas sonoras (OST) abertos a partir da ficha de filmes na Cinemateca.',
+        description: 'Atende links diretos de trilhas sonoras (OST) abertos a partir da ficha de filmes no Matinê.',
       },
       {
         targetSlug: 'dita',
         label: 'Busca por voz',
-        description: 'Permite buscar faixas e álbuns do acervo pessoal direto pelo teclado Dita.',
+        description: 'Permite buscar faixas e álbuns do acervo pessoal direto pelo teclado Dita Keyboard.',
       },
     ],
     tailscaleServeCmd:
@@ -413,14 +415,14 @@ export const SUITE_APPS: readonly SuiteApp[] = [
     capabilities: ['opensubsonic', 'lossless-flac', 'offline-cache', 'podcasts-radio'],
   },
   {
-    slug: 'biblioteca',
+    slug: 'lume-books',
     order: 5,
-    name: 'Biblioteca',
+    name: 'Lume Books',
     tagline: 'Catálogo de livros, leitor EPUB, audiobooks Kokoro e leitura sincronizada.',
     shortDescription:
       'Estante pessoal curada com leitura offline de EPUB, notas, acompanhamento de status, integração KOReader e narração neural com Kokoro TTS.',
     longDescription:
-      'A Biblioteca unifica livros, quadrinhos, edições em múltiplos idiomas e audiobooks sob um catálogo editorial limpo. Acompanhe status de leitura ("A baixar", "Baixado", "Lendo", "Lido"), anote trechos com gravação atômica no servidor, gere audiobooks locais com Kokoro TTS e sincronize seu progresso entre navegador, celular e e-readers com KOReader.',
+      'O Lume Books unifica livros, quadrinhos, edições em múltiplos idiomas e audiobooks sob um catálogo editorial limpo. Acompanhe status de leitura ("A baixar", "Baixado", "Lendo", "Lido"), anote trechos com gravação atômica no servidor, gere audiobooks locais com Kokoro TTS e sincronize seu progresso entre navegador, celular e e-readers com KOReader.',
     replaces: 'Kindle Cloud / Audible / Goodreads',
     category: 'midia',
     categoryLabel: 'Mídia & Cultura',
@@ -431,7 +433,7 @@ export const SUITE_APPS: readonly SuiteApp[] = [
       {
         tailnetPort: '8500',
         localPort: '127.0.0.1:4500',
-        service: 'Biblioteca Tailnet API & Catálogo Web PWA',
+        service: 'Lume Books Tailnet API & Catálogo Web PWA',
         friendAccess: 'Sim (catálogo e empréstimo/leitura)',
       },
       {
@@ -441,8 +443,8 @@ export const SUITE_APPS: readonly SuiteApp[] = [
         friendAccess: 'Opcional (OPDS somente leitura)',
       },
     ],
-    scheme: 'biblioteca://',
-    bundleId: 'dev.barreto.biblioteca',
+    scheme: 'lume-books://',
+    bundleId: 'org.selfstream.lume-books',
     friendAccessSummary: 'Sim — catálogo consultável e leitura compartilhada na porta 8500.',
     platforms: ['Web PWA', 'Android', 'iOS', 'macOS', 'Linux', 'Homelab'],
     repoName: 'biblioteca',
@@ -479,19 +481,19 @@ export const SUITE_APPS: readonly SuiteApp[] = [
     ],
     integrations: [
       {
-        targetSlug: 'hemeroteca',
+        targetSlug: 'folio',
         label: 'Artigos em EPUB',
-        description: 'Recebe ensaios e artigos longos empacotados em EPUB pela Hemeroteca direto na fila de leitura.',
+        description: 'Recebe ensaios e artigos longos empacotados em EPUB pelo Folio direto na fila de leitura.',
       },
       {
-        targetSlug: 'cinemateca',
+        targetSlug: 'matine',
         label: 'Adaptações literárias',
-        description: 'Conecta obras literárias às adaptações cinematográficas presentes na Cinemateca.',
+        description: 'Conecta obras literárias às adaptações cinematográficas presentes no Matinê.',
       },
       {
-        targetSlug: 'caderno',
+        targetSlug: 'nota-bene',
         label: 'Notas de leitura',
-        description: 'Exporta citações e fichamentos para o cofre Markdown do Caderno.',
+        description: 'Exporta citações e fichamentos para o cofre Markdown do Nota Bene.',
       },
     ],
     tailscaleServeCmd: 'tailscale serve --bg --https=8500 http://127.0.0.1:4500',
@@ -501,12 +503,12 @@ export const SUITE_APPS: readonly SuiteApp[] = [
   {
     slug: 'dita',
     order: 6,
-    name: 'Dita',
+    name: 'Dita Keyboard',
     tagline: 'Teclado Android com ditado por voz, reescrita, figurinhas e clipboard da rede.',
     shortDescription:
       'Teclado completo (deslizar, emojis, figurinhas WebP) com transcrição em pt-BR + termos técnicos, reescrita via Ollama/LLMs e área de transferência sincronizada.',
     longDescription:
-      'O Dita nasceu como o laboratório do Pareamento v2 da suite. Ele une um teclado Android completo (Kotlin + Jetpack Compose, aprendizado local no aparelho, proteção rígida em campos de senha e integração inline com Bitwarden) a um relay leve em Node/TypeScript (rodando no homelab ou no Dita Desktop em Tauri) que transcreve áudio em memória com modelos locais (transcribe.cpp / Qwen3-ASR) ou suas contas existentes, cria figurinhas animadas de WhatsApp via FFmpeg e sincroniza a área de transferência entre celular, Mac e Linux.',
+      'O Dita Keyboard nasceu como o laboratório do protocolo de Pareamento da suite. Ele une um teclado Android completo (Kotlin + Jetpack Compose, aprendizado local no aparelho, proteção rígida em campos de senha e integração inline com Bitwarden) a um relay leve em Node/TypeScript (rodando no homelab ou no Dita Desktop em Tauri) que transcreve áudio em memória com modelos locais (transcribe.cpp / Qwen3-ASR) ou suas contas existentes, cria figurinhas animadas de WhatsApp via FFmpeg e sincroniza a área de transferência entre celular, Mac e Linux.',
     replaces: 'Gboard / SwiftKey / Clipboard na nuvem',
     category: 'produtividade',
     categoryLabel: 'Produtividade & Conhecimento',
@@ -522,7 +524,7 @@ export const SUITE_APPS: readonly SuiteApp[] = [
       },
     ],
     scheme: 'dita://',
-    bundleId: 'dev.barreto.dita',
+    bundleId: 'org.selfstream.dita',
     friendAccessSummary: 'Opcional — cada aparelho recebe token próprio revogável na porta 8460.',
     platforms: ['Android', 'macOS', 'Linux', 'Windows', 'Homelab'],
     repoName: 'dita',
@@ -559,17 +561,17 @@ export const SUITE_APPS: readonly SuiteApp[] = [
     ],
     integrations: [
       {
-        targetSlug: 'caderno',
+        targetSlug: 'nota-bene',
         label: 'Captura rápida por voz',
-        description: 'Envia texto ditado para /v1/capture/voice do Caderno extraindo tarefas, prazos e #tags.',
+        description: 'Envia texto ditado para /v1/capture/voice do Nota Bene extraindo tarefas, prazos e #tags.',
       },
       {
-        targetSlug: 'fototeca',
+        targetSlug: 'revela-photos',
         label: 'Figurinhas a partir de fotos',
-        description: 'Recebe mídia da Fototeca em /v1/sticker para gerar figurinhas estáticas ou animadas.',
+        description: 'Recebe mídia do Revela Photos em /v1/sticker para gerar figurinhas estáticas ou animadas.',
       },
       {
-        targetSlug: 'discoteca',
+        targetSlug: 'vitrola',
         label: 'Atalho de busca',
         description: 'Busca rápida de músicas, livros e filmes da suite sem sair do campo de texto.',
       },
@@ -579,14 +581,14 @@ export const SUITE_APPS: readonly SuiteApp[] = [
     capabilities: ['voice-transcribe', 'rewrite', 'stickers-webp', 'network-clipboard'],
   },
   {
-    slug: 'arquivoteca',
+    slug: 'bau-drive',
     order: 7,
-    name: 'Arquivoteca',
+    name: 'Baú Drive',
     tagline: 'Drive privado e gestão de documentos com OCR automático e busca FTS5.',
     shortDescription:
       'Substitua Google Drive e Paperless-ngx em um único serviço: arquivos deduplicados por SHA-256, OCR via Tesseract e busca instantânea.',
     longDescription:
-      'A Arquivoteca reúne armazenamento privado de arquivos sob demanda e arquivo digital inteligente de documentos. Notas fiscais, contratos, recibos e PDFs digitalizados passam automaticamente pelo Tesseract OCR, recebem extração de datas e tags e ficam pesquisáveis em milissegundos via SQLite FTS5 — com redundância opcional cifrada via rclone.',
+      'O Baú Drive reúne armazenamento privado de arquivos sob demanda e arquivo digital inteligente de documentos. Notas fiscais, contratos, recibos e PDFs digitalizados passam automaticamente pelo Tesseract OCR, recebem extração de datas e tags e ficam pesquisáveis em milissegundos via SQLite FTS5 — com redundância opcional cifrada via rclone.',
     replaces: 'Google Drive / Dropbox / Paperless-ngx',
     category: 'produtividade',
     categoryLabel: 'Produtividade & Conhecimento',
@@ -597,7 +599,7 @@ export const SUITE_APPS: readonly SuiteApp[] = [
       {
         tailnetPort: '8520',
         localPort: '127.0.0.1:4520',
-        service: 'Arquivoteca Hub (API + Web PWA + Pareamento v2 + Busca FTS5)',
+        service: 'Baú Drive Hub (API + Web PWA + Pareamento + Busca FTS5)',
         friendAccess: 'Sim (pastas e links compartilhados com escopo)',
       },
       {
@@ -613,8 +615,8 @@ export const SUITE_APPS: readonly SuiteApp[] = [
         friendAccess: 'Não (somente dono)',
       },
     ],
-    scheme: 'arquivoteca://',
-    bundleId: 'dev.barreto.arquivoteca',
+    scheme: 'bau-drive://',
+    bundleId: 'org.selfstream.bau-drive',
     friendAccessSummary: 'Sim — pastas específicas ou links temporários com senha na porta 8520.',
     platforms: ['Web PWA', 'Android', 'iOS', 'macOS', 'Linux', 'Homelab'],
     repoName: 'arquivoteca',
@@ -651,14 +653,14 @@ export const SUITE_APPS: readonly SuiteApp[] = [
     ],
     integrations: [
       {
-        targetSlug: 'caderno',
+        targetSlug: 'nota-bene',
         label: 'Anexos permanentes',
-        description: 'Vincula PDFs e contratos indexados na Arquivoteca diretamente a notas do Caderno.',
+        description: 'Vincula PDFs e contratos indexados no Baú Drive diretamente a notas do Nota Bene.',
       },
       {
-        targetSlug: 'homelab',
+        targetSlug: 'engine-room',
         label: 'Saúde de storage',
-        description: 'Reporta volume ocupado e fila de jobs rclone no painel de infraestrutura do HomeLab.',
+        description: 'Reporta volume ocupado e fila de jobs rclone no painel de infraestrutura do Engine Room.',
       },
     ],
     tailscaleServeCmd: 'tailscale serve --bg --https=8520 http://127.0.0.1:4520',
@@ -666,14 +668,14 @@ export const SUITE_APPS: readonly SuiteApp[] = [
     capabilities: ['file-drive', 'ocr-tesseract', 'fts5-search', 'rclone-redundancy'],
   },
   {
-    slug: 'caderno',
+    slug: 'nota-bene',
     order: 8,
-    name: 'Caderno',
+    name: 'Nota Bene',
     tagline: 'Notas Markdown local-first, tarefas, captura por voz e busca semântica no Ollama.',
     shortDescription:
-      'Cofre aberto de arquivos .md com [[wikilinks]], sync delta em tempo real (SSE), integração nativa com o Dita e Q&A privado via Ollama.',
+      'Cofre aberto de arquivos .md com [[wikilinks]], sync delta em tempo real (SSE), integração nativa com o Dita Keyboard e Q&A privado via Ollama.',
     longDescription:
-      'O Caderno une a simplicidade duradoura de arquivos Markdown em disco com sincronização multi-dispositivo em tempo real (SSE + controle otimista de versão com preservação de conflitos). Ele aceita capturas rápidas por voz vindas do Dita — extraindo automaticamente tarefas e datas — e combina busca léxica SQLite FTS5 com embeddings e respostas privadas executadas localmente no Ollama.',
+      'O Nota Bene une a simplicidade duradoura de arquivos Markdown em disco com sincronização multi-dispositivo em tempo real (SSE + controle otimista de versão com preservação de conflitos). Ele aceita capturas rápidas por voz vindas do Dita Keyboard — extraindo automaticamente tarefas e datas — e combina busca léxica SQLite FTS5 com embeddings e respostas privadas executadas localmente no Ollama.',
     replaces: 'Notion / Obsidian Sync / Apple Notes / Todoist',
     category: 'produtividade',
     categoryLabel: 'Produtividade & Conhecimento',
@@ -684,12 +686,12 @@ export const SUITE_APPS: readonly SuiteApp[] = [
       {
         tailnetPort: '8530',
         localPort: '127.0.0.1:4530',
-        service: 'Caderno Server (API + Vault Markdown + FTS5 + SSE + Web PWA)',
+        service: 'Nota Bene Server (API + Vault Markdown + FTS5 + SSE + Web PWA)',
         friendAccess: 'Sim (notas e cadernos compartilhados read/write)',
       },
     ],
-    scheme: 'caderno://',
-    bundleId: 'dev.barreto.caderno',
+    scheme: 'nota-bene://',
+    bundleId: 'org.selfstream.nota-bene',
     friendAccessSummary: 'Sim — compartilhamento granular por nota ou caderno (leitura ou edição) na porta 8530.',
     platforms: ['Web PWA', 'Android', 'iOS', 'macOS', 'Linux', 'Homelab'],
     repoName: 'caderno',
@@ -706,7 +708,7 @@ export const SUITE_APPS: readonly SuiteApp[] = [
           'Sincronização incremental com controle otimista (baseVersion) que preserva cópias de conflito e propaga edições instantaneamente via Server-Sent Events.',
       },
       {
-        title: 'Captura por Voz via Dita',
+        title: 'Captura por Voz via Dita Keyboard',
         description:
           'Recebe ditados em /v1/capture/voice, identifica tarefas (- [ ]), prazos ("hoje", "amanhã") e #tags direto na Caixa de Entrada.',
       },
@@ -731,14 +733,14 @@ export const SUITE_APPS: readonly SuiteApp[] = [
         description: 'Transforma pensamentos ditados no celular em notas estruturadas e tarefas na Caixa de Entrada.',
       },
       {
-        targetSlug: 'agenda',
+        targetSlug: 'almanaque',
         label: 'Prazos no calendário',
-        description: 'Sincroniza tarefas com data limite para o calendário CalDAV do app Agenda.',
+        description: 'Sincroniza tarefas com data limite para o calendário CalDAV do Almanaque.',
       },
       {
-        targetSlug: 'hemeroteca',
+        targetSlug: 'folio',
         label: 'Destaques de leitura',
-        description: 'Importa grifos e anotações de artigos salvos na Hemeroteca como notas Markdown.',
+        description: 'Importa grifos e anotações de artigos salvos no Folio como notas Markdown.',
       },
     ],
     tailscaleServeCmd: 'tailscale serve --bg --https=8530 http://127.0.0.1:4530',
@@ -746,14 +748,14 @@ export const SUITE_APPS: readonly SuiteApp[] = [
     capabilities: ['markdown-vault', 'delta-sync-sse', 'voice-capture', 'ollama-semantic-search'],
   },
   {
-    slug: 'hemeroteca',
+    slug: 'folio',
     order: 9,
-    name: 'Hemeroteca',
+    name: 'Folio',
     tagline: 'Read-it-Later, RSS, newsletters e vídeos offline com yt-dlp.',
     shortDescription:
       'Leia artigos sem algoritmo, arquive páginas permanentemente com imagens, assine RSS/newsletters e baixe vídeos sob demanda no homelab.',
     longDescription:
-      'A Hemeroteca é sua sala de leitura tranquila contra o excesso de ruído da web. Salve artigos de qualquer navegador (limpos com Mozilla Readability e arquivados permanentemente no homelab), acompanhe feeds RSS/Atom e newsletters sem rastreadores e baixe vídeos do YouTube ou conferências via yt-dlp para assistir offline sem anúncios — com pontes diretas para enviar textos longos à Biblioteca e documentários à Cinemateca.',
+      'O Folio é sua sala de leitura tranquila contra o excesso de ruído da web. Salve artigos de qualquer navegador (limpos com Mozilla Readability e arquivados permanentemente no homelab), acompanhe feeds RSS/Atom e newsletters sem rastreadores e baixe vídeos do YouTube ou conferências via yt-dlp para assistir offline sem anúncios — com pontes diretas para enviar textos longos ao Lume Books e documentários ao Matinê.',
     replaces: 'Pocket / Instapaper / Readwise Reader / Feedly',
     category: 'produtividade',
     categoryLabel: 'Produtividade & Conhecimento',
@@ -764,7 +766,7 @@ export const SUITE_APPS: readonly SuiteApp[] = [
       {
         tailnetPort: '8540',
         localPort: '127.0.0.1:4540',
-        service: 'Hemeroteca Hub (API + Web PWA + Leitor + Feeds RSS)',
+        service: 'Folio Hub (API + Web PWA + Leitor + Feeds RSS)',
         friendAccess: 'Sim (coleções e listas de leitura compartilhadas)',
       },
       {
@@ -774,8 +776,8 @@ export const SUITE_APPS: readonly SuiteApp[] = [
         friendAccess: 'Não (interno)',
       },
     ],
-    scheme: 'hemeroteca://',
-    bundleId: 'dev.barreto.hemeroteca',
+    scheme: 'folio://',
+    bundleId: 'org.selfstream.folio',
     friendAccessSummary: 'Sim — compartilhe coleções temáticas de artigos e vídeos na porta 8540.',
     platforms: ['Web PWA', 'Android', 'iOS', 'macOS', 'Linux', 'Homelab'],
     repoName: 'hemeroteca',
@@ -797,9 +799,9 @@ export const SUITE_APPS: readonly SuiteApp[] = [
           'Baixa palestras, aulas e vídeos longos no homelab via yt-dlp + FFmpeg para assistir offline em qualquer aparelho sem distrações.',
       },
       {
-        title: 'Pontes para Biblioteca e Cinemateca',
+        title: 'Pontes para Lume Books e Matinê',
         description:
-          'Empacota artigos longos em EPUB direto para a Biblioteca e envia documentários salvos para a Cinemateca.',
+          'Empacota artigos longos em EPUB direto para o Lume Books e envia documentários salvos para o Matinê.',
       },
     ],
     dependencies: ['tailscale', 'caddy', 'docker', 'yt-dlp', 'ffmpeg', 'readability', 'sqlite', 'expo'],
@@ -812,19 +814,19 @@ export const SUITE_APPS: readonly SuiteApp[] = [
     ],
     integrations: [
       {
-        targetSlug: 'biblioteca',
+        targetSlug: 'lume-books',
         label: 'Exportar como EPUB',
-        description: 'Converte ensaios e séries de artigos em EPUB formatado direto na estante da Biblioteca.',
+        description: 'Converte ensaios e séries de artigos em EPUB formatado direto na estante do Lume Books.',
       },
       {
-        targetSlug: 'cinemateca',
+        targetSlug: 'matine',
         label: 'Enviar vídeo longo',
-        description: 'Move documentários e conferências baixados via yt-dlp para a curadoria da Cinemateca.',
+        description: 'Move documentários e conferências baixados via yt-dlp para a curadoria do Matinê.',
       },
       {
-        targetSlug: 'caderno',
+        targetSlug: 'nota-bene',
         label: 'Salvar grifos',
-        description: 'Envia trechos destacados e resumos para notas Markdown no Caderno.',
+        description: 'Envia trechos destacados e resumos para notas Markdown no Nota Bene.',
       },
     ],
     tailscaleServeCmd: 'tailscale serve --bg --https=8540 http://127.0.0.1:4540',
@@ -832,14 +834,14 @@ export const SUITE_APPS: readonly SuiteApp[] = [
     capabilities: ['read-it-later', 'rss-feeds', 'ytdlp-offline', 'epub-export'],
   },
   {
-    slug: 'agenda',
+    slug: 'almanaque',
     order: 10,
-    name: 'Agenda',
+    name: 'Almanaque',
     tagline: 'Calendário e Contatos privados com CalDAV e CardDAV nativos.',
     shortDescription:
       'Sincronize eventos e contatos direto com os apps nativos de iOS, macOS e Android (DAVx⁵), além de Web PWA moderna e agendas familiares.',
     longDescription:
-      'A Agenda substitui Google Calendar e Google Contacts preservando 100% de compatibilidade com padrões abertos (CalDAV RFC 4791, CardDAV RFC 6352 e recorrências iCalendar RFC 5545). Conecte seu iPhone e Mac nativamente sem instalar nada extra, use DAVx⁵ ou o app Expo no Android, compartilhe calendários familiares pela Tailscale e integre prazos vindos do Caderno.',
+      'O Almanaque substitui Google Calendar e Google Contacts preservando 100% de compatibilidade com padrões abertos (CalDAV RFC 4791, CardDAV RFC 6352 e recorrências iCalendar RFC 5545). Conecte seu iPhone e Mac nativamente sem instalar nada extra, use DAVx⁵ ou o app Expo no Android, compartilhe calendários familiares pela Tailscale e integre prazos vindos do Nota Bene.',
     replaces: 'Google Calendar / Google Contacts / iCloud',
     category: 'produtividade',
     categoryLabel: 'Produtividade & Conhecimento',
@@ -850,18 +852,18 @@ export const SUITE_APPS: readonly SuiteApp[] = [
       {
         tailnetPort: '8550',
         localPort: '127.0.0.1:4550',
-        service: 'Agenda Hub (CalDAV / CardDAV + Web PWA + Pareamento v2)',
+        service: 'Almanaque Hub (CalDAV / CardDAV + Web PWA + Pareamento)',
         friendAccess: 'Sim (calendários compartilhados leitura/edição)',
       },
       {
         tailnetPort: '8551–8552',
         localPort: '127.0.0.1:4551–4552',
-        service: 'Worker de lembretes, convites .ics e sincronização com Caderno',
+        service: 'Worker de lembretes, convites .ics e sincronização com Nota Bene',
         friendAccess: 'Não (interno)',
       },
     ],
-    scheme: 'agenda://',
-    bundleId: 'dev.barreto.agenda',
+    scheme: 'almanaque://',
+    bundleId: 'org.selfstream.almanaque',
     friendAccessSummary: 'Sim — calendários compartilhados com família e amigos (leitura ou edição) na porta 8550.',
     platforms: ['Web PWA', 'Android', 'iOS', 'macOS', 'Linux', 'Homelab'],
     repoName: 'agenda',
@@ -883,9 +885,9 @@ export const SUITE_APPS: readonly SuiteApp[] = [
           'Suporte completo a eventos recorrentes, fusos horários, lembretes locais no homelab e importação/exportação de convites .ics.',
       },
       {
-        title: 'Integração com Tarefas do Caderno',
+        title: 'Integração com Tarefas do Nota Bene',
         description:
-          'Exibe prazos e checklists datados do Caderno lado a lado com seus compromissos do dia.',
+          'Exibe prazos e checklists datados do Nota Bene lado a lado com seus compromissos do dia.',
       },
     ],
     dependencies: ['tailscale', 'caddy', 'docker', 'davx5', 'sqlite', 'expo'],
@@ -898,14 +900,14 @@ export const SUITE_APPS: readonly SuiteApp[] = [
     ],
     integrations: [
       {
-        targetSlug: 'caderno',
+        targetSlug: 'nota-bene',
         label: 'Tarefas com prazo',
-        description: 'Reflete tarefas datadas do Caderno no calendário diário sem duplicar lançamentos.',
+        description: 'Reflete tarefas datadas do Nota Bene no calendário diário sem duplicar lançamentos.',
       },
       {
-        targetSlug: 'nucleo',
+        targetSlug: 'lobby',
         label: 'Agendas de grupo',
-        description: 'Provisiona acesso de família e amigos usando os grupos definidos no Núcleo.',
+        description: 'Provisiona acesso de família e amigos usando os grupos definidos no Lobby.',
       },
     ],
     tailscaleServeCmd: 'tailscale serve --bg --https=8550 http://127.0.0.1:4550',
@@ -913,17 +915,17 @@ export const SUITE_APPS: readonly SuiteApp[] = [
     capabilities: ['caldav', 'carddav', 'shared-calendars', 'ics-invites'],
   },
   {
-    slug: 'homelab',
+    slug: 'engine-room',
     order: 11,
-    name: 'HomeLab',
+    name: 'Engine Room',
     tagline: 'Gestão de nós, disco, limpeza profunda e Wake-on-LAN.',
     shortDescription:
       'Painel operacional e agente leve em Rust para monitorar nós da tailnet (Mac, servidor Linux, Raspberry Pi, celular), limpar caches e acordar máquinas.',
     longDescription:
-      'O HomeLab oferece visibilidade e controle sobre toda a infraestrutura física onde a suite roda. Um agente leve em Rust coleta métricas de disco, temperatura, serviços systemd/Docker e saúde dos endpoints /.well-known/suite-service.json de cada nó da tailnet, permitindo executar rotinas seguras de limpeza profunda, backups e Wake-on-LAN sob demanda.',
+      'O Engine Room oferece visibilidade e controle sobre toda a infraestrutura física onde a suite roda. Um agente leve em Rust coleta métricas de disco, temperatura, serviços systemd/Docker e saúde dos endpoints /.well-known/suite-service.json de cada nó da tailnet, permitindo executar rotinas seguras de limpeza profunda, backups e Wake-on-LAN sob demanda.',
     replaces: 'Portainer pesado / Cockpits fragmentados / Scripts SSH manuais',
     category: 'nucleo-infra',
-    categoryLabel: 'Núcleo & Infraestrutura',
+    categoryLabel: 'Hub & Infraestrutura',
     tailnetPorts: 'Infra / Agente',
     primaryPort: null,
     localEndpoint: 'Agente Rust na tailnet (somente dono)',
@@ -935,8 +937,8 @@ export const SUITE_APPS: readonly SuiteApp[] = [
         friendAccess: 'Não (estritamente administrativo)',
       },
     ],
-    scheme: 'homelab://',
-    bundleId: 'dev.barreto.homelab',
+    scheme: 'engine-room://',
+    bundleId: 'org.selfstream.engine-room',
     friendAccessSummary: 'Não — ferramenta administrativa exclusiva do proprietário dos nós.',
     platforms: ['Web PWA', 'macOS', 'Linux', 'Homelab'],
     repoName: 'homelab',
@@ -950,7 +952,7 @@ export const SUITE_APPS: readonly SuiteApp[] = [
       {
         title: 'Telemetria de Disco por Aplicativo',
         description:
-          'Mostra exatamente quanto cada app da suite (Fototeca, Cinemateca, Discoteca, Arquivoteca) ocupa e dispara alertas antes de novos backups.',
+          'Mostra exatamente quanto cada app da suite (Revela Photos, Matinê, Vitrola, Baú Drive) ocupa e dispara alertas antes de novos backups.',
       },
       {
         title: 'Limpeza Profunda Segura',
@@ -973,101 +975,25 @@ export const SUITE_APPS: readonly SuiteApp[] = [
     ],
     integrations: [
       {
-        targetSlug: 'nucleo',
+        targetSlug: 'lobby',
         label: 'Saúde unificada',
-        description: 'Alimenta o painel de status de serviços descobertos no Núcleo.',
+        description: 'Alimenta o painel de status de serviços descobertos no Lobby.',
       },
       {
-        targetSlug: 'fototeca',
+        targetSlug: 'revela-photos',
         label: 'Guarda de armazenamento',
         description: 'Monitora espaço em disco e fila de redundância de fotos antes de liberar arquivos no celular.',
       },
       {
-        targetSlug: 'network-console',
-        label: 'Diagnóstico de nó',
-        description: 'Combina métricas de máquina com o estado de conectividade direta vs DERP.',
+        targetSlug: 'bau-drive',
+        label: 'Monitor de storage',
+        description: 'Acompanha uso de disco e jobs rclone de redundância do Baú Drive.',
       },
     ],
     tailscaleServeCmd:
-      '# O agente HomeLab opera apenas sob ACL do dono na tailnet (sem exposição a amigos)',
+      '# O agente Engine Room opera apenas sob ACL do dono na tailnet (sem exposição a amigos)',
     caddySnippet: `# Acesso administrativo restrito à malha privada do dono\nhomelab.mesh.seudominio.com:8515 {\n  reverse_proxy 127.0.0.1:4515\n}`,
     capabilities: ['node-telemetry', 'disk-cleanup', 'wake-on-lan', 'service-health'],
-  },
-  {
-    slug: 'network-console',
-    order: 12,
-    name: 'Network Console',
-    tagline: 'Controle unificado de sing-box, WireGuard, Tailscale/Headscale e NextDNS.',
-    shortDescription:
-      'Orquestre perfis de rede seguros em Mac, Linux e Android garantindo que o tráfego privado da suite vá direto à tailnet sem conflitar com VPNs de saída.',
-    longDescription:
-      'O Network Console resolve um dos problemas mais chatos de quem combina privacidade e homelab: usar VPN externa (WireGuard) + DNS filtrado (NextDNS) ao mesmo tempo que acessa serviços privados na Tailscale ou Headscale. O plano de dados permanece local no sing-box de cada aparelho (com agente em Go e app Expo), garantindo que a indisponibilidade do coordenador nunca derrube seus túneis.',
-    replaces: 'Múltiplos clientes VPN conflitantes / Regras manuais de roteamento',
-    category: 'nucleo-infra',
-    categoryLabel: 'Núcleo & Infraestrutura',
-    tailnetPorts: 'Plano de Rede',
-    primaryPort: null,
-    localEndpoint: 'Agente local Go + sing-box TUN',
-    ports: [
-      {
-        tailnetPort: 'Local / Mesh',
-        localPort: 'Agente Go + sing-box local',
-        service: 'Orquestração de perfis sing-box, WireGuard, Tailscale/Headscale e NextDNS',
-        friendAccess: 'Não (controle de rede do dispositivo)',
-      },
-    ],
-    scheme: 'netconsole://',
-    bundleId: 'dev.barreto.networkconsole',
-    friendAccessSummary: 'Não — cliente pessoal de rede e diagnóstico em cada aparelho.',
-    platforms: ['Android', 'macOS', 'Linux', 'Homelab'],
-    repoName: 'network-console',
-    repoUrl: `${GITHUB_ORG}/network-console`,
-    features: [
-      {
-        title: 'Split-Tunneling Inteligente (sing-box)',
-        description:
-          'Garante que rotas da tailnet (*.ts.net, CGNAT 100.64/10) e LAN sigam diretas enquanto o tráfego externo usa WireGuard.',
-      },
-      {
-        title: 'Plano de Dados 100% Local',
-        description:
-          'Agente local em Go controla o sing-box no próprio aparelho: mesmo se o coordenador estiver offline, seus túneis continuam ativos.',
-      },
-      {
-        title: 'Diagnóstico Tailscale / Headscale & DERP',
-        description:
-          'Identifica instantaneamente se a conexão com o homelab está direta (P2P), em LAN ou passando por relay DERP.',
-      },
-      {
-        title: 'Perfis NextDNS Coordenados',
-        description:
-          'Aplica filtragem DNS criptografada respeitando o MagicDNS da Tailscale ou do seu servidor Headscale próprio.',
-      },
-    ],
-    dependencies: ['sing-box', 'wireguard', 'tailscale', 'headscale', 'nextdns', 'expo'],
-    distribution: [
-      { channel: 'Google Play', status: 'em-preparacao', note: 'Cliente Android Expo + serviço VPN sing-box' },
-      { channel: 'F-Droid', status: 'beta', note: 'APK livre via GitHub Releases' },
-      { channel: 'Homebrew', status: 'beta', note: 'Agente Go e CLI para macOS/Linux' },
-      { channel: 'Docker (GHCR)', status: 'beta', note: 'Coordenador opcional em contêiner' },
-      { channel: 'App Store', status: 'em-preparacao', note: 'NetworkExtension em avaliação' },
-    ],
-    integrations: [
-      {
-        targetSlug: 'homelab',
-        label: 'Saúde de rota',
-        description: 'Informa qualidade de conexão entre dispositivos e nós monitorados no HomeLab.',
-      },
-      {
-        targetSlug: 'nucleo',
-        label: 'Descoberta sem vazamento',
-        description: 'Assegura resolução correta de MagicDNS para o Núcleo descobrir todos os serviços da suite.',
-      },
-    ],
-    tailscaleServeCmd:
-      '# O Network Console opera como agente local (Go + sing-box) em cada dispositivo da malha',
-    caddySnippet: `# Coordenador opcional de perfis na malha privada\nhomelab.mesh.seudominio.com:8518 {\n  reverse_proxy 127.0.0.1:4518\n}`,
-    capabilities: ['sing-box-tun', 'wireguard-split', 'tailnet-diagnostics', 'nextdns-profiles'],
   },
 ];
 
@@ -1076,8 +1002,8 @@ export function getAppBySlug(slug: string): SuiteApp | undefined {
 }
 
 export const APP_CATEGORIES = [
-  { id: 'all', label: 'Todos os 12 apps' },
-  { id: 'nucleo-infra', label: 'Núcleo & Infraestrutura' },
+  { id: 'all', label: 'Todos' },
+  { id: 'nucleo-infra', label: 'Hub & Infraestrutura' },
   { id: 'midia', label: 'Mídia & Cultura' },
   { id: 'produtividade', label: 'Produtividade & Conhecimento' },
 ] as const;

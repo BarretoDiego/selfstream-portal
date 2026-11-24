@@ -1,16 +1,22 @@
-# Portal da Suite — Site Oficial, Catálogo SEO e Documentação
+# Portal do SelfStream Hub — Site Oficial, Catálogo SEO e Documentação
 
-Site institucional, catálogo otimizado para SEO e central de documentação da **Barreto Personal Suite** (GNU AGPL-3.0-or-later).
+Site institucional, catálogo otimizado para SEO e central de documentação do **SelfStream Hub** (GNU AGPL-3.0-or-later).
 
-- Apresenta todos os 12 aplicativos da suite e seus papéis no ecossistema privado.
+- Apresenta todos os 11 aplicativos da suite e seus papéis no ecossistema privado.
 - Lista todas as dependências open source essenciais (Tailscale, Headscale, Caddy, Navidrome, FFmpeg, Ollama, Expo, Tauri, rclone, DAVx⁵, etc.) com créditos e links oficiais.
-- Documentação clara cobrindo **Modo Easy (Tailscale)** e **Modo Full Self-Hosted (Headscale + Caddy)**, Pareamento v2, compartilhamento com amigos e deploy no homelab.
+- Documentação clara cobrindo **Modo Easy (Tailscale)** e **Modo Full Self-Hosted (Headscale + Caddy)**, Pareamento, compartilhamento com amigos e deploy no homelab.
 
 > Regras compartilhadas da suite: [../../AGENTS.md](../../AGENTS.md).
 
 ## Desenvolvimento
 
 Requer Node.js 22 ou superior. Execute `npm ci` e `npm run verify` para checar tipos, gerar `dist/` e testar as páginas renderizadas. Use `npm run dev` para edição local.
+
+## Marca e identidade visual
+
+O nome da suite fica só em `BRAND`, em `src/data/site.ts` (`name`, `short`, `tagline`, `byline`). Componentes usam `SITE.brand`. Guias em Markdown e frontmatter usam os marcadores `{{marca}}`, `{{marca-curta}}` e `{{marca-minuscula}}`, que o build troca pelo valor de `BRAND`. O teste `tests/brand.test.mjs` falha se o nome aparecer escrito fora de `site.ts`.
+
+Os ícones são SVG próprios em `src/data/icons.ts`, renderizados inline por `Icon.astro` e `AppIcon.astro`. A cor de cada app, as prateleiras dos filtros e a linha curta de cada app ficam em `src/lib/catalog.ts`. Os tokens de cor dos temas claro e escuro ficam em `src/styles/global.css`.
 
 ## Publicação estática
 
@@ -20,25 +26,24 @@ O workflow manual de Cloudflare Pages valida e publica `dist/`. Crie um projeto 
 
 Confira a origem e a versão de cada captura no app vizinho. Inspecione os arquivos e as legendas antes de importar. Use apenas interfaces executadas com dados sintéticos ou autorizados, sem identificadores privados nem credenciais ativas.
 
-O manifesto `../<app>/docs/screenshots/manifest.json` lista `file`, `feature`, `platform`, `alt` e `caption`. Execute `npm run screenshots:import -- <app> <arquivo-revisado> [...]` com a lista completa de capturas aprovadas para esse app. Revise as variantes WebP geradas e versione `src/data/screenshots.json` e `public/screenshots/`. O build usa esses arquivos locais. Os guias selecionam apenas capturas que correspondem ao passo documentado.
+O manifesto `../<pasta>/docs/screenshots/manifest.json` lista `file`, `feature`, `platform`, `alt` e `caption`. Execute `npm run screenshots:import -- <slug> <arquivo-revisado> [...]` com a lista completa de capturas aprovadas para esse app. Revise as variantes WebP geradas e versione `src/data/screenshots.json` e `public/screenshots/`. O build usa esses arquivos locais. Os guias selecionam apenas capturas que correspondem ao passo documentado.
 
-A ficha do Núcleo no Portal servido localmente exibe seu catálogo, o pedido de pareamento e o formulário de convites. As três telas do app usam dados de demonstração.
+A ficha do Lobby no Portal servido localmente exibe seu catálogo, o pedido de pareamento e o formulário de convites. As três telas do app usam dados de demonstração.
 
-![Galeria com as telas de catálogo, pareamento e convites do Núcleo](docs/portal-galeria.png)
+![Galeria com as telas de catálogo, pareamento e convites do Lobby](docs/portal-galeria.png)
 
 ### Origem das capturas importadas
 
 | App | Origem | Capturas |
 | --- | --- | ---: |
-| Agenda | `2a04070` | 7 |
-| Arquivoteca | `2c8e1b9` | 7 |
-| Biblioteca | `11e2a54` | 2 |
-| Caderno | `a77348b` | 4 |
-| Cinemateca | `97abc23` | 6 |
-| Discoteca | `aa80db6` | 8 |
-| Dita | `c09de60` e `2cbcd6c` | 6 |
-| Fototeca | `a80f999` | 7 |
-| Hemeroteca | `e3a0f6d` | 3 |
-| HomeLab | `1afc61e` | 2 |
-| Network Console | `5d60046` | 16 |
-| Núcleo | `352a05e` | 3 |
+| Almanaque | `2a04070` | 7 |
+| Baú Drive | `2c8e1b9` | 7 |
+| Lume Books | `11e2a54` | 2 |
+| Nota Bene | `a77348b` | 4 |
+| Matinê | `97abc23` | 6 |
+| Vitrola | `aa80db6` | 8 |
+| Dita Keyboard | `c09de60` e `2cbcd6c` | 6 |
+| Revela Photos | `a80f999` | 7 |
+| Folio | `e3a0f6d` | 3 |
+| Engine Room | `1afc61e` | 2 |
+| Lobby | `352a05e` | 3 |

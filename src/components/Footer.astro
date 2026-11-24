@@ -1,160 +1,191 @@
 ---
+import AppIcon from './AppIcon.astro';
+import Icon from './Icon.astro';
 import { DOCS_NAV, SITE } from '../data/site';
 import { SUITE_APPS } from '../data/apps';
+import { appsByCallNumber, callNumber } from '../lib/catalog';
+
+const apps = appsByCallNumber(SUITE_APPS);
 ---
 
 <footer class="site-footer">
   <div class="container footer-grid">
     <div class="footer-col footer-col--brand">
-      <div class="footer-title">{SITE.name}</div>
+      <p class="footer-title">{SITE.name}</p>
       <p class="footer-desc">
-        Sua nuvem privada, gratuita e open source. 12 aplicativos integrados sobre
-        <strong>Tailscale</strong> (Modo Easy) ou <strong>Headscale + Caddy</strong>
-        (Modo Full Self-Hosted), sem telemetria e sem abrir portas públicas.
+        Onze aplicativos open source para guardar fotos, filmes, música, livros, documentos,
+        notas e agenda em casa, acessíveis pela sua rede privada Tailscale ou Headscale.
       </p>
-      <div class="footer-badges">
-        <span class="badge badge--accent">{SITE.license.name}</span>
-        <span class="badge badge--mesh">Zero Telemetria</span>
-      </div>
-    </div>
-
-    <div class="footer-col">
-      <h3>Aplicativos</h3>
-      <ul class="footer-list footer-list--two-col">
-        {SUITE_APPS.map((app) => (
-          <li>
-            <a href={`/apps/${app.slug}`}>{app.name}</a>
-          </li>
-        ))}
+      <ul class="footer-marks">
+        <li><Icon name="open-source" size={16} /> {SITE.license.name}</li>
+        <li><Icon name="privacy" size={16} /> Sem telemetria e sem cookies de rastreamento</li>
       </ul>
     </div>
 
-    <div class="footer-col">
-      <h3>Documentação</h3>
+    <nav class="footer-col" aria-labelledby="rodape-apps">
+      <h2 id="rodape-apps">Aplicativos</h2>
+      <ul class="footer-apps">
+        {apps.map((app) => (
+          <li>
+            <a href={`/apps/${app.slug}`}>
+              <AppIcon slug={app.slug} size={14} variant="bare" />
+              <span>{app.name}</span>
+              <span class="footer-apps__port">{callNumber(app)}</span>
+            </a>
+          </li>
+        ))}
+      </ul>
+    </nav>
+
+    <nav class="footer-col" aria-labelledby="rodape-docs">
+      <h2 id="rodape-docs">Documentação</h2>
       <ul class="footer-list">
         {DOCS_NAV.map((doc) => (
-          <li>
-            <a href={`/docs/${doc.slug}`}>{doc.title}</a>
-          </li>
+          <li><a href={`/docs/${doc.slug}`}>{doc.title}</a></li>
         ))}
       </ul>
-    </div>
+    </nav>
 
-    <div class="footer-col">
-      <h3>Projeto & Feeds</h3>
+    <nav class="footer-col" aria-labelledby="rodape-projeto">
+      <h2 id="rodape-projeto">Projeto</h2>
       <ul class="footer-list">
-        <li><a href="/apps">Catálogo completo (12 apps)</a></li>
-        <li><a href="/ecossistema">Ecossistema Open Source</a></li>
+        <li><a href="/apps">Catálogo e mapa de portas</a></li>
+        <li><a href="/ecossistema">Ecossistema open source</a></li>
         <li>
-          <a href={SITE.author.github} target="_blank" rel="noopener noreferrer">
-            GitHub — BarretoDiego ↗
-          </a>
+          <a href={SITE.author.github} target="_blank" rel="noopener noreferrer">Código no GitHub</a>
         </li>
         <li><a href="/rss.xml">Feed RSS</a></li>
         <li><a href="/sitemap-index.xml">Sitemap XML</a></li>
       </ul>
-    </div>
+    </nav>
   </div>
 
   <div class="container footer-bottom">
     <p>
       © 2026 <a href={SITE.author.github} target="_blank" rel="noopener noreferrer">{SITE.author.name}</a>.
-      Código-fonte sob licença
-      <a href="/docs/licenca">{SITE.license.name}</a>.
-      Atribuição obrigatória em obras derivadas.
+      Código sob a <a href="/docs/licenca">{SITE.license.name}</a>, com atribuição obrigatória em obras derivadas.
     </p>
-    <p class="footer-note">
-      Construído com <a href="/ecossistema#astro">Astro</a> · Zero cookies de rastreamento.
-    </p>
+    <p>Construído com <a href="/ecossistema#astro">Astro</a>.</p>
   </div>
 </footer>
 
 <style>
   .site-footer {
-    border-top: 1px solid var(--border);
-    background: var(--bg-subtle);
-    padding: 56px 0 32px;
-    margin-top: 40px;
+    border-top: 2px solid var(--ink);
+    background: var(--surface-2);
+    padding: 56px 0 28px;
   }
 
   .footer-grid {
     display: grid;
-    grid-template-columns: 1.5fr 1.2fr 1fr 0.9fr;
+    grid-template-columns: 1.3fr 1.3fr 1fr 0.9fr;
     gap: 36px;
-    padding-bottom: 40px;
-    border-bottom: 1px solid var(--border);
+    padding-bottom: 36px;
+    border-bottom: 1px solid var(--line);
   }
 
   .footer-title {
     font-family: var(--font-display);
-    font-size: 1.25rem;
-    font-weight: 700;
+    font-size: 1.3rem;
+    font-weight: 750;
+    
     color: var(--ink);
     margin-bottom: 10px;
   }
 
   .footer-desc {
-    font-size: 0.9rem;
-    color: var(--ink-muted);
+    font-size: 0.95rem;
     max-width: 38ch;
   }
 
-  .footer-badges {
-    display: flex;
-    flex-wrap: wrap;
+  .footer-marks {
+    list-style: none;
+    margin: 14px 0 0;
+    padding: 0;
+    display: grid;
     gap: 8px;
-    margin-top: 14px;
+    font-family: var(--font-display);
+    font-size: 0.88rem;
+    color: var(--ink-2);
   }
 
-  .footer-col h3 {
-    font-family: var(--font-mono);
-    font-size: 0.76rem;
-    text-transform: uppercase;
-    letter-spacing: 0.08em;
-    color: var(--ink-muted);
+  .footer-marks li {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+
+  .footer-marks :global(svg) {
+    color: var(--ok);
+    flex-shrink: 0;
+  }
+
+  .footer-col h2 {
+    font-size: 1rem;
+    font-weight: 750;
     margin-bottom: 14px;
   }
 
-  .footer-list {
+  .footer-list,
+  .footer-apps {
     list-style: none;
     padding: 0;
     margin: 0;
-    display: flex;
-    flex-direction: column;
-    gap: 8px;
-  }
-
-  .footer-list--two-col {
     display: grid;
+    gap: 6px;
+  }
+
+  .footer-apps {
     grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 8px 16px;
+    column-gap: 16px;
   }
 
-  .footer-list a {
-    color: var(--ink-secondary);
+  .footer-list a,
+  .footer-apps a {
+    font-family: var(--font-display);
+    color: var(--ink-2);
     text-decoration: none;
-    font-size: 0.9rem;
+    font-size: 0.93rem;
   }
 
-  .footer-list a:hover {
-    color: var(--accent);
+  .footer-apps a {
+    display: flex;
+    align-items: center;
+    gap: 7px;
+    min-width: 0;
+  }
+
+  .footer-apps__port {
+    margin-left: auto;
+    font-size: 0.78rem;
+    
+    color: var(--ink-3);
+    font-variant-numeric: tabular-nums;
+  }
+
+  .footer-list a:hover,
+  .footer-apps a:hover {
+    color: var(--ink);
     text-decoration: underline;
+    text-decoration-color: var(--accent);
   }
 
   .footer-bottom {
-    padding-top: 24px;
+    padding-top: 22px;
     display: flex;
     flex-wrap: wrap;
     justify-content: space-between;
-    align-items: center;
-    gap: 12px;
-    font-size: 0.84rem;
-    color: var(--ink-muted);
+    gap: 8px 24px;
+    font-size: 0.88rem;
   }
 
   .footer-bottom p {
     margin: 0;
-    color: var(--ink-muted);
+    color: var(--ink-3);
+  }
+
+  .footer-bottom a {
+    color: var(--ink-2);
   }
 
   @media (max-width: 960px) {
@@ -165,7 +196,7 @@ import { SUITE_APPS } from '../data/apps';
 
   @media (max-width: 580px) {
     .footer-grid {
-      grid-template-columns: 1fr;
+      grid-template-columns: minmax(0, 1fr);
     }
   }
 </style>

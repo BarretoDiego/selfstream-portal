@@ -272,4 +272,4 @@ docker kill -s HUP headscale
 
 ## 5. Próximo passo: parear seus aparelhos
 
-Com o Caddy servindo HTTPS válido na sua malha Headscale, o [Protocolo de Pareamento v2](/docs/pareamento) funciona exatamente igual ao Modo Easy — basta escanear o QR Code e confirmar o código de 6 dígitos.
+Com o Caddy servindo HTTPS válido na sua malha Headscale, o [Protocolo de Pareamento](/docs/pareamento) funciona exatamente igual ao Modo Easy — basta escanear o QR Code e confirmar o código de 6 dígitos.

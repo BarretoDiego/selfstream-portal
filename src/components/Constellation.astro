@@ -1,0 +1,625 @@
+---
+/**
+ * Constelação da suite: o hub no centro, os 11 apps em órbita e as pontes
+ * declaradas em `integrations` (src/data/apps.ts) como linhas retas suaves.
+ * Passar o mouse, focar ou tocar um app acende apenas as pontes dele e mostra a lista.
+ */
+import { SUITE_APPS, getAppBySlug } from '../data/apps';
+import { SITE } from '../data/site';
+import { APP_LINES, SHELVES, APP_SHELF, appColor, callNumber } from '../lib/catalog';
+import AppIcon from './AppIcon.astro';
+import Icon from './Icon.astro';
+
+interface Props {
+  idPrefix?: string;
+}
+
+const { idPrefix = 'constelacao' } = Astro.props;
+
+const order = SHELVES.flatMap((shelf) =>
+  SUITE_APPS.filter((a) => APP_SHELF[a.slug] === shelf.id).sort((a, b) => a.order - b.order),
+);
+const ordered = [...order, ...SUITE_APPS.filter((a) => !order.includes(a))];
+
+const R = 41;
+const nodes = ordered.map((app, i) => {
+  const angle = (i / ordered.length) * Math.PI * 2 - Math.PI / 2;
+  return { app, i, x: 50 + R * Math.cos(angle), y: 50 + R * Math.sin(angle) };
+});
+const pos = new Map(nodes.map((n) => [n.app.slug, n]));
+
+/**
+ * Cada ponte vira um arco suave que acompanha a órbita em vez de cortar o mapa
+ * em diagonal: o ponto de controle fica na direção do meio do arco, sobre o
+ * próprio raio. Sem o emaranhado de retas cruzando o hub.
+ */
+function bridgePath(x1: number, y1: number, x2: number, y2: number): string {
+  let mx = (x1 + x2) / 2 - 50;
+  let my = (y1 + y2) / 2 - 50;
+  let len = Math.hypot(mx, my);
+  if (len < 0.5) {
+    // Nós opostos: o meio cai no centro; curva pelo lado perpendicular.
+    mx = -(y2 - y1);
+    my = x2 - x1;
+    len = Math.hypot(mx, my) || 1;
+  }
+  const cx = 50 + (mx / len) * R;
+  const cy = 50 + (my / len) * R;
+  return `M ${x1.toFixed(2)} ${y1.toFixed(2)} Q ${cx.toFixed(2)} ${cy.toFixed(2)} ${x2.toFixed(2)} ${y2.toFixed(2)}`;
+}
+
+const seen = new Set<string>();
+const edges: Array<{ a: string; b: string; d: string }> = [];
+for (const app of SUITE_APPS) {
+  for (const intg of app.integrations) {
+    const p = pos.get(app.slug);
+    const q = pos.get(intg.targetSlug);
+    if (!p || !q) continue;
+    const key = [app.slug, intg.targetSlug].sort().join('|');
+    if (seen.has(key)) continue;
+    seen.add(key);
+    edges.push({
+      a: app.slug,
+      b: intg.targetSlug,
+      d: bridgePath(p.x, p.y, q.x, q.y),
+    });
+  }
+}
+
+const bridges = new Map<string, Array<{ other: string; outgoing: boolean; label: string; description: string }>>();
+for (const app of SUITE_APPS) {
+  for (const intg of app.integrations) {
+    const add = (slug: string, entry: { other: string; outgoing: boolean; label: string; description: string }) => {
+      if (!bridges.has(slug)) bridges.set(slug, []);
+      bridges.get(slug)!.push(entry);
+    };
+    add(app.slug, { other: intg.targetSlug, outgoing: true, label: intg.label, description: intg.description });
+    add(intg.targetSlug, { other: app.slug, outgoing: false, label: intg.label, description: intg.description });
+  }
+}
+---
+
+<div class="constellation" data-constellation>
+  <div class="constellation__map">
+    <svg class="constellation__lines" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true">
+      <circle cx="50" cy="50" r={R} class="orbit" pathLength="1" />
+      {edges.map((e) => (
+        <path
+          d={e.d}
+          class="bridge"
+          data-a={e.a}
+          data-b={e.b}
+          pathLength="1"
+        />
+      ))}
+    </svg>
+
+    <div class="hub" aria-hidden="true">
+      <svg width="28" height="28" viewBox="0 0 32 32" fill="none">
+        <path d="m16 5 11 5.6-11 5.6-11-5.6z" fill="currentColor" />
+        <path d="m5 16.2 11 5.6 11-5.6M5 21.4l11 5.6 11-5.6" stroke="currentColor" stroke-width="2" stroke-linejoin="round" />
+      </svg>
+      <strong>{SITE.brand.short}</strong>
+      <span>{SUITE_APPS.length} apps</span>
+    </div>
+
+    <ul class="nodes" aria-label="Aplicativos da constelação">
+      {nodes.map(({ app, i, x, y }) => (
+        <li class="node" style={`left:${x.toFixed(2)}%;top:${y.toFixed(2)}%;--i:${i}`}>
+          <button
+            type="button"
+            class="node__btn"
+            data-node={app.slug}
+            data-color={appColor(app.slug)}
+            aria-pressed="false"
+            aria-controls={`${idPrefix}-${app.slug}`}
+          >
+            <AppIcon slug={app.slug} size={20} />
+            <span class="node__name">{app.name}</span>
+            <span class="node__port">{callNumber(app)}</span>
+          </button>
+        </li>
+      ))}
+    </ul>
+  </div>
+
+  <div class="constellation__panel" aria-live="polite">
+    <section class="panel" data-panel="hub" id={`${idPrefix}-hub`}>
+      <p class="panel__eyebrow">Mapa de integrações</p>
+      <p class="panel__lead">
+        {edges.length} pontes diretas ligam os {SUITE_APPS.length} apps. Passe o mouse ou selecione um
+        app no mapa para destacar apenas as conexões dele.
+      </p>
+      <ul class="panel__facts">
+        <li><Icon name="discovery" size={18} /> Cada app se anuncia na rede e os outros o encontram sozinhos</li>
+        <li><Icon name="qr" size={18} /> Um pareamento vale para toda a suite</li>
+        <li><Icon name="lock" size={18} /> Tudo dentro da sua malha privada</li>
+      </ul>
+    </section>
+
+    {ordered.map((app) => (
+      <section class="panel" data-panel={app.slug} id={`${idPrefix}-${app.slug}`} hidden aria-label={`Pontes de ${app.name}`}>
+        <header class="panel__head">
+          <AppIcon slug={app.slug} size={20} />
+          <div>
+            <h3>{app.name}</h3>
+            <p>{APP_LINES[app.slug]}, porta {callNumber(app)}</p>
+          </div>
+        </header>
+        <ul class="panel__bridges">
+          {[...Map.groupBy(bridges.get(app.slug) ?? [], (b) => b.other)].map(([otherSlug, items]) => {
+            const other = getAppBySlug(otherSlug);
+            return (
+              <li>
+                <span class="panel__dir" title="Ponte">
+                  <Icon name="arrow" size={14} />
+                </span>
+                <div>
+                  <p class="panel__bridge">
+                    <strong>{other?.name ?? otherSlug}</strong>
+                    <span>
+                      {items.map((b) => `${b.outgoing ? '→' : '←'} ${b.label}`).join('  ·  ')}
+                    </span>
+                  </p>
+                  <p class="panel__desc">{items[0].description}</p>
+                </div>
+              </li>
+            );
+          })}
+        </ul>
+        <a class="panel__more" href={`/apps/${app.slug}`}>Abrir {app.name}</a>
+      </section>
+    ))}
+  </div>
+</div>
+
+<script is:inline>
+  (function () {
+    document.querySelectorAll('[data-constellation]').forEach(function (root) {
+      var buttons = Array.prototype.slice.call(root.querySelectorAll('[data-node]'));
+      var bridges = Array.prototype.slice.call(root.querySelectorAll('.bridge'));
+      var panels = Array.prototype.slice.call(root.querySelectorAll('[data-panel]'));
+      var pinned = null;
+
+      function show(slug) {
+        var linked = {};
+        if (slug) linked[slug] = true;
+        root.classList.toggle('has-active', Boolean(slug));
+        bridges.forEach(function (edge) {
+          var a = edge.getAttribute('data-a');
+          var b = edge.getAttribute('data-b');
+          var lit = Boolean(slug) && (a === slug || b === slug);
+          edge.classList.toggle('is-lit', lit);
+          if (lit) { linked[a] = true; linked[b] = true; }
+        });
+        buttons.forEach(function (btn) {
+          var s = btn.getAttribute('data-node');
+          btn.setAttribute('aria-pressed', String(s === slug));
+          btn.parentElement.classList.toggle('is-dim', Boolean(slug) && !linked[s]);
+          if (s === slug) root.style.setProperty('--lit', btn.getAttribute('data-color'));
+        });
+        panels.forEach(function (p) {
+          p.hidden = p.getAttribute('data-panel') !== (slug || 'hub');
+          if (!p.hidden) p.scrollTop = 0;
+        });
+      }
+
+      buttons.forEach(function (btn) {
+        var slug = btn.getAttribute('data-node');
+        btn.addEventListener('click', function () {
+          pinned = pinned === slug ? null : slug;
+          show(pinned);
+        });
+        btn.addEventListener('mouseenter', function () { show(slug); });
+        btn.addEventListener('focus', function () { show(slug); });
+      });
+      root.querySelector('.constellation__map').addEventListener('mouseleave', function () { show(pinned); });
+
+      var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      if (!reduce && 'IntersectionObserver' in window) {
+        root.classList.add('will-enter');
+        var io = new IntersectionObserver(function (entries) {
+          entries.forEach(function (entry) {
+            if (entry.isIntersecting) {
+              root.classList.add('is-in');
+              io.disconnect();
+            }
+          });
+        }, { threshold: 0.2 });
+        io.observe(root);
+      }
+    });
+  })();
+</script>
+
+<style>
+  .constellation {
+    --lit: var(--band-accent);
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    gap: clamp(24px, 3.5vw, 44px);
+    align-items: stretch;
+  }
+
+  .constellation__map {
+    position: relative;
+    aspect-ratio: 1;
+    width: 100%;
+    max-width: 520px;
+    margin: 0 auto;
+    align-self: start;
+  }
+
+  .constellation__lines {
+    position: absolute;
+    inset: 0;
+    z-index: 1;
+    width: 100%;
+    height: 100%;
+    overflow: visible;
+  }
+
+  /* Traços limpos e discretos em unidades do viewBox (100 = largura do mapa) */
+  .orbit {
+    fill: none;
+    stroke: color-mix(in srgb, var(--band-line) 55%, transparent);
+    stroke-width: 0.18;
+  }
+
+  .bridge {
+    fill: none;
+    stroke: color-mix(in srgb, var(--band-ink) 7%, transparent);
+    stroke-width: 0.18;
+    stroke-linecap: round;
+    transition: stroke 0.2s ease, stroke-width 0.2s ease, opacity 0.2s ease;
+  }
+
+  .has-active .bridge {
+    opacity: 0.18;
+  }
+
+  .bridge.is-lit {
+    opacity: 1;
+    stroke: color-mix(in srgb, var(--lit) 82%, transparent);
+    stroke-width: 0.34;
+  }
+
+  .hub {
+    position: absolute;
+    left: 50%;
+    top: 50%;
+    z-index: 2;
+    width: 28%;
+    aspect-ratio: 1;
+    padding: 0 10px;
+    transform: translate(-50%, -50%);
+    display: grid;
+    place-items: center;
+    align-content: center;
+    gap: 2px;
+    text-align: center;
+    border-radius: 50%;
+    color: var(--band-accent);
+    background:
+      radial-gradient(circle at 50% 38%, color-mix(in srgb, var(--band-accent) 18%, transparent), transparent 72%),
+      var(--band-2);
+    box-shadow:
+      0 0 0 1px color-mix(in srgb, var(--band-accent) 32%, transparent),
+      0 0 48px -12px color-mix(in srgb, var(--band-accent) 45%, transparent);
+  }
+
+  .hub strong {
+    font-family: var(--font-display);
+    font-size: clamp(0.76rem, 1.45vw, 0.98rem);
+    font-weight: 800;
+    line-height: 1.1;
+    color: var(--band-ink);
+    margin-top: 4px;
+  }
+
+  .hub span {
+    font-size: 0.74rem;
+    color: var(--band-ink-2);
+  }
+
+  .nodes {
+    position: relative;
+    z-index: 3;
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    width: 100%;
+    height: 100%;
+  }
+
+  .node {
+    position: absolute;
+    transform: translate(-50%, -50%);
+    transition: opacity 0.2s ease;
+  }
+
+  .node.is-dim {
+    opacity: 0.32;
+  }
+
+  .node__btn {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 3px;
+    padding: 5px;
+    border: 0;
+    border-radius: 14px;
+    background: transparent;
+    color: var(--band-ink);
+    font-family: var(--font-sans);
+    cursor: pointer;
+  }
+
+  .node__btn :global(.app-icon) {
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+  }
+
+  .node__btn:hover :global(.app-icon),
+  .node__btn[aria-pressed='true'] :global(.app-icon) {
+    transform: scale(1.12);
+    box-shadow:
+      inset 0 0 0 1px var(--app-shape),
+      0 0 24px -4px var(--app-shape);
+  }
+
+  .node__name {
+    font-size: 0.76rem;
+    font-weight: 650;
+    line-height: 1.1;
+    white-space: nowrap;
+  }
+
+  .node__port {
+    font-size: 0.68rem;
+    color: var(--band-ink-2);
+    font-variant-numeric: tabular-nums;
+    line-height: 1;
+  }
+
+  /* Na faixa escura, os ícones usam a versão clara da cor do app */
+  .constellation :global([style*='--app']) {
+    --app-shape: color-mix(in srgb, var(--app) 62%, white);
+    --app-tint: color-mix(in srgb, var(--app) 24%, var(--band-2));
+  }
+
+  /* Painel lateral proporcional ao mapa */
+  .constellation__panel {
+    min-width: 0;
+    position: relative;
+  }
+
+  /* Altura fixa = altura do mapa: trocar de app não faz o painel pular */
+  .panel {
+    position: absolute;
+    inset: 0;
+    overflow: auto;
+    padding: clamp(22px, 3vw, 32px);
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    border-radius: var(--radius-lg);
+    background: var(--band-2);
+    border: 1px solid var(--band-line);
+  }
+
+  .panel p {
+    color: var(--band-ink-2);
+  }
+
+  .panel__eyebrow {
+    font-size: 0.78rem;
+    font-weight: 700;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+    color: var(--band-accent) !important;
+    margin-bottom: 10px;
+  }
+
+  .panel__lead {
+    font-size: 1.06rem;
+    line-height: 1.55;
+    color: var(--band-ink) !important;
+    margin-bottom: 0;
+  }
+
+  .panel__facts {
+    list-style: none;
+    margin: 22px 0 0;
+    padding: 20px 0 0;
+    border-top: 1px solid var(--band-line);
+    display: grid;
+    gap: 14px;
+    font-size: 0.94rem;
+    color: var(--band-ink-2);
+  }
+
+  .panel__facts li {
+    display: flex;
+    gap: 10px;
+    align-items: flex-start;
+  }
+
+  .panel__facts :global(svg) {
+    flex-shrink: 0;
+    color: var(--band-accent);
+    margin-top: 2px;
+  }
+
+  .panel__head {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding-bottom: 14px;
+    border-bottom: 1px solid var(--band-line);
+  }
+
+  .panel__head h3 {
+    color: var(--band-ink);
+    font-size: 1.3rem;
+  }
+
+  .panel__head p {
+    margin: 0;
+    font-size: 0.88rem;
+  }
+
+  .panel__bridges {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+  }
+
+  .panel__bridges li {
+    display: grid;
+    grid-template-columns: 18px minmax(0, 1fr);
+    gap: 10px;
+    padding: 9px 0;
+    border-bottom: 1px solid var(--band-line);
+  }
+
+  .panel__dir {
+    padding-top: 4px;
+    color: var(--lit);
+  }
+
+  .panel__dir :global(.is-in) {
+    transform: scaleX(-1);
+  }
+
+  .panel__bridge {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 2px 10px;
+    align-items: baseline;
+    margin: 0 0 2px;
+  }
+
+  .panel__bridge strong {
+    color: var(--band-ink);
+  }
+
+  .panel__bridge span {
+    font-size: 0.84rem;
+  }
+
+  .panel__desc {
+    margin: 0;
+    font-size: 0.86rem;
+    line-height: 1.45;
+    display: -webkit-box;
+    -webkit-line-clamp: 2;
+    line-clamp: 2;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+  }
+
+  .panel__more {
+    display: inline-block;
+    margin-top: 12px;
+    font-weight: 600;
+    color: var(--band-accent);
+  }
+
+  /* Entrada orquestrada */
+  .will-enter .orbit,
+  .will-enter .bridge {
+    stroke-dasharray: 1;
+    stroke-dashoffset: 1;
+  }
+
+  .will-enter .hub {
+    opacity: 0;
+    transform: translate(-50%, -50%) scale(0.85);
+  }
+
+  .will-enter .node {
+    opacity: 0;
+    transform: translate(-50%, -50%) scale(0.6);
+  }
+
+  .will-enter.is-in .orbit {
+    animation: draw 0.8s cubic-bezier(0.3, 0.7, 0.2, 1) forwards;
+  }
+
+  .will-enter.is-in .bridge {
+    animation: draw 0.9s cubic-bezier(0.3, 0.7, 0.2, 1) 0.55s forwards;
+  }
+
+  .will-enter.is-in .hub {
+    transition: opacity 0.45s ease, transform 0.55s cubic-bezier(0.3, 1.4, 0.5, 1);
+    opacity: 1;
+    transform: translate(-50%, -50%);
+  }
+
+  .will-enter.is-in .node {
+    transition: opacity 0.35s ease calc(0.2s + var(--i) * 0.045s), transform 0.45s cubic-bezier(0.3, 1.4, 0.5, 1) calc(0.2s + var(--i) * 0.045s);
+    opacity: 1;
+    transform: translate(-50%, -50%);
+  }
+
+  .will-enter.is-in .node.is-dim {
+    opacity: 0.32;
+  }
+
+  @keyframes draw {
+    to {
+      stroke-dashoffset: 0;
+    }
+  }
+
+  @media (max-width: 960px) {
+    .constellation {
+      grid-template-columns: minmax(0, 1fr);
+    }
+    .panel {
+      position: static;
+      min-height: 22rem;
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .bridge,
+    .node,
+    .node__btn :global(.app-icon) {
+      transition: none;
+    }
+    .node__btn:hover :global(.app-icon),
+    .node__btn[aria-pressed='true'] :global(.app-icon) {
+      transform: none;
+    }
+  }
+
+  @media (max-width: 600px) {
+    .constellation__map {
+      max-width: 340px;
+    }
+    .node__name,
+    .node__port {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      overflow: hidden;
+      clip: rect(0, 0, 0, 0);
+      white-space: nowrap;
+    }
+    .node__btn {
+      padding: 4px;
+    }
+    .hub strong {
+      font-size: 0.72rem;
+    }
+    .hub span {
+      display: none;
+    }
+    .hub svg {
+      width: 22px;
+      height: 22px;
+    }
+  }
+</style>

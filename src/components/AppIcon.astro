@@ -1,105 +1,45 @@
 ---
+import Icon from './Icon.astro';
+import { APP_ICONS, type AppIconName } from '../data/icons';
+import { appColor } from '../lib/catalog';
+
 interface Props {
   slug: string;
+  /** Tamanho do traço em px; o ladrilho ocupa ~1.9× esse valor. */
   size?: number;
+  /** `tile` desenha o ladrilho colorido; `bare` só o traço na cor do app. */
+  variant?: 'tile' | 'bare';
 }
 
-const { slug, size = 22 } = Astro.props;
+const { slug, size = 22, variant = 'tile' } = Astro.props;
+const name = (slug in APP_ICONS ? slug : 'nucleo') as AppIconName;
 ---
 
-<svg
-  width={size}
-  height={size}
-  viewBox="0 0 24 24"
-  fill="none"
-  stroke="currentColor"
-  stroke-width="1.8"
-  stroke-linecap="round"
-  stroke-linejoin="round"
-  aria-hidden="true"
+<span
+  class:list={['app-icon', `app-icon--${variant}`]}
+  data-app-icon={slug}
+  style={`--app:${appColor(slug)};--icon-size:${size}px`}
 >
-  {slug === 'nucleo' && (
-    <>
-      <circle cx="12" cy="12" r="3" />
-      <circle cx="5" cy="6" r="2" />
-      <circle cx="19" cy="6" r="2" />
-      <circle cx="5" cy="18" r="2" />
-      <circle cx="19" cy="18" r="2" />
-      <path d="M6.7 7.3 9.7 9.9M17.3 7.3 14.3 9.9M6.7 16.7 9.7 14.1M17.3 16.7 14.3 14.1" />
-    </>
-  )}
-  {slug === 'fototeca' && (
-    <>
-      <rect x="3" y="4" width="18" height="16" rx="2.5" />
-      <circle cx="8.5" cy="9.5" r="1.5" />
-      <path d="m21 15-4.5-4.5a1.5 1.5 0 0 0-2.1 0L7 18" />
-    </>
-  )}
-  {slug === 'cinemateca' && (
-    <>
-      <rect x="2.5" y="4" width="19" height="16" rx="2" />
-      <path d="M7 4v16M17 4v16M2.5 9h4.5M2.5 15h4.5M17 9h4.5M17 15h4.5" />
-      <polygon points="10.5,9.5 14.8,12 10.5,14.5" fill="currentColor" stroke="none" />
-    </>
-  )}
-  {slug === 'discoteca' && (
-    <>
-      <circle cx="12" cy="12" r="9" />
-      <circle cx="12" cy="12" r="2.5" />
-      <path d="M12 6a6 6 0 0 1 6 6" />
-    </>
-  )}
-  {slug === 'biblioteca' && (
-    <>
-      <path d="M4 5.5A2.5 2.5 0 0 1 6.5 3H20v16H6.5A2.5 2.5 0 0 0 4 21V5.5Z" />
-      <path d="M8 7h8M8 11h6" />
-    </>
-  )}
-  {slug === 'dita' && (
-    <>
-      <path d="M7 5v14" stroke-width="2.2" />
-      <path d="M11 8.5a4.5 4.5 0 0 1 0 7" />
-      <path d="M14.5 6a8.5 8.5 0 0 1 0 12" />
-    </>
-  )}
-  {slug === 'arquivoteca' && (
-    <>
-      <path d="M3 7a2 2 0 0 1 2-2h4.6l2 2H19a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V7Z" />
-      <path d="M8 13h8M8 16h5" />
-    </>
-  )}
-  {slug === 'caderno' && (
-    <>
-      <path d="M6 3h11a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2Z" />
-      <path d="M8 3v18M11 8h5M11 12h5M11 16h3" />
-    </>
-  )}
-  {slug === 'hemeroteca' && (
-    <>
-      <path d="M4 5h13a2 2 0 0 1 2 2v11a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V5Z" />
-      <path d="M19 9h1a1 1 0 0 1 1 1v7a3 3 0 0 1-3 3" />
-      <path d="M8 9h7M8 13h7M8 16h4" />
-    </>
-  )}
-  {slug === 'agenda' && (
-    <>
-      <rect x="3" y="5" width="18" height="16" rx="2" />
-      <path d="M8 3v4M16 3v4M3 10h18M8 14h3M13 14h3M8 17h3" />
-    </>
-  )}
-  {slug === 'homelab' && (
-    <>
-      <rect x="3" y="4" width="18" height="6" rx="1.5" />
-      <rect x="3" y="14" width="18" height="6" rx="1.5" />
-      <circle cx="7" cy="7" r="1" fill="currentColor" stroke="none" />
-      <circle cx="7" cy="17" r="1" fill="currentColor" stroke="none" />
-      <path d="M12 7h5M12 17h5" />
-    </>
-  )}
-  {slug === 'network-console' && (
-    <>
-      <path d="M12 3 4 7v5c0 4.5 3.4 7.8 8 9 4.6-1.2 8-4.5 8-9V7l-8-4Z" />
-      <path d="M9 12h6M12 9v6" />
-    </>
-  )}
-</svg>
+  <Icon name={name} size={size} />
+</span>
+
+<style>
+  .app-icon {
+    flex-shrink: 0;
+    display: inline-grid;
+    place-items: center;
+    color: var(--app-shape);
+  }
+
+  .app-icon--tile {
+    width: calc(var(--icon-size) * 1.9);
+    height: calc(var(--icon-size) * 1.9);
+    border-radius: calc(var(--icon-size) * 0.5);
+    background: var(--app-tint);
+    box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--app-shape) 22%, transparent);
+  }
+
+  .app-icon :global(svg) {
+    stroke-width: 1.8;
+  }
+</style>

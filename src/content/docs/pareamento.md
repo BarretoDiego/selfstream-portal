@@ -1,12 +1,12 @@
 ---
-title: "Protocolo de Pareamento v2 — QR + Código de 6 Dígitos"
-description: "Especificação prática do Pareamento v2 unificado da suite: formato da URI no QR Code, cálculo HMAC-SHA256 com vetor de teste 625877, validação TLS por rota e seção Avançado."
+title: "Protocolo de Pareamento — QR + Código de 6 Dígitos"
+description: "Especificação prática do Pareamento unificado da suite: formato da URI no QR Code, cálculo HMAC-SHA256 com vetor de teste 625877, validação TLS por rota e seção Avançado."
 section: "Segurança & UX"
 order: 4
 readingTime: "7 min"
 updatedAt: "2026-11-24"
 keywords:
-  - pareamento v2
+  - protocolo de pareamento
   - qr code hmac sha256
   - vetor de teste 625877
   - tls fingerprint lan
@@ -14,7 +14,7 @@ keywords:
 
 ## UX simples em primeiro plano, modo Avançado sob demanda
 
-Inspirado no fluxo original do [Dita](/apps/dita), todos os clientes da Barreto Personal Suite (Android, iOS, macOS, Linux e Web) seguem a mesma regra de interface:
+Inspirado no fluxo original do [Dita Keyboard](/apps/dita), todos os clientes do {{marca}} (Android, iOS, macOS, Linux e Web) seguem a mesma regra de interface:
 
 1. **Ação principal:** botão **Parear com QR Code** (ou link de convite).
 2. **Descoberta automática:** lista de servidores encontrados na tailnet via `/.well-known/suite-service.json`.
@@ -30,8 +30,8 @@ Inspirado no fluxo original do [Dita](/apps/dita), todos os clientes da Barreto 
 
 | Parâmetro | Descrição |
 |---|---|
-| `<app>` | Esquema do app (`suite`, `fototeca`, `cinemateca`, `discoteca`, `biblioteca`, `dita`, `arquivoteca`, `caderno`, `hemeroteca`, `agenda`). |
-| `v` | Sempre `2`. |
+| `<app>` | Esquema do app (`lobby`, `revela-photos`, `matine`, `vitrola`, `lume-books`, `dita`, `bau-drive`, `nota-bene`, `folio`, `almanaque`, `engine-room`). |
+| `v` | Sempre `2` (versão do contrato do protocolo). |
 | `name` | Nome legível do servidor (`encodeURIComponent`, ex.: `MeuHomeLab`). |
 | `pair` | Segredo efêmero de **32 caracteres hex** (16 bytes aleatórios), uso único, expira em **10 minutos**. |
 | `url` | Pode repetir em ordem de preferência: (1) Tailnet/Headscale HTTPS, (2) LAN HTTPS, (3) URL HTTPS própria. |

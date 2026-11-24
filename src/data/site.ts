@@ -1,10 +1,35 @@
-export const SITE = {
-  name: 'Barreto Personal Suite',
-  shortName: 'Barreto Suite',
+/**
+ * Marca da suite. ÚNICO lugar com o nome: trocar aqui troca o site inteiro
+ * (cabeçalho, títulos, SEO, OpenGraph, RSS, rodapé, docs e textos).
+ * Um teste (tests/brand.test.mjs) falha se o nome aparecer fora deste arquivo.
+ * Em Markdown e frontmatter, use os marcadores {{marca}} e {{marca-curta}}.
+ */
+export const BRAND = {
+  name: 'SelfStream Hub',
+  short: 'SelfStream Hub',
   tagline: 'Sua nuvem privada, gratuita e open source.',
+  byline: 'por Diego Barreto',
+} as const;
+
+const BRAND_TOKENS: Record<string, string> = {
+  '{{marca}}': BRAND.name,
+  '{{marca-curta}}': BRAND.short,
+  '{{marca-minuscula}}': BRAND.name.toLowerCase(),
+};
+
+/** Substitui os marcadores de marca em textos de conteúdo. */
+export function brandify(text: string): string {
+  return text.replace(/\{\{marca(?:-curta|-minuscula)?\}\}/g, (token) => BRAND_TOKENS[token] ?? token);
+}
+
+export const SITE = {
+  name: BRAND.name,
+  shortName: BRAND.short,
+  brand: BRAND,
+  tagline: BRAND.tagline,
   description:
-    'Coleção integrada de 12 aplicativos open source (GNU AGPL-3.0-or-later) para fotos, cinema, música lossless, livros, notas, arquivos, agenda, ditado e infraestrutura — rodando no seu homelab via Tailscale ou Headscale + Caddy.',
-  url: 'https://suite.barreto.dev',
+    'Coleção integrada de 11 aplicativos open source (GNU AGPL-3.0-or-later) para fotos, cinema, música lossless, livros, notas, arquivos, agenda, ditado e infraestrutura — rodando no seu homelab via Tailscale ou Headscale + Caddy.',
+  url: 'https://selfstream.org',
   locale: 'pt_BR',
   lang: 'pt-BR',
   author: {
@@ -28,6 +53,7 @@ export const NAV_LINKS = [
   { href: '/', label: 'Início' },
   { href: '/apps', label: 'Aplicativos' },
   { href: '/ecossistema', label: 'Ecossistema' },
+  { href: '/#integracoes', label: 'Integrações' },
   { href: '/docs/inicio-rapido', label: 'Documentação' },
 ] as const;
 
@@ -38,7 +64,7 @@ export interface FaqItem {
 
 export const HOME_FAQ: readonly FaqItem[] = [
   {
-    question: 'A Barreto Personal Suite é realmente gratuita e open source?',
+    question: `O ${BRAND.name} é realmente gratuito e open source?`,
     answer:
       'Sim. Todo o código original da suite é distribuído sob a licença GNU AGPL-3.0-or-later. Você pode usar, auditar, modificar e hospedar no seu próprio computador ou homelab sem assinaturas, sem anúncios e sem telemetria. Qualquer versão modificada disponibilizada em rede também deve permanecer open source com atribuição a Diego Barreto.',
   },
@@ -58,9 +84,9 @@ export const HOME_FAQ: readonly FaqItem[] = [
       'O compartilhamento combina isolamento de rede (Tailscale Sharing com Grants restritos às portas de cliente, ou ACLs HuJSON no Headscale) com convites escopados na aplicação. Amigos acessam apenas álbuns, salas de Watch Party, calendários ou catálogos autorizados — nunca portas administrativas como Lidarr, importadores ou SSH.',
   },
   {
-    question: 'Preciso instalar todos os 12 aplicativos de uma vez?',
+    question: 'Preciso instalar todos os 11 aplicativos de uma vez?',
     answer:
-      'Não. Cada aplicativo funciona de maneira independente com seu próprio contêiner Docker ou serviço systemd e protocolo de Pareamento v2. Quando você adiciona o Núcleo ou outros apps da suite, eles se descobrem automaticamente via /.well-known/suite-service.json e habilitam integrações cruzadas.',
+      'Não. Cada aplicativo funciona de maneira independente com seu próprio contêiner Docker ou serviço systemd e o mesmo protocolo de Pareamento. Quando você adiciona o Lobby ou outros apps da suite, eles se descobrem automaticamente via /.well-known/suite-service.json e habilitam integrações cruzadas.',
   },
 ];
 
@@ -85,7 +111,7 @@ export const DOCS_NAV = [
   },
   {
     slug: 'pareamento',
-    title: 'Protocolo de Pareamento v2',
+    title: 'Protocolo de Pareamento',
     shortDesc: 'QR Code, verificação 6 dígitos HMAC-SHA256 e modo Avançado',
     order: 4,
   },

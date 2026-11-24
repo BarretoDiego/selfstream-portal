@@ -1,0 +1,32 @@
+---
+import { ICONS, type IconName } from '../data/icons';
+
+interface Props {
+  name: IconName;
+  size?: number;
+  /** Texto acessível. Sem ele, o ícone é decorativo (aria-hidden). */
+  label?: string;
+  class?: string;
+}
+
+const { name, size = 20, label, class: className } = Astro.props;
+const markup = ICONS[name];
+---
+
+<svg
+  class:list={['icon', className]}
+  width={size}
+  height={size}
+  viewBox="0 0 24 24"
+  fill="none"
+  stroke="currentColor"
+  stroke-width="1.6"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+  data-icon={name}
+  role={label ? 'img' : undefined}
+  aria-label={label}
+  aria-hidden={label ? undefined : 'true'}
+  focusable="false"
+  set:html={markup}
+/>

@@ -1,6 +1,8 @@
 ---
 import BaseLayout from './BaseLayout.astro';
+import Icon from '../components/Icon.astro';
 import { DOCS_NAV, SITE } from '../data/site';
+import { DOC_ICONS } from '../lib/catalog';
 import { buildBreadcrumbSchema, buildTechArticleSchema } from '../lib/seo';
 
 interface Heading {
@@ -81,7 +83,8 @@ const jsonLd = [
                   class:list={['docs-nav-link', { 'is-active': item.slug === slug }]}
                   aria-current={item.slug === slug ? 'page' : undefined}
                 >
-                  <span class="docs-nav-num">0{item.order}</span>
+                  <span class="docs-nav-num">{item.order}</span>
+                  <Icon name={DOC_ICONS[item.slug] ?? 'book'} size={16} />
                   <span>{item.title}</span>
                 </a>
               </li>
@@ -90,11 +93,11 @@ const jsonLd = [
         </nav>
 
         <div class="docs-sidebar__box">
-          <span class="badge badge--accent">GNU AGPLv3</span>
           <p>
-            Todo código e documentação são livres. Consulte o
-            <a href="/apps">catálogo de 12 apps</a> e o
-            <a href="/ecossistema">ecossistema open source</a>.
+            <Icon name="open-source" size={16} />
+            Código e documentação sob {SITE.license.name}. Veja também o
+            <a href="/apps">catálogo dos apps</a> e o
+            <a href="/ecossistema">ecossistema</a>.
           </p>
         </div>
       </div>
@@ -128,14 +131,14 @@ const jsonLd = [
 
       <nav class="docs-pager" aria-label="Próximo e anterior na documentação">
         {prevDoc ? (
-          <a href={`/docs/${prevDoc.slug}`} class="card docs-pager__link">
-            <span class="docs-pager__dir">← Anterior</span>
+          <a href={`/docs/${prevDoc.slug}`} class="docs-pager__link">
+            <span class="docs-pager__dir">Anterior</span>
             <strong>{prevDoc.title}</strong>
           </a>
         ) : <span />}
         {nextDoc ? (
-          <a href={`/docs/${nextDoc.slug}`} class="card docs-pager__link docs-pager__link--next">
-            <span class="docs-pager__dir">Próximo →</span>
+          <a href={`/docs/${nextDoc.slug}`} class="docs-pager__link docs-pager__link--next">
+            <span class="docs-pager__dir">Próximo</span>
             <strong>{nextDoc.title}</strong>
           </a>
         ) : <span />}
@@ -163,10 +166,10 @@ const jsonLd = [
 <style>
   .docs-shell {
     display: grid;
-    grid-template-columns: 245px minmax(0, 1fr) 210px;
-    gap: 36px;
+    grid-template-columns: 250px minmax(0, 1fr) 200px;
+    gap: 40px;
     padding-top: 40px;
-    padding-bottom: 64px;
+    padding-bottom: 72px;
     align-items: start;
   }
 
@@ -178,14 +181,14 @@ const jsonLd = [
 
   .docs-sidebar__heading {
     display: block;
-    font-family: var(--font-mono);
-    font-size: 0.74rem;
-    font-weight: 700;
-    text-transform: uppercase;
-    letter-spacing: 0.08em;
-    color: var(--ink-muted);
+    font-family: var(--font-display);
+    font-size: 1.05rem;
+    font-weight: 750;
+    color: var(--ink);
     text-decoration: none;
-    margin-bottom: 12px;
+    padding-bottom: 10px;
+    margin-bottom: 8px;
+    border-bottom: 2px solid var(--ink);
   }
 
   .docs-nav-list {
@@ -194,93 +197,105 @@ const jsonLd = [
     margin: 0;
     display: flex;
     flex-direction: column;
-    gap: 4px;
   }
 
   .docs-nav-link {
-    display: flex;
-    align-items: baseline;
+    display: grid;
+    grid-template-columns: 1.1rem 16px minmax(0, 1fr);
+    align-items: center;
     gap: 10px;
-    padding: 9px 11px;
-    border-radius: var(--radius-sm);
-    font-size: 0.9rem;
-    color: var(--ink-secondary);
+    padding: 9px 8px;
+    font-family: var(--font-display);
+    font-size: 0.93rem;
+    line-height: 1.25;
+    color: var(--ink-2);
     text-decoration: none;
-    border: 1px solid transparent;
+    border-bottom: 1px solid var(--line);
   }
 
   .docs-nav-link:hover {
-    background: var(--bg-subtle);
     color: var(--ink);
+    background: color-mix(in srgb, var(--accent-soft) 22%, transparent);
   }
 
   .docs-nav-link.is-active {
-    background: var(--bg-elevated);
-    border-color: var(--border);
     color: var(--ink);
-    font-weight: 600;
-    box-shadow: var(--shadow-sm);
+    font-weight: 700;
+    background: var(--accent-soft);
+    border-radius: 3px;
   }
 
   .docs-nav-num {
-    font-family: var(--font-mono);
-    font-size: 0.72rem;
-    color: var(--accent);
-    flex-shrink: 0;
+    font-weight: 800;
+    
+    color: var(--ink-3);
+  }
+
+  .docs-nav-link.is-active .docs-nav-num {
+    color: var(--ink);
   }
 
   .docs-sidebar__box {
-    margin-top: 24px;
-    padding: 16px;
-    border-radius: var(--radius-md);
-    background: var(--bg-subtle);
-    border: 1px solid var(--border);
-    font-size: 0.84rem;
+    margin-top: 20px;
+    font-size: 0.88rem;
   }
 
   .docs-sidebar__box p {
-    margin: 10px 0 0;
-    color: var(--ink-muted);
+    margin: 0;
+    color: var(--ink-3);
+  }
+
+  .docs-sidebar__box :global(svg) {
+    display: inline-block;
+    vertical-align: -3px;
+    color: var(--ok);
+    margin-right: 4px;
+  }
+
+  .docs-article {
+    min-width: 0;
   }
 
   .docs-header {
     margin-bottom: 32px;
     padding-bottom: 24px;
-    border-bottom: 1px solid var(--border);
+    border-bottom: 2px solid var(--accent);
   }
 
   .docs-meta {
     display: flex;
     flex-wrap: wrap;
     align-items: center;
-    gap: 12px;
+    gap: 8px 16px;
     margin-bottom: 14px;
   }
 
   .docs-meta__item {
-    font-family: var(--font-mono);
-    font-size: 0.76rem;
-    color: var(--ink-muted);
+    font-family: var(--font-display);
+    font-size: 0.88rem;
+    color: var(--ink-3);
   }
 
   .docs-header h1 {
-    font-size: clamp(1.9rem, 3.6vw, 2.75rem);
-    margin-bottom: 12px;
+    font-size: clamp(2rem, 4.2vw, 3.2rem);
+    
+    line-height: 1;
+    margin-bottom: 14px;
   }
 
   .docs-lead {
-    font-size: 1.08rem;
+    font-size: 1.1rem;
     margin: 0;
-    color: var(--ink-secondary);
+    max-width: 62ch;
   }
 
   .docs-pager {
     display: grid;
     grid-template-columns: repeat(2, minmax(0, 1fr));
     gap: 16px;
-    margin-top: 48px;
+    margin-top: 56px;
     padding-top: 28px;
-    border-top: 1px solid var(--border);
+    border-top: 1px solid var(--line);
   }
 
   .docs-pager__link {
@@ -288,12 +303,17 @@ const jsonLd = [
     flex-direction: column;
     gap: 4px;
     padding: 16px 18px;
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-radius: var(--radius-md);
     text-decoration: none;
     color: var(--ink);
+    font-family: var(--font-display);
   }
 
   .docs-pager__link:hover {
-    border-color: var(--accent);
+    border-color: var(--ink);
+    color: var(--ink);
   }
 
   .docs-pager__link--next {
@@ -302,19 +322,16 @@ const jsonLd = [
   }
 
   .docs-pager__dir {
-    font-family: var(--font-mono);
-    font-size: 0.74rem;
-    color: var(--ink-muted);
+    font-size: 0.86rem;
+    color: var(--ink-3);
   }
 
   .docs-toc__title {
     display: block;
-    font-family: var(--font-mono);
-    font-size: 0.72rem;
+    font-family: var(--font-display);
+    font-size: 0.95rem;
     font-weight: 700;
-    text-transform: uppercase;
-    letter-spacing: 0.08em;
-    color: var(--ink-muted);
+    color: var(--ink);
     margin-bottom: 10px;
   }
 
@@ -322,7 +339,7 @@ const jsonLd = [
     list-style: none;
     padding: 0;
     margin: 0;
-    border-left: 1px solid var(--border);
+    border-left: 2px solid var(--line);
     display: flex;
     flex-direction: column;
     gap: 6px;
@@ -337,8 +354,9 @@ const jsonLd = [
   }
 
   .docs-toc__list a {
-    font-size: 0.82rem;
-    color: var(--ink-muted);
+    font-family: var(--font-display);
+    font-size: 0.86rem;
+    color: var(--ink-3);
     text-decoration: none;
     line-height: 1.35;
     display: block;
@@ -360,7 +378,8 @@ const jsonLd = [
   @media (max-width: 840px) {
     .docs-shell {
       grid-template-columns: minmax(0, 1fr);
-      padding-top: 28px;
+      gap: 24px;
+      padding-top: 24px;
     }
     .docs-sidebar__inner {
       position: static;
@@ -369,17 +388,12 @@ const jsonLd = [
       display: none;
     }
     .docs-nav-list {
-      flex-direction: row;
-      flex-wrap: wrap;
-      gap: 6px;
-    }
-    .docs-nav-link {
-      padding: 6px 10px;
-      font-size: 0.84rem;
-      background: var(--bg-subtle);
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(min(100%, 220px), 1fr));
+      column-gap: 12px;
     }
     .docs-pager {
-      grid-template-columns: 1fr;
+      grid-template-columns: minmax(0, 1fr);
     }
     .docs-pager__link--next {
       text-align: left;

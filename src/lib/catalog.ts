@@ -1,0 +1,193 @@
+import type { AppCategory, SuiteApp } from '../data/apps';
+import type { UiIconName } from '../data/icons';
+import screenshotIndex from '../data/screenshots.json';
+
+export interface ScreenshotVariant {
+  file: string;
+  width: number;
+  height: number;
+}
+
+export interface Screenshot {
+  file: string;
+  feature: string;
+  platform: string;
+  alt: string;
+  caption: string;
+  variants: ScreenshotVariant[];
+}
+
+const SCREENSHOTS = screenshotIndex as Record<string, Screenshot[]>;
+
+export function screenshotsFor(slug: string): Screenshot[] {
+  return SCREENSHOTS[slug] ?? [];
+}
+
+/** Primeira captura em paisagem, usada como capa da ficha do app. */
+export function coverFor(slug: string): Screenshot | undefined {
+  const list = screenshotsFor(slug);
+  return (
+    list.find((shot) => {
+      const largest = shot.variants.at(-1);
+      return largest ? largest.width > largest.height : false;
+    }) ?? list[0]
+  );
+}
+
+/**
+ * Número de chamada da ficha: a porta Tailnet principal do app.
+ * Apps sem porta própria (agente) usam a última palavra do registro.
+ */
+export function callNumber(app: SuiteApp): string {
+  if (app.primaryPort) return String(app.primaryPort);
+  return app.tailnetPorts.split(/[\s/]+/).filter(Boolean).at(-1) ?? app.tailnetPorts;
+}
+
+/** Apps ordenados como num fichário: pelo número de chamada, portas antes dos nomes. */
+export function appsByCallNumber(apps: readonly SuiteApp[]): SuiteApp[] {
+  return [...apps].sort((a, b) => {
+    const pa = a.primaryPort ?? Number.POSITIVE_INFINITY;
+    const pb = b.primaryPort ?? Number.POSITIVE_INFINITY;
+    return pa - pb || a.order - b.order;
+  });
+}
+
+/** Cor própria de cada app (forma e ícone; nunca texto pequeno). */
+export const APP_COLORS: Record<string, string> = {
+  matine: '#e11d48',
+  'nota-bene': '#ea580c',
+  'lume-books': '#d97706',
+  folio: '#a16207',
+  'revela-photos': '#16a34a',
+  'bau-drive': '#0d9488',
+  lobby: '#2563eb',
+  almanaque: '#4f46e5',
+  vitrola: '#7c3aed',
+  dita: '#db2777',
+  'engine-room': '#475569',
+};
+
+export function appColor(slug: string): string {
+  return APP_COLORS[slug] ?? '#475569';
+}
+
+/** Prateleiras usadas nos filtros do catálogo. */
+export type Shelf = 'midia' | 'conhecimento' | 'produtividade' | 'infra';
+
+export const SHELVES: Array<{ id: Shelf; label: string }> = [
+  { id: 'midia', label: 'Mídia' },
+  { id: 'conhecimento', label: 'Conhecimento' },
+  { id: 'produtividade', label: 'Produtividade' },
+  { id: 'infra', label: 'Infra' },
+];
+
+export const APP_SHELF: Record<string, Shelf> = {
+  'revela-photos': 'midia',
+  matine: 'midia',
+  vitrola: 'midia',
+  'lume-books': 'conhecimento',
+  folio: 'conhecimento',
+  'nota-bene': 'conhecimento',
+  dita: 'produtividade',
+  'bau-drive': 'produtividade',
+  almanaque: 'produtividade',
+  lobby: 'infra',
+  'engine-room': 'infra',
+};
+
+/** Uma linha que diz o que o app guarda ou faz. */
+export const APP_LINES: Record<string, string> = {
+  lobby: 'Pareamento único e descoberta',
+  'revela-photos': 'Fotos e vídeos, com backup',
+  matine: 'Filmes, mostras e sessões',
+  vitrola: 'Música lossless e podcasts',
+  'lume-books': 'Livros, EPUB e audiobooks',
+  dita: 'Teclado com ditado por voz',
+  'bau-drive': 'Arquivos, documentos e OCR',
+  'nota-bene': 'Notas, tarefas e ideias',
+  folio: 'Artigos, feeds e vídeos',
+  almanaque: 'Calendário e contatos',
+  'engine-room': 'Saúde dos nós e serviços',
+};
+
+export const CATEGORY_META: Record<AppCategory, { label: string; drawer: string; summary: string }> = {
+  midia: {
+    label: 'Mídia & Cultura',
+    drawer: 'Fotos, filmes, discos e livros',
+    summary: 'O acervo que você coleciona: originais guardados em casa, abertos em qualquer aparelho da sua rede.',
+  },
+  produtividade: {
+    label: 'Produtividade & Conhecimento',
+    drawer: 'Papéis, notas, leituras e compromissos',
+    summary: 'Documentos, anotações e agenda com busca local, OCR e sincronização entre aparelhos.',
+  },
+  'nucleo-infra': {
+    label: 'Hub & Infraestrutura',
+    drawer: 'A casa que guarda o acervo',
+    summary: 'Pareamento único, descoberta dos serviços e saúde dos nós na sua rede privada.',
+  },
+};
+
+export const CATEGORY_ORDER: AppCategory[] = ['midia', 'produtividade', 'nucleo-infra'];
+
+export const CAPABILITIES: Record<string, { label: string; icon: UiIconName }> = {
+  'suite-discovery': { label: 'Descoberta dos serviços na rede', icon: 'discovery' },
+  'single-pairing': { label: 'Pareamento único para a suite', icon: 'qr' },
+  'friend-invites': { label: 'Convites para amigos', icon: 'mail' },
+  'acl-generator': { label: 'Gera regras de acesso (Grants/ACLs)', icon: 'shield' },
+  sync: { label: 'Backup automático dos aparelhos', icon: 'sync' },
+  'streaming-preview': { label: 'Miniaturas e prévias leves', icon: 'layers' },
+  'google-photos-redundancy': { label: 'Cópia de segurança no Google Photos', icon: 'cloud-up' },
+  'friend-sharing': { label: 'Álbuns compartilhados', icon: 'friends' },
+  'hls-streaming': { label: 'Streaming adaptativo HLS', icon: 'play' },
+  'watch-party': { label: 'Sessões sincronizadas com amigos', icon: 'friends' },
+  'editorial-curation': { label: 'Mostras e curadoria editorial', icon: 'list' },
+  'cinema-notebook': { label: 'Caderno de cinema', icon: 'edit' },
+  opensubsonic: { label: 'Compatível com clientes OpenSubsonic', icon: 'audio' },
+  'lossless-flac': { label: 'Áudio sem perdas (FLAC)', icon: 'audio' },
+  'offline-cache': { label: 'Downloads para ouvir offline', icon: 'offline' },
+  'podcasts-radio': { label: 'Podcasts e rádios', icon: 'feed' },
+  'epub-reader': { label: 'Leitor de EPUB', icon: 'book' },
+  'kokoro-audiobooks': { label: 'Audiobooks gerados localmente', icon: 'voice' },
+  'reading-sync': { label: 'Progresso de leitura sincronizado', icon: 'sync' },
+  opds: { label: 'Catálogo OPDS', icon: 'list' },
+  'voice-transcribe': { label: 'Ditado com transcrição local', icon: 'voice' },
+  rewrite: { label: 'Reescrita de texto', icon: 'sparkle' },
+  'stickers-webp': { label: 'Figurinhas WebP', icon: 'sticker' },
+  'network-clipboard': { label: 'Área de transferência da rede', icon: 'clipboard' },
+  'file-drive': { label: 'Drive privado de arquivos', icon: 'folder' },
+  'ocr-tesseract': { label: 'OCR de documentos', icon: 'scan' },
+  'fts5-search': { label: 'Busca de texto completo', icon: 'search' },
+  'rclone-redundancy': { label: 'Cópia externa cifrada', icon: 'cloud-up' },
+  'markdown-vault': { label: 'Notas em Markdown', icon: 'edit' },
+  'delta-sync-sse': { label: 'Sincronização em tempo real', icon: 'sync' },
+  'voice-capture': { label: 'Captura por voz', icon: 'voice' },
+  'ollama-semantic-search': { label: 'Perguntas às notas com IA local', icon: 'sparkle' },
+  'read-it-later': { label: 'Ler depois', icon: 'book' },
+  'rss-feeds': { label: 'Feeds RSS e newsletters', icon: 'feed' },
+  'ytdlp-offline': { label: 'Vídeos salvos offline', icon: 'offline' },
+  'epub-export': { label: 'Exporta para EPUB', icon: 'book' },
+  caldav: { label: 'Calendários CalDAV', icon: 'sync' },
+  carddav: { label: 'Contatos CardDAV', icon: 'contacts' },
+  'shared-calendars': { label: 'Agendas compartilhadas', icon: 'friends' },
+  'ics-invites': { label: 'Convites .ics', icon: 'mail' },
+  'node-telemetry': { label: 'Saúde dos nós', icon: 'pulse' },
+  'disk-cleanup': { label: 'Limpeza de disco', icon: 'broom' },
+  'wake-on-lan': { label: 'Ligar máquinas pela rede', icon: 'power' },
+  'service-health': { label: 'Estado dos serviços', icon: 'server' },
+};
+
+export function capabilityMeta(id: string) {
+  return CAPABILITIES[id] ?? { label: id, icon: 'check' as UiIconName };
+}
+
+/** Ícone de cada guia da documentação. */
+export const DOC_ICONS: Record<string, UiIconName> = {
+  'inicio-rapido': 'home',
+  'tailscale-easy': 'mesh',
+  'headscale-self-hosted': 'server',
+  pareamento: 'qr',
+  integracao: 'discovery',
+  amigos: 'friends',
+  licenca: 'open-source',
+};

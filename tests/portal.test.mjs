@@ -3,20 +3,43 @@ import { existsSync, readdirSync, readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import test from 'node:test';
 
-const files = readdirSync('dist', { recursive: true });
-const pages = files.filter((file) => file.endsWith('.html'));
+const files = readdirSync('dist', { recursive: true }).map(String);
+const allHtml = files.filter((file) => file.endsWith('.html'));
 const read = (file) => readFileSync(join('dist', file), 'utf8');
+const isRedirect = (file) => /<meta http-equiv="refresh" content="0;url=/i.test(read(file));
+const pages = allHtml.filter((file) => !isRedirect(file));
+const redirects = allHtml.filter((file) => isRedirect(file));
+
 const home = read('index.html');
 const canonical = /<link rel="canonical" href="([^"]+)"/;
 const origin = new URL(home.match(canonical)[1]).origin;
 
-test('catálogo, documentação e artefatos de indexação', () => {
-  assert.equal(pages.filter((file) => /^apps\/[^/]+\/index\.html$/.test(file)).length, 12);
+test('catálogo, documentação, redirects legados e artefatos de indexação', () => {
+  assert.equal(pages.filter((file) => /^apps\/[^/]+\/index\.html$/.test(file)).length, 11);
+  assert.equal(redirects.length, 10);
   assert.equal(pages.filter((file) => /^docs\/[^/]+\/index\.html$/.test(file)).length, 7);
   assert.ok(read('robots.txt').includes(`${origin}/sitemap-index.xml`));
   assert.ok(read('sitemap-index.xml').includes(`${origin}/sitemap-0.xml`));
   assert.ok(!read('sitemap-0.xml').includes('/404'));
   assert.ok(read('rss.xml').includes('<rss'));
+
+  // Redirects legados apontam para as novas rotas
+  const expectedRedirects = {
+    'apps/nucleo/index.html': '/apps/lobby',
+    'apps/discoteca/index.html': '/apps/vitrola',
+    'apps/cinemateca/index.html': '/apps/matine',
+    'apps/fototeca/index.html': '/apps/revela-photos',
+    'apps/biblioteca/index.html': '/apps/lume-books',
+    'apps/hemeroteca/index.html': '/apps/folio',
+    'apps/caderno/index.html': '/apps/nota-bene',
+    'apps/arquivoteca/index.html': '/apps/bau-drive',
+    'apps/agenda/index.html': '/apps/almanaque',
+    'apps/homelab/index.html': '/apps/engine-room',
+  };
+  for (const [file, target] of Object.entries(expectedRedirects)) {
+    assert.ok(redirects.includes(file), `${file} deveria existir como redirect`);
+    assert.ok(read(file).includes(`url=${target}`), `${file} -> ${target}`);
+  }
 });
 
 for (const page of pages) {
@@ -53,8 +76,8 @@ for (const page of pages) {
   });
 }
 
-test('fontes de metadados da Cinemateca nas duas páginas públicas', () => {
-  for (const page of ['apps/cinemateca/index.html', 'ecossistema/index.html']) {
+test('fontes de metadados do Matinê nas duas páginas públicas', () => {
+  for (const page of ['apps/matine/index.html', 'ecossistema/index.html']) {
     const html = read(page);
     for (const name of ['MDBList', 'IMDb', 'Rotten Tomatoes', 'Metacritic', 'TMDb', 'OMDb', 'Letterboxd', 'Wikidata']) {
       assert.ok(html.includes(`>${name}</a>`), name);

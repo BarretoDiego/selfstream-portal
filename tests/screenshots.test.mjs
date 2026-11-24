@@ -7,8 +7,11 @@ const index = JSON.parse(await readFile('src/data/screenshots.json', 'utf8'));
 
 test('fichas declaram cobertura real e referenciam variantes responsivas válidas', async () => {
   const apps = await readdir('dist/apps', { withFileTypes: true });
+  let verifiedApps = 0;
   for (const { name: slug } of apps.filter((entry) => entry.isDirectory())) {
     const html = await readFile(`dist/apps/${slug}/index.html`, 'utf8');
+    if (/<meta http-equiv="refresh" content="0;url=/i.test(html)) continue;
+    verifiedApps += 1;
     const captures = index[slug] ?? [];
     assert.ok(captures.length > 0, `A ficha de ${slug} precisa de uma captura real`);
     assert.ok(!html.includes('Captura real deste fluxo pendente'), slug);
@@ -28,20 +31,21 @@ test('fichas declaram cobertura real e referenciam variantes responsivas válida
       }
     }
   }
+  assert.equal(verifiedApps, 11);
 });
 
 test('guias exibem somente a captura pertinente ao fluxo', async () => {
   const examples = {
     'inicio-rapido': 'Descoberta e catálogo da Suite',
     integracao: 'Descoberta e catálogo da Suite',
-    pareamento: 'Pareamento v2',
+    pareamento: 'Pareamento',
     amigos: 'Amigos e convites',
   };
   for (const [slug, feature] of Object.entries(examples)) {
     const html = await readFile(`dist/docs/${slug}/index.html`, 'utf8');
-    const captures = (index.nucleo ?? []).filter((capture) => capture.feature === feature);
+    const captures = (index.lobby ?? []).filter((capture) => capture.feature === feature);
     const expected = captures.flatMap((capture) => capture.variants.map(({ file }) => file));
-    const actual = [...new Set(html.match(/\/screenshots\/nucleo\/[a-f0-9]{20}\.webp/g) ?? [])];
+    const actual = [...new Set(html.match(/\/screenshots\/lobby\/[a-f0-9]{20}\.webp/g) ?? [])];
     assert.deepEqual(actual.sort(), expected.sort(), slug);
   }
 });

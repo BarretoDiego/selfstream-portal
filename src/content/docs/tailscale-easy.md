@@ -1,6 +1,6 @@
 ---
 title: "Modo Easy — Rede Privada com Tailscale"
-description: "Configure a Barreto Personal Suite em minutos usando Tailscale: tailscale serve, certificados HTTPS automáticos *.ts.net, MagicDNS, Tailscale Sharing e Grants por porta."
+description: "Configure o {{marca}} em minutos usando Tailscale: tailscale serve, certificados HTTPS automáticos *.ts.net, MagicDNS, Tailscale Sharing e Grants por porta."
 section: "Rede & Deploy"
 order: 2
 readingTime: "6 min"
@@ -38,26 +38,26 @@ sudo tailscale up --hostname=homelab
 Todos os aplicativos da suite escutam apenas em `127.0.0.1`. O comando `tailscale serve --bg` cria um proxy HTTPS privado acessível **somente dentro da sua tailnet** (nunca na internet pública):
 
 ```bash
-# Núcleo (Portal central e Pareamento Único)
+# Lobby (Portal central e Pareamento Único)
 tailscale serve --bg --https=8510 http://127.0.0.1:4510
 
-# Fototeca (Google Photos privado)
+# Revela Photos (Google Photos privado)
 tailscale serve --bg --https=8480 http://127.0.0.1:4880
 
-# Cinemateca (Cinema privado + Watch Party)
+# Matinê (Cinema privado + Watch Party)
 tailscale serve --bg --https=8490 http://127.0.0.1:4990
 
-# Discoteca (Navidrome Lossless + Curadoria Web)
+# Vitrola (Navidrome Lossless + Curadoria Web)
 tailscale serve --bg --https=8470 http://127.0.0.1:4533
 tailscale serve --bg --https=8475 http://127.0.0.1:8475
 
-# Biblioteca (Livros, EPUB e Kokoro TTS)
+# Lume Books (Livros, EPUB e Kokoro TTS)
 tailscale serve --bg --https=8500 http://127.0.0.1:4500
 
-# Dita (Voice Relay + Clipboard da rede)
+# Dita Keyboard (Voice Relay + Clipboard da rede)
 tailscale serve --bg --https=8460 http://127.0.0.1:3140
 
-# Arquivoteca, Caderno, Hemeroteca e Agenda
+# Baú Drive, Nota Bene, Folio e Almanaque
 tailscale serve --bg --https=8520 http://127.0.0.1:4520
 tailscale serve --bg --https=8530 http://127.0.0.1:4530
 tailscale serve --bg --https=8540 http://127.0.0.1:4540
@@ -104,12 +104,12 @@ Para convidar amigos e família sem conceder acesso à sua rede inteira nem às 
       "src": ["autogroup:shared"],
       "dst": ["tag:homelab"],
       "ip": [
-        "tcp:8470", // Discoteca (Navidrome)
-        "tcp:8480", // Fototeca (álbuns compartilhados)
-        "tcp:8490", // Cinemateca (Watch Party)
-        "tcp:8500", // Biblioteca (catálogo)
-        "tcp:8530", // Caderno (notas compartilhadas)
-        "tcp:8550"  // Agenda (calendários familiares)
+        "tcp:8470", // Vitrola (Navidrome)
+        "tcp:8480", // Revela Photos (álbuns compartilhados)
+        "tcp:8490", // Matinê (Watch Party)
+        "tcp:8500", // Lume Books (catálogo)
+        "tcp:8530", // Nota Bene (notas compartilhadas)
+        "tcp:8550"  // Almanaque (calendários familiares)
       ]
     }
   ]
@@ -120,7 +120,7 @@ Para convidar amigos e família sem conceder acesso à sua rede inteira nem às 
 
 ## 4. Rede local como fallback (LAN HTTPS)
 
-Se a internet cair dentro de casa, os apps da suite suportam rota secundária em LAN HTTPS (`https://192.168.x.y:<porta>`) com validação estrita pelo fingerprint SHA-256 (`fp`) entregue no QR Code do [Pareamento v2](/docs/pareamento).
+Se a internet cair dentro de casa, os apps da suite suportam rota secundária em LAN HTTPS (`https://192.168.x.y:<porta>`) com validação estrita pelo fingerprint SHA-256 (`fp`) entregue no QR Code do [Pareamento](/docs/pareamento).
 
 ## Quer 100% de soberania sem conta na Tailscale?
 

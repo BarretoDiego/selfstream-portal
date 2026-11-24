@@ -6,7 +6,7 @@ order: 1
 readingTime: "5 min"
 updatedAt: "2026-11-24"
 keywords:
-  - inicio rapido barreto personal suite
+  - inicio rapido {{marca-minuscula}}
   - homelab linux raspberry pi
   - tailscale vs headscale
   - portas tailscale serve
@@ -14,7 +14,7 @@ keywords:
 
 ## O que você precisa para começar
 
-A **Barreto Personal Suite** foi projetada para rodar em hardware comum que você já possui — sem exigir cluster Kubernetes nem servidores caros na nuvem.
+O **{{marca}}** foi projetado para rodar em hardware comum que você já possui — sem exigir cluster Kubernetes nem servidores caros na nuvem.
 
 - **Servidor / Homelab:** qualquer PC Linux (`x86_64`), mini-PC, Raspberry Pi 4/5 (`arm64`) ou Mac ligado na sua casa.
 - **Armazenamento:** SSD/NVMe para bancos SQLite/FTS5 e previews + HD/NAS para originais de fotos, músicas lossless e filmes.
@@ -25,7 +25,7 @@ A **Barreto Personal Suite** foi projetada para rodar em hardware comum que voc�
 
 ## Escolha o seu modo de rede
 
-Os 12 aplicativos da suite operam de forma idêntica nos dois modos. A diferença está apenas em quem coordena a troca de chaves WireGuard e emite os certificados HTTPS:
+Os 11 aplicativos da suite operam de forma idêntica nos dois modos. A diferença está apenas em quem coordena a troca de chaves WireGuard e emite os certificados HTTPS:
 
 | Aspecto | Modo Easy (Tailscale) | Modo Full Self-Hosted (Headscale + Caddy) |
 |---|---|---|
@@ -56,7 +56,7 @@ tailscale up --login-server https://headscale.seudominio.com
 
 ### 2. Suba os aplicativos desejados em `127.0.0.1`
 
-Você não precisa subir os 12 apps de uma vez. Comece pelos mais úteis no seu dia a dia (por exemplo, [Núcleo](/apps/nucleo), [Fototeca](/apps/fototeca) e [Caderno](/apps/caderno)):
+Você não precisa subir os 11 apps de uma vez. Comece pelos mais úteis no seu dia a dia (por exemplo, [Lobby](/apps/lobby), [Revela Photos](/apps/revela-photos) e [Nota Bene](/apps/nota-bene)):
 
 ```bash
 # Exemplo com Docker Compose na pasta do app escolhido
@@ -81,7 +81,7 @@ No Modo Easy:
 tailscale serve --bg --https=8480 http://127.0.0.1:4880
 ```
 
-Depois, abra o aplicativo no celular, toque em **Parear com QR Code** e confirme o código de 6 dígitos (veja [Protocolo de Pareamento v2](/docs/pareamento)).
+Depois, abra o aplicativo no celular, toque em **Parear com QR Code** e confirme o código de 6 dígitos (veja [Protocolo de Pareamento](/docs/pareamento)).
 
 ## Mapa canônico de portas da suite
 
@@ -89,18 +89,18 @@ Consulte o registro oficial para evitar colisões ao subir múltiplos apps no me
 
 | App | Porta HTTPS (Tailnet) | Porta Local (`127.0.0.1`) | Acesso a Amigos |
 |---|---:|---:|---|
-| [Dita](/apps/dita) | `8460` | `3140` | Opcional (token próprio) |
-| [Discoteca](/apps/discoteca) | `8470` / `8475` (`8471–8474` admin) | `4533` / `8475` | Sim (`8470` Navidrome) |
-| [Fototeca](/apps/fototeca) | `8480` (`8481–8482` workers) | `4880` | Sim (`8480`) |
-| [Cinemateca](/apps/cinemateca) | `8490` (`8491–8492` interno) | `4990` | Sim (`8490`) |
-| [Biblioteca](/apps/biblioteca) | `8500` (`8501–8502` workers) | `4500` | Sim (`8500`) |
-| [Núcleo](/apps/nucleo) | `8510` | `4510` | Opcional |
-| [Arquivoteca](/apps/arquivoteca) | `8520` (`8521–8522` workers) | `4520` | Sim (`8520`) |
-| [Caderno](/apps/caderno) | `8530` | `4530` | Sim (`8530`) |
-| [Hemeroteca](/apps/hemeroteca) | `8540` (`8541–8542` workers) | `4540` | Sim (`8540`) |
-| [Agenda](/apps/agenda) | `8550` (`8551–8552` workers) | `4550` | Sim (`8550`) |
+| [Dita Keyboard](/apps/dita) | `8460` | `3140` | Opcional (token próprio) |
+| [Vitrola](/apps/vitrola) | `8470` / `8475` (`8471–8474` admin) | `4533` / `8475` | Sim (`8470` Navidrome) |
+| [Revela Photos](/apps/revela-photos) | `8480` (`8481–8482` workers) | `4880` | Sim (`8480`) |
+| [Matinê](/apps/matine) | `8490` (`8491–8492` interno) | `4990` | Sim (`8490`) |
+| [Lume Books](/apps/lume-books) | `8500` (`8501–8502` workers) | `4500` | Sim (`8500`) |
+| [Lobby](/apps/lobby) | `8510` | `4510` | Opcional |
+| [Baú Drive](/apps/bau-drive) | `8520` (`8521–8522` workers) | `4520` | Sim (`8520`) |
+| [Nota Bene](/apps/nota-bene) | `8530` | `4530` | Sim (`8530`) |
+| [Folio](/apps/folio) | `8540` (`8541–8542` workers) | `4540` | Sim (`8540`) |
+| [Almanaque](/apps/almanaque) | `8550` (`8551–8552` workers) | `4550` | Sim (`8550`) |
 
-> Os aplicativos [HomeLab](/apps/homelab) e [Network Console](/apps/network-console) atuam na camada operacional e de roteamento local, permanecendo restritos aos dispositivos do proprietário.
+> O aplicativo [Engine Room](/apps/engine-room) atua na camada operacional de telemetria e gestão de nós, permanecendo restrito aos dispositivos do proprietário.
 
 ## Próximos passos
 

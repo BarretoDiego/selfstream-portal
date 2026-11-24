@@ -1,6 +1,6 @@
 ---
 title: "Licença GNU AGPL-3.0-or-later, Atribuição e Contribuição"
-description: "Entenda os termos da licença GNU AGPL-3.0-or-later adotada pela Barreto Personal Suite, as regras de atribuição a Diego Barreto, o modelo de lojas oficiais e como contribuir."
+description: "Entenda os termos da licença GNU AGPL-3.0-or-later adotada pelo {{marca}}, as regras de atribuição a Diego Barreto, o modelo de lojas oficiais e como contribuir."
 section: "Comunidade & Legal"
 order: 7
 readingTime: "5 min"
@@ -9,12 +9,12 @@ keywords:
   - gnu agpl-3.0-or-later
   - licenca open source copyleft
   - atribuicao diego barreto
-  - contribuir barreto personal suite
+  - contribuir {{marca-minuscula}}
 ---
 
 ## Por que GNU AGPL-3.0-or-later?
 
-Todo o código original da **Barreto Personal Suite** — incluindo servidores, web PWAs, aplicativos mobile, clientes desktop, o pacote `@barreto-suite/kit` e este próprio Portal — é distribuído sob a licença **GNU Affero General Public License v3.0 or later (`AGPL-3.0-or-later`)**.
+Todo o código original do **{{marca}}** — incluindo servidores, web PWAs, aplicativos mobile, clientes desktop, o pacote `@selfstream/kit` e este próprio Portal — é distribuído sob a licença **GNU Affero General Public License v3.0 or later (`AGPL-3.0-or-later`)**.
 
 Essa escolha protege usuários e contribuidores de forma equilibrada:
 
@@ -30,7 +30,7 @@ Em conformidade com a Seção 7 da GNU AGPLv3, ao distribuir forks, binários mo
 2. Preserve os avisos de copyright nos arquivos-fonte e a tela **Sobre & Licenças** no aplicativo.
 3. Inclua atribuição clara ao projeto original na documentação (`README.md`) e na interface do usuário:
 
-> Baseado em **\<Nome do App\>** da **Barreto Personal Suite**, por **Diego Barreto** ([https://github.com/BarretoDiego](https://github.com/BarretoDiego)) — licenciado sob GNU AGPL-3.0-or-later.
+> Baseado em **\<Nome do App\>** do **{{marca}}**, por **Diego Barreto** ([https://github.com/BarretoDiego](https://github.com/BarretoDiego)) — licenciado sob GNU AGPL-3.0-or-later.
 
 4. Disponibilize integralmente o código-fonte correspondente de todas as modificações sob `AGPL-3.0-or-later`.
 
@@ -51,7 +51,7 @@ Contribuições de código, traduções, correções de acessibilidade, testes e
 
 1. **Abra uma issue antes de grandes mudanças** para alinhar escopo, portas e contratos compartilhados.
 2. **Respeite o registro canônico de portas** e o contrato `/.well-known/suite-service.json`.
-3. **Preserve o vetor de teste `625877`** em qualquer alteração relacionada ao [Pareamento v2](/docs/pareamento).
+3. **Preserve o vetor de teste `625877`** em qualquer alteração relacionada ao [Pareamento](/docs/pareamento).
 4. **Rode a suíte local antes do PR:** typecheck, testes unitários/E2E e verificação de higiene (garantindo ausência de segredos ou domínios pessoais).
 
 Consulte o texto integral da licença em [gnu.org/licenses/agpl-3.0.txt](https://www.gnu.org/licenses/agpl-3.0.txt).

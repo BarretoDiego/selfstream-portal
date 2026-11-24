@@ -1,6 +1,6 @@
 ---
 title: "Integração da Suite — Descoberta e Pontes Entre Apps"
-description: "Entenda o contrato /.well-known/suite-service.json e como Núcleo, Dita, Fototeca, Cinemateca, Discoteca, Biblioteca, Arquivoteca, Caderno, Hemeroteca, Agenda, HomeLab e Network Console trabalham como um ecossistema."
+description: "Entenda o contrato /.well-known/suite-service.json e como Lobby, Dita Keyboard, Revela Photos, Matinê, Vitrola, Lume Books, Baú Drive, Nota Bene, Folio, Almanaque e Engine Room trabalham como um ecossistema."
 section: "Arquitetura"
 order: 5
 readingTime: "6 min"
@@ -9,23 +9,23 @@ keywords:
   - suite-service.json
   - well-known discovery
   - integracao apps homelab
-  - nucleo sso
+  - lobby sso
 ---
 
 ## Contrato de descoberta (`/.well-known/suite-service.json`)
 
-Cada servidor da Barreto Personal Suite publica um manifesto JSON leve e sem segredos em `GET /.well-known/suite-service.json` (acessível somente na sua malha privada):
+Cada servidor do {{marca}} publica um manifesto JSON leve e sem segredos em `GET /.well-known/suite-service.json` (acessível somente na sua malha privada):
 
 ```json
 {
-  "suite": "barreto-suite",
+  "suite": "selfstream",
   "schemaVersion": 1,
-  "app": "fototeca",
-  "displayName": "Fototeca",
+  "app": "revela-photos",
+  "displayName": "Revela Photos",
   "version": "0.1.0",
   "pairing": {
     "version": 2,
-    "scheme": "fototeca://pair",
+    "scheme": "revela-photos://pair",
     "claimPath": "/v1/pair/claim"
   },
   "capabilities": [
@@ -41,27 +41,26 @@ Cada servidor da Barreto Personal Suite publica um manifesto JSON leve e sem seg
 
 ### O que esse manifesto habilita automaticamente
 
-1. **[Núcleo](/apps/nucleo) descobre toda a suite sem configuração manual:** ao sondar as portas canônicas nos nós online da tailnet, o Núcleo identifica quais apps estão ativos, verifica `/healthz`, exibe versões e oferece o **Seletor da Suite** e o **Pareamento Único (SSO)**.
-2. **[HomeLab](/apps/homelab) cruza serviços com infraestrutura:** relaciona cada manifesto encontrado com uso de disco, fila de backup e status systemd/Docker no nó onde ele roda.
-3. **Pontes diretas entre aplicativos:** se a Fototeca detecta o Dita na malha, habilita o botão *"Transformar em figurinha"*; se a Cinemateca detecta a Discoteca e a Biblioteca, acende links para trilhas sonoras e livros originais.
+1. **[Lobby](/apps/lobby) descobre toda a suite sem configuração manual:** ao sondar as portas canônicas nos nós online da tailnet, o Lobby identifica quais apps estão ativos, verifica `/healthz`, exibe versões e oferece o **Seletor da Suite** e o **Pareamento Único (SSO)**.
+2. **[Engine Room](/apps/engine-room) cruza serviços com infraestrutura:** relaciona cada manifesto encontrado com uso de disco, fila de backup e status systemd/Docker no nó onde ele roda.
+3. **Pontes diretas entre aplicativos:** se o Revela Photos detecta o Dita Keyboard na malha, habilita o botão *"Transformar em figurinha"*; se o Matinê detecta o Vitrola e o Lume Books, acende links para trilhas sonoras e livros originais.
 
 ## Mapa completo de integrações cruzadas
 
 | Origem | Destino | Fluxo integrado |
 |---|---|---|
-| [Núcleo](/apps/nucleo) | **Todos os apps** | Descoberta via `/.well-known/suite-service.json`, Pareamento Único e geração de Grants/ACLs para amigos. |
-| [Fototeca](/apps/fototeca) | [Dita](/apps/dita) | Envia foto ou vídeo curto direto para `POST /v1/sticker` gerar figurinha WebP do WhatsApp. |
-| [Dita](/apps/dita) | [Caderno](/apps/caderno) | Captura por voz (`POST /v1/capture/voice`) extraindo tarefas `- [ ]`, prazos e `#tags` na Caixa de Entrada. |
-| [Dita](/apps/dita) | **Todos os apps** | Atalho de busca por voz e área de transferência sincronizada pela rede entre Android, macOS e Linux. |
-| [Caderno](/apps/caderno) | [Agenda](/apps/agenda) | Sincroniza tarefas com prazo para calendários CalDAV sem duplicação. |
-| [Arquivoteca](/apps/arquivoteca) | [Caderno](/apps/caderno) | Vincula contratos e PDFs com OCR indexado diretamente a notas Markdown. |
-| [Hemeroteca](/apps/hemeroteca) | [Biblioteca](/apps/biblioteca) | Empacota ensaios e artigos longos em EPUB direto para sua estante de leitura. |
-| [Hemeroteca](/apps/hemeroteca) | [Cinemateca](/apps/cinemateca) | Move documentários e palestras baixados via `yt-dlp` para a curadoria de cinema. |
-| [Cinemateca](/apps/cinemateca) | [Discoteca](/apps/discoteca) | Liga filmes às trilhas sonoras (OST) lossless disponíveis no Navidrome/Discoteca. |
-| [Cinemateca](/apps/cinemateca) | [Biblioteca](/apps/biblioteca) | Referência cruzada *"Baseado no livro…"* abrindo a obra literária correspondente. |
-| [HomeLab](/apps/homelab) | **Todos os apps** | Telemetria de disco por app, alertas antes de backups grandes, limpeza profunda e Wake-on-LAN. |
-| [Network Console](/apps/network-console) | **Todos os apps** | Split-tunneling no `sing-box` garantindo que o tráfego da suite vá direto à tailnet/LAN, nunca vazando por VPN externa. |
+| [Lobby](/apps/lobby) | **Todos os apps** | Descoberta via `/.well-known/suite-service.json`, Pareamento Único e geração de Grants/ACLs para amigos. |
+| [Revela Photos](/apps/revela-photos) | [Dita Keyboard](/apps/dita) | Envia foto ou vídeo curto direto para `POST /v1/sticker` gerar figurinha WebP do WhatsApp. |
+| [Dita Keyboard](/apps/dita) | [Nota Bene](/apps/nota-bene) | Captura por voz (`POST /v1/capture/voice`) extraindo tarefas `- [ ]`, prazos e `#tags` na Caixa de Entrada. |
+| [Dita Keyboard](/apps/dita) | **Todos os apps** | Atalho de busca por voz e área de transferência sincronizada pela rede entre Android, macOS e Linux. |
+| [Nota Bene](/apps/nota-bene) | [Almanaque](/apps/almanaque) | Sincroniza tarefas com prazo para calendários CalDAV sem duplicação. |
+| [Baú Drive](/apps/bau-drive) | [Nota Bene](/apps/nota-bene) | Vincula contratos e PDFs com OCR indexado diretamente a notas Markdown. |
+| [Folio](/apps/folio) | [Lume Books](/apps/lume-books) | Empacota ensaios e artigos longos em EPUB direto para sua estante de leitura. |
+| [Folio](/apps/folio) | [Matinê](/apps/matine) | Move documentários e palestras baixados via `yt-dlp` para a curadoria de cinema. |
+| [Matinê](/apps/matine) | [Vitrola](/apps/vitrola) | Liga filmes às trilhas sonoras (OST) lossless disponíveis no Navidrome/Vitrola. |
+| [Matinê](/apps/matine) | [Lume Books](/apps/lume-books) | Referência cruzada *"Baseado no livro…"* abrindo a obra literária correspondente. |
+| [Engine Room](/apps/engine-room) | **Todos os apps** | Telemetria de disco por app, alertas antes de backups grandes, limpeza profunda e Wake-on-LAN. |
 
 ## Independência garantida
 
-Todas as integrações são **opcionais e desacopladas**. Se você instalar apenas o [Caderno](/apps/caderno) sem Ollama ou sem Dita, o app degrada graciosamente para SQLite FTS5 e edição Markdown local-first. Se rodar apenas a [Fototeca](/apps/fototeca), ela continua operando com backup automático, streaming leve e Pareamento v2 completos.
+Todas as integrações são **opcionais e desacopladas**. Se você instalar apenas o [Nota Bene](/apps/nota-bene) sem Ollama ou sem Dita Keyboard, o app degrada graciosamente para SQLite FTS5 e edição Markdown local-first. Se rodar apenas o [Revela Photos](/apps/revela-photos), ele continua operando com backup automático, streaming leve e Pareamento completos.

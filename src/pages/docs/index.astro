@@ -1,6 +1,8 @@
 ---
 import BaseLayout from '../../layouts/BaseLayout.astro';
+import Icon from '../../components/Icon.astro';
 import { DOCS_NAV, SITE } from '../../data/site';
+import { DOC_ICONS } from '../../lib/catalog';
 import { buildBreadcrumbSchema } from '../../lib/seo';
 
 const siteBase = Astro.site?.toString().replace(/\/+$/, '') || SITE.url;
@@ -15,13 +17,13 @@ const jsonLd = buildBreadcrumbSchema(
 
 <BaseLayout
   title="Documentação Técnica"
-  description="Guias práticos e enxutos da Barreto Personal Suite: Início Rápido, Modo Easy (Tailscale), Modo Full Self-Hosted (Headscale + Caddy), Pareamento v2, Integração da Suite, Amigos e Licença AGPLv3."
+  description={`Guias práticos e enxutos do ${SITE.name}: Início Rápido, Modo Easy (Tailscale), Modo Full Self-Hosted (Headscale + Caddy), Pareamento, Integração da Suite, Amigos e Licença AGPLv3.`}
   canonicalPath="/docs"
   keywords={[
-    'documentação barreto personal suite',
+    `documentação ${SITE.name.toLowerCase()}`,
     'tailscale serve',
     'headscale caddy',
-    'pareamento v2',
+    'protocolo de pareamento',
     'agplv3',
   ]}
   jsonLd={jsonLd}
@@ -37,96 +39,120 @@ const jsonLd = buildBreadcrumbSchema(
       </nav>
 
       <div class="docs-index-head">
-        <span class="eyebrow eyebrow--mesh">
-          <span class="eyebrow__dot" aria-hidden="true"></span>
-          Central de Documentação
-        </span>
-        <h1>Guias práticos para subir e conectar sua nuvem privada</h1>
+        <h1>Guias para montar e conectar sua nuvem privada</h1>
         <p class="docs-index-lead">
-          Sem jargão desnecessário: escolha entre <strong>Tailscale (Modo Easy)</strong> ou
-          <strong>Headscale + Caddy (100% Self-Hosted)</strong>, configure o Pareamento v2 e
-          compartilhe com amigos sem expor portas públicas.
+          Comece pelo início rápido, escolha entre Tailscale (Modo Easy) e Headscale + Caddy (Full
+          Self-Hosted), pareie os aparelhos e convide quem você quiser. Os guias estão na ordem
+          em que você vai precisar deles.
         </p>
       </div>
 
-      <div class="docs-index-grid">
+      <ol class="docs-index-list">
         {DOCS_NAV.map((doc) => (
-          <a href={`/docs/${doc.slug}`} class="card card--interactive docs-index-card">
-            <span class="docs-index-num">0{doc.order}</span>
-            <h2>{doc.title}</h2>
-            <p>{doc.shortDesc}</p>
-            <span class="docs-index-go">Ler guia →</span>
-          </a>
+          <li>
+            <a href={`/docs/${doc.slug}`} class="docs-index-card">
+              <span class="docs-index-num">{doc.order}</span>
+              <span class="docs-index-icon"><Icon name={DOC_ICONS[doc.slug] ?? 'book'} size={22} /></span>
+              <span class="docs-index-text">
+                <span class="docs-index-title">{doc.title}</span>
+                <span class="docs-index-desc">{doc.shortDesc}</span>
+              </span>
+            </a>
+          </li>
         ))}
-      </div>
+      </ol>
     </div>
   </section>
 </BaseLayout>
 
 <style>
   .docs-index-head {
-    max-width: 720px;
+    max-width: 48rem;
     margin-bottom: 36px;
   }
 
   .docs-index-head h1 {
-    font-size: clamp(2rem, 4vw, 3rem);
-    margin-bottom: 14px;
+    font-size: clamp(2.4rem, 5.5vw, 4.2rem);
+    
+    line-height: 0.98;
+    margin-bottom: 16px;
   }
 
   .docs-index-lead {
-    font-size: 1.06rem;
+    font-size: 1.1rem;
     margin: 0;
   }
 
-  .docs-index-grid {
+  .docs-index-list {
+    list-style: none;
+    margin: 0;
+    padding: 0;
     display: grid;
-    grid-template-columns: repeat(3, minmax(0, 1fr));
-    gap: 20px;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    column-gap: 40px;
+    border-top: 2px solid var(--ink);
   }
 
   .docs-index-card {
-    display: flex;
-    flex-direction: column;
-    gap: 10px;
+    display: grid;
+    grid-template-columns: 2.2rem 46px minmax(0, 1fr);
+    align-items: center;
+    gap: 14px;
+    padding: 18px 4px;
+    border-bottom: 1px solid var(--line);
     text-decoration: none;
     color: var(--ink);
   }
 
+  .docs-index-card:hover {
+    background: color-mix(in srgb, var(--accent-soft) 22%, transparent);
+    color: var(--ink);
+  }
+
   .docs-index-num {
-    font-family: var(--font-mono);
-    font-size: 0.82rem;
+    font-family: var(--font-display);
+    font-size: 2rem;
+    font-weight: 800;
+    
+    line-height: 1;
+    color: var(--accent);
+  }
+
+  .docs-index-icon {
+    display: inline-grid;
+    place-items: center;
+    width: 46px;
+    height: 46px;
+    border-radius: 50%;
+    border: 1.5px solid var(--ink);
+  }
+
+  .docs-index-text {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+  }
+
+  .docs-index-title {
+    font-family: var(--font-display);
+    font-size: 1.2rem;
     font-weight: 700;
-    color: var(--accent);
+    text-decoration: underline;
+    text-decoration-color: transparent;
   }
 
-  .docs-index-card h2 {
-    font-size: 1.25rem;
+  .docs-index-card:hover .docs-index-title {
+    text-decoration-color: var(--accent);
   }
 
-  .docs-index-card p {
-    font-size: 0.92rem;
-    margin: 0;
+  .docs-index-desc {
+    font-size: 0.95rem;
+    color: var(--ink-2);
   }
 
-  .docs-index-go {
-    margin-top: auto;
-    padding-top: 10px;
-    font-family: var(--font-mono);
-    font-size: 0.82rem;
-    color: var(--accent);
-    font-weight: 600;
-  }
-
-  @media (max-width: 900px) {
-    .docs-index-grid {
-      grid-template-columns: repeat(2, minmax(0, 1fr));
-    }
-  }
-
-  @media (max-width: 600px) {
-    .docs-index-grid {
-      grid-template-columns: 1fr;
+  @media (max-width: 760px) {
+    .docs-index-list {
+      grid-template-columns: minmax(0, 1fr);
     }
   }
 </style>

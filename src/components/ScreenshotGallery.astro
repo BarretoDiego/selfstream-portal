@@ -1,45 +1,50 @@
 ---
-import index from '../data/screenshots.json';
-
-interface Screenshot {
-  feature: string;
-  platform: string;
-  alt: string;
-  caption: string;
-  variants: { file: string; width: number; height: number }[];
-}
+import { screenshotsFor } from '../lib/catalog';
 
 interface Props {
   slug: string;
   feature?: string;
+  /** `lead` destaca a primeira captura em largura total. */
+  layout?: 'lead' | 'grid';
 }
 
-const { slug, feature } = Astro.props;
-const screenshots = ((index as Record<string, Screenshot[]>)[slug] ?? [])
-  .filter((capture) => !feature || capture.feature === feature);
+const { slug, feature, layout = feature ? 'grid' : 'lead' } = Astro.props;
+const screenshots = screenshotsFor(slug).filter((capture) => !feature || capture.feature === feature);
 ---
 
 {screenshots.length ? (
-  <div class:list={['screenshots', { 'screenshots--single': screenshots.length === 1 }]}>
-    {screenshots.map(({ feature, platform, alt, caption, variants }) => {
+  <div
+    class:list={[
+      'shots',
+      `shots--${layout}`,
+      { 'shots--single': screenshots.length === 1 },
+    ]}
+  >
+    {screenshots.map(({ feature, platform, alt, caption, variants }, index) => {
       const image = variants.at(-1)!;
+      const portrait = image.height > image.width;
+      const isLead = layout === 'lead' && index === 0;
       return (
-        <figure>
-          <a href={image.file} aria-label={`Ampliar captura de ${feature} em ${platform}`}>
+        <figure class:list={['shot', { 'shot--portrait': portrait, 'shot--lead': isLead }]}>
+          <a class="shot__frame" href={image.file} aria-label={`Ampliar captura: ${feature} (${platform})`}>
             <img
               src={image.file}
               srcset={variants.map(({ file, width }) => `${file} ${width}w`).join(', ')}
-              sizes={screenshots.length === 1
-                ? '(max-width: 700px) 94vw, 640px'
-                : '(max-width: 700px) 94vw, (max-width: 1120px) 46vw, 540px'}
+              sizes={isLead || screenshots.length === 1
+                ? '(max-width: 1240px) 94vw, 1136px'
+                : '(max-width: 700px) 94vw, (max-width: 1240px) 46vw, 560px'}
               width={image.width}
               height={image.height}
               alt={alt}
-              loading="lazy"
+              loading={isLead ? 'eager' : 'lazy'}
               decoding="async"
             />
           </a>
-          <figcaption><strong>{feature} · {platform}</strong><br />{caption}</figcaption>
+          <figcaption>
+            <span class="shot__title">{feature}</span>
+            <span class="shot__platform">{platform}</span>
+            <span class="shot__caption">{caption}</span>
+          </figcaption>
         </figure>
       );
     })}
@@ -49,25 +54,90 @@ const screenshots = ((index as Record<string, Screenshot[]>)[slug] ?? [])
 )}
 
 <style>
-  .screenshots {
+  .shots {
     display: grid;
     grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 1.5rem;
+    gap: 32px 24px;
   }
 
-  .screenshots--single { grid-template-columns: minmax(0, 640px); }
-  figure { margin: 0; }
-  img {
-    display: block;
-    max-width: 100%;
-    height: auto;
-    max-height: 34rem;
-    width: auto;
-    border: 1px solid var(--border);
-    border-radius: 8px;
+  .shots--single {
+    grid-template-columns: minmax(0, 760px);
   }
-  figcaption { margin-top: .75rem; }
+
+  .shot {
+    margin: 0;
+    min-width: 0;
+    display: flex;
+    flex-direction: column;
+  }
+
+  .shot--lead {
+    grid-column: 1 / -1;
+  }
+
+  .shot__frame {
+    display: grid;
+    place-items: center;
+    background: var(--surface-2);
+    border: 1px solid var(--line);
+    border-radius: var(--radius-md);
+    padding: 10px;
+    box-shadow: var(--shadow-1);
+  }
+
+  .shot__frame:hover {
+    border-color: var(--line-strong);
+  }
+
+  .shot img {
+    width: 100%;
+    height: auto;
+    border-radius: 3px;
+  }
+
+  .shot--portrait img {
+    width: auto;
+    max-height: 34rem;
+  }
+
+  .shot--lead .shot__frame {
+    padding: 14px;
+  }
+
+  figcaption {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    gap: 2px 12px;
+    margin-top: 12px;
+    max-width: 68ch;
+  }
+
+  .shot__title {
+    font-family: var(--font-display);
+    font-weight: 700;
+    color: var(--ink);
+  }
+
+  .shot__platform {
+    font-family: var(--font-display);
+    font-size: 0.82rem;
+    color: var(--ink-3);
+    border: 1px solid var(--line);
+    border-radius: var(--radius-sm);
+    padding: 0 7px;
+    align-self: center;
+  }
+
+  .shot__caption {
+    grid-column: 1 / -1;
+    font-size: 0.93rem;
+    line-height: 1.55;
+    color: var(--ink-2);
+  }
+
   @media (max-width: 700px) {
-    .screenshots { grid-template-columns: 1fr; }
+    .shots {
+      grid-template-columns: minmax(0, 1fr);
+    }
   }
 </style>

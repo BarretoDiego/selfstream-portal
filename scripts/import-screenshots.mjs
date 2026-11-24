@@ -12,7 +12,21 @@ if (!slugs.includes(slug) || !approvedFiles.length || new Set(approvedFiles).siz
   throw new Error('Uso: npm run screenshots:import -- <app> <arquivo revisado> [...]');
 }
 
-const source = await realpath(resolve(root, '..', slug, 'docs/screenshots'));
+const APP_SLUG_TO_DIR = {
+  lobby: 'nucleo',
+  'revela-photos': 'fototeca',
+  matine: 'cinemateca',
+  vitrola: 'discoteca',
+  'lume-books': 'biblioteca',
+  dita: 'dita',
+  'bau-drive': 'arquivoteca',
+  'nota-bene': 'caderno',
+  folio: 'hemeroteca',
+  almanaque: 'agenda',
+  'engine-room': 'homelab',
+};
+
+const source = await realpath(resolve(root, '..', APP_SLUG_TO_DIR[slug] ?? slug, 'docs/screenshots'));
 const manifest = JSON.parse(await readFile(resolve(source, 'manifest.json'), 'utf8'));
 if (!Array.isArray(manifest)) throw new Error('O manifesto deve ser um array.');
 

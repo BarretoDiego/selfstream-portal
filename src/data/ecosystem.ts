@@ -24,7 +24,7 @@ export const ECOSYSTEM_CATEGORIES: Record<
   rede: {
     label: 'Rede Mesh, DNS & Reverse Proxy',
     description:
-      'Camada criptografada ponto a ponto, descoberta privada de nós, TLS automático e controle fino de saída.',
+      'Camada criptografada ponto a ponto, descoberta privada de nós e TLS automático sem abrir portas públicas.',
   },
   midia: {
     label: 'Mídia, Transcodificação & Catalogação',
@@ -60,18 +60,17 @@ export const ECOSYSTEM_PROJECTS: readonly EcosystemProject[] = [
     roleInSuite:
       'Viabiliza o Modo Easy da suite: conecta todos os aparelhos sem abrir portas no roteador, emite TLS automático (*.ts.net) via tailscale serve e isola amigos com Tailscale Sharing + Grants.',
     usedBy: [
-      'nucleo',
-      'fototeca',
-      'cinemateca',
-      'discoteca',
-      'biblioteca',
+      'lobby',
+      'revela-photos',
+      'matine',
+      'vitrola',
+      'lume-books',
       'dita',
-      'arquivoteca',
-      'caderno',
-      'hemeroteca',
-      'agenda',
-      'homelab',
-      'network-console',
+      'bau-drive',
+      'nota-bene',
+      'folio',
+      'almanaque',
+      'engine-room',
     ],
   },
   {
@@ -84,7 +83,7 @@ export const ECOSYSTEM_PROJECTS: readonly EcosystemProject[] = [
     summary: 'Implementação open source e auto-hospedada do servidor de coordenação do Tailscale.',
     roleInSuite:
       'Coração do Modo Full Self-Hosted: substitui completamente o servidor de controle da Tailscale por uma instância sob seu domínio, com MagicDNSSuffix próprio e ACLs em HuJSON.',
-    usedBy: ['nucleo', 'homelab', 'network-console'],
+    usedBy: ['lobby', 'engine-room'],
   },
   {
     id: 'caddy',
@@ -97,16 +96,16 @@ export const ECOSYSTEM_PROJECTS: readonly EcosystemProject[] = [
     roleInSuite:
       'No Modo Full Self-Hosted com Headscale, termina TLS com certificados válidos (HTTP-01 ou DNS-01) para todos os serviços em 127.0.0.1 e preserva cabeçalhos X-Forwarded-For para rate limiting.',
     usedBy: [
-      'nucleo',
-      'fototeca',
-      'cinemateca',
-      'discoteca',
-      'biblioteca',
+      'lobby',
+      'revela-photos',
+      'matine',
+      'vitrola',
+      'lume-books',
       'dita',
-      'arquivoteca',
-      'caderno',
-      'hemeroteca',
-      'agenda',
+      'bau-drive',
+      'nota-bene',
+      'folio',
+      'almanaque',
     ],
   },
   {
@@ -117,31 +116,8 @@ export const ECOSYSTEM_PROJECTS: readonly EcosystemProject[] = [
     license: 'GPL-2.0',
     summary: 'Protocolo VPN moderno, enxuto e auditável no núcleo do sistema.',
     roleInSuite:
-      'Camada criptográfica de transporte subjacente ao Tailscale/Headscale e aos túneis externos gerenciados no Network Console.',
-    usedBy: ['network-console', 'homelab', 'nucleo'],
-  },
-  {
-    id: 'sing-box',
-    name: 'sing-box',
-    category: 'rede',
-    url: 'https://sing-box.sagernet.org',
-    repoUrl: 'https://github.com/SagerNet/sing-box',
-    license: 'GPL-3.0-or-later',
-    summary: 'Plataforma universal de proxy e roteamento com suporte a TUN, DNS e múltiplos protocolos.',
-    roleInSuite:
-      'Plano de dados local do Network Console: garante split-tunneling para que o tráfego privado da suite vá direto à tailnet/LAN sem vazar por VPNs de saída externa.',
-    usedBy: ['network-console'],
-  },
-  {
-    id: 'nextdns',
-    name: 'NextDNS',
-    category: 'rede',
-    url: 'https://nextdns.io',
-    license: 'Serviço DNS com clientes open source (MIT)',
-    summary: 'Resolvedor DNS criptografado (DoH/DoT) com filtragem de rastreadores e perfis por rede.',
-    roleInSuite:
-      'Integrado ao Network Console para proteção de privacidade em DNS sem quebrar a resolução interna do MagicDNS da tailnet.',
-    usedBy: ['network-console'],
+      'Camada criptográfica de transporte ponto a ponto subjacente ao Tailscale e ao Headscale em todos os nós da malha.',
+    usedBy: ['engine-room', 'lobby'],
   },
   {
     id: 'docker',
@@ -154,16 +130,16 @@ export const ECOSYSTEM_PROJECTS: readonly EcosystemProject[] = [
     roleInSuite:
       'Permite subir cada app da suite no homelab (x86_64 e arm64/Raspberry Pi) com volumes isolados, bind estrito em 127.0.0.1 e imagens publicadas no GHCR.',
     usedBy: [
-      'nucleo',
-      'fototeca',
-      'cinemateca',
-      'discoteca',
-      'biblioteca',
-      'arquivoteca',
-      'caderno',
-      'hemeroteca',
-      'agenda',
-      'homelab',
+      'lobby',
+      'revela-photos',
+      'matine',
+      'vitrola',
+      'lume-books',
+      'bau-drive',
+      'nota-bene',
+      'folio',
+      'almanaque',
+      'engine-room',
     ],
   },
   {
@@ -175,8 +151,8 @@ export const ECOSYSTEM_PROJECTS: readonly EcosystemProject[] = [
     license: 'GPL-3.0',
     summary: 'Servidor pessoal de música leve compatível com a API OpenSubsonic.',
     roleInSuite:
-      'Motor de streaming lossless (FLAC/Hi-Res) e biblioteca da Discoteca na porta 8470, com contas isoladas para amigos e transcodificação sob demanda.',
-    usedBy: ['discoteca'],
+      'Motor de streaming lossless (FLAC/Hi-Res) e biblioteca do Vitrola na porta 8470, com contas isoladas para amigos e transcodificação sob demanda.',
+    usedBy: ['vitrola'],
   },
   {
     id: 'beets',
@@ -187,8 +163,8 @@ export const ECOSYSTEM_PROJECTS: readonly EcosystemProject[] = [
     license: 'MIT',
     summary: 'Catalogador obsessivo de bibliotecas musicais integrado ao MusicBrainz.',
     roleInSuite:
-      'Normaliza metadados, capas, ReplayGain e organização de diretórios lossless antes de entrarem no acervo da Discoteca.',
-    usedBy: ['discoteca'],
+      'Normaliza metadados, capas, ReplayGain e organização de diretórios lossless antes de entrarem no acervo do Vitrola.',
+    usedBy: ['vitrola'],
   },
   {
     id: 'lidarr',
@@ -199,8 +175,8 @@ export const ECOSYSTEM_PROJECTS: readonly EcosystemProject[] = [
     license: 'GPL-3.0',
     summary: 'Gestor automatizado de discografias e lançamentos musicais.',
     roleInSuite:
-      'Serviço administrativo opcional da Discoteca (porta 8471, restrito exclusivamente ao dono) para monitorar discografias completas.',
-    usedBy: ['discoteca'],
+      'Serviço administrativo opcional do Vitrola (porta 8471, restrito exclusivamente ao dono) para monitorar discografias completas.',
+    usedBy: ['vitrola'],
   },
   {
     id: 'filebrowser',
@@ -211,8 +187,8 @@ export const ECOSYSTEM_PROJECTS: readonly EcosystemProject[] = [
     license: 'Apache-2.0',
     summary: 'Interface web leve para administração de diretórios de mídia no servidor.',
     roleInSuite:
-      'Ferramenta administrativa auxiliar da Discoteca (porta 8473, somente dono) para inspeção e manutenção rápida de pastas de áudio.',
-    usedBy: ['discoteca'],
+      'Ferramenta administrativa auxiliar do Vitrola (porta 8473, somente dono) para inspeção e manutenção rápida de pastas de áudio.',
+    usedBy: ['vitrola'],
   },
   {
     id: 'ffmpeg',
@@ -223,8 +199,8 @@ export const ECOSYSTEM_PROJECTS: readonly EcosystemProject[] = [
     license: 'LGPL-2.1+ / GPL-2.0+',
     summary: 'Canivete suíço universal de processamento de áudio, vídeo e imagem.',
     roleInSuite:
-      'Alimenta transcodificação adaptativa HLS (NVENC/VAAPI) na Cinemateca, miniaturas/previews de vídeo na Fototeca, áudio no Dita (incluindo figurinhas WebP animadas) e extração na Hemeroteca.',
-    usedBy: ['fototeca', 'cinemateca', 'discoteca', 'dita', 'hemeroteca'],
+      'Alimenta transcodificação adaptativa HLS (NVENC/VAAPI) no Matinê, miniaturas/previews de vídeo no Revela Photos, áudio no Dita Keyboard (incluindo figurinhas WebP animadas) e extração no Folio.',
+    usedBy: ['revela-photos', 'matine', 'vitrola', 'dita', 'folio'],
   },
   {
     id: 'yt-dlp',
@@ -235,8 +211,8 @@ export const ECOSYSTEM_PROJECTS: readonly EcosystemProject[] = [
     license: 'Unlicense',
     summary: 'Extrator de áudio e vídeo de linha de comando compatível com centenas de sites.',
     roleInSuite:
-      'Baixa vídeos e podcasts sob demanda no homelab para consumo offline sem anúncios na Hemeroteca e alimenta o atalho de busca no YouTube do Dita.',
-    usedBy: ['hemeroteca', 'dita'],
+      'Baixa vídeos e podcasts sob demanda no homelab para consumo offline sem anúncios no Folio e alimenta o atalho de busca no YouTube do Dita Keyboard.',
+    usedBy: ['folio', 'dita'],
   },
   {
     id: 'readability',
@@ -247,8 +223,8 @@ export const ECOSYSTEM_PROJECTS: readonly EcosystemProject[] = [
     license: 'Apache-2.0',
     summary: 'Biblioteca standalone do Modo Leitura do Firefox para extração limpa de artigos.',
     roleInSuite:
-      'Extrai texto editorial, imagens e metadados de páginas web na Hemeroteca para leitura sem ruído e exportação em EPUB para a Biblioteca.',
-    usedBy: ['hemeroteca'],
+      'Extrai texto editorial, imagens e metadados de páginas web no Folio para leitura sem ruído e exportação em EPUB para o Lume Books.',
+    usedBy: ['folio'],
   },
   {
     id: 'ollama',
@@ -259,8 +235,8 @@ export const ECOSYSTEM_PROJECTS: readonly EcosystemProject[] = [
     license: 'MIT',
     summary: 'Runtime local simples para executar LLMs e modelos de embeddings no seu hardware.',
     roleInSuite:
-      'Fornece busca semântica híbrida (nomic-embed-text) e perguntas sobre suas notas (llama3.2) no Caderno, além de reescrita local de texto no Dita — sempre degradando graciosamente sem GPU.',
-    usedBy: ['caderno', 'dita'],
+      'Fornece busca semântica híbrida (nomic-embed-text) e perguntas sobre suas notas (llama3.2) no Nota Bene, além de reescrita local de texto no Dita Keyboard — sempre degradando graciosamente sem GPU.',
+    usedBy: ['nota-bene', 'dita'],
   },
   {
     id: 'tesseract',
@@ -271,8 +247,8 @@ export const ECOSYSTEM_PROJECTS: readonly EcosystemProject[] = [
     license: 'Apache-2.0',
     summary: 'Motor de reconhecimento óptico de caracteres open source com suporte multilíngue.',
     roleInSuite:
-      'Extrai automaticamente texto de PDFs digitalizados, notas fiscais, recibos e contratos enviados à Arquivoteca, alimentando o índice SQLite FTS5.',
-    usedBy: ['arquivoteca'],
+      'Extrai automaticamente texto de PDFs digitalizados, notas fiscais, recibos e contratos enviados ao Baú Drive, alimentando o índice SQLite FTS5.',
+    usedBy: ['bau-drive'],
   },
   {
     id: 'kokoro',
@@ -282,8 +258,8 @@ export const ECOSYSTEM_PROJECTS: readonly EcosystemProject[] = [
     license: 'Apache-2.0',
     summary: 'Modelo leve e expressivo de síntese de voz neural (82M parâmetros).',
     roleInSuite:
-      'Converte obras da Biblioteca em audiobooks sincronizados sob demanda diretamente no homelab, preservando sua leitura offline.',
-    usedBy: ['biblioteca'],
+      'Converte obras do Lume Books em audiobooks sincronizados sob demanda diretamente no homelab, preservando sua leitura offline.',
+    usedBy: ['lume-books'],
   },
   {
     id: 'transcribe-cpp',
@@ -293,7 +269,7 @@ export const ECOSYSTEM_PROJECTS: readonly EcosystemProject[] = [
     license: 'Apache-2.0 / MIT',
     summary: 'Inferência local de reconhecimento de fala com aceleração Vulkan.',
     roleInSuite:
-      'Garante ditado 100% privado no Dita sem nenhum byte de áudio sair do homelab — ideal para textos sensíveis.',
+      'Garante ditado 100% privado no Dita Keyboard sem nenhum byte de áudio sair do homelab — ideal para textos sensíveis.',
     usedBy: ['dita'],
   },
   {
@@ -305,8 +281,8 @@ export const ECOSYSTEM_PROJECTS: readonly EcosystemProject[] = [
     license: 'MIT',
     summary: 'Ferramenta de sincronização e backup criptografado para dezenas de provedores de nuvem.',
     roleInSuite:
-      'Executa jobs agendados de redundância secundária do homelab para nuvem externa (Google Drive, S3, B2) na Arquivoteca e na estratégia de backup da Fototeca.',
-    usedBy: ['arquivoteca', 'fototeca', 'homelab'],
+      'Executa jobs agendados de redundância secundária do homelab para nuvem externa (Google Drive, S3, B2) no Baú Drive e na estratégia de backup do Revela Photos.',
+    usedBy: ['bau-drive', 'revela-photos', 'engine-room'],
   },
   {
     id: 'expo',
@@ -317,16 +293,15 @@ export const ECOSYSTEM_PROJECTS: readonly EcosystemProject[] = [
     license: 'MIT',
     summary: 'Ecossistema multiplataforma para construir aplicativos nativos iOS e Android.',
     roleInSuite:
-      'Base dos aplicativos móveis de Fototeca, Cinemateca, Discoteca, Caderno, Hemeroteca, Agenda e Network Console, com armazenamento seguro em Keychain/Keystore.',
+      'Base dos aplicativos móveis de Revela Photos, Matinê, Vitrola, Baú Drive, Nota Bene, Folio e Almanaque, com armazenamento seguro em Keychain/Keystore.',
     usedBy: [
-      'fototeca',
-      'cinemateca',
-      'discoteca',
-      'arquivoteca',
-      'caderno',
-      'hemeroteca',
-      'agenda',
-      'network-console',
+      'revela-photos',
+      'matine',
+      'vitrola',
+      'bau-drive',
+      'nota-bene',
+      'folio',
+      'almanaque',
     ],
   },
   {
@@ -339,7 +314,7 @@ export const ECOSYSTEM_PROJECTS: readonly EcosystemProject[] = [
     summary: 'Framework leve com backend Rust para aplicativos desktop macOS, Linux e Windows.',
     roleInSuite:
       'Entrega apps desktop enxutos e de baixo consumo de memória como o Dita Desktop (relay local + área de transferência da rede) e companheiros de gerenciamento.',
-    usedBy: ['dita', 'homelab'],
+    usedBy: ['dita', 'engine-room'],
   },
   {
     id: 'sqlite',
@@ -351,14 +326,14 @@ export const ECOSYSTEM_PROJECTS: readonly EcosystemProject[] = [
     roleInSuite:
       'Armazena catálogos, metadados EXIF, notas Markdown indexadas, documentos com OCR e eventos sem exigir servidores pesados de banco de dados — backups simples e atômicos.',
     usedBy: [
-      'nucleo',
-      'fototeca',
-      'cinemateca',
-      'biblioteca',
-      'arquivoteca',
-      'caderno',
-      'hemeroteca',
-      'agenda',
+      'lobby',
+      'revela-photos',
+      'matine',
+      'lume-books',
+      'bau-drive',
+      'nota-bene',
+      'folio',
+      'almanaque',
     ],
   },
   {
@@ -370,8 +345,8 @@ export const ECOSYSTEM_PROJECTS: readonly EcosystemProject[] = [
     license: 'GPL-3.0',
     summary: 'Adaptador open source de sincronização CalDAV/CardDAV para Android.',
     roleInSuite:
-      'Permite conectar o servidor Agenda diretamente aos aplicativos nativos de Calendário e Contatos do Android, enquanto iOS e macOS conectam nativamente.',
-    usedBy: ['agenda'],
+      'Permite conectar o servidor Almanaque diretamente aos aplicativos nativos de Calendário e Contatos do Android, enquanto iOS e macOS conectam nativamente.',
+    usedBy: ['almanaque'],
   },
   {
     id: 'koreader',
@@ -382,8 +357,8 @@ export const ECOSYSTEM_PROJECTS: readonly EcosystemProject[] = [
     license: 'AGPL-3.0',
     summary: 'Leitor open source de e-books (EPUB, PDF, DjVu) para Kindles, Kobos e Android.',
     roleInSuite:
-      'Integra-se ao catálogo da Biblioteca (OPDS / sincronização de progresso) para estender sua estante privada a leitores e-ink.',
-    usedBy: ['biblioteca'],
+      'Integra-se ao catálogo do Lume Books (OPDS / sincronização de progresso) para estender sua estante privada a leitores e-ink.',
+    usedBy: ['lume-books'],
   },
   {
     id: 'astro',
@@ -395,7 +370,7 @@ export const ECOSYSTEM_PROJECTS: readonly EcosystemProject[] = [
     summary: 'Framework web focado em conteúdo estático, performance e zero JavaScript desnecessário.',
     roleInSuite:
       'Gera este próprio Portal da Suite com HTML estático limpo, SEO técnico completo, sitemap automático, RSS e documentação em Markdown.',
-    usedBy: ['nucleo'],
+    usedBy: ['lobby'],
   },
 ];
 
