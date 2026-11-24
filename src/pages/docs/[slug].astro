@@ -1,6 +1,7 @@
 ---
 import { getCollection, render } from 'astro:content';
 import DocsLayout from '../../layouts/DocsLayout.astro';
+import ScreenshotGallery from '../../components/ScreenshotGallery.astro';
 import IntegrationDiagram from '../../components/IntegrationDiagram.astro';
 
 export async function getStaticPaths() {
@@ -13,6 +14,14 @@ export async function getStaticPaths() {
 
 const { entry } = Astro.props;
 const { Content, headings } = await render(entry);
+
+const examples: Record<string, { slug: string; feature: string; title: string }> = {
+  'inicio-rapido': { slug: 'nucleo', feature: 'Descoberta e catálogo da Suite', title: 'Explore o catálogo no Núcleo' },
+  integracao: { slug: 'nucleo', feature: 'Descoberta e catálogo da Suite', title: 'Veja os serviços no catálogo do Núcleo' },
+  pareamento: { slug: 'nucleo', feature: 'Pareamento v2', title: 'Confira um pedido no Núcleo' },
+  amigos: { slug: 'nucleo', feature: 'Amigos e convites', title: 'Escolha as permissões do convite no Núcleo' },
+};
+const example = examples[entry.id];
 ---
 
 <DocsLayout
@@ -27,4 +36,14 @@ const { Content, headings } = await render(entry);
 >
   {entry.id === 'integracao' && <IntegrationDiagram />}
   <Content />
+  {example && (
+    <section id="exemplo-em-uso">
+      <h2>{example.title}</h2>
+      <ScreenshotGallery slug={example.slug} feature={example.feature} />
+    </section>
+  )}
 </DocsLayout>
+
+<style>
+  #exemplo-em-uso { scroll-margin-top: 6rem; }
+</style>

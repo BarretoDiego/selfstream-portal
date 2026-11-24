@@ -1,4 +1,492 @@
 {
+  "agenda": [
+    {
+      "file": "calendario-mes.png",
+      "feature": "Calendário mensal",
+      "platform": "Web",
+      "alt": "Grade de novembro com eventos em três calendários coloridos e aniversário em rosa no dia 24",
+      "caption": "A visão Mês reúne os calendários Pessoal, Estudos e Trabalho. O aniversário foi criado automaticamente a partir de um contato de teste.",
+      "variants": [
+        {
+          "file": "/screenshots/agenda/3f517b4c6d91f19acd21.webp",
+          "width": 480,
+          "height": 320
+        },
+        {
+          "file": "/screenshots/agenda/a14428fd3eedfaafd6c5.webp",
+          "width": 960,
+          "height": 640
+        },
+        {
+          "file": "/screenshots/agenda/ad74afbb4fe8adba11cd.webp",
+          "width": 1440,
+          "height": 960
+        }
+      ]
+    },
+    {
+      "file": "calendario-semana.png",
+      "feature": "Calendário semanal",
+      "platform": "Web",
+      "alt": "Sete colunas de 22 a 28 de novembro com blocos de eventos e horários",
+      "caption": "Ao selecionar Semana, o Agenda reorganiza os mesmos eventos por dia e distingue compromissos com horário de eventos de dia inteiro.",
+      "variants": [
+        {
+          "file": "/screenshots/agenda/15f0fc2824dc1c063639.webp",
+          "width": 480,
+          "height": 320
+        },
+        {
+          "file": "/screenshots/agenda/6fa68ec1d74ce4455066.webp",
+          "width": 960,
+          "height": 640
+        },
+        {
+          "file": "/screenshots/agenda/ce98376a65e2a048eb5a.webp",
+          "width": 1440,
+          "height": 960
+        }
+      ]
+    },
+    {
+      "file": "calendario-dia.png",
+      "feature": "Calendário diário",
+      "platform": "Web",
+      "alt": "Três eventos no dia 24 de novembro, incluindo um aniversário de dia inteiro e uma reunião recorrente",
+      "caption": "A visão Dia mostra a programação de 24 de novembro com horários, nomes de calendários e os eventos recorrentes.",
+      "variants": [
+        {
+          "file": "/screenshots/agenda/3f0fab5f76b079b9aff2.webp",
+          "width": 480,
+          "height": 320
+        },
+        {
+          "file": "/screenshots/agenda/dc417fe3f437b73d8b62.webp",
+          "width": 960,
+          "height": 640
+        },
+        {
+          "file": "/screenshots/agenda/6812d2d6d67197e6bc97.webp",
+          "width": 1440,
+          "height": 960
+        }
+      ]
+    },
+    {
+      "file": "calendario-pauta.png",
+      "feature": "Pauta",
+      "platform": "Web",
+      "alt": "Lista cronológica de eventos com cores por calendário e aniversário de dia inteiro em 24 de novembro",
+      "caption": "A Pauta ordena os eventos por data. O aniversário de dia inteiro aparece em 24 de novembro, a mesma data da grade mensal.",
+      "variants": [
+        {
+          "file": "/screenshots/agenda/56e21a39e142b1d94a46.webp",
+          "width": 480,
+          "height": 320
+        },
+        {
+          "file": "/screenshots/agenda/22d7c499e6f977361a57.webp",
+          "width": 960,
+          "height": 640
+        },
+        {
+          "file": "/screenshots/agenda/245695ec7f29d0374e26.webp",
+          "width": 1440,
+          "height": 960
+        }
+      ]
+    },
+    {
+      "file": "calendario-evento-recorrente.png",
+      "feature": "Detalhes de evento recorrente",
+      "platform": "Web",
+      "alt": "Detalhes da reunião Planejamento semanal da equipe sobre a semana do calendário",
+      "caption": "Ao abrir a reunião na semana, o Agenda exibe o horário, a Sala Aurora, a regra da série de seis reuniões e a ação de baixar o convite .ics.",
+      "variants": [
+        {
+          "file": "/screenshots/agenda/9fbf54bb5b7e5c1bafd1.webp",
+          "width": 480,
+          "height": 320
+        },
+        {
+          "file": "/screenshots/agenda/8095d912cf69cdb893c9.webp",
+          "width": 960,
+          "height": 640
+        },
+        {
+          "file": "/screenshots/agenda/5011e20b360ff4e89d79.webp",
+          "width": 1440,
+          "height": 960
+        }
+      ]
+    },
+    {
+      "file": "contatos-grupos.png",
+      "feature": "Contatos e grupos",
+      "platform": "Web",
+      "alt": "Cinco contatos fictícios com e-mails example.org, grupos e um aniversário que aparece no calendário",
+      "caption": "A lista carrega os contatos da base temporária e exibe os grupos disponíveis para filtrar.",
+      "variants": [
+        {
+          "file": "/screenshots/agenda/6efe8d0b7552eeff4a0b.webp",
+          "width": 480,
+          "height": 320
+        },
+        {
+          "file": "/screenshots/agenda/54738a58dadabec8dec3.webp",
+          "width": 960,
+          "height": 640
+        },
+        {
+          "file": "/screenshots/agenda/bfb9c925e566b2e4689a.webp",
+          "width": 1440,
+          "height": 960
+        }
+      ]
+    },
+    {
+      "file": "contatos-edicao-salva.png",
+      "feature": "Edição de contato",
+      "platform": "Web",
+      "alt": "O cartão de Clara Exemplo mostra o grupo Revisados, também disponível entre os filtros",
+      "caption": "Depois de editar Clara Exemplo e salvar, o Agenda recarrega a lista pela API e exibe o grupo Revisados no contato e nos filtros.",
+      "variants": [
+        {
+          "file": "/screenshots/agenda/79d7426bed73a707e9cf.webp",
+          "width": 480,
+          "height": 320
+        },
+        {
+          "file": "/screenshots/agenda/fd1ee93180965f31878d.webp",
+          "width": 960,
+          "height": 640
+        },
+        {
+          "file": "/screenshots/agenda/8456d84d442aa472b251.webp",
+          "width": 1440,
+          "height": 960
+        }
+      ]
+    }
+  ],
+  "arquivoteca": [
+    {
+      "file": "biblioteca-previa-markdown.png",
+      "feature": "Biblioteca e prévia Markdown",
+      "platform": "Web",
+      "alt": "Biblioteca do Arquivoteca com pastas à esquerda, documentos ao centro e a prévia do guia de inventário à direita.",
+      "caption": "A PWA apresenta a biblioteca de exemplo, com pastas, tags e prévia inline de um documento Markdown.",
+      "variants": [
+        {
+          "file": "/screenshots/arquivoteca/f1f8c9bf901636571f23.webp",
+          "width": 480,
+          "height": 307
+        },
+        {
+          "file": "/screenshots/arquivoteca/dad302ec0c094303cea3.webp",
+          "width": 960,
+          "height": 613
+        },
+        {
+          "file": "/screenshots/arquivoteca/d0011ef7c7199a0ea2dc.webp",
+          "width": 1440,
+          "height": 920
+        }
+      ]
+    },
+    {
+      "file": "upload-recibo-em-andamento.png",
+      "feature": "Upload de recibo",
+      "platform": "Web",
+      "alt": "Pasta Recibos com uma barra de progresso que mostra o envio de Recibo de oficina.png e a verificação SHA-256.",
+      "caption": "O envio do recibo sintético pela PWA passa pela verificação de deduplicação antes de o Hub receber os chunks.",
+      "variants": [
+        {
+          "file": "/screenshots/arquivoteca/6994bfeba657b8d621d9.webp",
+          "width": 480,
+          "height": 307
+        },
+        {
+          "file": "/screenshots/arquivoteca/417677d5569eda0db77c.webp",
+          "width": 960,
+          "height": 613
+        },
+        {
+          "file": "/screenshots/arquivoteca/5a30ee8ebcbde0dec97b.webp",
+          "width": 1440,
+          "height": 920
+        }
+      ]
+    },
+    {
+      "file": "busca-fts5-previa-recibo.png",
+      "feature": "Busca FTS5 e prévia de imagem",
+      "platform": "Web",
+      "alt": "Busca por hemerocallis com um resultado destacado e o recibo sintético aberto na prévia de imagem.",
+      "caption": "A busca encontra a palavra hemerocallis extraída do recibo e apresenta a prévia da imagem correspondente.",
+      "variants": [
+        {
+          "file": "/screenshots/arquivoteca/fa0f97b09359ca67a7ac.webp",
+          "width": 480,
+          "height": 307
+        },
+        {
+          "file": "/screenshots/arquivoteca/5a9c4755f384f8843201.webp",
+          "width": 960,
+          "height": 613
+        },
+        {
+          "file": "/screenshots/arquivoteca/63781088bddbb6a1e0d3.webp",
+          "width": 1440,
+          "height": 920
+        }
+      ]
+    },
+    {
+      "file": "ocr-tesseract-texto-extraido.png",
+      "feature": "Texto extraído pelo Tesseract",
+      "platform": "Web",
+      "alt": "Painel OCR e Tags com o motor tesseract(eng), a data, o valor e o texto extraído do recibo.",
+      "caption": "Após o processamento, o painel identifica o Tesseract e mostra o texto indexado no SQLite FTS5, junto da data e do valor detectados.",
+      "variants": [
+        {
+          "file": "/screenshots/arquivoteca/378f69748c949fd6520e.webp",
+          "width": 480,
+          "height": 307
+        },
+        {
+          "file": "/screenshots/arquivoteca/abd6eb905f13c93d6d79.webp",
+          "width": 960,
+          "height": 613
+        },
+        {
+          "file": "/screenshots/arquivoteca/89bdbdffe2726dcd63d4.webp",
+          "width": 1440,
+          "height": 920
+        }
+      ]
+    },
+    {
+      "file": "versoes-cache-offline.png",
+      "feature": "Versões e cache offline",
+      "platform": "Web",
+      "alt": "Contrato sintético marcado como Offline, com duas versões visíveis e opção de restaurar a primeira.",
+      "caption": "O contrato de exemplo mantém duas versões no Hub. Uma cópia da versão atual foi guardada no cache local pelo comando Manter offline.",
+      "variants": [
+        {
+          "file": "/screenshots/arquivoteca/129291e07a5b520547b2.webp",
+          "width": 480,
+          "height": 307
+        },
+        {
+          "file": "/screenshots/arquivoteca/d9c829fa5251a5a399d3.webp",
+          "width": 960,
+          "height": 613
+        },
+        {
+          "file": "/screenshots/arquivoteca/adcdca3f2e293ac86151.webp",
+          "width": 1440,
+          "height": 920
+        }
+      ]
+    },
+    {
+      "file": "compartilhamento-temporario.png",
+      "feature": "Compartilhamento temporário",
+      "platform": "Web",
+      "alt": "Painel de compartilhamento com um link temporário de leitura marcado como protegido por senha.",
+      "caption": "O painel lista um compartilhamento temporário de leitura do contrato sintético, criado com senha e revogado ao concluir a captura.",
+      "variants": [
+        {
+          "file": "/screenshots/arquivoteca/293f9369d1d276c1f8c9.webp",
+          "width": 480,
+          "height": 307
+        },
+        {
+          "file": "/screenshots/arquivoteca/7d2444c9cd2dfc61907b.webp",
+          "width": 960,
+          "height": 613
+        },
+        {
+          "file": "/screenshots/arquivoteca/fd81e76eff023aa462f1.webp",
+          "width": 1440,
+          "height": 920
+        }
+      ]
+    },
+    {
+      "file": "redundancia-dry-run.png",
+      "feature": "Redundância em dry-run",
+      "platform": "Web",
+      "alt": "Painel do Homelab na aba Redundância Nuvem, com adaptador dry_run e seis blobs processados.",
+      "caption": "O painel mostra o estado real da fila com o adaptador de teste dry_run. Os seis blobs foram conferidos no Hub de demonstração.",
+      "variants": [
+        {
+          "file": "/screenshots/arquivoteca/10efcf9e18a748f77a2a.webp",
+          "width": 480,
+          "height": 307
+        },
+        {
+          "file": "/screenshots/arquivoteca/c97f7a7c019457592fab.webp",
+          "width": 960,
+          "height": 613
+        },
+        {
+          "file": "/screenshots/arquivoteca/6606851e9296c9dd3e21.webp",
+          "width": 1440,
+          "height": 920
+        }
+      ]
+    }
+  ],
+  "biblioteca": [
+    {
+      "file": "catalogo-estante.png",
+      "feature": "Catálogo e navegação",
+      "platform": "Web",
+      "alt": "Estante da Biblioteca com livros de demonstração, busca e navegação lateral",
+      "caption": "A estante lista seis títulos fictícios e mostra qual deles tem um EPUB disponível para leitura.",
+      "variants": [
+        {
+          "file": "/screenshots/biblioteca/8c885237f538c3495a50.webp",
+          "width": 480,
+          "height": 300
+        },
+        {
+          "file": "/screenshots/biblioteca/6ea0d92e7fafe89918e8.webp",
+          "width": 960,
+          "height": 600
+        },
+        {
+          "file": "/screenshots/biblioteca/1534e6c743fac5fefd53.webp",
+          "width": 1280,
+          "height": 800
+        }
+      ]
+    },
+    {
+      "file": "leitor-epub-progresso.png",
+      "feature": "Leitor EPUB e progresso",
+      "platform": "Web",
+      "alt": "Capítulo O farol aberto no leitor com 50% de progresso salvo",
+      "caption": "Depois de avançar ao segundo capítulo de Atlas das marés, o leitor indica 50% e confirma que a posição foi salva na biblioteca local.",
+      "variants": [
+        {
+          "file": "/screenshots/biblioteca/0a7f1e2f30863dffb735.webp",
+          "width": 480,
+          "height": 300
+        },
+        {
+          "file": "/screenshots/biblioteca/f2d124fceb28c75a6387.webp",
+          "width": 960,
+          "height": 600
+        },
+        {
+          "file": "/screenshots/biblioteca/d3feadf02f3faf7a86b7.webp",
+          "width": 1280,
+          "height": 800
+        }
+      ]
+    }
+  ],
+  "caderno": [
+    {
+      "file": "notas-rapidas.png",
+      "feature": "Notas rápidas",
+      "platform": "Web",
+      "alt": "Caderno Web com Plano da horta fixado, três cartões de notas e filtros por caderno e tag",
+      "caption": "A caixa de entrada exibe notas Markdown de uma horta fictícia. A nota fixada fica acima dos demais cartões.",
+      "variants": [
+        {
+          "file": "/screenshots/caderno/d20f106024b03c5365b6.webp",
+          "width": 480,
+          "height": 300
+        },
+        {
+          "file": "/screenshots/caderno/9b61946b2e43b7eeb239.webp",
+          "width": 960,
+          "height": 600
+        },
+        {
+          "file": "/screenshots/caderno/9a847f208554b72775a4.webp",
+          "width": 1440,
+          "height": 900
+        }
+      ]
+    },
+    {
+      "file": "editor-markdown-backlinks.png",
+      "feature": "Markdown e backlinks",
+      "platform": "Web",
+      "alt": "Plano da horta em modo Leitura com checklist, link para Guia de irrigação e backlink do Caderno de observações",
+      "caption": "O editor renderiza o Markdown, mostra as tarefas da nota e indica quais outras notas apontam para ela.",
+      "variants": [
+        {
+          "file": "/screenshots/caderno/d3df7ab335fa8c42cb87.webp",
+          "width": 480,
+          "height": 300
+        },
+        {
+          "file": "/screenshots/caderno/e3b74b128a03eae3ed98.webp",
+          "width": 960,
+          "height": 600
+        },
+        {
+          "file": "/screenshots/caderno/34ac5dc3982e15d200cf.webp",
+          "width": 1440,
+          "height": 900
+        }
+      ]
+    },
+    {
+      "file": "tarefas-hoje.png",
+      "feature": "Tarefas e prazos",
+      "platform": "Web",
+      "alt": "Painel de tarefas dividido em Hoje, Próximas e Sem Prazo e Concluídas",
+      "caption": "As tarefas vêm das notas. Separar vasos pequenos aparece entre as concluídas após ser marcada durante a captura.",
+      "variants": [
+        {
+          "file": "/screenshots/caderno/451d2d1db58590f1bca8.webp",
+          "width": 480,
+          "height": 300
+        },
+        {
+          "file": "/screenshots/caderno/b2ed563c3b91c1c086ab.webp",
+          "width": 960,
+          "height": 600
+        },
+        {
+          "file": "/screenshots/caderno/76cb50dc862d642c906a.webp",
+          "width": 1440,
+          "height": 900
+        }
+      ]
+    },
+    {
+      "file": "busca-fallback-fts5.png",
+      "feature": "Busca e fallback FTS5",
+      "platform": "Web",
+      "alt": "Busca por irrigação e pergunta sobre rega com trechos das notas e links de referência",
+      "caption": "A busca encontra as notas no índice SQLite. Com o Ollama desativado, a pergunta retorna trechos citados via FTS5.",
+      "variants": [
+        {
+          "file": "/screenshots/caderno/917498f5b4d004e6bc30.webp",
+          "width": 480,
+          "height": 300
+        },
+        {
+          "file": "/screenshots/caderno/95e8dcf292d5d82f74b7.webp",
+          "width": 960,
+          "height": 600
+        },
+        {
+          "file": "/screenshots/caderno/372d6895a0a2296264fc.webp",
+          "width": 1440,
+          "height": 900
+        }
+      ]
+    }
+  ],
   "cinemateca": [
     {
       "file": "em-cartaz.png",
@@ -141,6 +629,374 @@
           "file": "/screenshots/cinemateca/9f46f62af46e1d4d67c8.webp",
           "width": 1440,
           "height": 1000
+        }
+      ]
+    }
+  ],
+  "fototeca": [
+    {
+      "file": "web-galeria.png",
+      "feature": "Galeria",
+      "platform": "Web",
+      "alt": "Galeria com vistas orbitais da Terra e um clipe de teste, organizados em duas linhas por mês.",
+      "caption": "A timeline carrega miniaturas WebP do servidor local e organiza o acervo por mês. Fotografias do acervo NASA Johnson Space Center.",
+      "variants": [
+        {
+          "file": "/screenshots/fototeca/0cc2f9b4e700ed799241.webp",
+          "width": 480,
+          "height": 300
+        },
+        {
+          "file": "/screenshots/fototeca/d80236e5744b6a7f8cfa.webp",
+          "width": 960,
+          "height": 600
+        },
+        {
+          "file": "/screenshots/fototeca/07ddaa1da2b126707fc6.webp",
+          "width": 1280,
+          "height": 800
+        }
+      ]
+    },
+    {
+      "file": "web-detalhe-foto.png",
+      "feature": "Detalhe da foto",
+      "platform": "Web",
+      "alt": "Foto orbital das Bahamas aberta no visualizador, com botão Original e painel de informações, tamanho e SHA-256.",
+      "caption": "O visualizador carrega a prévia WebP e oferece o original sob demanda. Foto do acervo NASA Johnson Space Center. Data e posição de demonstração.",
+      "variants": [
+        {
+          "file": "/screenshots/fototeca/73a2edc77b0c78124156.webp",
+          "width": 480,
+          "height": 300
+        },
+        {
+          "file": "/screenshots/fototeca/8b74eecdf34f70af9710.webp",
+          "width": 960,
+          "height": 600
+        },
+        {
+          "file": "/screenshots/fototeca/e1d8f6397d5e74f694c4.webp",
+          "width": 1280,
+          "height": 800
+        }
+      ]
+    },
+    {
+      "file": "web-albuns.png",
+      "feature": "Álbuns",
+      "platform": "Web",
+      "alt": "Tela de álbuns com as coleções Auroras, Águas das Bahamas e Terra vista do espaço.",
+      "caption": "Os três álbuns do acervo local mostram capas, contagens e a ação de criar um link de sete dias. Fotografias do acervo NASA Johnson Space Center.",
+      "variants": [
+        {
+          "file": "/screenshots/fototeca/16f6b0cd4fad76ecf89d.webp",
+          "width": 480,
+          "height": 300
+        },
+        {
+          "file": "/screenshots/fototeca/1eb772b4fbec27428497.webp",
+          "width": 960,
+          "height": 600
+        },
+        {
+          "file": "/screenshots/fototeca/d83bfbb8235ba730bb73.webp",
+          "width": 1280,
+          "height": 800
+        }
+      ]
+    },
+    {
+      "file": "web-album-compartilhado.png",
+      "feature": "Compartilhamento temporário",
+      "platform": "Web",
+      "alt": "Página do álbum compartilhado Terra vista do espaço, com seis fotografias e data de expiração visível no cabeçalho.",
+      "caption": "A página do visitante abriu pelo link temporário criado na instância isolada. O link foi revogado após a captura. Fotografias do acervo NASA Johnson Space Center.",
+      "variants": [
+        {
+          "file": "/screenshots/fototeca/ce0b57f80da97779d88b.webp",
+          "width": 480,
+          "height": 300
+        },
+        {
+          "file": "/screenshots/fototeca/99b5ba48c79351d4a386.webp",
+          "width": 960,
+          "height": 600
+        },
+        {
+          "file": "/screenshots/fototeca/20fd54babb311d01219c.webp",
+          "width": 1280,
+          "height": 800
+        }
+      ]
+    },
+    {
+      "file": "web-mapa-lugares.png",
+      "feature": "Mapa e lugares",
+      "platform": "Web",
+      "alt": "Mapa da Fototeca com marcadores nas Bahamas e no Himalaia e cartões com miniaturas e coordenadas.",
+      "caption": "O mapa agrupa as fotos por locais definidos no acervo de demonstração. As coordenadas são dados de teste. Fotografias do acervo NASA Johnson Space Center.",
+      "variants": [
+        {
+          "file": "/screenshots/fototeca/206a979567a0c30f3f8c.webp",
+          "width": 480,
+          "height": 300
+        },
+        {
+          "file": "/screenshots/fototeca/f6370e9d8f9049b7ad77.webp",
+          "width": 960,
+          "height": 600
+        },
+        {
+          "file": "/screenshots/fototeca/2d3b8e8494c0820ecea8.webp",
+          "width": 1280,
+          "height": 800
+        }
+      ]
+    },
+    {
+      "file": "web-reproducao-hls.png",
+      "feature": "Vídeo HLS",
+      "platform": "Web",
+      "alt": "Visualizador em um ponto da reprodução de um clipe sintético colorido, com controles de vídeo e opção de abrir o original.",
+      "caption": "O player reproduziu a playlist HLS do clipe sintético a partir do servidor local. A opção de download do original permanece disponível.",
+      "variants": [
+        {
+          "file": "/screenshots/fototeca/c3d9f91352a6172d9689.webp",
+          "width": 480,
+          "height": 300
+        },
+        {
+          "file": "/screenshots/fototeca/268a08122614c9571e7f.webp",
+          "width": 960,
+          "height": 600
+        },
+        {
+          "file": "/screenshots/fototeca/8beec2da3a2061a7dfe7.webp",
+          "width": 1280,
+          "height": 800
+        }
+      ]
+    },
+    {
+      "file": "web-redundancia-dry-run.png",
+      "feature": "Redundância em dry-run",
+      "platform": "Web",
+      "alt": "Painel de redundância com sete originais confirmados, zero envios ao Google Photos e registros dry_run_ok.",
+      "caption": "O worker local processou os sete itens em dry-run. A fila registrou a validação e manteve zero itens enviados ao Google Photos.",
+      "variants": [
+        {
+          "file": "/screenshots/fototeca/613bfeddb6edc3a5fa6e.webp",
+          "width": 480,
+          "height": 394
+        },
+        {
+          "file": "/screenshots/fototeca/da542d6512ceed8f1398.webp",
+          "width": 960,
+          "height": 788
+        },
+        {
+          "file": "/screenshots/fototeca/f88030b1cc491febb246.webp",
+          "width": 1280,
+          "height": 1050
+        }
+      ]
+    }
+  ],
+  "hemeroteca": [
+    {
+      "file": "fila-de-leitura.png",
+      "feature": "Fila de leitura",
+      "platform": "Web",
+      "alt": "Fila da Hemeroteca com uma newsletter, artigos, tags, progresso e uma coleção",
+      "caption": "A mesma fila reúne artigos e newsletters. Cada leitura pode ter tags, progresso e uma coleção.",
+      "variants": [
+        {
+          "file": "/screenshots/hemeroteca/833456d774ae79a72bc2.webp",
+          "width": 480,
+          "height": 300
+        },
+        {
+          "file": "/screenshots/hemeroteca/72576d6511d461135a51.webp",
+          "width": 960,
+          "height": 600
+        },
+        {
+          "file": "/screenshots/hemeroteca/487db8f21b865ecaad1d.webp",
+          "width": 1280,
+          "height": 800
+        }
+      ]
+    },
+    {
+      "file": "leitor.png",
+      "feature": "Leitor de artigos",
+      "platform": "Web",
+      "alt": "Artigo aberto no leitor da Hemeroteca, com progresso e controles de tipografia e exportação",
+      "caption": "O texto extraído abre no leitor com o progresso salvo e controles de tipografia, cópia offline e exportação EPUB.",
+      "variants": [
+        {
+          "file": "/screenshots/hemeroteca/2e8f466d52d48047c262.webp",
+          "width": 480,
+          "height": 300
+        },
+        {
+          "file": "/screenshots/hemeroteca/190054e801c395082d00.webp",
+          "width": 960,
+          "height": 600
+        },
+        {
+          "file": "/screenshots/hemeroteca/9e959ee773547883e44e.webp",
+          "width": 1280,
+          "height": 800
+        }
+      ]
+    },
+    {
+      "file": "feeds.png",
+      "feature": "Assinaturas de feeds",
+      "platform": "Web",
+      "alt": "Aba Feeds da Hemeroteca com assinaturas Atom, RSS e JSON Feed organizadas em pastas",
+      "caption": "A tela reúne assinaturas Atom, RSS e JSON Feed por pasta, com controles de atualização, importação e exportação OPML.",
+      "variants": [
+        {
+          "file": "/screenshots/hemeroteca/b013f3d34c7c388e6690.webp",
+          "width": 480,
+          "height": 300
+        },
+        {
+          "file": "/screenshots/hemeroteca/32016c77aa6d4c931607.webp",
+          "width": 960,
+          "height": 600
+        },
+        {
+          "file": "/screenshots/hemeroteca/50e289f590d26faa0de8.webp",
+          "width": 1280,
+          "height": 800
+        }
+      ]
+    }
+  ],
+  "homelab": [
+    {
+      "file": "dashboard-inventario.png",
+      "feature": "Inventário de serviços",
+      "platform": "Web",
+      "alt": "Dashboard Homelab com contadores, atalhos e cartões de serviços rotulados por estado e escopo.",
+      "caption": "O Dashboard Web exibe quatro serviços sintéticos no inventário local de demonstração.",
+      "variants": [
+        {
+          "file": "/screenshots/homelab/4a7472d0b3f8bd48ac21.webp",
+          "width": 480,
+          "height": 400
+        },
+        {
+          "file": "/screenshots/homelab/5e350edafc3cadbe8e28.webp",
+          "width": 960,
+          "height": 800
+        },
+        {
+          "file": "/screenshots/homelab/cc05e0a6f7e3f4977680.webp",
+          "width": 1440,
+          "height": 1200
+        }
+      ]
+    },
+    {
+      "file": "dashboard-busca-servico.png",
+      "feature": "Busca de serviços",
+      "platform": "Web",
+      "alt": "Campo de busca com grafana e apenas o cartão Grafana no inventário de monitoramento.",
+      "caption": "A consulta grafana filtra o inventário de demonstração para um único serviço.",
+      "variants": [
+        {
+          "file": "/screenshots/homelab/8d8194720c618042669f.webp",
+          "width": 480,
+          "height": 400
+        },
+        {
+          "file": "/screenshots/homelab/bd74967a90904b8ce81d.webp",
+          "width": 960,
+          "height": 800
+        },
+        {
+          "file": "/screenshots/homelab/90a6d7874dd64fc1ca30.webp",
+          "width": 1440,
+          "height": 1200
+        }
+      ]
+    }
+  ],
+  "nucleo": [
+    {
+      "file": "catalogo-da-suite.png",
+      "feature": "Descoberta e catálogo da Suite",
+      "platform": "Web",
+      "alt": "Painel do Núcleo com catálogo, estados dos serviços e filtros",
+      "caption": "O painel mostra os apps encontrados e permite filtrar por nome, capacidade ou estado. Captura em modo demonstração.",
+      "variants": [
+        {
+          "file": "/screenshots/nucleo/71df25d69cfa47e1a4cd.webp",
+          "width": 480,
+          "height": 300
+        },
+        {
+          "file": "/screenshots/nucleo/285760aa38be493a6170.webp",
+          "width": 960,
+          "height": 600
+        },
+        {
+          "file": "/screenshots/nucleo/b4bdbe8a0c6df6465578.webp",
+          "width": 1280,
+          "height": 800
+        }
+      ]
+    },
+    {
+      "file": "pareamento-v2.png",
+      "feature": "Pareamento v2",
+      "platform": "Web",
+      "alt": "Núcleo mostrando um pedido de pareamento de exemplo e aparelhos já pareados",
+      "caption": "O Núcleo mostra o pedido de pareamento e o código que o usuário deve conferir antes de aprová-lo. O código exibido pertence à demonstração.",
+      "variants": [
+        {
+          "file": "/screenshots/nucleo/5086e5403e6723ed125d.webp",
+          "width": 480,
+          "height": 300
+        },
+        {
+          "file": "/screenshots/nucleo/7e45902846be9bf65119.webp",
+          "width": 960,
+          "height": 600
+        },
+        {
+          "file": "/screenshots/nucleo/414a17d9c2c67f8563be.webp",
+          "width": 1280,
+          "height": 800
+        }
+      ]
+    },
+    {
+      "file": "amigos-e-convites.png",
+      "feature": "Amigos e convites",
+      "platform": "Web",
+      "alt": "Formulário de permissões por app ao lado de convites e amigos de demonstração",
+      "caption": "O Núcleo permite escolher permissões por app e recurso antes de gerar o convite. As identidades mostradas são sintéticas.",
+      "variants": [
+        {
+          "file": "/screenshots/nucleo/a7752e8a7037dc63977a.webp",
+          "width": 480,
+          "height": 300
+        },
+        {
+          "file": "/screenshots/nucleo/a208d27c1d36550c4807.webp",
+          "width": 960,
+          "height": 600
+        },
+        {
+          "file": "/screenshots/nucleo/d36bffb81e92bb2db72d.webp",
+          "width": 1280,
+          "height": 800
         }
       ]
     }

@@ -1,4 +1,5 @@
 ---
+import ScreenshotGallery from '../../components/ScreenshotGallery.astro';
 import FilmSources from '../../components/FilmSources.astro';
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import AppIcon from '../../components/AppIcon.astro';
@@ -165,6 +166,13 @@ const jsonLd = [
           </dl>
         </aside>
       </div>
+    </div>
+  </section>
+
+  <section id="capturas" class="section">
+    <div class="container">
+      <h2>{app.name} em uso</h2>
+      <ScreenshotGallery slug={app.slug} />
     </div>
   </section>
 

@@ -1,0 +1,73 @@
+---
+import index from '../data/screenshots.json';
+
+interface Screenshot {
+  feature: string;
+  platform: string;
+  alt: string;
+  caption: string;
+  variants: { file: string; width: number; height: number }[];
+}
+
+interface Props {
+  slug: string;
+  feature?: string;
+}
+
+const { slug, feature } = Astro.props;
+const screenshots = ((index as Record<string, Screenshot[]>)[slug] ?? [])
+  .filter((capture) => !feature || capture.feature === feature);
+---
+
+{screenshots.length ? (
+  <div class:list={['screenshots', { 'screenshots--single': screenshots.length === 1 }]}>
+    {screenshots.map(({ feature, platform, alt, caption, variants }) => {
+      const image = variants.at(-1)!;
+      return (
+        <figure>
+          <a href={image.file} aria-label={`Ampliar captura de ${feature} em ${platform}`}>
+            <img
+              src={image.file}
+              srcset={variants.map(({ file, width }) => `${file} ${width}w`).join(', ')}
+              sizes={screenshots.length === 1
+                ? '(max-width: 700px) 94vw, 640px'
+                : '(max-width: 700px) 94vw, (max-width: 1120px) 46vw, 540px'}
+              width={image.width}
+              height={image.height}
+              alt={alt}
+              loading="lazy"
+              decoding="async"
+            />
+          </a>
+          <figcaption><strong>{feature} · {platform}</strong><br />{caption}</figcaption>
+        </figure>
+      );
+    })}
+  </div>
+) : (
+  <p>Captura real deste fluxo pendente de revisão para publicação.</p>
+)}
+
+<style>
+  .screenshots {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 1.5rem;
+  }
+
+  .screenshots--single { grid-template-columns: minmax(0, 640px); }
+  figure { margin: 0; }
+  img {
+    display: block;
+    max-width: 100%;
+    height: auto;
+    max-height: 34rem;
+    width: auto;
+    border: 1px solid var(--border);
+    border-radius: 8px;
+  }
+  figcaption { margin-top: .75rem; }
+  @media (max-width: 700px) {
+    .screenshots { grid-template-columns: 1fr; }
+  }
+</style>
