@@ -633,6 +633,200 @@
       ]
     }
   ],
+  "discoteca": [
+    {
+      "file": "web-catalogo.png",
+      "feature": "Catálogo",
+      "platform": "Web",
+      "alt": "Tela inicial com três artistas e o álbum Horizonte de Sal em destaque",
+      "caption": "A página inicial organiza o acervo de demonstração por álbum e artista.",
+      "variants": [
+        {
+          "file": "/screenshots/discoteca/60210d310d2faf15cfb3.webp",
+          "width": 480,
+          "height": 320
+        },
+        {
+          "file": "/screenshots/discoteca/6edc616c89deec27bfed.webp",
+          "width": 960,
+          "height": 640
+        },
+        {
+          "file": "/screenshots/discoteca/f465b2bb522033f9956a.webp",
+          "width": 1440,
+          "height": 960
+        }
+      ]
+    },
+    {
+      "file": "web-biblioteca-faixas.png",
+      "feature": "Biblioteca de faixas",
+      "platform": "Web",
+      "alt": "Tabela do Homelab com nove faixas, artistas, álbuns, duração e tamanho",
+      "caption": "A aba Músicas lista as nove faixas recebidas do servidor OpenSubsonic de demonstração.",
+      "variants": [
+        {
+          "file": "/screenshots/discoteca/d509dccdefba30ec765a.webp",
+          "width": 480,
+          "height": 320
+        },
+        {
+          "file": "/screenshots/discoteca/a7f3043a3440fd535d22.webp",
+          "width": 960,
+          "height": 640
+        },
+        {
+          "file": "/screenshots/discoteca/b52699ae0fa6798e1a17.webp",
+          "width": 1440,
+          "height": 960
+        }
+      ]
+    },
+    {
+      "file": "web-detalhes-flac.png",
+      "feature": "Detalhes FLAC",
+      "platform": "Web",
+      "alt": "Janela de Primeira Luz com formato FLAC, 16 bits, 44.100 Hz e dois canais",
+      "caption": "A Discoteca exibe os metadados da faixa e as ações de reprodução, cópia offline e playlist.",
+      "variants": [
+        {
+          "file": "/screenshots/discoteca/4715d891bc2d7e74cc51.webp",
+          "width": 480,
+          "height": 320
+        },
+        {
+          "file": "/screenshots/discoteca/d964f2e69ba6fc06d362.webp",
+          "width": 960,
+          "height": 640
+        },
+        {
+          "file": "/screenshots/discoteca/288ccbe0a89cda159e12.webp",
+          "width": 1440,
+          "height": 960
+        }
+      ]
+    },
+    {
+      "file": "web-player-letra-sincronizada.png",
+      "feature": "Player e letra sincronizada",
+      "platform": "Web",
+      "alt": "Player maximizado reproduz Primeira Luz e destaca a linha atual no painel de letra",
+      "caption": "O player toca o FLAC de demonstração e destaca a linha do arquivo LRC conforme a posição do áudio.",
+      "variants": [
+        {
+          "file": "/screenshots/discoteca/b40371b07f352c7ddf4b.webp",
+          "width": 480,
+          "height": 320
+        },
+        {
+          "file": "/screenshots/discoteca/44221dfbc67b5ec99e41.webp",
+          "width": 960,
+          "height": 640
+        },
+        {
+          "file": "/screenshots/discoteca/d3ae96c6f406f2d22545.webp",
+          "width": 1440,
+          "height": 960
+        }
+      ]
+    },
+    {
+      "file": "web-podcasts-episodios.png",
+      "feature": "Podcasts",
+      "platform": "Web",
+      "alt": "Programa Estúdio de Som com dois episódios, um em reprodução no player inferior",
+      "caption": "O episódio já disponível toca pelo servidor local e pode ser salvo no navegador.",
+      "variants": [
+        {
+          "file": "/screenshots/discoteca/f309b7d83fb51390be7b.webp",
+          "width": 480,
+          "height": 320
+        },
+        {
+          "file": "/screenshots/discoteca/8061d852d32b5a4f3a8a.webp",
+          "width": 960,
+          "height": 640
+        },
+        {
+          "file": "/screenshots/discoteca/a1cd55ce844a8019b64f.webp",
+          "width": 1440,
+          "height": 960
+        }
+      ]
+    },
+    {
+      "file": "web-editar-playlist.png",
+      "feature": "Playlists",
+      "platform": "Web",
+      "alt": "Editor aberto na playlist Rota Noturna com nome e descrição preenchidos",
+      "caption": "A tela permite editar o nome e a descrição de uma playlist de demonstração.",
+      "variants": [
+        {
+          "file": "/screenshots/discoteca/9e040b4f2e0260cd9436.webp",
+          "width": 480,
+          "height": 320
+        },
+        {
+          "file": "/screenshots/discoteca/7864dfc34cfaeda0456a.webp",
+          "width": 960,
+          "height": 640
+        },
+        {
+          "file": "/screenshots/discoteca/621185719435e9f591f8.webp",
+          "width": 1440,
+          "height": 960
+        }
+      ]
+    },
+    {
+      "file": "web-reproducao-offline.png",
+      "feature": "Reprodução offline",
+      "platform": "Web",
+      "alt": "Dois arquivos locais na aba Offline e Primeira Luz tocando no player inferior",
+      "caption": "A faixa toca da cópia do navegador após o encerramento do servidor de demonstração.",
+      "variants": [
+        {
+          "file": "/screenshots/discoteca/fdea06110f5e7271dde2.webp",
+          "width": 480,
+          "height": 320
+        },
+        {
+          "file": "/screenshots/discoteca/590ae4a0b4ade1f08a3f.webp",
+          "width": 960,
+          "height": 640
+        },
+        {
+          "file": "/screenshots/discoteca/6c12e0e53455abdcae2b.webp",
+          "width": 1440,
+          "height": 960
+        }
+      ]
+    },
+    {
+      "file": "web-ajustes-aparencia.png",
+      "feature": "Aparência e forma de onda",
+      "platform": "Web",
+      "alt": "Ajustes com o tema escuro, arte Aurora Polar e forma de onda Animada selecionada",
+      "caption": "A tela aplica a arte de fundo e permite escolher a aparência e o modo de forma de onda.",
+      "variants": [
+        {
+          "file": "/screenshots/discoteca/81fbcf34edd53f3a1373.webp",
+          "width": 480,
+          "height": 320
+        },
+        {
+          "file": "/screenshots/discoteca/3e2da7a409b759ad9ae6.webp",
+          "width": 960,
+          "height": 640
+        },
+        {
+          "file": "/screenshots/discoteca/3aee33452a7501941c7e.webp",
+          "width": 1440,
+          "height": 960
+        }
+      ]
+    }
+  ],
   "fototeca": [
     {
       "file": "web-galeria.png",
@@ -922,6 +1116,382 @@
         {
           "file": "/screenshots/homelab/90a6d7874dd64fc1ca30.webp",
           "width": 1440,
+          "height": 1200
+        }
+      ]
+    }
+  ],
+  "network-console": [
+    {
+      "file": "visao-geral.png",
+      "feature": "Visão geral",
+      "platform": "Web",
+      "alt": "Painel Minha rede com topologia Tailscale, três dispositivos fictícios e saída Proton Brasil.",
+      "caption": "O app web exibe a topologia e o inventário das fixtures locais; nenhuma rede real foi consultada.",
+      "variants": [
+        {
+          "file": "/screenshots/network-console/9525cd9ddeea35741cef.webp",
+          "width": 480,
+          "height": 330
+        },
+        {
+          "file": "/screenshots/network-console/23fb677d13a17b600bfb.webp",
+          "width": 960,
+          "height": 660
+        },
+        {
+          "file": "/screenshots/network-console/6259b69fd79e7749ab01.webp",
+          "width": 1600,
+          "height": 1100
+        }
+      ]
+    },
+    {
+      "file": "dispositivos.png",
+      "feature": "Inventário de dispositivos",
+      "platform": "Web",
+      "alt": "Lista de Notebook demo, Servidor demo e Celular demo com modos, saídas e endereços de documentação.",
+      "caption": "Inventário de três agentes fictícios carregado pela API local de demonstração.",
+      "variants": [
+        {
+          "file": "/screenshots/network-console/5239509758a64394efe7.webp",
+          "width": 480,
+          "height": 330
+        },
+        {
+          "file": "/screenshots/network-console/c31e5740ede3fd8a1b84.webp",
+          "width": 960,
+          "height": 660
+        },
+        {
+          "file": "/screenshots/network-console/5e407f91dc49024cdc0c.webp",
+          "width": 1600,
+          "height": 1100
+        }
+      ]
+    },
+    {
+      "file": "dispositivo-status-camadas.png",
+      "feature": "Estado e camadas",
+      "platform": "Web",
+      "alt": "Detalhes do Notebook demo com estado, modo TUN, endereços e camadas Proton, Tailscale e NextDNS.",
+      "caption": "A tela de detalhes separa estado e configuração de camadas; os controles de camadas estão desabilitados na fixture.",
+      "variants": [
+        {
+          "file": "/screenshots/network-console/1cafc27fd6115ffe9e8d.webp",
+          "width": 480,
+          "height": 330
+        },
+        {
+          "file": "/screenshots/network-console/a2a85c7edfc7a3e1dabf.webp",
+          "width": 960,
+          "height": 660
+        },
+        {
+          "file": "/screenshots/network-console/cd4a8275feb65293763b.webp",
+          "width": 1600,
+          "height": 1100
+        }
+      ]
+    },
+    {
+      "file": "dispositivo-trafego.png",
+      "feature": "Tráfego e proteção",
+      "platform": "Web",
+      "alt": "Gráfico com 24 amostras sintéticas, volumes, núcleo persistente e estado de proteção não validada.",
+      "caption": "O gráfico é renderizado pelo app a partir das amostras da fixture; não representa uma medição da conexão pessoal.",
+      "variants": [
+        {
+          "file": "/screenshots/network-console/f3edd3e6fffe234296d9.webp",
+          "width": 480,
+          "height": 330
+        },
+        {
+          "file": "/screenshots/network-console/0fd0177c35425c6f0fcb.webp",
+          "width": 960,
+          "height": 660
+        },
+        {
+          "file": "/screenshots/network-console/d882f464c8fdd25c061b.webp",
+          "width": 1600,
+          "height": 1100
+        }
+      ]
+    },
+    {
+      "file": "saidas-proton-selecao.png",
+      "feature": "Seleção de saída Proton",
+      "platform": "Web",
+      "alt": "Oito países Proton e saída direta, Brasil em uso e Suíça escolhida mas ainda não aplicada.",
+      "caption": "Clique no cartão Suíça criou apenas a seleção local; nenhuma troca foi enviada ou aplicada.",
+      "variants": [
+        {
+          "file": "/screenshots/network-console/7dd3d2366401f810e8fe.webp",
+          "width": 480,
+          "height": 330
+        },
+        {
+          "file": "/screenshots/network-console/bf7ef0f56c3554019613.webp",
+          "width": 960,
+          "height": 660
+        },
+        {
+          "file": "/screenshots/network-console/13ca57af064563bbeff8.webp",
+          "width": 1600,
+          "height": 1100
+        }
+      ]
+    },
+    {
+      "file": "tailscale-pares.png",
+      "feature": "Pares Tailscale",
+      "platform": "Web",
+      "alt": "Nó demo, configuração declarada, divisão do tráfego e lista de pares com domínio example.invalid.",
+      "caption": "O módulo mostra os pares sintéticos e distingue a leitura fornecida pela fixture da configuração declarada.",
+      "variants": [
+        {
+          "file": "/screenshots/network-console/1423959ced237bb62411.webp",
+          "width": 480,
+          "height": 330
+        },
+        {
+          "file": "/screenshots/network-console/aec2cf79209d6d9a869b.webp",
+          "width": 960,
+          "height": 660
+        },
+        {
+          "file": "/screenshots/network-console/36c5044f41075b88b03c.webp",
+          "width": 1600,
+          "height": 1100
+        }
+      ]
+    },
+    {
+      "file": "dns-provedores.png",
+      "feature": "DNS por dispositivo",
+      "platform": "Web",
+      "alt": "Resolvedores privado e público, resposta sintética do sistema e escolha gravada de DNS.",
+      "caption": "O app exibe a fixture de resolução e a escolha Proton/Cloudflare; nenhum perfil NextDNS está configurado.",
+      "variants": [
+        {
+          "file": "/screenshots/network-console/35dfafc77766734e20ad.webp",
+          "width": 480,
+          "height": 330
+        },
+        {
+          "file": "/screenshots/network-console/6ff15c51f8f137fba59a.webp",
+          "width": 960,
+          "height": 660
+        },
+        {
+          "file": "/screenshots/network-console/1282f97e8f7457b62ff4.webp",
+          "width": 1600,
+          "height": 1100
+        }
+      ]
+    },
+    {
+      "file": "rotas-regras.png",
+      "feature": "Regras de DNS e rotas",
+      "platform": "Web",
+      "alt": "Faixas de documentação, regras em ordem, servidores DNS, entradas locais e endpoint demo.",
+      "caption": "Rolagem do módulo DNS e rotas mostra as regras do perfil sintético, sem consultar ou alterar rotas do sistema.",
+      "variants": [
+        {
+          "file": "/screenshots/network-console/2fa420ca86dc06ecf652.webp",
+          "width": 480,
+          "height": 330
+        },
+        {
+          "file": "/screenshots/network-console/ee7af552687d3b8a6f01.webp",
+          "width": 960,
+          "height": 660
+        },
+        {
+          "file": "/screenshots/network-console/891ad4852c31096bbf07.webp",
+          "width": 1600,
+          "height": 1100
+        }
+      ]
+    },
+    {
+      "file": "conexoes-ativas.png",
+      "feature": "Conexões",
+      "platform": "Web",
+      "alt": "Lista com seis conexões fictícias, destinos .invalid, volumes e cadeias públicas ou privadas.",
+      "caption": "A lista é alimentada pela API local de fixtures; os destinos e contadores não são tráfego real.",
+      "variants": [
+        {
+          "file": "/screenshots/network-console/77e8c18894b208268810.webp",
+          "width": 480,
+          "height": 330
+        },
+        {
+          "file": "/screenshots/network-console/77c9b2432162d8f3d314.webp",
+          "width": 960,
+          "height": 660
+        },
+        {
+          "file": "/screenshots/network-console/298211e88565e65ccd66.webp",
+          "width": 1600,
+          "height": 1100
+        }
+      ]
+    },
+    {
+      "file": "conexoes-filtro-privadas.png",
+      "feature": "Filtro de conexões",
+      "platform": "Web",
+      "alt": "Aba Privadas selecionada com duas conexões sintéticas para files e sync.example.invalid.",
+      "caption": "A interação com o filtro reduz a lista de seis para duas conexões privadas, sem mudar o estado da rede.",
+      "variants": [
+        {
+          "file": "/screenshots/network-console/e6afd93a6ee4b9b78f51.webp",
+          "width": 480,
+          "height": 330
+        },
+        {
+          "file": "/screenshots/network-console/f94a3b2d17c22c7164bd.webp",
+          "width": 960,
+          "height": 660
+        },
+        {
+          "file": "/screenshots/network-console/be795d7fe97882ffa9fd.webp",
+          "width": 1600,
+          "height": 1100
+        }
+      ]
+    },
+    {
+      "file": "eventos-historico.png",
+      "feature": "Histórico de eventos",
+      "platform": "Web",
+      "alt": "Cinco eventos de demonstração, quatro informativos e um aviso de proteção.",
+      "caption": "O histórico agrupa eventos sintéticos por dia e gravidade; nenhuma operação real é atribuída a estes eventos.",
+      "variants": [
+        {
+          "file": "/screenshots/network-console/6e08f28dbb20e0b6888d.webp",
+          "width": 480,
+          "height": 330
+        },
+        {
+          "file": "/screenshots/network-console/f04bdf5bf2e762a918fe.webp",
+          "width": 960,
+          "height": 660
+        },
+        {
+          "file": "/screenshots/network-console/aafae543e8f62d051ea0.webp",
+          "width": 1600,
+          "height": 1100
+        }
+      ]
+    },
+    {
+      "file": "perfil-configuracao.png",
+      "feature": "Leitura de perfil",
+      "platform": "Web",
+      "alt": "Visualizador JSON do perfil sintético com seções recolhíveis e origem fixture em memória.",
+      "caption": "O app carrega e apresenta o JSON de demonstração, que não contém chaves ou segredos.",
+      "variants": [
+        {
+          "file": "/screenshots/network-console/c725c27a9e3d173c6fe5.webp",
+          "width": 480,
+          "height": 330
+        },
+        {
+          "file": "/screenshots/network-console/804e624e912331353d14.webp",
+          "width": 960,
+          "height": 660
+        },
+        {
+          "file": "/screenshots/network-console/2da32137483911cb1cd4.webp",
+          "width": 1600,
+          "height": 1100
+        }
+      ]
+    },
+    {
+      "file": "ajustes-suportados.png",
+      "feature": "Ajustes suportados",
+      "platform": "Web",
+      "alt": "Formulário somente leitura com saída, log, MTU, rotas privadas e provedores DNS.",
+      "caption": "Os valores vêm das fixtures; criar, gravar e aplicar drafts permanece bloqueado.",
+      "variants": [
+        {
+          "file": "/screenshots/network-console/5f35ccccbbbfe2f12b69.webp",
+          "width": 480,
+          "height": 330
+        },
+        {
+          "file": "/screenshots/network-console/858650ccc56dfcdd52f5.webp",
+          "width": 960,
+          "height": 660
+        },
+        {
+          "file": "/screenshots/network-console/06c8fe3f40d46eff062c.webp",
+          "width": 1600,
+          "height": 1100
+        }
+      ]
+    },
+    {
+      "file": "diagnostico-fixtures.png",
+      "feature": "Resultados de diagnóstico",
+      "platform": "Web",
+      "alt": "Sete verificações de fixture com cinco OK, uma não executada e uma atenção.",
+      "caption": "O botão Diagnosticar devolve um resultado sintético explicitamente identificado como fixture; não mede VPN, TUN ou DNS reais.",
+      "variants": [
+        {
+          "file": "/screenshots/network-console/abf3e471c7f593f646db.webp",
+          "width": 480,
+          "height": 330
+        },
+        {
+          "file": "/screenshots/network-console/c59ab5e807fdfb2e1b97.webp",
+          "width": 960,
+          "height": 660
+        },
+        {
+          "file": "/screenshots/network-console/0bb32c2f0e6c991e02e3.webp",
+          "width": 1600,
+          "height": 1100
+        }
+      ]
+    },
+    {
+      "file": "configuracoes-servico-central.png",
+      "feature": "Conexão ao serviço central",
+      "platform": "Web",
+      "alt": "Configurações com resposta 0.2.8-demo, rascunho de endereço .invalid e sem código de pareamento.",
+      "caption": "Testar conexão consultou apenas o servidor local. O domínio .invalid foi digitado no campo de rascunho e não foi salvo; a fixture dispensa autenticação, sem cookie, token ou pareamento reais.",
+      "variants": [
+        {
+          "file": "/screenshots/network-console/5271f6278dc88c6272d8.webp",
+          "width": 480,
+          "height": 330
+        },
+        {
+          "file": "/screenshots/network-console/1847c142f097e5533f4f.webp",
+          "width": 960,
+          "height": 660
+        },
+        {
+          "file": "/screenshots/network-console/8d59522c601010a869e3.webp",
+          "width": 1600,
+          "height": 1100
+        }
+      ]
+    },
+    {
+      "file": "visao-geral-web-compacta.png",
+      "feature": "Web em layout compacto",
+      "platform": "Web",
+      "alt": "Painel web estreito com Notebook demo, diagrama de rede privada e internet e navegação inferior.",
+      "caption": "A mesma aplicação web executada em viewport de 430 × 1200; esta imagem não é uma captura Android ou iOS nativa.",
+      "variants": [
+        {
+          "file": "/screenshots/network-console/ebc853e1d33340c8e3c6.webp",
+          "width": 430,
           "height": 1200
         }
       ]

@@ -28,14 +28,16 @@ A ficha do Núcleo no Portal servido localmente exibe seu catálogo, o pedido de
 
 ### Origem das capturas importadas
 
-| App | Commit do manifesto | Capturas |
+| App | Origem | Capturas |
 | --- | --- | ---: |
 | Agenda | `2a04070` | 7 |
 | Arquivoteca | `2c8e1b9` | 7 |
 | Biblioteca | `11e2a54` | 2 |
 | Caderno | `a77348b` | 4 |
 | Cinemateca | `97abc23` | 6 |
+| Discoteca | `aa80db6` | 8 |
 | Fototeca | `a80f999` | 7 |
 | Hemeroteca | `e3a0f6d` | 3 |
 | HomeLab | `1afc61e` | 2 |
+| Network Console | Fixtures `faf13eb` e manifesto de captura Web | 16 |
 | Núcleo | `352a05e` | 3 |
