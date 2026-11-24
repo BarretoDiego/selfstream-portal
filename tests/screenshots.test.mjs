@@ -5,14 +5,22 @@ import sharp from 'sharp';
 
 const index = JSON.parse(await readFile('src/data/screenshots.json', 'utf8'));
 
+/** Apps ainda sem captura real: a ficha mostra o estado pendente. */
+const PENDING_CAPTURES = new Set(['enxame']);
+
 test('fichas declaram cobertura real e referenciam variantes responsivas válidas', async () => {
   const apps = await readdir('dist/apps', { withFileTypes: true });
   let verifiedApps = 0;
   for (const { name: slug } of apps.filter((entry) => entry.isDirectory())) {
     const html = await readFile(`dist/apps/${slug}/index.html`, 'utf8');
     if (/<meta http-equiv="refresh" content="0;url=/i.test(html)) continue;
-    verifiedApps += 1;
     const captures = index[slug] ?? [];
+    if (PENDING_CAPTURES.has(slug)) {
+      assert.equal(captures.length, 0, `${slug} ainda não tem captura real`);
+      assert.ok(html.includes('Captura real deste fluxo pendente'), slug);
+      continue;
+    }
+    verifiedApps += 1;
     assert.ok(captures.length > 0, `A ficha de ${slug} precisa de uma captura real`);
     assert.ok(!html.includes('Captura real deste fluxo pendente'), slug);
     for (const capture of captures) {
@@ -32,6 +40,7 @@ test('fichas declaram cobertura real e referenciam variantes responsivas válida
     }
   }
   assert.equal(verifiedApps, 11);
+  assert.equal(PENDING_CAPTURES.size, 1);
 });
 
 test('guias exibem somente a captura pertinente ao fluxo', async () => {

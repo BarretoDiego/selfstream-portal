@@ -18,6 +18,7 @@ export const APP_ICONS = {
   'nota-bene': `<path d="m15.3 4.6 4.1 4.1L8.8 19.3 4 20l.7-4.8z"/><path d="m13.2 6.7 4.1 4.1"/>`,
   folio: `<path d="M4 4.5h12.5V18a2.5 2.5 0 0 0 2.5 2.5H6.2A2.2 2.2 0 0 1 4 18.3z"/><path d="M16.5 8.5H20v9.5a2.5 2.5 0 0 1-2.5 2.5"/><path d="M7 8h6.5v4H7z"/><path d="M7 15h6.5M7 17.6h4.5"/>`,
   almanaque: `<rect x="3.5" y="5" width="17" height="15.5" rx="2.2"/><path d="M3.5 9.8h17M8 3v4M16 3v4"/><path d="M7.5 13.5h2M11 13.5h2M14.5 13.5h2M7.5 16.8h2M11 16.8h2"/>`,
+  enxame: `<path d="M12 3.5 19 7.5v9L12 20.5 5 16.5v-9z"/><path d="M12 8.5v6M9.5 12.5l2.5 2.5 2.5-2.5"/>`,
   'engine-room': `<rect x="3" y="4.5" width="18" height="15" rx="2.5"/><path d="m7 9.5 3 2.5-3 2.5M12.5 15H17"/>`,
 } as const;
 

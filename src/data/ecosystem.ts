@@ -71,6 +71,7 @@ export const ECOSYSTEM_PROJECTS: readonly EcosystemProject[] = [
       'folio',
       'almanaque',
       'engine-room',
+      'enxame',
     ],
   },
   {
@@ -140,6 +141,7 @@ export const ECOSYSTEM_PROJECTS: readonly EcosystemProject[] = [
       'folio',
       'almanaque',
       'engine-room',
+      'enxame',
     ],
   },
   {
@@ -212,7 +214,7 @@ export const ECOSYSTEM_PROJECTS: readonly EcosystemProject[] = [
     summary: 'Extrator de áudio e vídeo de linha de comando compatível com centenas de sites.',
     roleInSuite:
       'Baixa vídeos e podcasts sob demanda no homelab para consumo offline sem anúncios no Folio e alimenta o atalho de busca no YouTube do Dita Keyboard.',
-    usedBy: ['folio', 'dita'],
+    usedBy: ['folio', 'dita', 'enxame'],
   },
   {
     id: 'readability',

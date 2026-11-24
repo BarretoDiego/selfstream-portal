@@ -995,6 +995,102 @@ export const SUITE_APPS: readonly SuiteApp[] = [
     caddySnippet: `# Acesso administrativo restrito à malha privada do dono\nhomelab.mesh.seudominio.com:8515 {\n  reverse_proxy 127.0.0.1:4515\n}`,
     capabilities: ['node-telemetry', 'disk-cleanup', 'wake-on-lan', 'service-health'],
   },
+  {
+    slug: 'enxame',
+    order: 12,
+    name: 'Enxame',
+    tagline: 'Torrents e downloads distribuídos pelos nós da sua malha.',
+    shortDescription:
+      'Cliente de torrent e gerenciador de downloads: um controlador delega o trabalho a agentes nos seus nós e entrega o arquivo na pasta certa, em outro nó ou direto na caixa de entrada dos apps.',
+    longDescription:
+      `O Enxame é o gerenciador de downloads distribuído do ${BRAND.name}. Um controlador (enxame-server) recebe o link, o arquivo .torrent ou o magnet que você fornece e delega o trabalho a agentes (enxame-node) espalhados pela malha: homelab, Raspberry Pi, Mac. Cada download passa por verificação SHA-256, mostra progresso em tempo real e é entregue conforme regras de destino: pasta local, outro nó, compartilhamento de rede ou a caixa de entrada do Vitrola, do Matinê, do Lume Books e do Baú Drive. Não há busca em indexadores nem em trackers públicos: você traz a fonte.`,
+    replaces: 'qBittorrent / Transmission / Aria2 com painel manual',
+    category: 'nucleo-infra',
+    categoryLabel: 'Hub & Infraestrutura',
+    tailnetPorts: '8640–8642',
+    primaryPort: 8640,
+    localEndpoint: '127.0.0.1:4640 (controlador) / 4641 (agente)',
+    ports: [
+      {
+        tailnetPort: '8640',
+        localPort: '127.0.0.1:4640',
+        service: 'Controlador Enxame (fila, regras de destino, API + SSE, Web PWA, Pareamento)',
+        friendAccess: 'Não (somente o dono)',
+      },
+      {
+        tailnetPort: '8641',
+        localPort: '127.0.0.1:4641',
+        service: 'Agente Enxame por nó (aceita apenas o controlador pareado)',
+        friendAccess: 'Não (somente o dono)',
+      },
+    ],
+    scheme: 'enxame://',
+    bundleId: 'org.selfstream.enxame',
+    friendAccessSummary: 'Não — o Enxame move arquivos entre os seus nós e fica restrito ao dono.',
+    platforms: ['Web PWA', 'Linux', 'macOS', 'Homelab'],
+    repoName: 'enxame',
+    repoUrl: `${GITHUB_ORG}/enxame`,
+    features: [
+      {
+        title: 'Controlador e agentes na malha',
+        description:
+          'Um painel único delega cada download ao nó mais adequado, seja o homelab, um Raspberry Pi ou o Mac, e acompanha o progresso por SSE.',
+      },
+      {
+        title: 'Motor nativo leve, com aria2 opcional',
+        description:
+          'HTTP/HTTPS com retomada, BitTorrent (BEP 3) e WebSeed em Go, só com a biblioteca padrão. Para DHT, uTP e Metalink, ative o aria2 como motor.',
+      },
+      {
+        title: 'Entrega nas pastas dos apps',
+        description:
+          'Regras de destino levam o arquivo para uma pasta local, outro nó, um compartilhamento de rede ou a caixa de entrada do Vitrola, do Matinê, do Lume Books e do Baú Drive.',
+      },
+      {
+        title: 'Sem indexadores, com verificação',
+        description:
+          'Você fornece a URL, o .torrent ou o magnet. Nada de busca em trackers públicos, e cada arquivo é conferido por SHA-256 antes de ser entregue.',
+      },
+    ],
+    dependencies: ['tailscale', 'headscale', 'docker', 'yt-dlp', 'rclone'],
+    distribution: [
+      { channel: 'Docker (GHCR)', status: 'em-preparacao', note: 'Controlador e agente estáticos em Go (linux/amd64, linux/arm64)' },
+      { channel: 'Homebrew', status: 'em-preparacao', note: 'Binários enxame-server e enxame-node via tap oficial' },
+      { channel: 'App Store', status: 'nao-aplicavel', note: 'Painel web responsivo; sem app nativo' },
+      { channel: 'Google Play', status: 'nao-aplicavel', note: 'Acesso mobile via Web PWA na malha' },
+      { channel: 'F-Droid', status: 'nao-aplicavel', note: 'Ferramenta de servidor e desktop' },
+    ],
+    integrations: [
+      {
+        targetSlug: 'vitrola',
+        label: 'Entrega de música',
+        description: 'Deposita discografias e álbuns concluídos na caixa de entrada de importação do Vitrola.',
+      },
+      {
+        targetSlug: 'matine',
+        label: 'Entrega de filmes',
+        description: 'Envia filmes e documentários baixados para a caixa de entrada de curadoria do Matinê.',
+      },
+      {
+        targetSlug: 'lume-books',
+        label: 'Entrega de livros',
+        description: 'Leva EPUBs e audiobooks concluídos para a caixa de entrada do Lume Books.',
+      },
+      {
+        targetSlug: 'bau-drive',
+        label: 'Entrega de arquivos',
+        description: 'Guarda documentos e arquivos gerais no Baú Drive, com deduplicação por SHA-256.',
+      },
+      {
+        targetSlug: 'lobby',
+        label: 'Pareamento e descoberta',
+        description: 'Aparece no Lobby como serviço da malha e herda o Pareamento único do controlador e dos agentes.',
+      },
+    ],
+    tailscaleServeCmd: 'tailscale serve --bg --https=8640 http://127.0.0.1:4640',
+    caddySnippet: `homelab.mesh.seudominio.com:8640 {\n  reverse_proxy 127.0.0.1:4640\n}`,
+    capabilities: ['distributed-downloads', 'bittorrent-engine', 'inbox-routing', 'sha256-verify'],
+  },
 ];
 
 export function getAppBySlug(slug: string): SuiteApp | undefined {

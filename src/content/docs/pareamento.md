@@ -30,7 +30,7 @@ Inspirado no fluxo original do [Dita Keyboard](/apps/dita), todos os clientes do
 
 | Parâmetro | Descrição |
 |---|---|
-| `<app>` | Esquema do app (`lobby`, `revela-photos`, `matine`, `vitrola`, `lume-books`, `dita`, `bau-drive`, `nota-bene`, `folio`, `almanaque`, `engine-room`). |
+| `<app>` | Esquema do app (`lobby`, `revela-photos`, `matine`, `vitrola`, `lume-books`, `dita`, `bau-drive`, `nota-bene`, `folio`, `almanaque`, `engine-room`, `enxame`). |
 | `v` | Sempre `2` (versão do contrato do protocolo). |
 | `name` | Nome legível do servidor (`encodeURIComponent`, ex.: `MeuHomeLab`). |
 | `pair` | Segredo efêmero de **32 caracteres hex** (16 bytes aleatórios), uso único, expira em **10 minutos**. |

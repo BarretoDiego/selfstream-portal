@@ -18,10 +18,10 @@ const appIconsBlock = iconsSource.slice(iconsSource.indexOf('APP_ICONS'), iconsS
 const meta = (html, attr, key) =>
   html.match(new RegExp(`<meta ${attr}="${key}" content="([^"]*)"`))?.[1];
 
-test('o catálogo declara exatamente 11 apps com slugs únicos', () => {
-  assert.equal(slugs.length, 11);
-  assert.equal(new Set(slugs).size, 11);
-  assert.equal(names.length, 11);
+test('o catálogo declara exatamente 12 apps com slugs únicos', () => {
+  assert.equal(slugs.length, 12);
+  assert.equal(new Set(slugs).size, 12);
+  assert.equal(names.length, 12);
   assert.ok(!slugs.includes('network-console'), 'network-console descontinuado não deve constar');
 });
 

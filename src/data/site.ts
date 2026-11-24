@@ -28,7 +28,7 @@ export const SITE = {
   brand: BRAND,
   tagline: BRAND.tagline,
   description:
-    'Coleção integrada de 11 aplicativos open source (GNU AGPL-3.0-or-later) para fotos, cinema, música lossless, livros, notas, arquivos, agenda, ditado e infraestrutura — rodando no seu homelab via Tailscale ou Headscale + Caddy.',
+    'Coleção integrada de 12 aplicativos open source (GNU AGPL-3.0-or-later) para fotos, cinema, música lossless, livros, notas, arquivos, agenda, ditado e infraestrutura — rodando no seu homelab via Tailscale ou Headscale + Caddy.',
   url: 'https://selfstream.org',
   locale: 'pt_BR',
   lang: 'pt-BR',
@@ -84,7 +84,7 @@ export const HOME_FAQ: readonly FaqItem[] = [
       'O compartilhamento combina isolamento de rede (Tailscale Sharing com Grants restritos às portas de cliente, ou ACLs HuJSON no Headscale) com convites escopados na aplicação. Amigos acessam apenas álbuns, salas de Watch Party, calendários ou catálogos autorizados — nunca portas administrativas como Lidarr, importadores ou SSH.',
   },
   {
-    question: 'Preciso instalar todos os 11 aplicativos de uma vez?',
+    question: 'Preciso instalar todos os 12 aplicativos de uma vez?',
     answer:
       'Não. Cada aplicativo funciona de maneira independente com seu próprio contêiner Docker ou serviço systemd e o mesmo protocolo de Pareamento. Quando você adiciona o Lobby ou outros apps da suite, eles se descobrem automaticamente via /.well-known/suite-service.json e habilitam integrações cruzadas.',
   },

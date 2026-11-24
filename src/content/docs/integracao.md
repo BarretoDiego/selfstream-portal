@@ -1,6 +1,6 @@
 ---
 title: "Integração da Suite — Descoberta e Pontes Entre Apps"
-description: "Entenda o contrato /.well-known/suite-service.json e como Lobby, Dita Keyboard, Revela Photos, Matinê, Vitrola, Lume Books, Baú Drive, Nota Bene, Folio, Almanaque e Engine Room trabalham como um ecossistema."
+description: "Entenda o contrato /.well-known/suite-service.json e como Lobby, Dita Keyboard, Revela Photos, Matinê, Vitrola, Lume Books, Baú Drive, Nota Bene, Folio, Almanaque, Engine Room e Enxame trabalham como um ecossistema."
 section: "Arquitetura"
 order: 5
 readingTime: "6 min"
@@ -59,6 +59,7 @@ Cada servidor do {{marca}} publica um manifesto JSON leve e sem segredos em `GET
 | [Folio](/apps/folio) | [Matinê](/apps/matine) | Move documentários e palestras baixados via `yt-dlp` para a curadoria de cinema. |
 | [Matinê](/apps/matine) | [Vitrola](/apps/vitrola) | Liga filmes às trilhas sonoras (OST) lossless disponíveis no Navidrome/Vitrola. |
 | [Matinê](/apps/matine) | [Lume Books](/apps/lume-books) | Referência cruzada *"Baseado no livro…"* abrindo a obra literária correspondente. |
+| [Enxame](/apps/enxame) | [Vitrola](/apps/vitrola), [Matinê](/apps/matine), [Lume Books](/apps/lume-books) e [Baú Drive](/apps/bau-drive) | Entrega downloads concluídos e verificados por SHA-256 na caixa de entrada de cada app, conforme a regra de destino. |
 | [Engine Room](/apps/engine-room) | **Todos os apps** | Telemetria de disco por app, alertas antes de backups grandes, limpeza profunda e Wake-on-LAN. |
 
 ## Independência garantida

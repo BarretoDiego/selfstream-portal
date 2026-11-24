@@ -25,7 +25,7 @@ O **{{marca}}** foi projetado para rodar em hardware comum que você já possui 
 
 ## Escolha o seu modo de rede
 
-Os 11 aplicativos da suite operam de forma idêntica nos dois modos. A diferença está apenas em quem coordena a troca de chaves WireGuard e emite os certificados HTTPS:
+Os 12 aplicativos da suite operam de forma idêntica nos dois modos. A diferença está apenas em quem coordena a troca de chaves WireGuard e emite os certificados HTTPS:
 
 | Aspecto | Modo Easy (Tailscale) | Modo Full Self-Hosted (Headscale + Caddy) |
 |---|---|---|
@@ -56,7 +56,7 @@ tailscale up --login-server https://headscale.seudominio.com
 
 ### 2. Suba os aplicativos desejados em `127.0.0.1`
 
-Você não precisa subir os 11 apps de uma vez. Comece pelos mais úteis no seu dia a dia (por exemplo, [Lobby](/apps/lobby), [Revela Photos](/apps/revela-photos) e [Nota Bene](/apps/nota-bene)):
+Você não precisa subir os 12 apps de uma vez. Comece pelos mais úteis no seu dia a dia (por exemplo, [Lobby](/apps/lobby), [Revela Photos](/apps/revela-photos) e [Nota Bene](/apps/nota-bene)):
 
 ```bash
 # Exemplo com Docker Compose na pasta do app escolhido
@@ -100,7 +100,7 @@ Consulte o registro oficial para evitar colisões ao subir múltiplos apps no me
 | [Folio](/apps/folio) | `8540` (`8541–8542` workers) | `4540` | Sim (`8540`) |
 | [Almanaque](/apps/almanaque) | `8550` (`8551–8552` workers) | `4550` | Sim (`8550`) |
 
-> O aplicativo [Engine Room](/apps/engine-room) atua na camada operacional de telemetria e gestão de nós, permanecendo restrito aos dispositivos do proprietário.
+> O aplicativo [Engine Room](/apps/engine-room) atua na camada operacional de telemetria e gestão de nós, permanecendo restrito aos dispositivos do proprietário. O [Enxame](/apps/enxame) (`8640`) também é de uso exclusivo do dono: ele delega downloads aos seus nós e entrega o resultado nos apps.
 
 ## Próximos passos
 

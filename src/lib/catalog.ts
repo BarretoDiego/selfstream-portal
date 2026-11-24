@@ -65,6 +65,7 @@ export const APP_COLORS: Record<string, string> = {
   vitrola: '#7c3aed',
   dita: '#db2777',
   'engine-room': '#475569',
+  enxame: '#0891b2',
 };
 
 export function appColor(slug: string): string {
@@ -93,6 +94,7 @@ export const APP_SHELF: Record<string, Shelf> = {
   almanaque: 'produtividade',
   lobby: 'infra',
   'engine-room': 'infra',
+  enxame: 'infra',
 };
 
 /** Uma linha que diz o que o app guarda ou faz. */
@@ -108,6 +110,7 @@ export const APP_LINES: Record<string, string> = {
   folio: 'Artigos, feeds e vídeos',
   almanaque: 'Calendário e contatos',
   'engine-room': 'Saúde dos nós e serviços',
+  enxame: 'Torrents e downloads na malha',
 };
 
 export const CATEGORY_META: Record<AppCategory, { label: string; drawer: string; summary: string }> = {
@@ -175,6 +178,10 @@ export const CAPABILITIES: Record<string, { label: string; icon: UiIconName }> =
   'disk-cleanup': { label: 'Limpeza de disco', icon: 'broom' },
   'wake-on-lan': { label: 'Ligar máquinas pela rede', icon: 'power' },
   'service-health': { label: 'Estado dos serviços', icon: 'server' },
+  'distributed-downloads': { label: 'Downloads delegados aos nós', icon: 'mesh' },
+  'bittorrent-engine': { label: 'Torrent, HTTP e magnet', icon: 'cloud-up' },
+  'inbox-routing': { label: 'Entrega na caixa de entrada dos apps', icon: 'folder' },
+  'sha256-verify': { label: 'Verificação SHA-256', icon: 'shield' },
 };
 
 export function capabilityMeta(id: string) {
