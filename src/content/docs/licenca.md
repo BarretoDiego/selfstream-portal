@@ -47,7 +47,7 @@ Todos os builds públicos seguem um checklist rigoroso de higiene:
 
 ## Como contribuir
 
-Contribuições de código, traduções, correções de acessibilidade, testes e melhorias de documentação são muito bem-vindas nos repositórios em [github.com/BarretoDiego](https://github.com/BarretoDiego):
+Contribuições de código, traduções, correções de acessibilidade, testes e melhorias de documentação serão muito bem-vindas nos repositórios de [github.com/BarretoDiego](https://github.com/BarretoDiego) assim que forem publicados (a publicação está em preparação):
 
 1. **Abra uma issue antes de grandes mudanças** para alinhar escopo, portas e contratos compartilhados.
 2. **Respeite o registro canônico de portas** e o contrato `/.well-known/suite-service.json`.

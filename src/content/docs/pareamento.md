@@ -90,6 +90,8 @@ O painel do servidor ou app desktop exibe:
 
 > `"‘Meu Smartphone’ quer conectar — código 625 877"`
 >
+> Leitores de tela devem anunciar o código dígito a dígito (6, 2, 5, 8, 7, 7), não como “seiscentos e vinte e cinco mil”.
+>
 > Botões: **Recusar** (foco padrão) · **Aprovar** (com seleção de papel: `owner` ou `friend`).
 
 ### Passo 3 — Polling, entrega do token e `ack`

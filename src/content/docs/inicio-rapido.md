@@ -18,10 +18,10 @@ O **{{marca}}** foi projetado para rodar em hardware comum que você já possui 
 
 - **Servidor / Homelab:** qualquer PC Linux (`x86_64`), mini-PC, Raspberry Pi 4/5 (`arm64`) ou Mac ligado na sua casa.
 - **Armazenamento:** SSD/NVMe para bancos SQLite/FTS5 e previews + HD/NAS para originais de fotos, músicas lossless e filmes.
-- **Runtime:** Docker + Docker Compose (recomendado) ou Node.js `>= 22.18` / binários systemd.
+- **Runtime:** Docker + Docker Compose (recomendado) ou binários nativos (Go e Rust) como serviços systemd ou launchd. Só o relay do Dita Keyboard no Windows ou como serviço avulso ainda pede Node.js `>= 22.18`.
 - **Rede privada:** **Tailscale** (Modo Easy) ou **Headscale + Caddy** (Modo Full Self-Hosted).
 
-> **Regra fundamental de segurança:** todos os servidores da suite fazem bind exclusivamente em `127.0.0.1`. Você **nunca** precisa abrir portas no roteador doméstico (port forwarding) nem expor painéis administrativos na internet pública.
+> **Regra fundamental de segurança:** os servidores da suite fazem bind em `127.0.0.1` e chegam à malha pelo `tailscale serve` ou pelo Caddy. As exceções são declaradas: o agente do Engine Room escuta em `:7420` com o firewall restrito à interface `tailscale0`, e o Dita Keyboard pode abrir HTTPS na rede local (porta `3141`, com fingerprint no QR). Você **nunca** precisa abrir portas no roteador doméstico (port forwarding) nem expor painéis administrativos na internet pública.
 
 ## Escolha o seu modo de rede
 

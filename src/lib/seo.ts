@@ -1,5 +1,5 @@
 import { SITE } from '../data/site';
-import type { SuiteApp } from '../data/apps';
+import { sourceRepoUrl, type SuiteApp } from '../data/apps';
 import type { FaqItem } from '../data/site';
 
 export interface BreadcrumbItem {
@@ -83,6 +83,7 @@ export function buildSoftwareAppSchema(
   app: SuiteApp,
   siteBase: string = SITE.url,
 ) {
+  const repoUrl = sourceRepoUrl(app);
   const categoryMap: Record<SuiteApp['category'], string> = {
     'nucleo-infra': 'UtilitiesApplication',
     midia: 'MultimediaApplication',
@@ -98,7 +99,7 @@ export function buildSoftwareAppSchema(
     operatingSystem: app.platforms.join(', '),
     description: app.longDescription,
     url: absoluteUrl(`/apps/${app.slug}`, siteBase),
-    downloadUrl: app.repoUrl,
+    ...(repoUrl ? { downloadUrl: repoUrl } : {}),
     license: SITE.license.url,
     isAccessibleForFree: true,
     offers: {
@@ -115,16 +116,19 @@ export function buildSoftwareAppSchema(
   };
 }
 
+/** Só existe quando o repositório é público; sem ele, a ficha não declara código-fonte. */
 export function buildSoftwareSourceCodeSchema(
   app: SuiteApp,
   siteBase: string = SITE.url,
 ) {
+  const repoUrl = sourceRepoUrl(app);
+  if (!repoUrl) return null;
   return {
     '@context': 'https://schema.org',
     '@type': 'SoftwareSourceCode',
     name: app.name,
     description: app.shortDescription,
-    codeRepository: app.repoUrl,
+    codeRepository: repoUrl,
     url: absoluteUrl(`/apps/${app.slug}`, siteBase),
     license: SITE.license.url,
     author: {

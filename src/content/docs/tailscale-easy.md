@@ -35,7 +35,7 @@ sudo tailscale up --hostname=homelab
 
 ## 2. Exponha serviços locais com `tailscale serve`
 
-Todos os aplicativos da suite escutam apenas em `127.0.0.1`. O comando `tailscale serve --bg` cria um proxy HTTPS privado acessível **somente dentro da sua tailnet** (nunca na internet pública):
+Os aplicativos da suite escutam em `127.0.0.1` (exceções: o agente do Engine Room, restrito à interface `tailscale0`, e o HTTPS opcional do Dita Keyboard na rede local). O comando `tailscale serve --bg` cria um proxy HTTPS privado acessível **somente dentro da sua tailnet** (nunca na internet pública):
 
 ```bash
 # Lobby (Portal central e Pareamento Único)

@@ -1,4 +1,4 @@
-import type { AppCategory, SuiteApp } from '../data/apps';
+import { SUITE_APPS, type AppCategory, type AppIntegration, type SuiteApp } from '../data/apps';
 import type { UiIconName } from '../data/icons';
 import screenshotIndex from '../data/screenshots.json';
 
@@ -15,6 +15,11 @@ export interface Screenshot {
   alt: string;
   caption: string;
   variants: ScreenshotVariant[];
+  /**
+   * Nomes antigos que aparecem na imagem (ex.: "Discoteca"). Marca a captura para
+   * substituição: ela fica na galeria com aviso, mas nunca vira capa nem destaque.
+   */
+  legacyName?: string;
 }
 
 const SCREENSHOTS = screenshotIndex as Record<string, Screenshot[]>;
@@ -23,15 +28,26 @@ export function screenshotsFor(slug: string): Screenshot[] {
   return SCREENSHOTS[slug] ?? [];
 }
 
-/** Primeira captura em paisagem, usada como capa da ficha do app. */
+const isLandscape = (shot: Screenshot) => {
+  const largest = shot.variants.at(-1);
+  return largest ? largest.width > largest.height : false;
+};
+
+/**
+ * Captura de vitrine (herói da home e destaques): paisagem e sem nome antigo.
+ * Sem candidata, não há vitrine; nunca cai para uma captura marcada.
+ */
+export function showcaseFor(slug: string): Screenshot | undefined {
+  return screenshotsFor(slug).find((shot) => !shot.legacyName && isLandscape(shot));
+}
+
+/**
+ * Capa da ficha do app: prefere a vitrine; enquanto todas as capturas do app
+ * estiverem marcadas, usa a primeira em paisagem (a galeria avisa da troca).
+ */
 export function coverFor(slug: string): Screenshot | undefined {
   const list = screenshotsFor(slug);
-  return (
-    list.find((shot) => {
-      const largest = shot.variants.at(-1);
-      return largest ? largest.width > largest.height : false;
-    }) ?? list[0]
-  );
+  return showcaseFor(slug) ?? list.find(isLandscape) ?? list[0];
 }
 
 /**
@@ -50,6 +66,30 @@ export function appsByCallNumber(apps: readonly SuiteApp[]): SuiteApp[] {
     const pb = b.primaryPort ?? Number.POSITIVE_INFINITY;
     return pa - pb || a.order - b.order;
   });
+}
+
+/**
+ * Pontes da ficha de um app, simétricas: além das que o app declara, entra o lado
+ * de cá de toda ponte ativa que outro app declara para ele. Assim uma ponte ativa
+ * aparece nas duas fichas mesmo quando só um lado a registrou nos dados.
+ */
+export function bridgesFor(app: SuiteApp, apps: readonly SuiteApp[] = SUITE_APPS): AppIntegration[] {
+  const activeTargets = new Set(
+    app.integrations.filter((intg) => intg.status === 'ativa').map((intg) => intg.targetSlug),
+  );
+  const inverse = apps.flatMap((other) =>
+    other.slug === app.slug || activeTargets.has(other.slug)
+      ? []
+      : other.integrations
+          .filter((intg) => intg.targetSlug === app.slug && intg.status === 'ativa')
+          .map((intg) => ({
+            targetSlug: other.slug,
+            label: intg.label,
+            description: `Ponte declarada pelo ${other.name}: ${intg.description}`,
+            status: intg.status,
+          })),
+  );
+  return [...app.integrations, ...inverse];
 }
 
 /** Cor própria de cada app (forma e ícone; nunca texto pequeno). */
@@ -178,6 +218,8 @@ export const CAPABILITIES: Record<string, { label: string; icon: UiIconName }> =
   'disk-cleanup': { label: 'Limpeza de disco', icon: 'broom' },
   'wake-on-lan': { label: 'Ligar máquinas pela rede', icon: 'power' },
   'service-health': { label: 'Estado dos serviços', icon: 'server' },
+  'remote-shell': { label: 'Terminal remoto autenticado', icon: 'terminal' },
+  'android-inspect': { label: 'Análise de aparelhos Android', icon: 'phone' },
   'distributed-downloads': { label: 'Downloads delegados aos nós', icon: 'mesh' },
   'bittorrent-engine': { label: 'Torrent, HTTP e magnet', icon: 'cloud-up' },
   'inbox-routing': { label: 'Entrega na caixa de entrada dos apps', icon: 'folder' },
@@ -214,7 +256,7 @@ export const FEATURE_ICONS: Record<string, UiIconName[]> = {
   'nota-bene': ['edit', 'sync', 'voice', 'sparkle'],
   folio: ['book', 'feed', 'offline', 'sync'],
   almanaque: ['contacts', 'friends', 'mail', 'list'],
-  'engine-room': ['mesh', 'pulse', 'broom', 'power'],
+  'engine-room': ['mesh', 'pulse', 'broom', 'power', 'terminal', 'phone'],
   enxame: ['mesh', 'cloud-up', 'folder', 'shield'],
 };
 

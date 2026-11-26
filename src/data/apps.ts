@@ -62,10 +62,16 @@ export interface SuiteApp {
   suiteIds: 'adotado' | 'em-migracao';
   friendAccessSummary: string;
   platforms: Platform[];
-  /** Tecnologias do código em produção hoje (sem roadmap). */
+  /** Tecnologias do runtime padrão hoje (sem roadmap); o legado aparece marcado como tal. */
   stack: string[];
+  /** Nome do repositório em github.com/BarretoDiego. */
   repoName: string;
-  repoUrl: string;
+  /**
+   * `true` só quando o repositório está público. Enquanto for `false`, o portal não
+   * publica link nem `codeRepository`/`downloadUrl` (o endereço daria 404).
+   * Conferido em 2026-11-26: 10 repositórios ainda não existem e 2 são privados.
+   */
+  sourcePublic: boolean;
   features: Array<{ title: string; description: string }>;
   dependencies: string[];
   distribution: DistributionChannel[];
@@ -78,6 +84,11 @@ export interface SuiteApp {
 import { BRAND } from './site';
 
 const GITHUB_ORG = 'https://github.com/BarretoDiego';
+
+/** Endereço do código-fonte, somente quando o repositório já é público. */
+export function sourceRepoUrl(app: Pick<SuiteApp, 'repoName' | 'sourcePublic'>): string | null {
+  return app.sourcePublic ? `${GITHUB_ORG}/${app.repoName}` : null;
+}
 
 export const SUITE_APPS: readonly SuiteApp[] = [
   {
@@ -108,9 +119,10 @@ export const SUITE_APPS: readonly SuiteApp[] = [
     suiteIds: 'em-migracao',
     friendAccessSummary: 'Opcional — mostra só os apps liberados ao convidado.',
     platforms: ['Web PWA', 'Android', 'iOS', 'Homelab'],
-    stack: ['Servidor Node.js + TypeScript', 'SQLite embutido', 'Web React + Vite', 'Mobile Expo (React Native)'],
+    // Conferido em apps/nucleo@f35ca0e: Dockerfile ENTRYPOINT /app/lobby (Go); server/src em Node fica como legado (start:legacy).
+    stack: ['Servidor Go (biblioteca padrão + go-sqlite3)', 'SQLite embutido', 'Web React + Vite', 'Mobile Expo (React Native)', 'Legado: servidor Node.js + TypeScript, mantido como retorno'],
     repoName: 'nucleo',
-    repoUrl: `${GITHUB_ORG}/nucleo`,
+    sourcePublic: false,
     features: [
       {
         title: 'Pareamento único da suite',
@@ -133,7 +145,7 @@ export const SUITE_APPS: readonly SuiteApp[] = [
           'Cada aparelho pareado fica guardado só como hash SHA-256, com registro de auditoria e revogação individual imediata.',
       },
     ],
-    dependencies: ['tailscale', 'wireguard', 'headscale', 'caddy', 'docker', 'node', 'sqlite', 'react-vite', 'expo'],
+    dependencies: ['tailscale', 'wireguard', 'headscale', 'caddy', 'docker', 'go', 'go-sqlite3', 'sqlite', 'go-qrcode', 'react-vite', 'expo'],
     distribution: [
       { channel: 'Docker (GHCR)', status: 'pipeline', note: 'Workflow multi-arch (amd64 e arm64) pronto; imagem ainda não publicada' },
       { channel: 'App Store', status: 'pipeline', note: 'Build EAS configurado; sem envio à loja' },
@@ -199,9 +211,10 @@ export const SUITE_APPS: readonly SuiteApp[] = [
     suiteIds: 'em-migracao',
     friendAccessSummary: 'Sim — álbuns e contas isoladas na porta 8480.',
     platforms: ['Web PWA', 'Android', 'iOS', 'Homelab'],
-    stack: ['Servidor Node.js + TypeScript (Fastify)', 'SQLite embutido', 'Web React + Vite', 'Mobile Expo, com módulo Swift para originais do iOS'],
+    // Conferido em apps/fototeca@4e648b0: server/Dockerfile CMD revela-photos (Rust, axum); o TS em server/src não é mais executado.
+    stack: ['Servidor Rust (axum + Tokio)', 'SQLite embutido (rusqlite)', 'Imagens com o crate image, WebP e ThumbHash', 'Web React + Vite', 'Mobile Expo, com módulo Swift para originais do iOS'],
     repoName: 'fototeca',
-    repoUrl: `${GITHUB_ORG}/fototeca`,
+    sourcePublic: false,
     features: [
       {
         title: 'Originais intactos no homelab',
@@ -224,7 +237,7 @@ export const SUITE_APPS: readonly SuiteApp[] = [
           'Compartilhe viagens e eventos com contas de amigos ou links com validade, sem expor o restante da biblioteca.',
       },
     ],
-    dependencies: ['tailscale', 'wireguard', 'caddy', 'docker', 'node', 'fastify', 'sqlite', 'sharp', 'libheif', 'exiftool', 'ffmpeg', 'rclone', 'react-vite', 'expo'],
+    dependencies: ['tailscale', 'wireguard', 'caddy', 'docker', 'rust-axum', 'rusqlite', 'sqlite', 'image-rs', 'libheif', 'exiftool', 'ffmpeg', 'rclone', 'react-vite', 'expo'],
     distribution: [
       { channel: 'Docker (GHCR)', status: 'pipeline', note: 'Workflow multi-arch (amd64 e arm64) pronto; imagem ainda não publicada' },
       { channel: 'App Store', status: 'pipeline', note: 'Build EAS configurado; sem envio à loja' },
@@ -284,9 +297,10 @@ export const SUITE_APPS: readonly SuiteApp[] = [
     suiteIds: 'em-migracao',
     friendAccessSummary: 'Sim — catálogo liberado e salas de Watch Party na porta 8490.',
     platforms: ['Web PWA', 'Android', 'iOS', 'Homelab'],
-    stack: ['Servidor Node.js + TypeScript (Express + WebSocket)', 'SQLite embutido', 'Web React + Vite + hls.js', 'Mobile Expo (React Native)'],
+    // Conferido em apps/cinemateca@397183f: Dockerfile CMD matine (Go, server-go/); Node em server/src só em build:legacy e testes antigos.
+    stack: ['Servidor Go (biblioteca padrão + gorilla/websocket)', 'SQLite embutido (modernc.org/sqlite)', 'Web React + Vite + hls.js', 'Mobile Expo (React Native)', 'Legado: servidor Node.js + TypeScript, fora do runtime padrão'],
     repoName: 'cinemateca',
-    repoUrl: `${GITHUB_ORG}/cinemateca`,
+    sourcePublic: false,
     features: [
       {
         title: 'Programação editorial e mostras',
@@ -309,7 +323,7 @@ export const SUITE_APPS: readonly SuiteApp[] = [
           'Diário de sessões, notas com minutagem, lista para ver e coleções pessoais direto na ficha de cada filme.',
       },
     ],
-    dependencies: ['tailscale', 'wireguard', 'caddy', 'docker', 'node', 'express', 'sqlite', 'ffmpeg', 'hls-js', 'react-vite', 'expo'],
+    dependencies: ['tailscale', 'wireguard', 'caddy', 'docker', 'go', 'gorilla-websocket', 'modernc-sqlite', 'sqlite', 'ffmpeg', 'hls-js', 'react-vite', 'expo'],
     distribution: [
       { channel: 'Docker (GHCR)', status: 'pipeline', note: 'Workflow multi-arch (amd64 e arm64) pronto; imagem ainda não publicada' },
       { channel: 'App Store', status: 'pipeline', note: 'Build EAS configurado; sem envio à loja' },
@@ -322,6 +336,12 @@ export const SUITE_APPS: readonly SuiteApp[] = [
         targetSlug: 'folio',
         label: 'Documentários e palestras',
         description: 'Recebe na pasta de entrada os vídeos longos que o Folio baixou e enviou.',
+        status: 'ativa',
+      },
+      {
+        targetSlug: 'enxame',
+        label: 'Filmes baixados',
+        description: 'Recebe na pasta de entrada os filmes e documentários concluídos pelo Enxame.',
         status: 'ativa',
       },
       {
@@ -387,9 +407,11 @@ export const SUITE_APPS: readonly SuiteApp[] = [
     suiteIds: 'em-migracao',
     friendAccessSummary: 'Sim — conta própria no Navidrome (8470); as portas 8471–8474 nunca são liberadas a amigos.',
     platforms: ['Web PWA', 'Android', 'iOS', 'macOS', 'Linux', 'Homelab'],
-    stack: ['Servidor Python (biblioteca padrão)', 'Navidrome, Beets e Lidarr via Docker Compose', 'Web PWA em JavaScript', 'Mobile Expo (React Native)', 'macOS nativo em SwiftUI'],
+    // Conferido em apps/discoteca@26f33ea: docker-compose sobe o catálogo Go (vitrola-catalog) e o importador Go (music-importer);
+    // podcasts seguem num script Python (systemd) e o server.py antigo virou legado.
+    stack: ['Catálogo e importador em Go (modernc.org/sqlite)', 'Navidrome, Beets e Lidarr via Docker Compose', 'Podcasts por script Python com yt-dlp', 'Web PWA em JavaScript', 'Mobile Expo (React Native)', 'macOS nativo em SwiftUI', 'Legado: servidor Python (server.py)'],
     repoName: 'discoteca',
-    repoUrl: `${GITHUB_ORG}/discoteca`,
+    sourcePublic: false,
     features: [
       {
         title: 'Streaming lossless em FLAC',
@@ -412,7 +434,7 @@ export const SUITE_APPS: readonly SuiteApp[] = [
           'Programas selecionados atualizados por RSS e yt-dlp, e rádios cadastradas no Navidrome, no mesmo player e sem anúncios inseridos.',
       },
     ],
-    dependencies: ['tailscale', 'wireguard', 'caddy', 'docker', 'navidrome', 'beets', 'lidarr', 'filebrowser', 'transmission', 'python', 'ffmpeg', 'yt-dlp', 'sqlite', 'expo'],
+    dependencies: ['tailscale', 'wireguard', 'caddy', 'docker', 'navidrome', 'beets', 'lidarr', 'filebrowser', 'transmission', 'go', 'modernc-sqlite', 'sqlite', 'python', 'ffmpeg', 'yt-dlp', 'expo'],
     distribution: [
       { channel: 'Docker (GHCR)', status: 'planejado', note: 'Hoje sobe por Docker Compose com as imagens oficiais; sem imagem própria' },
       { channel: 'App Store', status: 'planejado', note: 'Projeto iOS nativo pronto; sem pipeline de envio' },
@@ -479,9 +501,11 @@ export const SUITE_APPS: readonly SuiteApp[] = [
     suiteIds: 'em-migracao',
     friendAccessSummary: 'Sim — catálogo e leitura na porta 8500.',
     platforms: ['Web PWA', 'Homelab'],
-    stack: ['Servidor Node.js (JavaScript, sem framework)', 'Estado em arquivos JSON com gravação atômica', 'Web React + Vite + epub.js', 'Worker de áudio em Python'],
+    // Conferido em apps/biblioteca@4f5f0c9: npm start e biblioteca.service rodam server-go/dist/lume-books (Go);
+    // o servidor Node (server/index.mjs, biblioteca-node.service) fica como retorno da migração.
+    stack: ['Servidor Go (biblioteca padrão)', 'Estado em arquivos JSON com gravação atômica', 'Web React + Vite + epub.js', 'Worker de áudio em Python com Kokoro e FFmpeg', 'Legado: servidor Node.js, mantido como retorno'],
     repoName: 'biblioteca',
-    repoUrl: `${GITHUB_ORG}/biblioteca`,
+    sourcePublic: false,
     features: [
       {
         title: 'Leitor EPUB e cópias offline',
@@ -504,7 +528,7 @@ export const SUITE_APPS: readonly SuiteApp[] = [
           'Sincronize o progresso com leitores e-ink que rodam KOReader (KOSync) e navegue pela estante em qualquer app OPDS.',
       },
     ],
-    dependencies: ['tailscale', 'wireguard', 'caddy', 'node', 'react-vite', 'epubjs', 'kokoro', 'python', 'ffmpeg', 'tesseract', 'poppler', 'koreader'],
+    dependencies: ['tailscale', 'wireguard', 'caddy', 'go', 'go-qrcode', 'react-vite', 'epubjs', 'kokoro', 'python', 'ffmpeg', 'poppler', 'koreader'],
     distribution: [
       { channel: 'Docker (GHCR)', status: 'planejado', note: 'Hoje roda como serviço systemd; sem Dockerfile' },
       { channel: 'App Store', status: 'nao-aplicavel', note: 'Sem app nativo; instale a Web PWA' },
@@ -550,7 +574,7 @@ export const SUITE_APPS: readonly SuiteApp[] = [
     shortDescription:
       'Teclado completo (deslizar, emojis, figurinhas WebP) com ditado em pt-BR e termos técnicos, reescrita por IA e área de transferência sincronizada.',
     longDescription:
-      'O Dita Keyboard nasceu como laboratório do Pareamento da suite. Junta um teclado Android completo (Kotlin + Jetpack Compose, aprendizado local, proteção em campos de senha e preenchimento do Bitwarden) a um relay leve em Node/TypeScript, no homelab ou dentro do Dita Desktop (Tauri). O relay transcreve áudio em memória com modelos locais (transcribe.cpp + Qwen3-ASR) ou com as suas contas, cria figurinhas animadas com FFmpeg e sincroniza a área de transferência entre celular, Mac, Linux e Windows.',
+      'O Dita Keyboard nasceu como laboratório do Pareamento da suite. Junta um teclado Android completo (Kotlin + Jetpack Compose, aprendizado local, proteção em campos de senha e preenchimento do Bitwarden) a um relay leve: em Rust dentro do Dita Desktop (Tauri) no macOS e no Linux, e em Node.js no Windows ou como serviço avulso no homelab. O relay transcreve áudio em memória com modelos locais (transcribe.cpp + Qwen3-ASR) ou com as suas contas, cria figurinhas animadas com FFmpeg e sincroniza a área de transferência entre celular, Mac, Linux e Windows.',
     replaces: 'Gboard / SwiftKey / área de transferência na nuvem',
     category: 'produtividade',
     categoryLabel: 'Produtividade & Conhecimento',
@@ -576,9 +600,11 @@ export const SUITE_APPS: readonly SuiteApp[] = [
     suiteIds: 'em-migracao',
     friendAccessSummary: 'Opcional — cada aparelho recebe um token próprio e revogável na porta 8460.',
     platforms: ['Android', 'macOS', 'Linux', 'Windows', 'Homelab'],
-    stack: ['Teclado Android em Kotlin + Jetpack Compose', 'Relay Node.js + TypeScript', 'Dita Desktop em Tauri (Rust + TypeScript)'],
+    // Conferido em apps/dita@617f5db: o Dita Desktop no macOS e no Linux empacota o relay Rust (relay/rust, hyper + Tokio);
+    // no Windows e no serviço systemd avulso (voice-relay.service) o relay ainda é o Node.js + TypeScript.
+    stack: ['Teclado Android em Kotlin + Jetpack Compose', 'Relay Rust (hyper + Tokio), empacotado no Dita Desktop para macOS e Linux', 'Relay Node.js + TypeScript no Windows e no serviço systemd avulso', 'Dita Desktop em Tauri (Rust + TypeScript)'],
     repoName: 'dita',
-    repoUrl: `${GITHUB_ORG}/dita`,
+    sourcePublic: false,
     features: [
       {
         title: 'Ditado local ou pelas suas contas',
@@ -601,7 +627,7 @@ export const SUITE_APPS: readonly SuiteApp[] = [
           'Campos de senha e PIN desligam ditado, sugestões e histórico, mantendo o preenchimento seguro do Bitwarden.',
       },
     ],
-    dependencies: ['tailscale', 'wireguard', 'kotlin-compose', 'node', 'tauri', 'transcribe-cpp', 'ollama', 'ffmpeg', 'yt-dlp'],
+    dependencies: ['tailscale', 'wireguard', 'kotlin-compose', 'rust-hyper', 'node', 'tauri', 'transcribe-cpp', 'ollama', 'ffmpeg', 'yt-dlp'],
     distribution: [
       { channel: 'Google Play', status: 'planejado', note: 'Build público limpo, sem credenciais embutidas' },
       { channel: 'F-Droid', status: 'planejado', note: 'APK compilado localmente; sem release público ainda' },
@@ -661,9 +687,10 @@ export const SUITE_APPS: readonly SuiteApp[] = [
     suiteIds: 'em-migracao',
     friendAccessSummary: 'Sim — pastas específicas ou links temporários com senha na porta 8520.',
     platforms: ['Web PWA', 'Android', 'iOS', 'Homelab'],
+    // Conferido em apps/arquivoteca@9c3daf8: server/Dockerfile CMD baud (Rust, axum); TS só em build:legacy.
     stack: ['Servidor Rust (axum + Tokio)', 'SQLite com FTS5 (rusqlite)', 'Web React + Vite', 'Mobile Expo, com módulo TLS em Swift e Kotlin'],
     repoName: 'arquivoteca',
-    repoUrl: `${GITHUB_ORG}/arquivoteca`,
+    sourcePublic: false,
     features: [
       {
         title: 'Arquivos deduplicados e versionados',
@@ -686,7 +713,7 @@ export const SUITE_APPS: readonly SuiteApp[] = [
           'Opcional e desligada por padrão: replica os arquivos para qualquer destino do rclone (S3, Backblaze B2, Google Drive) por um remoto crypt.',
       },
     ],
-    dependencies: ['tailscale', 'wireguard', 'caddy', 'docker', 'rust-axum', 'sqlite', 'tesseract', 'poppler', 'rclone', 'react-vite', 'expo'],
+    dependencies: ['tailscale', 'wireguard', 'caddy', 'docker', 'rust-axum', 'rusqlite', 'sqlite', 'tesseract', 'poppler', 'rclone', 'react-vite', 'expo'],
     distribution: [
       { channel: 'Docker (GHCR)', status: 'pipeline', note: 'Workflow pronto, com Tesseract em português e inglês; imagem ainda não publicada' },
       { channel: 'App Store', status: 'pipeline', note: 'Build EAS manual configurado; sem envio à loja' },
@@ -746,9 +773,10 @@ export const SUITE_APPS: readonly SuiteApp[] = [
     suiteIds: 'em-migracao',
     friendAccessSummary: 'Sim — compartilhamento por nota ou caderno (leitura ou edição) na porta 8530.',
     platforms: ['Web PWA', 'Android', 'iOS', 'Homelab'],
-    stack: ['Servidor Node.js + TypeScript (Fastify)', 'SQLite com FTS5', 'Web React + Vite', 'Mobile Expo, com módulo TLS em Swift e Kotlin'],
+    // Conferido em apps/caderno@3243ae7: Dockerfile CMD caderno e npm start em server-go (Go); TS em server/src não é mais executado.
+    stack: ['Servidor Go (biblioteca padrão)', 'SQLite com FTS5 (modernc.org/sqlite)', 'Web React + Vite', 'Mobile Expo, com módulo TLS em Swift e Kotlin'],
     repoName: 'caderno',
-    repoUrl: `${GITHUB_ORG}/caderno`,
+    sourcePublic: false,
     features: [
       {
         title: 'Cofre Markdown aberto',
@@ -771,7 +799,7 @@ export const SUITE_APPS: readonly SuiteApp[] = [
           'Combina FTS5 com embeddings locais (nomic-embed-text) e perguntas sobre as notas (llama3.2) no Ollama; sem Ollama, a busca segue no FTS5.',
       },
     ],
-    dependencies: ['tailscale', 'wireguard', 'caddy', 'docker', 'node', 'fastify', 'sqlite', 'ollama', 'react-vite', 'expo'],
+    dependencies: ['tailscale', 'wireguard', 'caddy', 'docker', 'go', 'modernc-sqlite', 'sqlite', 'go-qrcode', 'ollama', 'react-vite', 'expo'],
     distribution: [
       { channel: 'Docker (GHCR)', status: 'pipeline', note: 'Workflow pronto e unit systemd incluída; imagem ainda não publicada' },
       { channel: 'App Store', status: 'pipeline', note: 'Build EAS configurado, com perfil de demonstração para revisão' },
@@ -811,7 +839,7 @@ export const SUITE_APPS: readonly SuiteApp[] = [
     shortDescription:
       'Leia artigos sem algoritmo, arquive páginas com imagens, acompanhe feeds RSS e baixe vídeos sob demanda no homelab.',
     longDescription:
-      'O Folio é uma sala de leitura tranquila. Salve artigos (limpos pelo Mozilla Readability e arquivados com imagens no homelab), acompanhe feeds RSS, Atom e JSON Feed com importação OPML, guarde newsletters colando o HTML e baixe palestras e vídeos longos com yt-dlp para ver offline. Grifos vão para o Nota Bene, vídeos para o Matinê, e qualquer artigo ou coleção vira EPUB.',
+      'O Folio é uma sala de leitura tranquila. Salve artigos (limpos pelo go-readability, a versão em Go do Readability, e arquivados com imagens no homelab), acompanhe feeds RSS, Atom e JSON Feed com importação OPML, guarde newsletters colando o HTML e baixe palestras e vídeos longos com yt-dlp para ver offline. Grifos vão para o Nota Bene, vídeos para o Matinê, e qualquer artigo ou coleção vira EPUB.',
     replaces: 'Pocket / Instapaper / Readwise Reader / Feedly',
     category: 'produtividade',
     categoryLabel: 'Produtividade & Conhecimento',
@@ -831,14 +859,15 @@ export const SUITE_APPS: readonly SuiteApp[] = [
     suiteIds: 'em-migracao',
     friendAccessSummary: 'Opcional — compartilhe coleções de artigos e vídeos por link na porta 8540.',
     platforms: ['Web PWA', 'Android', 'iOS', 'Homelab'],
-    stack: ['Servidor Node.js + TypeScript (Fastify)', 'SQLite com FTS5', 'Web React + Vite', 'Mobile Expo (React Native)'],
+    // Conferido em apps/hemeroteca@92e434c: Dockerfile ENTRYPOINT folio (Go, CGO com sqlite_fts5); Node em server/src é legado (dev:legacy).
+    stack: ['Servidor Go (biblioteca padrão + go-readability)', 'SQLite com FTS5 (go-sqlite3)', 'Web React + Vite', 'Mobile Expo (React Native)', 'Legado: servidor Node.js + TypeScript, fora do runtime padrão'],
     repoName: 'hemeroteca',
-    repoUrl: `${GITHUB_ORG}/hemeroteca`,
+    sourcePublic: false,
     features: [
       {
         title: 'Arquivo permanente de artigos',
         description:
-          'Extrai o texto com o Mozilla Readability e guarda HTML e imagens no homelab, para o artigo não sumir quando o link quebrar. Grifos com notas entram na busca.',
+          'Extrai o texto com o go-readability e guarda HTML e imagens no homelab, para o artigo não sumir quando o link quebrar. Grifos com notas entram na busca.',
       },
       {
         title: 'Feeds RSS, Atom e newsletters',
@@ -856,7 +885,7 @@ export const SUITE_APPS: readonly SuiteApp[] = [
           'Manda documentários para o Matinê, grifos para o Nota Bene e exporta qualquer artigo ou coleção em EPUB.',
       },
     ],
-    dependencies: ['tailscale', 'wireguard', 'caddy', 'docker', 'node', 'fastify', 'sqlite', 'readability', 'yt-dlp', 'ffmpeg', 'react-vite', 'expo'],
+    dependencies: ['tailscale', 'wireguard', 'caddy', 'docker', 'go', 'go-sqlite3', 'sqlite', 'go-readability', 'go-qrcode', 'yt-dlp', 'ffmpeg', 'react-vite', 'expo'],
     distribution: [
       { channel: 'Docker (GHCR)', status: 'pipeline', note: 'Workflow multi-arch com yt-dlp e FFmpeg pronto; imagem ainda não publicada' },
       { channel: 'App Store', status: 'pipeline', note: 'Build EAS configurado; sem envio à loja' },
@@ -916,9 +945,10 @@ export const SUITE_APPS: readonly SuiteApp[] = [
     suiteIds: 'em-migracao',
     friendAccessSummary: 'Sim — agendas compartilhadas com família e amigos (leitura ou edição) na porta 8550.',
     platforms: ['Web PWA', 'Android', 'iOS', 'macOS', 'Homelab'],
-    stack: ['Servidor Node.js + TypeScript', 'SQLite embutido', 'Web React + Vite', 'Mobile Expo, com módulo TLS em Kotlin e Swift'],
+    // Conferido em apps/agenda@47c7d23: server/Dockerfile CMD agenda e npm start em server-go (Go); TS em server/src não é mais executado.
+    stack: ['Servidor Go (biblioteca padrão + rrule-go)', 'SQLite embutido (modernc.org/sqlite)', 'Web React + Vite', 'Mobile Expo, com módulo TLS em Kotlin e Swift'],
     repoName: 'agenda',
-    repoUrl: `${GITHUB_ORG}/agenda`,
+    sourcePublic: false,
     features: [
       {
         title: 'CalDAV e CardDAV padrão',
@@ -941,7 +971,7 @@ export const SUITE_APPS: readonly SuiteApp[] = [
           'Mostra os prazos e checklists datados do Nota Bene num calendário próprio, ao lado dos compromissos e dos aniversários.',
       },
     ],
-    dependencies: ['tailscale', 'wireguard', 'caddy', 'docker', 'node', 'sqlite', 'react-vite', 'expo', 'davx5'],
+    dependencies: ['tailscale', 'wireguard', 'caddy', 'docker', 'go', 'modernc-sqlite', 'sqlite', 'rrule-go', 'go-qrcode', 'react-vite', 'expo', 'davx5'],
     distribution: [
       { channel: 'Docker (GHCR)', status: 'pipeline', note: 'Workflow multi-arch (amd64 e arm64) pronto; imagem ainda não publicada' },
       { channel: 'App Store', status: 'nao-aplicavel', note: 'No iPhone, os apps nativos conectam por CalDAV/CardDAV' },
@@ -971,11 +1001,11 @@ export const SUITE_APPS: readonly SuiteApp[] = [
     slug: 'engine-room',
     order: 11,
     name: 'Engine Room',
-    tagline: 'Agente Rust nos nós: disco, limpeza, serviços e Wake-on-LAN.',
+    tagline: 'Agente Rust nos nós: disco, limpeza, serviços, terminal e Wake-on-LAN.',
     shortDescription:
-      'Agente leve em Rust nos nós da malha (Mac, servidor Linux, Raspberry Pi) e app Android para ver disco, limpar caches, reiniciar serviços e acordar máquinas.',
+      'Agente leve em Rust nos nós da malha (Mac, servidor Linux, Raspberry Pi) e app Android para ver disco, limpar caches, reiniciar serviços, abrir um terminal remoto e acordar máquinas.',
     longDescription:
-      'O Engine Room cuida das máquinas onde a suite roda. Um agente leve em Rust (axum) em cada nó varre o disco em paralelo, aponta arquivos grandes, antigos e duplicados, executa limpezas com prévia e lixeira, reinicia serviços systemd e Docker e dispara Wake-on-LAN por um nó sempre ligado, como um Raspberry Pi. Tudo é operado pelo app Android do dono, só pela interface da malha.',
+      'O Engine Room cuida das máquinas onde a suite roda. Um agente leve em Rust (axum) em cada nó varre o disco em paralelo, aponta arquivos grandes, antigos e duplicados, executa limpezas com prévia e lixeira, reinicia serviços systemd e Docker e dispara Wake-on-LAN por um nó sempre ligado, como um Raspberry Pi. O app Android do dono também abre um terminal remoto autenticado, analisa e limpa aparelhos Android ligados por adb e controla a TV e o PS4 pelos scripts do host. Tudo passa só pela interface da malha.',
     replaces: 'Portainer / painéis avulsos / scripts SSH manuais',
     category: 'nucleo-infra',
     categoryLabel: 'Hub & Infraestrutura',
@@ -995,9 +1025,11 @@ export const SUITE_APPS: readonly SuiteApp[] = [
     suiteIds: 'em-migracao',
     friendAccessSummary: 'Não — ferramenta administrativa exclusiva do dono dos nós.',
     platforms: ['Android', 'macOS', 'Linux', 'Homelab'],
-    stack: ['Agente Rust (axum + Tokio), com reserva em Python', 'App Android em Expo (React Native) com módulo Kotlin'],
+    // Conferido em apps/homelab@fe73982: homelab-agentd (Rust, axum) via install-homelab.sh e install-mac.sh, porta 7420;
+    // /api/v1/shell, /api/v1/android/* (adb) e /api/v1/cmd/<comando>, que repassa TV e PS4 aos scripts Python do host.
+    stack: ['Agente Rust (axum + Tokio)', 'Scripts Python do host para TV, PS4 e comandos', 'App Android em Expo (React Native) com módulo Kotlin'],
     repoName: 'homelab',
-    repoUrl: `${GITHUB_ORG}/homelab`,
+    sourcePublic: false,
     features: [
       {
         title: 'Agente em cada nó',
@@ -1019,8 +1051,18 @@ export const SUITE_APPS: readonly SuiteApp[] = [
         description:
           'Acorde máquinas pela rede a partir de um nó sempre ligado e reinicie serviços systemd e contêineres Docker pelo app.',
       },
+      {
+        title: 'Terminal remoto',
+        description:
+          'Rode comandos no nó por /api/v1/shell, protegido por token e restrito à interface da malha, sem abrir SSH para fora.',
+      },
+      {
+        title: 'Android, TV e PS4',
+        description:
+          'Analise espaço e caches de aparelhos Android ligados por adb, e controle a TV e o PS4 da casa pelos scripts do host.',
+      },
     ],
-    dependencies: ['tailscale', 'wireguard', 'rust-axum', 'python', 'docker', 'expo'],
+    dependencies: ['tailscale', 'wireguard', 'rust-axum', 'python', 'adb', 'docker', 'expo'],
     distribution: [
       { channel: 'Docker (GHCR)', status: 'nao-aplicavel', note: 'O agente roda direto no sistema de cada nó' },
       { channel: 'Homebrew', status: 'planejado', note: 'Hoje os binários são compilados localmente (cargo-zigbuild)' },
@@ -1051,7 +1093,7 @@ export const SUITE_APPS: readonly SuiteApp[] = [
     tailscaleServeCmd:
       '# O agente escuta em :7420 e o firewall só libera a interface da malha (tailscale0); não use tailscale serve',
     caddySnippet: '# Sem proxy: o agente é administrativo e fica restrito à interface da malha do dono',
-    capabilities: ['node-telemetry', 'disk-cleanup', 'wake-on-lan', 'service-health'],
+    capabilities: ['node-telemetry', 'disk-cleanup', 'wake-on-lan', 'service-health', 'remote-shell', 'android-inspect'],
   },
   {
     slug: 'enxame',
@@ -1087,9 +1129,10 @@ export const SUITE_APPS: readonly SuiteApp[] = [
     suiteIds: 'adotado',
     friendAccessSummary: 'Não — o Enxame move arquivos entre os seus nós e fica restrito ao dono.',
     platforms: ['Web PWA', 'Android', 'iOS', 'macOS', 'Linux', 'Homelab'],
-    stack: ['Controlador e agente em Go (chi + SQLite)', 'CLI e servidor MCP em Rust', 'Web React + Vite', 'Desktop Tauri e mobile Expo'],
+    // Conferido em apps/enxame@cccb349: Dockerfile alvos enxame-server e enxame-node (Go, chi + modernc.org/sqlite); motor nativo em Go.
+    stack: ['Controlador e agente em Go (chi + modernc.org/sqlite)', 'CLI e servidor MCP em Rust', 'Web React + Vite', 'Desktop Tauri e mobile Expo'],
     repoName: 'enxame',
-    repoUrl: `${GITHUB_ORG}/enxame`,
+    sourcePublic: false,
     features: [
       {
         title: 'Controlador e agentes na malha',
@@ -1112,7 +1155,7 @@ export const SUITE_APPS: readonly SuiteApp[] = [
           'Você fornece a URL, o .torrent ou o magnet; não há busca em trackers. Cada peça do torrent é conferida e cada arquivo ganha um SHA-256 checado nas transferências entre nós.',
       },
     ],
-    dependencies: ['tailscale', 'wireguard', 'docker', 'go-chi', 'sqlite', 'aria2', 'yt-dlp', 'rclone', 'react-vite', 'tauri', 'expo'],
+    dependencies: ['tailscale', 'wireguard', 'docker', 'go', 'go-chi', 'modernc-sqlite', 'sqlite', 'aria2', 'yt-dlp', 'rclone', 'react-vite', 'tauri', 'expo'],
     distribution: [
       { channel: 'Docker (GHCR)', status: 'planejado', note: 'Dockerfile pronto (alvos server e node); sem workflow de publicação' },
       { channel: 'Homebrew', status: 'planejado', note: 'CI já compila os binários enxame-server e enxame-node' },

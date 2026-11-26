@@ -67,7 +67,8 @@ for (const page of pages) {
     const schemas = Array.from(html.matchAll(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/g),
       ([, json]) => JSON.parse(json));
     const requiredTypes = page === 'index.html' ? ['WebSite', 'FAQPage']
-      : /^apps\/[^/]+\//.test(page) ? ['SoftwareApplication', 'SoftwareSourceCode', 'BreadcrumbList']
+      // SoftwareSourceCode só existe quando o repositório do app é público (nenhum, hoje).
+      : /^apps\/[^/]+\//.test(page) ? ['SoftwareApplication', 'BreadcrumbList']
       : page === '404.html' ? [] : ['BreadcrumbList'];
     for (const type of requiredTypes) {
       assert.ok(schemas.some((schema) => schema['@type'] === type && schema['@context'] === 'https://schema.org'), type);

@@ -4,11 +4,11 @@ import FilmSources from '../../components/FilmSources.astro';
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import AppIcon from '../../components/AppIcon.astro';
 import Icon from '../../components/Icon.astro';
-import { SUITE_APPS, getAppBySlug, type DistributionStatus, type SuiteApp } from '../../data/apps';
+import { SUITE_APPS, getAppBySlug, sourceRepoUrl, type DistributionStatus, type SuiteApp } from '../../data/apps';
 import { getEcosystemById } from '../../data/ecosystem';
 import { PLATFORM_ICONS } from '../../data/icons';
 import { SITE } from '../../data/site';
-import { APP_LINES, appColor, callNumber, capabilityMeta, coverFor, featureIcon, screenshotsFor } from '../../lib/catalog';
+import { APP_LINES, appColor, bridgesFor, callNumber, capabilityMeta, coverFor, featureIcon, screenshotsFor } from '../../lib/catalog';
 import {
   buildBreadcrumbSchema,
   buildSoftwareAppSchema,
@@ -29,6 +29,7 @@ interface Props {
 const { app } = Astro.props;
 const siteBase = Astro.site?.toString().replace(/\/+$/, '') || SITE.url;
 const color = appColor(app.slug);
+const repoUrl = sourceRepoUrl(app);
 
 const deps = app.dependencies
   .map((id) => getEcosystemById(id))
@@ -56,7 +57,8 @@ const statusLabels: Record<DistributionStatus, string> = {
   'nao-aplicavel': 'Não se aplica',
 };
 
-const activeBridges = app.integrations.filter((intg) => intg.status === 'ativa').length;
+const bridges = bridgesFor(app);
+const activeBridges = bridges.filter((intg) => intg.status === 'ativa').length;
 
 const jsonLd = [
   buildBreadcrumbSchema(
@@ -69,7 +71,7 @@ const jsonLd = [
   ),
   buildSoftwareAppSchema(app, siteBase),
   buildSoftwareSourceCodeSchema(app, siteBase),
-];
+].filter((schema): schema is NonNullable<typeof schema> => schema !== null);
 ---
 
 <BaseLayout
@@ -112,10 +114,14 @@ const jsonLd = [
           <p class="app-hero__tagline">{app.tagline}</p>
           <p class="app-hero__replaces"><Icon name="sync" size={16} />Alternativa a {app.replaces}</p>
           <div class="app-hero__actions">
-            <a href={app.repoUrl} target="_blank" rel="noopener noreferrer" class="btn btn--primary">
-              <Icon name="github" size={18} /> Código no GitHub
-            </a>
-            <a href="/docs/inicio-rapido" class="btn btn--secondary">Guia de instalação</a>
+            {repoUrl ? (
+              <a href={repoUrl} target="_blank" rel="noopener noreferrer" class="btn btn--primary">
+                <Icon name="github" size={18} /> Código no GitHub
+              </a>
+            ) : (
+              <a href="/docs/inicio-rapido" class="btn btn--primary">Guia de instalação</a>
+            )}
+            {repoUrl && <a href="/docs/inicio-rapido" class="btn btn--secondary">Guia de instalação</a>}
             {shots.length > 0 && <a href="#capturas" class="btn btn--ghost">Ver capturas</a>}
           </div>
         </div>
@@ -212,6 +218,16 @@ const jsonLd = [
             <dt>Amigos</dt>
             <dd>{app.friendAccessSummary}</dd>
           </div>
+          <div>
+            <dt>Código-fonte</dt>
+            <dd data-source={repoUrl ? 'publico' : 'em-preparacao'}>
+              {repoUrl ? (
+                <a href={repoUrl} target="_blank" rel="noopener noreferrer">github.com/BarretoDiego/{app.repoName}</a>
+              ) : (
+                'Publicação em preparação. O código será aberto sob a AGPL-3.0.'
+              )}
+            </dd>
+          </div>
         </dl>
         <h3 class="spec__sub">Feito com</h3>
         <ul class="stack">
@@ -262,7 +278,7 @@ const jsonLd = [
         </p>
       </div>
       <ul class="bridges">
-        {app.integrations.map((intg) => {
+        {bridges.map((intg) => {
           const target = getAppBySlug(intg.targetSlug);
           return (
             <li class:list={['bridge', { 'bridge--planned': intg.status === 'planejada' }]} style={`--app:${appColor(intg.targetSlug)}`}>
