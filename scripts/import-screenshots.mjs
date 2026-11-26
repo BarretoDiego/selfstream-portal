@@ -49,7 +49,10 @@ for (const file of approvedFiles) {
     throw new Error(`Formato de captura inválido: ${file}`);
   }
   const variants = [];
-  for (const width of [...new Set([480, 720, 960, 1600].map((size) => Math.min(size, metadata.autoOrient.width)))]) {
+  // Capturas em retrato aparecem estreitas (moldura de celular): ganham também uma variante de 320 px.
+  const portrait = metadata.autoOrient.height > metadata.autoOrient.width;
+  const widths = portrait ? [320, 480, 720, 960, 1600] : [480, 720, 960, 1600];
+  for (const width of [...new Set(widths.map((size) => Math.min(size, metadata.autoOrient.width)))]) {
     const { data, info } = await sharp(original).autoOrient().resize({ width }).webp({ quality: 82, effort: 6, smartSubsample: true }).toBuffer({ resolveWithObject: true });
     const hash = createHash('sha256').update(data).digest('hex').slice(0, 20);
     variants.push({ file: `/screenshots/${slug}/${hash}.webp`, width: info.width, height: info.height, data });

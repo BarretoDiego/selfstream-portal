@@ -10,6 +10,9 @@ interface Props {
 
 const { slug, feature, layout = feature ? 'grid' : 'lead' } = Astro.props;
 const screenshots = screenshotsFor(slug).filter((capture) => !feature || capture.feature === feature);
+const dialogId = `ampliar-${slug}${feature ? '-' + feature.toLowerCase().normalize('NFD').replace(/[^a-z0-9]+/g, '-') : ''}`;
+/** Capturas em retrato ficam limitadas a 34rem de altura: a largura exibida sai da proporção. */
+const PORTRAIT_MAX_HEIGHT = 544;
 ---
 
 {screenshots.length ? (
@@ -20,19 +23,34 @@ const screenshots = screenshotsFor(slug).filter((capture) => !feature || capture
       { 'shots--single': screenshots.length === 1 },
     ]}
   >
-    {screenshots.map(({ feature, platform, alt, caption, variants }, index) => {
+    {screenshots.map(({ feature, platform, alt, caption, variants, legacyName }, index) => {
       const image = variants.at(-1)!;
       const portrait = image.height > image.width;
       const isLead = layout === 'lead' && index === 0;
+      const portraitWidth = Math.round((PORTRAIT_MAX_HEIGHT * image.width) / image.height);
+      const sizes = portrait
+        ? `min(94vw, ${portraitWidth}px)`
+        : isLead || screenshots.length === 1
+          ? '(max-width: 1240px) 94vw, 1136px'
+          : '(max-width: 700px) 94vw, (max-width: 1240px) 46vw, 560px';
       return (
         <figure class:list={['shot', { 'shot--portrait': portrait, 'shot--lead': isLead }]}>
-          <a class="shot__frame" href={image.file} aria-label={`Ampliar captura: ${feature} (${platform})`}>
+          <a
+            class="shot__frame"
+            href={image.file}
+            aria-label={`Ampliar captura: ${feature} (${platform})`}
+            aria-haspopup="dialog"
+            data-lightbox={dialogId}
+            data-full={image.file}
+            data-width={image.width}
+            data-height={image.height}
+            data-alt={alt}
+            data-caption={`${feature} · ${platform}`}
+          >
             <img
               src={image.file}
               srcset={variants.map(({ file, width }) => `${file} ${width}w`).join(', ')}
-              sizes={isLead || screenshots.length === 1
-                ? '(max-width: 1240px) 94vw, 1136px'
-                : '(max-width: 700px) 94vw, (max-width: 1240px) 46vw, 560px'}
+              sizes={sizes}
               width={image.width}
               height={image.height}
               alt={alt}
@@ -44,16 +62,126 @@ const screenshots = screenshotsFor(slug).filter((capture) => !feature || capture
             <span class="shot__title">{feature}</span>
             <span class="shot__platform">{platform}</span>
             <span class="shot__caption">{caption}</span>
+            {legacyName && (
+              <span class="shot__legacy" data-legacy-name={legacyName}>
+                Captura anterior à troca de nomes: mostra {legacyName}. Será substituída.
+              </span>
+            )}
           </figcaption>
         </figure>
       );
     })}
   </div>
+  <dialog class="lightbox" id={dialogId} aria-labelledby={`${dialogId}-titulo`}>
+    <div class="lightbox__bar">
+      <p class="lightbox__title" id={`${dialogId}-titulo`}>Captura ampliada</p>
+      <button type="button" class="lightbox__close" data-lightbox-close>Fechar<span class="visually-hidden"> captura ampliada</span></button>
+    </div>
+    <div class="lightbox__media"></div>
+  </dialog>
 ) : (
   <p>Captura real deste fluxo pendente de revisão para publicação.</p>
 )}
 
+<script is:inline>
+  (function () {
+    // Ampliar abre um diálogo modal: Escape fecha, o foco fica preso nele e volta ao link de origem.
+    if (typeof HTMLDialogElement !== 'function') return;
+    document.querySelectorAll('[data-lightbox]').forEach(function (link) {
+      if (link.dataset.lightboxReady) return;
+      link.dataset.lightboxReady = '1';
+      link.addEventListener('click', function (event) {
+        var dialog = document.getElementById(link.getAttribute('data-lightbox'));
+        if (!dialog) return;
+        event.preventDefault();
+        var media = dialog.querySelector('.lightbox__media');
+        var img = document.createElement('img');
+        img.className = 'lightbox__img';
+        img.decoding = 'async';
+        img.src = link.getAttribute('data-full');
+        img.width = Number(link.getAttribute('data-width'));
+        img.height = Number(link.getAttribute('data-height'));
+        img.alt = link.getAttribute('data-alt') || '';
+        media.replaceChildren(img);
+        dialog.querySelector('.lightbox__title').textContent = link.getAttribute('data-caption');
+        dialog.returnTarget = link;
+        dialog.showModal();
+        dialog.querySelector('[data-lightbox-close]').focus();
+      });
+    });
+    document.querySelectorAll('dialog.lightbox').forEach(function (dialog) {
+      if (dialog.dataset.lightboxReady) return;
+      dialog.dataset.lightboxReady = '1';
+      dialog.querySelector('[data-lightbox-close]').addEventListener('click', function () { dialog.close(); });
+      // Clique no fundo escurecido também fecha.
+      dialog.addEventListener('click', function (event) { if (event.target === dialog) dialog.close(); });
+      // Foco preso: o único controle do diálogo é Fechar, então Tab e Shift+Tab ficam nele.
+      dialog.addEventListener('keydown', function (event) {
+        if (event.key !== 'Tab') return;
+        event.preventDefault();
+        dialog.querySelector('[data-lightbox-close]').focus();
+      });
+      dialog.addEventListener('close', function () {
+        if (dialog.returnTarget) dialog.returnTarget.focus();
+      });
+    });
+  })();
+</script>
+
 <style>
+  .lightbox {
+    width: min(96vw, 1400px);
+    max-height: 94vh;
+    padding: 0;
+    border: 1px solid var(--line);
+    border-radius: var(--radius-lg);
+    background: var(--surface);
+    color: var(--ink);
+    box-shadow: var(--shadow-2);
+  }
+
+  .lightbox::backdrop {
+    background: rgb(4 10 14 / 0.78);
+  }
+
+  .lightbox__bar {
+    position: sticky;
+    top: 0;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    padding: 10px 12px 10px 18px;
+    background: var(--surface);
+    border-bottom: 1px solid var(--line);
+  }
+
+  .lightbox__title {
+    margin: 0;
+    font-weight: 650;
+  }
+
+  .lightbox__close {
+    min-height: 40px;
+    padding: 8px 14px;
+    border: 1px solid var(--line);
+    border-radius: var(--radius-pill);
+    background: var(--surface-2);
+    color: var(--ink);
+    font: inherit;
+    font-weight: 600;
+    cursor: pointer;
+  }
+
+  .lightbox__media :global(.lightbox__img) {
+    display: block;
+    width: auto;
+    max-width: 100%;
+    height: auto;
+    max-height: calc(94vh - 64px);
+    margin: 0 auto;
+  }
+
   .shots {
     display: grid;
     grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -158,6 +286,19 @@ const screenshots = screenshotsFor(slug).filter((capture) => !feature || capture
     border-radius: var(--radius-pill);
     padding: 2px 10px;
     align-self: center;
+  }
+
+  .shot__legacy {
+    grid-column: 1 / -1;
+    justify-self: start;
+    margin-top: 6px;
+    padding: 3px 10px;
+    font-size: 0.8rem;
+    font-weight: 600;
+    color: var(--ink-2);
+    background: var(--surface-2);
+    border: 1px dashed var(--line);
+    border-radius: var(--radius-pill);
   }
 
   .shot__caption {

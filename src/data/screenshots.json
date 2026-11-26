@@ -27,7 +27,8 @@
           "width": 1440,
           "height": 960
         }
-      ]
+      ],
+      "legacyName": "Agenda, Caderno"
     },
     {
       "file": "calendario-semana.png",
@@ -56,7 +57,8 @@
           "width": 1440,
           "height": 960
         }
-      ]
+      ],
+      "legacyName": "Agenda, Caderno"
     },
     {
       "file": "calendario-dia.png",
@@ -85,7 +87,8 @@
           "width": 1440,
           "height": 960
         }
-      ]
+      ],
+      "legacyName": "Agenda, Caderno"
     },
     {
       "file": "calendario-pauta.png",
@@ -114,7 +117,8 @@
           "width": 1440,
           "height": 960
         }
-      ]
+      ],
+      "legacyName": "Agenda, Caderno"
     },
     {
       "file": "calendario-evento-recorrente.png",
@@ -143,7 +147,8 @@
           "width": 1440,
           "height": 960
         }
-      ]
+      ],
+      "legacyName": "Agenda, Caderno"
     },
     {
       "file": "contatos-grupos.png",
@@ -172,7 +177,8 @@
           "width": 1440,
           "height": 960
         }
-      ]
+      ],
+      "legacyName": "Agenda, Caderno"
     },
     {
       "file": "contatos-edicao-salva.png",
@@ -201,7 +207,8 @@
           "width": 1440,
           "height": 960
         }
-      ]
+      ],
+      "legacyName": "Agenda, Caderno"
     }
   ],
   "bau-drive": [
@@ -232,7 +239,8 @@
           "width": 1440,
           "height": 920
         }
-      ]
+      ],
+      "legacyName": "Arquivoteca"
     },
     {
       "file": "upload-recibo-em-andamento.png",
@@ -261,7 +269,8 @@
           "width": 1440,
           "height": 920
         }
-      ]
+      ],
+      "legacyName": "Arquivoteca"
     },
     {
       "file": "busca-fts5-previa-recibo.png",
@@ -290,7 +299,8 @@
           "width": 1440,
           "height": 920
         }
-      ]
+      ],
+      "legacyName": "Arquivoteca"
     },
     {
       "file": "ocr-tesseract-texto-extraido.png",
@@ -319,7 +329,8 @@
           "width": 1440,
           "height": 920
         }
-      ]
+      ],
+      "legacyName": "Arquivoteca"
     },
     {
       "file": "versoes-cache-offline.png",
@@ -348,7 +359,8 @@
           "width": 1440,
           "height": 920
         }
-      ]
+      ],
+      "legacyName": "Arquivoteca"
     },
     {
       "file": "compartilhamento-temporario.png",
@@ -377,7 +389,8 @@
           "width": 1440,
           "height": 920
         }
-      ]
+      ],
+      "legacyName": "Arquivoteca"
     },
     {
       "file": "redundancia-dry-run.png",
@@ -406,7 +419,8 @@
           "width": 1440,
           "height": 920
         }
-      ]
+      ],
+      "legacyName": "Arquivoteca"
     }
   ],
   "dita": [
@@ -417,6 +431,11 @@
       "alt": "Dita Keyboard aberto sob o campo com a frase Dita em teste e sugestões para a última palavra.",
       "caption": "As teclas do Dita Keyboard inseriram “Dita em teste” no campo de teste do próprio app.",
       "variants": [
+        {
+          "file": "/screenshots/dita/06fbdc9d835213d513ba.webp",
+          "width": 320,
+          "height": 711
+        },
         {
           "file": "/screenshots/dita/a1bf29bfd1d8a52a631a.webp",
           "width": 480,
@@ -447,6 +466,11 @@
       "caption": "Um toque na primeira carinha inseriu o emoji no campo em foco e o acrescentou aos recentes.",
       "variants": [
         {
+          "file": "/screenshots/dita/df32dc7645683d3b4235.webp",
+          "width": 320,
+          "height": 711
+        },
+        {
           "file": "/screenshots/dita/d3407923d97207a82f34.webp",
           "width": 480,
           "height": 1067
@@ -475,6 +499,11 @@
       "alt": "Grade de atalhos em modo de organização, com Buscar na primeira posição, seguido de Colar e Copiados.",
       "caption": "Na grade do teclado, Buscar foi movido da segunda linha para a primeira posição usando Organizar.",
       "variants": [
+        {
+          "file": "/screenshots/dita/671e0c7fb3768f2e7953.webp",
+          "width": 320,
+          "height": 711
+        },
         {
           "file": "/screenshots/dita/e4ee1696528e7ec8080f.webp",
           "width": 480,
@@ -613,7 +642,8 @@
           "width": 1440,
           "height": 1200
         }
-      ]
+      ],
+      "legacyName": "HomeLab"
     },
     {
       "file": "dashboard-busca-servico.png",
@@ -673,7 +703,8 @@
           "width": 1280,
           "height": 800
         }
-      ]
+      ],
+      "legacyName": "Hemeroteca"
     },
     {
       "file": "leitor.png",
@@ -702,7 +733,8 @@
           "width": 1280,
           "height": 800
         }
-      ]
+      ],
+      "legacyName": "Biblioteca"
     },
     {
       "file": "feeds.png",
@@ -731,7 +763,8 @@
           "width": 1280,
           "height": 800
         }
-      ]
+      ],
+      "legacyName": "Hemeroteca"
     }
   ],
   "lobby": [
@@ -762,7 +795,8 @@
           "width": 1280,
           "height": 800
         }
-      ]
+      ],
+      "legacyName": "Núcleo, Fototeca, Cinemateca, Discoteca, Biblioteca"
     },
     {
       "file": "pareamento-v2.png",
@@ -791,7 +825,8 @@
           "width": 1280,
           "height": 800
         }
-      ]
+      ],
+      "legacyName": "Núcleo"
     },
     {
       "file": "amigos-e-convites.png",
@@ -820,7 +855,8 @@
           "width": 1280,
           "height": 800
         }
-      ]
+      ],
+      "legacyName": "Núcleo, Fototeca, Cinemateca, Discoteca, Biblioteca, Agenda"
     }
   ],
   "lume-books": [
@@ -911,7 +947,8 @@
           "width": 1440,
           "height": 1000
         }
-      ]
+      ],
+      "legacyName": "Cinemateca, Biblioteca, Discoteca"
     },
     {
       "file": "catalogo.png",
@@ -940,7 +977,8 @@
           "width": 1440,
           "height": 1000
         }
-      ]
+      ],
+      "legacyName": "Cinemateca, Biblioteca, Discoteca"
     },
     {
       "file": "mostras-e-ciclos.png",
@@ -969,7 +1007,8 @@
           "width": 1440,
           "height": 1000
         }
-      ]
+      ],
+      "legacyName": "Cinemateca"
     },
     {
       "file": "critica-e-dossie.png",
@@ -998,7 +1037,8 @@
           "width": 1440,
           "height": 1000
         }
-      ]
+      ],
+      "legacyName": "Cinemateca, Biblioteca, Discoteca"
     },
     {
       "file": "sala-de-projecao.png",
@@ -1056,7 +1096,8 @@
           "width": 1440,
           "height": 1000
         }
-      ]
+      ],
+      "legacyName": "Cinemateca"
     }
   ],
   "nota-bene": [
@@ -1087,7 +1128,8 @@
           "width": 1440,
           "height": 900
         }
-      ]
+      ],
+      "legacyName": "Caderno"
     },
     {
       "file": "editor-markdown-backlinks.png",
@@ -1116,7 +1158,8 @@
           "width": 1440,
           "height": 900
         }
-      ]
+      ],
+      "legacyName": "Caderno"
     },
     {
       "file": "tarefas-hoje.png",
@@ -1145,7 +1188,8 @@
           "width": 1440,
           "height": 900
         }
-      ]
+      ],
+      "legacyName": "Caderno"
     },
     {
       "file": "busca-fallback-fts5.png",
@@ -1174,7 +1218,8 @@
           "width": 1440,
           "height": 900
         }
-      ]
+      ],
+      "legacyName": "Caderno"
     }
   ],
   "revela-photos": [
@@ -1205,7 +1250,8 @@
           "width": 1280,
           "height": 800
         }
-      ]
+      ],
+      "legacyName": "Fototeca"
     },
     {
       "file": "web-detalhe-foto.png",
@@ -1263,7 +1309,8 @@
           "width": 1280,
           "height": 800
         }
-      ]
+      ],
+      "legacyName": "Fototeca"
     },
     {
       "file": "web-album-compartilhado.png",
@@ -1292,7 +1339,8 @@
           "width": 1280,
           "height": 800
         }
-      ]
+      ],
+      "legacyName": "Fototeca"
     },
     {
       "file": "web-mapa-lugares.png",
@@ -1321,7 +1369,8 @@
           "width": 1280,
           "height": 800
         }
-      ]
+      ],
+      "legacyName": "Fototeca"
     },
     {
       "file": "web-reproducao-hls.png",
@@ -1379,7 +1428,8 @@
           "width": 1280,
           "height": 1050
         }
-      ]
+      ],
+      "legacyName": "Fototeca"
     }
   ],
   "vitrola": [
@@ -1410,7 +1460,8 @@
           "width": 1440,
           "height": 960
         }
-      ]
+      ],
+      "legacyName": "Discoteca"
     },
     {
       "file": "web-biblioteca-faixas.png",
@@ -1439,7 +1490,8 @@
           "width": 1440,
           "height": 960
         }
-      ]
+      ],
+      "legacyName": "Discoteca"
     },
     {
       "file": "web-detalhes-flac.png",
@@ -1468,7 +1520,8 @@
           "width": 1440,
           "height": 960
         }
-      ]
+      ],
+      "legacyName": "Discoteca"
     },
     {
       "file": "web-player-letra-sincronizada.png",
@@ -1526,7 +1579,8 @@
           "width": 1440,
           "height": 960
         }
-      ]
+      ],
+      "legacyName": "Discoteca"
     },
     {
       "file": "web-editar-playlist.png",
@@ -1555,7 +1609,8 @@
           "width": 1440,
           "height": 960
         }
-      ]
+      ],
+      "legacyName": "Discoteca"
     },
     {
       "file": "web-reproducao-offline.png",
@@ -1584,7 +1639,8 @@
           "width": 1440,
           "height": 960
         }
-      ]
+      ],
+      "legacyName": "Discoteca"
     },
     {
       "file": "web-ajustes-aparencia.png",
@@ -1613,7 +1669,8 @@
           "width": 1440,
           "height": 960
         }
-      ]
+      ],
+      "legacyName": "Discoteca"
     }
   ]
 }

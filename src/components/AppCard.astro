@@ -1,6 +1,6 @@
 ---
 import type { SuiteApp } from '../data/apps';
-import { APP_LINES, APP_SHELF, SHELVES, appColor, callNumber, coverFor } from '../lib/catalog';
+import { APP_LINES, APP_SHELF, SHELVES, appColor, callNumber, showcaseFor } from '../lib/catalog';
 import AppIcon from './AppIcon.astro';
 import Icon from './Icon.astro';
 
@@ -14,7 +14,7 @@ interface Props {
 const { app, variant = 'folder', headingLevel = 3 } = Astro.props;
 const Heading = `h${headingLevel}` as 'h2' | 'h3';
 const line = APP_LINES[app.slug] ?? app.tagline;
-const cover = variant === 'showcase' ? coverFor(app.slug) : undefined;
+const cover = variant === 'showcase' ? showcaseFor(app.slug) : undefined;
 const img = cover?.variants.find((v) => v.width >= 900) ?? cover?.variants.at(-1);
 const port = callNumber(app);
 const shelf = SHELVES.find((s) => s.id === APP_SHELF[app.slug])?.label;
@@ -30,7 +30,7 @@ const shelf = SHELVES.find((s) => s.id === APP_SHELF[app.slug])?.label;
     <div class="showcase__text">
       <div class="showcase__id">
         <AppIcon slug={app.slug} size={24} variant="solid" />
-        <span class="showcase__port"><Icon name="port" size={14} />{port}</span>
+        <span class="showcase__port"><Icon name="port" size={14} /><span class="visually-hidden">Porta </span>{port}</span>
       </div>
       <Heading class="showcase__name">
         <a href={`/apps/${app.slug}`} class="card-link">{app.name}</a>
@@ -63,7 +63,7 @@ const shelf = SHELVES.find((s) => s.id === APP_SHELF[app.slug])?.label;
     <div class="folder__body">
       <div class="folder__top">
         <AppIcon slug={app.slug} size={22} variant="solid" />
-        <span class="folder__port">{port}</span>
+        <span class="folder__port"><span class="visually-hidden">Porta </span>{port}</span>
       </div>
       <div class="folder__text">
         <Heading class="folder__name">
