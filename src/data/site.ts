@@ -46,7 +46,7 @@ export const SITE = {
     headscaleHost: 'homelab.mesh.seudominio.com',
     headscaleControl: 'https://headscale.seudominio.com',
   },
-  ogImage: '/og-default.png',
+  ogImage: '/og/default.png',
 } as const;
 
 export const NAV_LINKS = [

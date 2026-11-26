@@ -14,6 +14,24 @@ export function absoluteUrl(path: string, siteBase: string = SITE.url): string {
   return `${base}${normalized.replace(/\/+$/, '')}`;
 }
 
+export function buildOrganizationSchema(siteBase: string = SITE.url) {
+  return {
+    '@context': 'https://schema.org',
+    '@type': 'Organization',
+    '@id': `${absoluteUrl('/', siteBase)}#organizacao`,
+    name: SITE.name,
+    url: absoluteUrl('/', siteBase),
+    logo: absoluteUrl('/favicon.svg', siteBase),
+    description: SITE.description,
+    founder: {
+      '@type': 'Person',
+      name: SITE.author.name,
+      url: SITE.author.github,
+    },
+    sameAs: [SITE.author.github],
+  };
+}
+
 export function buildWebSiteSchema(siteBase: string = SITE.url) {
   return {
     '@context': 'https://schema.org',
@@ -25,9 +43,7 @@ export function buildWebSiteSchema(siteBase: string = SITE.url) {
     description: SITE.description,
     license: SITE.license.url,
     publisher: {
-      '@type': 'Person',
-      name: SITE.author.name,
-      url: SITE.author.github,
+      '@id': `${absoluteUrl('/', siteBase)}#organizacao`,
     },
   };
 }

@@ -8,10 +8,10 @@ import { SUITE_APPS, getAppBySlug } from '../data/apps';
 import { DOCS_NAV, HOME_FAQ, SITE } from '../data/site';
 import type { UiIconName } from '../data/icons';
 import { APP_SHELF, SHELVES, appsByCallNumber, screenshotsFor, DOC_ICONS } from '../lib/catalog';
-import { buildFaqSchema, buildWebSiteSchema } from '../lib/seo';
+import { buildFaqSchema, buildOrganizationSchema, buildWebSiteSchema } from '../lib/seo';
 
 const siteBase = Astro.site?.toString().replace(/\/+$/, '') || SITE.url;
-const jsonLd = [buildWebSiteSchema(siteBase), buildFaqSchema(HOME_FAQ)];
+const jsonLd = [buildOrganizationSchema(siteBase), buildWebSiteSchema(siteBase), buildFaqSchema(HOME_FAQ)];
 
 const laptopShot = screenshotsFor('vitrola')[0];
 const phoneShot = screenshotsFor('dita').find((s) => s.platform === 'Android');

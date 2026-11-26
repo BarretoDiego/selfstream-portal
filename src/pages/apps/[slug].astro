@@ -74,6 +74,8 @@ const jsonLd = [
   title={`${app.name} — ${app.tagline}`}
   description={app.longDescription}
   canonicalPath={`/apps/${app.slug}`}
+  ogImage={`/og/${app.slug}.png`}
+  ogImageAlt={`${app.name}: ${app.tagline}`}
   keywords={[
     app.name.toLowerCase(),
     app.replaces.toLowerCase(),
