@@ -20,6 +20,8 @@ const SITE_URL = process.env.SITE_URL || 'https://selfstream.org';
 export default defineConfig({
   site: SITE_URL,
   output: 'static',
+  // Mantém o espaço entre texto e links em linha (a compressão o removia).
+  compressHTML: false,
   trailingSlash: 'never',
   build: {
     format: 'directory',

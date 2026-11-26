@@ -8,7 +8,7 @@ import { SUITE_APPS, getAppBySlug, type DistributionStatus, type SuiteApp } from
 import { getEcosystemById } from '../../data/ecosystem';
 import { PLATFORM_ICONS } from '../../data/icons';
 import { SITE } from '../../data/site';
-import { APP_LINES, appColor, callNumber, capabilityMeta, coverFor, screenshotsFor } from '../../lib/catalog';
+import { APP_LINES, appColor, callNumber, capabilityMeta, coverFor, featureIcon, screenshotsFor } from '../../lib/catalog';
 import {
   buildBreadcrumbSchema,
   buildSoftwareAppSchema,
@@ -40,10 +40,12 @@ const nextApp = appIndex < SUITE_APPS.length - 1 ? SUITE_APPS[appIndex + 1] : nu
 
 const shots = screenshotsFor(app.slug);
 const cover = coverFor(app.slug);
-const coverImg = cover?.variants.find((v) => v.width >= 900) ?? cover?.variants.at(-1);
+const coverVariant = cover?.variants.at(-1);
+const landscape = coverVariant && coverVariant.width >= coverVariant.height ? cover : undefined;
+const coverImg = landscape?.variants.find((v) => v.width >= 900) ?? landscape?.variants.at(-1);
 const portrait = shots.find((s) => {
   const v = s.variants.at(-1);
-  return v ? v.height > v.width * 1.4 : false;
+  return v ? v.height > v.width : false;
 });
 const portraitImg = portrait?.variants.find((v) => v.width >= 400) ?? portrait?.variants.at(-1);
 
@@ -98,29 +100,30 @@ const jsonLd = [
       <div class="app-hero__grid">
         <div class="app-hero__copy">
           <div class="app-hero__id">
-            <AppIcon slug={app.slug} size={28} />
-            <span class="app-hero__port">Porta {callNumber(app)}</span>
-            <span class="app-hero__cat">{app.categoryLabel}</span>
+            <AppIcon slug={app.slug} size={34} variant="solid" />
+            <span class="app-hero__port"><Icon name="port" size={14} />Porta {callNumber(app)}</span>
+            <span class="app-hero__cat"><Icon name="layers" size={14} />{app.categoryLabel}</span>
           </div>
           <h1>{app.name}</h1>
           <p class="app-hero__tagline">{app.tagline}</p>
-          <p class="app-hero__replaces">No lugar de {app.replaces}</p>
+          <p class="app-hero__replaces"><Icon name="sync" size={16} />Alternativa a {app.replaces}</p>
           <div class="app-hero__actions">
             <a href={app.repoUrl} target="_blank" rel="noopener noreferrer" class="btn btn--primary">
               <Icon name="github" size={18} /> Código no GitHub
             </a>
             <a href="/docs/inicio-rapido" class="btn btn--secondary">Guia de instalação</a>
+            {shots.length > 0 && <a href="#capturas" class="btn btn--ghost">Ver capturas</a>}
           </div>
         </div>
 
-        <div class:list={['app-hero__art', { 'has-phone': Boolean(portrait && portraitImg) }]} aria-hidden="true">
+        <div class:list={['app-hero__art', { 'has-phone': portraitImg, 'has-laptop': coverImg }]} aria-hidden="true">
           <span class="app-hero__disc"></span>
-          {cover && coverImg && (
+          {landscape && coverImg && (
             <div class="app-hero__laptop device-laptop">
               <div class="device-laptop__screen">
                 <img
                   src={coverImg.file}
-                  srcset={cover.variants.map((v) => `${v.file} ${v.width}w`).join(', ')}
+                  srcset={landscape.variants.map((v) => `${v.file} ${v.width}w`).join(', ')}
                   sizes="(max-width: 960px) 86vw, 560px"
                   width={coverImg.width}
                   height={coverImg.height}
@@ -137,7 +140,7 @@ const jsonLd = [
               <img
                 src={portraitImg.file}
                 srcset={portrait.variants.map((v) => `${v.file} ${v.width}w`).join(', ')}
-                sizes="150px"
+                sizes={coverImg ? "(max-width: 680px) 24vw, 150px" : "(max-width: 680px) 50vw, 190px"}
                 width={portraitImg.width}
                 height={portraitImg.height}
                 alt=""
@@ -145,19 +148,30 @@ const jsonLd = [
               />
             </div>
           )}
+          {!coverImg && !portraitImg && (
+            <div class="app-hero__emblem"><AppIcon slug={app.slug} size={64} variant="solid" /></div>
+          )}
         </div>
       </div>
+
+      <ul class="facts" aria-label="Resumo">
+        <li><Icon name="home" size={18} /><span><strong>Self-hosted</strong>Roda no seu homelab</span></li>
+        <li><Icon name="lock" size={18} /><span><strong>Rede privada</strong>Porta {callNumber(app)} na malha</span></li>
+        <li><Icon name="phone" size={18} /><span><strong>{app.platforms.length} {app.platforms.length === 1 ? 'plataforma' : 'plataformas'}</strong>{app.platforms.join(', ')}</span></li>
+        <li><Icon name="open-source" size={18} /><span><strong>AGPL-3.0</strong>Código aberto</span></li>
+      </ul>
     </div>
   </section>
 
-  <section class="section" id="recursos">
+  <section class="section" id="recursos" style={`--app:${color}`}>
     <div class="container overview">
       <div class="overview__text">
         <h2>Sobre {app.name}</h2>
         <p class="overview__desc">{app.longDescription}</p>
         <div class="features">
-          {app.features.map((feat) => (
+          {app.features.map((feat, i) => (
             <article class="feature">
+              <span class="feature__icon"><Icon name={featureIcon(app.slug, i)} size={22} /></span>
               <h3>{feat.title}</h3>
               <p>{feat.description}</p>
             </article>
@@ -211,17 +225,17 @@ const jsonLd = [
     </div>
   </section>
 
-  <section id="capturas" class="section section--subtle">
+  <section id="capturas" class="section section--subtle" style={`--app:${color}`}>
     <div class="container">
       <div class="section-header">
         <h2>{app.name} em uso</h2>
-        <p>{shots.length} telas reais, com dados de demonstração.</p>
+        {shots.length > 0 && <p>Capturas reais com dados de demonstração.</p>}
       </div>
       <ScreenshotGallery slug={app.slug} />
     </div>
   </section>
 
-  <section class="section" id="integracoes">
+  <section class="section" id="integracoes" style={`--app:${color}`}>
     <div class="container">
       <div class="section-header">
         <h2>Pontes com outros apps</h2>
@@ -235,10 +249,14 @@ const jsonLd = [
           const target = getAppBySlug(intg.targetSlug);
           return (
             <li class="bridge" style={`--app:${appColor(intg.targetSlug)}`}>
-              <AppIcon slug={intg.targetSlug} size={20} />
+              <span class="bridge__pair" aria-hidden="true">
+                <AppIcon slug={app.slug} size={16} variant="solid" />
+                <span class="bridge__link"><Icon name="sync" size={14} /></span>
+                <AppIcon slug={intg.targetSlug} size={16} variant="solid" />
+              </span>
               <div>
                 <h3>
-                  {target ? <a href={`/apps/${target.slug}`}>{target.name}</a> : intg.targetSlug}
+                  {target ? <a href={`/apps/${target.slug}`}>{target.name} <Icon name="arrow" size={16} /></a> : intg.targetSlug}
                 </h3>
                 <p class="bridge__label">{intg.label}</p>
                 <p class="bridge__desc">{intg.description}</p>
@@ -250,7 +268,7 @@ const jsonLd = [
     </div>
   </section>
 
-  <section class="section section--subtle" id="rede">
+  <section class="section section--subtle" id="rede" style={`--app:${color}`}>
     <div class="container">
       <div class="section-header">
         <h2>Portas e publicação</h2>
@@ -338,14 +356,14 @@ const jsonLd = [
       <nav class="pager" aria-label="Outros aplicativos">
         {prevApp ? (
           <a href={`/apps/${prevApp.slug}`} class="pager__link">
-            <AppIcon slug={prevApp.slug} size={18} />
+            <AppIcon slug={prevApp.slug} size={18} variant="solid" />
             <span><span class="pager__dir">Anterior</span><strong>{prevApp.name}</strong><span class="pager__line">{APP_LINES[prevApp.slug]}</span></span>
           </a>
         ) : <span />}
         {nextApp ? (
           <a href={`/apps/${nextApp.slug}`} class="pager__link pager__link--next">
             <span><span class="pager__dir">Próximo</span><strong>{nextApp.name}</strong><span class="pager__line">{APP_LINES[nextApp.slug]}</span></span>
-            <AppIcon slug={nextApp.slug} size={18} />
+            <AppIcon slug={nextApp.slug} size={18} variant="solid" />
           </a>
         ) : <span />}
       </nav>
@@ -356,10 +374,14 @@ const jsonLd = [
 <style>
   .app-hero {
     position: relative;
-    overflow: hidden;
-    padding: clamp(24px, 4vw, 40px) 0 clamp(48px, 6vw, 80px);
-    background: var(--app-wash);
-    border-bottom: 1px solid color-mix(in srgb, var(--app-shape) 15%, var(--line));
+    overflow: clip;
+    isolation: isolate;
+    padding: clamp(24px, 4vw, 40px) 0 clamp(40px, 5vw, 64px);
+    background:
+      radial-gradient(50% 70% at 88% 18%, color-mix(in srgb, var(--app) 26%, transparent), transparent 70%),
+      radial-gradient(40% 50% at 0% 100%, color-mix(in srgb, var(--app) 14%, transparent), transparent 70%),
+      var(--app-wash);
+    border-bottom: 1px solid color-mix(in srgb, var(--app-shape) 18%, var(--line));
   }
 
   .app-hero__grid {
@@ -379,6 +401,9 @@ const jsonLd = [
 
   .app-hero__port,
   .app-hero__cat {
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
     font-size: 0.84rem;
     font-weight: 600;
     padding: 4px 12px;
@@ -391,7 +416,7 @@ const jsonLd = [
   .app-hero h1 {
     font-size: clamp(2.8rem, 7vw, 5.2rem);
     font-weight: 800;
-    letter-spacing: -0.04em;
+    letter-spacing: -0.035em;
     line-height: 0.95;
     margin-bottom: 18px;
   }
@@ -405,8 +430,15 @@ const jsonLd = [
   }
 
   .app-hero__replaces {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
     font-size: 0.95rem;
     color: var(--ink-3);
+  }
+
+  .app-hero__replaces :global(svg) {
+    color: var(--app-shape);
   }
 
   .app-hero__actions {
@@ -419,17 +451,65 @@ const jsonLd = [
   .app-hero__art {
     position: relative;
     min-width: 0;
+    display: grid;
+    place-items: center;
+    isolation: isolate;
+    min-height: clamp(185px, 26vw, 340px);
     padding: 4% 0 6%;
   }
 
   .app-hero__disc {
     position: absolute;
-    right: -8%;
-    top: -6%;
-    width: 70%;
-    aspect-ratio: 1;
-    border-radius: 50%;
-    background: color-mix(in srgb, var(--app-shape) 26%, transparent);
+    z-index: -1;
+    inset: 0;
+    background:
+      radial-gradient(var(--grid-dot) 1px, transparent 1.4px) 0 0 / 20px 20px,
+      radial-gradient(ellipse, var(--app-glow), transparent 68%);
+    mask-image: radial-gradient(ellipse, black 18%, transparent 74%);
+  }
+
+  .facts {
+    list-style: none;
+    margin: clamp(28px, 4vw, 44px) 0 0;
+    padding: 0;
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 12px;
+  }
+
+  .facts li {
+    display: flex;
+    align-items: flex-start;
+    gap: 12px;
+    padding: 14px 16px;
+    border-radius: var(--radius-md);
+    background: color-mix(in srgb, var(--surface) 78%, transparent);
+    border: 1px solid var(--line);
+    backdrop-filter: blur(8px);
+    -webkit-backdrop-filter: blur(8px);
+    font-size: 0.84rem;
+    line-height: 1.4;
+    color: var(--ink-3);
+  }
+
+  .facts li > :global(svg) {
+    flex-shrink: 0;
+    margin-top: 2px;
+    color: var(--app-shape);
+  }
+
+  .facts strong {
+    display: block;
+    font-size: 0.95rem;
+    color: var(--ink);
+  }
+
+  .app-hero__emblem {
+    padding: clamp(18px, 4vw, 52px);
+    border: 1px solid var(--line-strong);
+    border-radius: 36%;
+    background: var(--app-wash);
+    box-shadow: var(--shadow-3);
   }
 
   .app-hero__laptop {
@@ -442,15 +522,20 @@ const jsonLd = [
 
   .has-phone .app-hero__laptop {
     width: 82%;
+    justify-self: start;
   }
 
   .app-hero__phone {
+    width: min(50%, 190px);
+    filter: drop-shadow(0 24px 24px rgb(10 26 32 / 0.35));
+  }
+
+  .has-laptop .app-hero__phone {
     position: absolute;
     right: 0;
     bottom: 0;
     width: 24%;
     transform: rotate(3deg);
-    filter: drop-shadow(0 24px 24px rgba(10, 26, 32, 0.35));
   }
 
   .overview {
@@ -475,8 +560,28 @@ const jsonLd = [
   .features {
     display: grid;
     grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 28px 32px;
-    margin-top: 36px;
+    gap: 16px;
+    margin-top: 32px;
+  }
+
+  .feature {
+    padding: 20px;
+    border-radius: var(--radius-lg);
+    background: var(--surface);
+    border: 1px solid var(--line);
+    box-shadow: var(--shadow-1);
+  }
+
+  .feature__icon {
+    display: inline-grid;
+    place-items: center;
+    width: 44px;
+    height: 44px;
+    margin-bottom: 14px;
+    border-radius: 13px;
+    background: var(--app-tint);
+    color: var(--app-shape);
+    box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--app-shape) 22%, transparent);
   }
 
   .feature h3 {
@@ -589,13 +694,32 @@ const jsonLd = [
   }
 
   .bridge {
+    position: relative;
     display: flex;
+    flex-direction: column;
     gap: 16px;
-    align-items: flex-start;
     padding: 22px;
     border-radius: var(--radius-lg);
     background: var(--surface);
     border: 1px solid var(--line);
+    box-shadow: var(--shadow-1);
+  }
+
+  .bridge__pair {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+
+  .bridge__link {
+    display: inline-grid;
+    place-items: center;
+    flex: 0 0 auto;
+    width: 28px;
+    height: 28px;
+    border-radius: 50%;
+    border: 1px dashed var(--line-strong);
+    color: var(--ink-3);
   }
 
   .bridge h3 {
@@ -603,7 +727,25 @@ const jsonLd = [
   }
 
   .bridge h3 a {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
     text-decoration: none;
+  }
+
+  .bridge h3 a::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+  }
+
+  .bridge h3 a :global(svg) {
+    color: var(--app-shape);
+  }
+
+  .bridge:hover,
+  .bridge:focus-within {
+    border-color: var(--app-shape);
   }
 
   .bridge h3 a:hover {
@@ -786,6 +928,9 @@ const jsonLd = [
     .app-hero__art {
       max-width: 600px;
     }
+    .facts {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
   }
 
   @media (max-width: 680px) {
@@ -793,6 +938,13 @@ const jsonLd = [
     .snippets,
     .pager {
       grid-template-columns: minmax(0, 1fr);
+    }
+    .facts li {
+      padding: 12px;
+      gap: 8px;
+    }
+    .app-hero__art {
+      padding-inline: 4%;
     }
     .pager__link--next {
       justify-content: flex-start;

@@ -1,6 +1,7 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
 import AppCard from '../components/AppCard.astro';
+import AppIcon from '../components/AppIcon.astro';
 import Constellation from '../components/Constellation.astro';
 import Icon from '../components/Icon.astro';
 import { SUITE_APPS, getAppBySlug } from '../data/apps';
@@ -23,6 +24,12 @@ const featured = ['vitrola', 'revela-photos', 'matine']
   .map((slug) => getAppBySlug(slug))
   .filter((a): a is NonNullable<typeof a> => Boolean(a));
 const catalog = appsByCallNumber(SUITE_APPS);
+const dock = SUITE_APPS.slice().sort((a, b) => a.order - b.order);
+
+const trust: Array<{ icon: UiIconName; text: string }> = [
+  { icon: 'lock', text: 'Nenhuma porta aberta na internet' },
+  { icon: 'open-source', text: 'Código aberto, AGPL-3.0' },
+];
 
 const values: Array<{ icon: UiIconName; title: string; text: string }> = [
   { icon: 'home', title: 'Self-hosted', text: 'Roda no seu homelab' },
@@ -30,6 +37,17 @@ const values: Array<{ icon: UiIconName; title: string; text: string }> = [
   { icon: 'discovery', title: 'Descoberta de serviços', text: 'Os apps se encontram' },
   { icon: 'open-source', title: 'AGPL-3.0', text: 'Código aberto e livre' },
 ];
+
+const offlineRows: Array<{ icon: UiIconName; label: string }> = [
+  { icon: 'audio', label: 'Playlists em FLAC' },
+  { icon: 'book', label: 'Livros e audiobooks' },
+  { icon: 'play', label: 'Vídeos salvos' },
+];
+
+const openRows = ['Usar, estudar e modificar', 'Compartilhar melhorias sob a AGPL'];
+
+const orbit = ['revela-photos', 'matine', 'lume-books', 'bau-drive'];
+const ctaTiles = ['vitrola', 'nota-bene', 'folio', 'almanaque', 'dita', 'enxame'];
 ---
 
 <BaseLayout
@@ -53,31 +71,40 @@ const values: Array<{ icon: UiIconName; title: string; text: string }> = [
 >
   <!-- HERO -->
   <section class="hero">
+    <div class="hero__aurora" aria-hidden="true"></div>
     <div class="container hero__grid">
       <div class="hero__copy">
-        <p class="kicker">Ecossistema pessoal, self-hosted e open source</p>
-        <h1 class="hero__title">Um arquivo doméstico para tudo o que é seu.</h1>
-        <p class="hero__lead">
-          Doze aplicativos integrados para fotos, filmes, música, livros, documentos, notas e
-          agenda. Rodam no seu homelab e chegam aos seus aparelhos por uma rede privada, sem
-          abrir nenhuma porta na internet.
+        <h1 class="hero__title" style="--d: 0ms" data-rise>A nuvem que mora na sua casa.</h1>
+        <p class="hero__lead" style="--d: 90ms" data-rise>
+          Doze aplicativos self-hosted para fotos, filmes, música, livros, arquivos, notas e agenda.
+          Rodam no seu homelab e chegam aos seus aparelhos por uma rede privada Tailscale ou
+          Headscale.
         </p>
-        <div class="hero__actions">
-          <a href="/apps" class="btn btn--primary">Explorar aplicativos <Icon name="arrow" size={18} /></a>
-          <a href="/docs/inicio-rapido" class="btn btn--secondary">Instalar o primeiro app</a>
+        <div class="hero__actions" style="--d: 180ms" data-rise>
+          <a href="#aplicativos" class="btn btn--primary btn--lg">Conhecer os 12 apps <Icon name="arrow" size={18} /></a>
+          <a href="/docs/inicio-rapido" class="btn btn--secondary btn--lg">Começar a instalar</a>
         </div>
+        <ul class="trust" style="--d: 260ms" data-rise>
+          {trust.map((t) => (
+            <li><Icon name={t.icon} size={16} />{t.text}</li>
+          ))}
+        </ul>
       </div>
 
       <div class="hero__art" aria-hidden="true">
-        <span class="hero__stripe"></span>
-        <span class="hero__stripe hero__stripe--thin"></span>
+        <svg class="hero__mesh" viewBox="0 0 100 100" preserveAspectRatio="none">
+          <path d="M8 18 Q 40 4 62 12 T 94 30" />
+          <path d="M6 70 Q 30 96 58 86 T 96 66" />
+          <path d="M20 6 L 44 42 L 12 80" />
+        </svg>
+
         {laptopShot && laptopImg && (
-          <div class="hero__laptop device-laptop">
+          <div class="hero__laptop device-laptop" style="--d: 120ms" data-rise>
             <div class="device-laptop__screen">
               <img
                 src={laptopImg.file}
                 srcset={laptopShot.variants.map((v) => `${v.file} ${v.width}w`).join(', ')}
-                sizes="(max-width: 960px) 80vw, 560px"
+                sizes="(max-width: 960px) 88vw, 600px"
                 width={laptopImg.width}
                 height={laptopImg.height}
                 alt=""
@@ -88,12 +115,13 @@ const values: Array<{ icon: UiIconName; title: string; text: string }> = [
             <div class="device-laptop__base"></div>
           </div>
         )}
+
         {phoneShot && phoneImg && (
-          <div class="hero__phone device-phone">
+          <div class="hero__phone device-phone" style="--d: 260ms" data-rise>
             <img
               src={phoneImg.file}
               srcset={phoneShot.variants.map((v) => `${v.file} ${v.width}w`).join(', ')}
-              sizes="160px"
+              sizes="170px"
               width={phoneImg.width}
               height={phoneImg.height}
               alt=""
@@ -101,21 +129,42 @@ const values: Array<{ icon: UiIconName; title: string; text: string }> = [
             />
           </div>
         )}
+
+        <div class="hero__pair glass" style="--d: 360ms" data-rise>
+          <span class="hero__pair-icon"><Icon name="qr" size={20} /></span>
+          <span class="hero__pair-text">
+            <strong>Novo aparelho</strong>
+            <span>Confirme o código</span>
+          </span>
+          <span class="hero__pair-code">625 877</span>
+        </div>
+
+        <div class="hero__chip glass" style="--d: 440ms" data-rise>
+          <Icon name="shield" size={16} /> Só dentro da sua rede
+        </div>
+
+        {orbit.map((slug, i) => (
+          <span class={`hero__tile hero__tile--${i + 1}`} style={`--d: ${500 + i * 70}ms`} data-rise>
+            <AppIcon slug={slug} size={22} variant="solid" />
+          </span>
+        ))}
       </div>
     </div>
 
+    <!-- Os 12 apps em fileira -->
     <div class="container">
-      <ul class="values">
-        {values.map((v) => (
-          <li>
-            <span class="values__icon"><Icon name={v.icon} size={22} /></span>
-            <span>
-              <strong>{v.title}</strong>
-              <span>{v.text}</span>
-            </span>
-          </li>
-        ))}
-      </ul>
+      <nav class="dock" aria-label="Atalhos para os 12 aplicativos">
+        <ul>
+          {dock.map((app) => (
+            <li>
+              <a href={`/apps/${app.slug}`} class="dock__item">
+                <AppIcon slug={app.slug} size={22} variant="solid" />
+                <span class="dock__name">{app.name}</span>
+              </a>
+            </li>
+          ))}
+        </ul>
+      </nav>
     </div>
   </section>
 
@@ -154,11 +203,128 @@ const values: Array<{ icon: UiIconName; title: string; text: string }> = [
     </div>
   </section>
 
+  <!-- BENEFÍCIOS -->
+  <section class="section section--subtle" id="beneficios">
+    <div class="container">
+      <div class="section-header">
+        <h2>Seus dados, sua rede, suas regras</h2>
+        <p>O que muda quando a nuvem é sua, e por que isso importa no dia a dia.</p>
+      </div>
+
+      <div class="bento">
+        <article class="perk perk--privacy">
+          <span class="perk__icon"><Icon name="privacy" size={24} /></span>
+          <h3>Acesso pela rede privada</h3>
+          <p>
+            Hospede fotos, arquivos e outros dados no seu próprio servidor. Use a malha
+            criptografada para acessá-los sem abrir portas no roteador.
+          </p>
+          <div class="path" aria-hidden="true">
+            <span class="path__node"><Icon name="phone" size={22} /><span>Seu celular</span></span>
+            <span class="path__link path__link--on"><Icon name="lock" size={14} /></span>
+            <span class="path__node path__node--hub"><Icon name="mesh" size={22} /><span>Rede privada</span></span>
+            <span class="path__link path__link--on"><Icon name="lock" size={14} /></span>
+            <span class="path__node"><Icon name="server" size={22} /><span>Seu homelab</span></span>
+            <span class="path__cut"><Icon name="globe" size={16} /> Internet pública fora do caminho</span>
+          </div>
+        </article>
+
+        <article class="perk perk--qr">
+          <span class="perk__icon"><Icon name="qr" size={24} /></span>
+          <h3>Pareamento por QR</h3>
+          <p>Leia o QR, confirme seis dígitos e pronto. Cada aparelho recebe a própria chave, que você revoga quando quiser.</p>
+          <div class="qr" aria-hidden="true">
+            <svg viewBox="0 0 29 29" width="96" height="96" shape-rendering="crispEdges">
+              <path
+                fill="currentColor"
+                d="M0 0h7v7H0zM1 1v5h5V1zM2 2h3v3H2zM22 0h7v7h-7zM23 1v5h5V1zM24 2h3v3h-3zM0 22h7v7H0zM1 23v5h5v-5zM2 24h3v3H2zM9 0h2v2H9zM12 1h3v2h-3zM16 0h2v3h-2zM9 4h3v2H9zM14 4h2v3h-2zM18 5h3v2h-3zM8 8h2v2H8zM11 8h4v2h-4zM17 8h2v3h-2zM20 9h3v2h-3zM25 8h4v2h-4zM0 9h3v2H0zM4 9h3v3H4zM9 11h3v2H9zM14 11h2v2h-2zM21 12h3v2h-3zM26 11h3v3h-3zM0 13h2v3H0zM3 13h4v2H3zM8 14h2v3H8zM11 14h3v2h-3zM16 14h4v2h-4zM22 15h2v3h-2zM25 15h4v2h-4zM1 17h3v2H1zM5 17h2v3H5zM9 18h4v2H9zM14 18h2v3h-2zM18 18h3v2h-3zM23 19h3v3h-3zM27 18h2v3h-2zM9 22h3v2H9zM13 22h2v3h-2zM17 21h3v3h-3zM21 23h2v3h-2zM25 24h4v2h-4zM9 26h4v3H9zM14 27h3v2h-3zM18 26h2v3h-2zM22 27h3v2h-3z"
+              />
+            </svg>
+            <span class="qr__code">
+              <span>6</span><span>2</span><span>5</span><span>8</span><span>7</span><span>7</span>
+            </span>
+          </div>
+        </article>
+
+        <article class="perk perk--offline">
+          <span class="perk__icon"><Icon name="offline" size={24} /></span>
+          <h3>Funciona offline</h3>
+          <p>Baixe conteúdo nos apps que oferecem acesso offline e continue lendo, ouvindo ou assistindo sem conexão.</p>
+          <ul class="offline" aria-hidden="true">
+            {offlineRows.map((row) => (
+              <li>
+                <Icon name={row.icon} size={18} />
+                <span>{row.label}</span>
+                <span class="offline__ok"><Icon name="check" size={14} /></span>
+              </li>
+            ))}
+          </ul>
+        </article>
+
+        <article class="perk perk--open">
+          <span class="perk__icon"><Icon name="open-source" size={24} /></span>
+          <h3>Open source, AGPL-3.0</h3>
+          <p>
+            Todo o código da suite é aberto. Você pode auditar o que roda na sua casa e levar o
+            serviço para onde quiser.
+          </p>
+          <ul class="open">
+            {openRows.map((row) => (
+              <li><Icon name="check" size={16} />{row}</li>
+            ))}
+          </ul>
+          <p class="license" aria-label="Licença">
+            <span>SPDX-License-Identifier: {SITE.license.spdx}</span>
+            <span>Copyright {SITE.author.name}</span>
+          </p>
+          <a href={SITE.author.github} class="btn btn--secondary btn--sm" target="_blank" rel="noopener noreferrer">
+            <Icon name="github" size={16} /> Ver no GitHub
+          </a>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- COMO FUNCIONA -->
+  <section class="section" id="como-funciona">
+    <div class="container">
+      <div class="section-header">
+        <h2>Do zero ao primeiro app em três passos</h2>
+        <p>O exemplo usa o Modo Easy do Tailscale com o Revela Photos.</p>
+      </div>
+
+      <ol class="steps">
+        <li class="step">
+          <span class="step__num" aria-hidden="true"></span>
+          <span class="step__icon"><Icon name="mesh" size={22} /></span>
+          <h3>Entre na malha</h3>
+          <p>Instale o cliente Tailscale e conecte o servidor e os seus aparelhos à mesma rede.</p>
+          <pre class="code-block"><code>tailscale up</code></pre>
+        </li>
+        <li class="step">
+          <span class="step__num" aria-hidden="true"></span>
+          <span class="step__icon"><Icon name="server" size={22} /></span>
+          <h3>Suba o app e publique</h3>
+          <p>Um contêiner por app, publicado só dentro da sua rede.</p>
+          <pre class="code-block"><code>docker compose up -d
+tailscale serve --bg --https=8480 \
+  http://127.0.0.1:4880</code></pre>
+        </li>
+        <li class="step">
+          <span class="step__num" aria-hidden="true"></span>
+          <span class="step__icon"><Icon name="qr" size={22} /></span>
+          <h3>Pareie com o QR</h3>
+          <p>Leia o QR do servidor no celular e confirme os seis dígitos. Nada de IP ou token para digitar.</p>
+        </li>
+      </ol>
+    </div>
+  </section>
+
   <!-- INTEGRAÇÕES: constelação -->
   <section class="section band" id="integracoes">
     <div class="container">
       <div class="section-header">
-        <h2>Uma constelação, não doze ilhas</h2>
+        <h2>Como os apps se conectam</h2>
         <p>
           A trilha do filme abre no Vitrola, o artigo salvo vira EPUB no Lume Books, o ditado
           vira tarefa no Nota Bene.
@@ -173,42 +339,35 @@ const values: Array<{ icon: UiIconName; title: string; text: string }> = [
     <div class="container">
       <div class="section-header">
         <h2>Dois jeitos de montar a rede</h2>
-        <p>Os 12 apps funcionam igual nos dois. Comece pelo mais prático e migre quando quiser.</p>
+        <p>Escolha onde hospedar a coordenação da rede e como publicar os aplicativos.</p>
       </div>
 
       <div class="modes">
         <article class="mode">
           <span class="mode__icon"><Icon name="mesh" size={24} /></span>
           <h3>Modo Easy, com Tailscale</h3>
-          <p>HTTPS automático em <code>*.ts.net</code>, sem domínio nem VPS. Pronto em cerca de 5 minutos.</p>
-          <p class="mode__host"><code>https://{SITE.examples.tailnetHost}:8480</code></p>
+          <p>Use o Tailscale Serve para ter HTTPS automático sem configurar um domínio próprio.</p>
           <a href="/docs/tailscale-easy" class="mode__link">Guia do Modo Easy <Icon name="arrow" size={16} /></a>
         </article>
         <article class="mode">
           <span class="mode__icon"><Icon name="server" size={24} /></span>
           <h3>Full Self-Hosted, com Headscale + Caddy</h3>
           <p>Coordenação da malha, domínio, certificados e ACLs no seu próprio servidor.</p>
-          <p class="mode__host"><code>https://{SITE.examples.headscaleHost}:8480</code></p>
           <a href="/docs/headscale-self-hosted" class="mode__link">Guia do Full Self-Hosted <Icon name="arrow" size={16} /></a>
         </article>
       </div>
 
-      <ol class="steps" aria-label="Do zero ao primeiro app">
-        <li>
-          <h3>Entre na malha</h3>
-          <pre class="code-block"><code>tailscale up</code></pre>
-        </li>
-        <li>
-          <h3>Suba o app e publique</h3>
-          <pre class="code-block"><code>docker compose up -d
-tailscale serve --bg --https=8480 \
-  http://127.0.0.1:4880</code></pre>
-        </li>
-        <li>
-          <h3>Pareie com o QR</h3>
-          <p>Leia o QR do servidor no celular e confirme os 6 dígitos. Nada de IP ou token para digitar.</p>
-        </li>
-      </ol>
+      <ul class="values">
+        {values.map((v) => (
+          <li>
+            <span class="values__icon"><Icon name={v.icon} size={22} /></span>
+            <span>
+              <strong>{v.title}</strong>
+              <span>{v.text}</span>
+            </span>
+          </li>
+        ))}
+      </ul>
     </div>
   </section>
 
@@ -230,33 +389,41 @@ tailscale serve --bg --https=8480 \
     </div>
   </section>
 
-  <!-- CTA DOCS -->
+  <!-- CTA FINAL -->
   <section class="section" id="documentacao">
-    <div class="container cta">
-      <div class="cta__copy">
-        <h2>Monte o seu arquivo em uma tarde.</h2>
-        <p>
-          Os guias vão do primeiro comando ao convite para a família. O código é aberto sob a
-          <a href="/docs/licenca">{SITE.license.name}</a>, com créditos a todo o
-          <a href="/ecossistema">ecossistema</a> que a suite usa.
-        </p>
-        <div class="cta__actions">
-          <a href="/docs/inicio-rapido" class="btn btn--primary">Abrir o início rápido</a>
-          <a href={SITE.author.github} class="btn btn--secondary" target="_blank" rel="noopener noreferrer">
-            <Icon name="github" size={18} /> GitHub
-          </a>
+    <div class="container">
+      <div class="final">
+        <div class="final__aurora" aria-hidden="true"></div>
+        <div class="final__tiles" aria-hidden="true">
+          {ctaTiles.map((slug, i) => (
+            <span class={`final__tile final__tile--${i + 1}`}><AppIcon slug={slug} size={22} variant="solid" /></span>
+          ))}
         </div>
-      </div>
-      <ul class="cta__docs">
-        {DOCS_NAV.slice(0, 6).map((doc) => (
-          <li>
-            <a href={`/docs/${doc.slug}`}>
-              <Icon name={DOC_ICONS[doc.slug] ?? 'book'} size={20} />
-              <span>{doc.title}</span>
+        <div class="final__copy">
+          <h2>Instale seu primeiro aplicativo.</h2>
+          <p>
+            Os guias vão do primeiro comando ao convite para a família. O código é aberto sob a
+            <a href="/docs/licenca">{SITE.license.name}</a>, com créditos a todo o
+            <a href="/ecossistema">ecossistema</a> que a suite usa.
+          </p>
+          <div class="final__actions">
+            <a href="/docs/inicio-rapido" class="btn btn--primary btn--lg">Abrir o início rápido</a>
+            <a href={SITE.author.github} class="btn btn--light btn--lg" target="_blank" rel="noopener noreferrer">
+              <Icon name="github" size={18} /> GitHub
             </a>
-          </li>
-        ))}
-      </ul>
+          </div>
+        </div>
+        <ul class="final__docs">
+          {DOCS_NAV.slice(0, 6).map((doc) => (
+            <li>
+              <a href={`/docs/${doc.slug}`}>
+                <Icon name={DOC_ICONS[doc.slug] ?? 'book'} size={20} />
+                <span>{doc.title}</span>
+              </a>
+            </li>
+          ))}
+        </ul>
+      </div>
     </div>
   </section>
 </BaseLayout>
@@ -278,33 +445,66 @@ tailscale serve --bg --https=8480 \
 </script>
 
 <style>
+  /* Entrada do herói: uma sequência só, ao carregar */
+  [data-rise] {
+    animation: rise 0.8s var(--ease) both;
+    animation-delay: var(--d, 0ms);
+  }
+
+  @keyframes rise {
+    from {
+      opacity: 0;
+      transform: translateY(18px);
+    }
+  }
+
   /* Hero */
   .hero {
     position: relative;
-    padding: clamp(36px, 6vw, 80px) 0 clamp(40px, 5vw, 64px);
-    overflow: hidden;
+    padding: clamp(36px, 6vw, 84px) 0 clamp(36px, 5vw, 56px);
+    overflow: clip;
+    isolation: isolate;
+  }
+
+  .hero__aurora {
+    position: absolute;
+    z-index: -1;
+    inset: 0;
+    background:
+      radial-gradient(48% 60% at 82% 28%, var(--aurora-a), transparent 70%),
+      radial-gradient(40% 50% at 96% 90%, var(--aurora-b), transparent 70%),
+      radial-gradient(30% 40% at 4% 4%, var(--aurora-a), transparent 70%);
+  }
+
+  .hero__aurora::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background-image: radial-gradient(var(--grid-dot) 1px, transparent 1.3px);
+    background-size: 26px 26px;
+    mask-image: radial-gradient(70% 80% at 70% 40%, #000, transparent 75%);
   }
 
   .hero__grid {
     display: grid;
-    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    grid-template-columns: minmax(0, 0.92fr) minmax(0, 1.08fr);
     gap: clamp(24px, 4vw, 56px);
     align-items: center;
   }
 
   .hero__title {
-    font-size: clamp(2.7rem, 6.6vw, 5.4rem);
+    font-size: var(--step-5);
     font-weight: 800;
     line-height: 0.98;
-    letter-spacing: -0.035em;
-    margin-bottom: 26px;
-    max-width: 11ch;
+    letter-spacing: -0.03em;
+    margin-bottom: 24px;
+    max-width: 12ch;
   }
 
   .hero__lead {
-    font-size: clamp(1.05rem, 1.5vw, 1.18rem);
+    font-size: clamp(1.05rem, 1.4vw, 1.2rem);
     line-height: 1.65;
-    max-width: 46ch;
+    max-width: 48ch;
     margin-bottom: 30px;
   }
 
@@ -314,88 +514,221 @@ tailscale serve --bg --https=8480 \
     gap: 12px;
   }
 
+  .trust {
+    list-style: none;
+    margin: 28px 0 0;
+    padding: 0;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px 20px;
+    font-size: 0.9rem;
+    font-weight: 500;
+    color: var(--ink-2);
+  }
+
+  .trust li {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+  }
+
+  .trust :global(svg) {
+    color: var(--accent);
+  }
+
   .hero__art {
     position: relative;
-    aspect-ratio: 1.08;
+    aspect-ratio: 1.06;
     min-width: 0;
   }
 
-  .hero__stripe {
+  .hero__mesh {
     position: absolute;
-    top: 2%;
-    right: -6%;
-    width: 46%;
-    height: 78%;
-    background: var(--accent);
-    transform: skewX(-24deg);
-    border-radius: 6px;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    fill: none;
+    stroke: var(--accent);
+    stroke-width: 0.35;
+    stroke-dasharray: 1.4 1.8;
+    opacity: 0.55;
+    vector-effect: non-scaling-stroke;
   }
 
-  .hero__stripe--thin {
-    right: 44%;
-    top: 10%;
-    width: 7%;
-    height: 34%;
-    background: var(--ink);
-    opacity: 0.9;
+  .hero__mesh path {
+    vector-effect: non-scaling-stroke;
   }
 
   .hero__laptop {
     position: absolute;
-    left: 2%;
-    bottom: 14%;
-    width: 88%;
-    transform: perspective(1600px) rotateY(-9deg) rotateX(3deg);
+    left: 0;
+    top: 8%;
+    width: 90%;
+    transform: perspective(1800px) rotateY(-8deg) rotateX(3deg);
     transform-origin: left center;
-    filter: drop-shadow(0 40px 40px rgba(10, 26, 32, 0.28));
+    filter: drop-shadow(0 40px 36px rgb(4 14 20 / 0.34));
   }
 
   .hero__phone {
     position: absolute;
-    right: 2%;
-    bottom: 4%;
+    right: 0;
+    bottom: 2%;
     width: 25%;
     transform: rotate(4deg);
-    filter: drop-shadow(0 30px 30px rgba(10, 26, 32, 0.35));
+    filter: drop-shadow(0 30px 28px rgb(4 14 20 / 0.42));
   }
 
-  .values {
-    list-style: none;
-    margin: clamp(36px, 5vw, 56px) 0 0;
-    padding: 24px 0 0;
-    border-top: 1px solid var(--line);
-    display: grid;
-    grid-template-columns: repeat(4, minmax(0, 1fr));
-    gap: 20px;
+  .glass {
+    background: color-mix(in srgb, var(--surface) 78%, transparent);
+    border: 1px solid color-mix(in srgb, var(--ink) 14%, transparent);
+    backdrop-filter: blur(14px) saturate(1.3);
+    -webkit-backdrop-filter: blur(14px) saturate(1.3);
+    box-shadow: var(--shadow-2);
   }
 
-  .values li {
+  .hero__pair {
+    position: absolute;
+    left: -3%;
+    bottom: 8%;
     display: flex;
     align-items: center;
-    gap: 14px;
+    gap: 12px;
+    padding: 12px 16px 12px 12px;
+    border-radius: 18px;
   }
 
-  .values__icon {
+  .hero__pair-icon {
     display: inline-grid;
     place-items: center;
-    width: 46px;
-    height: 46px;
-    flex-shrink: 0;
+    width: 40px;
+    height: 40px;
     border-radius: 12px;
-    background: var(--surface);
-    border: 1px solid var(--line);
+    background: var(--accent);
+    color: var(--on-accent);
+  }
+
+  .hero__pair-text {
+    display: grid;
+    line-height: 1.25;
+    font-size: 0.78rem;
+    color: var(--ink-3);
+  }
+
+  .hero__pair-text strong {
+    font-size: 0.92rem;
     color: var(--ink);
   }
 
-  .values strong {
-    display: block;
-    font-size: 0.96rem;
-    line-height: 1.3;
+  .hero__pair-code {
+    margin-left: 6px;
+    padding: 6px 10px;
+    border-radius: 10px;
+    background: var(--glow-soft);
+    color: var(--ink);
+    font-family: var(--font-mono);
+    font-size: 1.05rem;
+    font-weight: 700;
+    letter-spacing: 0.08em;
   }
 
-  .values li span span {
-    font-size: 0.86rem;
-    color: var(--ink-3);
+  .hero__chip {
+    position: absolute;
+    left: 16%;
+    top: -1%;
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 8px 14px;
+    border-radius: var(--radius-pill);
+    font-size: 0.84rem;
+    font-weight: 600;
+    color: var(--ink);
+  }
+
+  .hero__chip :global(svg) {
+    color: var(--ok);
+  }
+
+  .hero__tile {
+    position: absolute;
+    animation:
+      rise 0.8s var(--ease) both,
+      drift 7s ease-in-out infinite;
+    animation-delay: var(--d, 0ms), calc(var(--d, 0ms) + 0.8s);
+  }
+
+  .hero__tile--1 {
+    left: -3%;
+    top: 30%;
+  }
+
+  .hero__tile--2 {
+    right: 16%;
+    top: -6%;
+    animation-duration: 0.8s, 8.5s;
+  }
+
+  .hero__tile--3 {
+    right: -2%;
+    top: 30%;
+    animation-duration: 0.8s, 6.5s;
+  }
+
+  .hero__tile--4 {
+    left: 40%;
+    bottom: -3%;
+    animation-duration: 0.8s, 9s;
+  }
+
+  @keyframes drift {
+    50% {
+      transform: translateY(-8px);
+    }
+  }
+
+  /* Fileira dos 12 apps */
+  .dock {
+    margin-top: clamp(36px, 5vw, 60px);
+  }
+
+  .dock ul {
+    list-style: none;
+    margin: 0;
+    padding: 12px;
+    display: grid;
+    grid-template-columns: repeat(12, minmax(0, 1fr));
+    gap: 4px;
+    border-radius: var(--radius-xl);
+    background: color-mix(in srgb, var(--surface) 72%, transparent);
+    border: 1px solid var(--line);
+    box-shadow: var(--shadow-1);
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+  }
+
+  .dock__item {
+    display: grid;
+    justify-items: center;
+    gap: 8px;
+    padding: 10px 2px 8px;
+    border-radius: var(--radius-md);
+    text-decoration: none;
+    transition: background-color 0.2s var(--ease), transform 0.2s var(--ease);
+  }
+
+  .dock__item:hover {
+    background: var(--surface-2);
+    transform: translateY(-3px);
+  }
+
+  .dock__name {
+    max-width: 100%;
+    font-size: 0.72rem;
+    font-weight: 600;
+    line-height: 1.2;
+    text-align: center;
+    color: var(--ink-2);
+    overflow-wrap: anywhere;
   }
 
   /* Apps */
@@ -413,14 +746,328 @@ tailscale serve --bg --https=8480 \
   .catalog {
     display: grid;
     grid-template-columns: repeat(4, minmax(0, 1fr));
-    gap: 16px 16px;
+    gap: 16px;
   }
 
-  /* Faixa escura */
+  /* Benefícios: bento */
+  .bento {
+    display: grid;
+    grid-template-columns: repeat(12, minmax(0, 1fr));
+    gap: 20px;
+  }
+
+  .perk {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    padding: clamp(22px, 3vw, 32px);
+    border-radius: var(--radius-xl);
+    background: var(--surface);
+    border: 1px solid var(--line);
+    box-shadow: var(--shadow-1);
+    overflow: hidden;
+  }
+
+  .perk--privacy {
+    grid-column: span 7;
+  }
+
+  .perk--qr {
+    grid-column: span 5;
+  }
+
+  .perk--offline {
+    grid-column: span 5;
+  }
+
+  .perk--open {
+    grid-column: span 7;
+  }
+
+  .perk__icon {
+    display: inline-grid;
+    place-items: center;
+    width: 48px;
+    height: 48px;
+    margin-bottom: 6px;
+    border-radius: 14px;
+    background: var(--accent-soft);
+    color: var(--accent);
+  }
+
+  .perk--open .perk__icon {
+    background: var(--glow-soft);
+    color: var(--glow);
+  }
+
+  .perk h3 {
+    font-size: var(--step-2);
+  }
+
+  .perk p {
+    margin: 0;
+    max-width: 52ch;
+    font-size: 0.97rem;
+  }
+
+  .path {
+    display: grid;
+    grid-template-columns: auto 1fr auto 1fr auto;
+    align-items: center;
+    gap: 8px;
+    margin-top: auto;
+    padding: 20px 4px 0;
+  }
+
+  .path__node {
+    display: grid;
+    justify-items: center;
+    gap: 6px;
+    padding: 12px 14px;
+    min-width: 92px;
+    border-radius: 16px;
+    background: var(--surface-2);
+    border: 1px solid var(--line);
+    font-size: 0.78rem;
+    font-weight: 600;
+    text-align: center;
+    color: var(--ink-2);
+  }
+
+  .path__node--hub {
+    background: var(--accent-soft);
+    border-color: color-mix(in srgb, var(--accent) 35%, transparent);
+    color: var(--accent);
+  }
+
+  .path__link {
+    position: relative;
+    display: grid;
+    place-items: center;
+    height: 2px;
+    background: repeating-linear-gradient(90deg, var(--accent) 0 6px, transparent 6px 11px);
+  }
+
+  .path__link :global(svg) {
+    padding: 3px;
+    width: 22px;
+    height: 22px;
+    border-radius: 50%;
+    background: var(--surface);
+    border: 1px solid var(--line);
+    color: var(--accent);
+  }
+
+  .path__cut {
+    grid-column: 1 / -1;
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    justify-self: center;
+    margin-top: 14px;
+    padding: 5px 12px;
+    border-radius: var(--radius-pill);
+    border: 1px dashed var(--line-strong);
+    font-size: 0.8rem;
+    font-weight: 500;
+    color: var(--ink-3);
+    text-decoration: line-through;
+    text-decoration-color: color-mix(in srgb, var(--ink-3) 60%, transparent);
+  }
+
+  .qr {
+    display: flex;
+    align-items: center;
+    gap: 18px;
+    margin-top: auto;
+    padding-top: 14px;
+  }
+
+  .qr svg {
+    flex-shrink: 0;
+    padding: 8px;
+    border-radius: 14px;
+    background: #fff;
+    color: #0a1a20;
+    border: 1px solid var(--line);
+  }
+
+  .qr__code {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 5px;
+  }
+
+  .qr__code span {
+    display: inline-grid;
+    place-items: center;
+    width: 30px;
+    height: 40px;
+    border-radius: 9px;
+    background: var(--glow-soft);
+    border: 1px solid color-mix(in srgb, var(--glow) 40%, transparent);
+    font-family: var(--font-mono);
+    font-size: 1.15rem;
+    font-weight: 700;
+    color: var(--ink);
+  }
+
+  .offline {
+    list-style: none;
+    margin: auto 0 0;
+    padding: 14px 0 0;
+    display: grid;
+    gap: 8px;
+  }
+
+  .offline li {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 9px 12px;
+    border-radius: 12px;
+    background: var(--surface-2);
+    font-size: 0.9rem;
+    font-weight: 500;
+    color: var(--ink-2);
+  }
+
+  .offline li > :global(svg:first-child) {
+    color: var(--accent);
+  }
+
+  .offline__ok {
+    margin-left: auto;
+    display: inline-grid;
+    place-items: center;
+    width: 22px;
+    height: 22px;
+    border-radius: 50%;
+    background: var(--ok-soft);
+    color: var(--ok);
+  }
+
+  .open {
+    list-style: none;
+    margin: 4px 0 8px;
+    padding: 0;
+    display: grid;
+    gap: 8px;
+    font-size: 0.95rem;
+    font-weight: 500;
+    color: var(--ink-2);
+  }
+
+  .open li {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+
+  .open :global(svg) {
+    color: var(--ok);
+  }
+
+  .license {
+    display: grid;
+    gap: 2px;
+    margin: 6px 0 4px;
+    padding: 14px 16px;
+    border-radius: 12px;
+    background: var(--bg-code);
+    border: 1px solid var(--line);
+    border-left: 3px solid var(--glow);
+    font-family: var(--font-mono);
+    font-size: 0.8rem;
+    color: var(--ink-2);
+    overflow-wrap: anywhere;
+  }
+
+  .perk--open .btn {
+    align-self: flex-start;
+    margin-top: auto;
+  }
+
+  /* Como funciona: sequência real, então numerada */
+  .steps {
+    list-style: none;
+    counter-reset: passo;
+    margin: 0;
+    padding: 0;
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 20px;
+    position: relative;
+  }
+
+  .step {
+    counter-increment: passo;
+    position: relative;
+    min-width: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    padding: 26px 24px 24px;
+    border-radius: var(--radius-xl);
+    background: var(--surface);
+    border: 1px solid var(--line);
+    box-shadow: var(--shadow-1);
+  }
+
+  .step:not(:last-child)::after {
+    content: '';
+    position: absolute;
+    z-index: 1;
+    top: 50px;
+    left: calc(100% - 2px);
+    width: 24px;
+    height: 2px;
+    background: repeating-linear-gradient(90deg, var(--accent) 0 5px, transparent 5px 9px);
+  }
+
+  .step__num::before {
+    content: counter(passo);
+    position: absolute;
+    top: 18px;
+    right: 22px;
+    font-family: var(--font-display);
+    font-size: 3.4rem;
+    font-weight: 800;
+    line-height: 1;
+    color: color-mix(in srgb, var(--ink) 8%, transparent);
+  }
+
+  .step__icon {
+    display: inline-grid;
+    place-items: center;
+    width: 48px;
+    height: 48px;
+    margin-bottom: 10px;
+    border-radius: 14px;
+    background: var(--accent);
+    color: var(--on-accent);
+  }
+
+  .step h3 {
+    font-size: 1.2rem;
+  }
+
+  .step p {
+    margin: 0;
+    font-size: 0.95rem;
+  }
+
+  .step pre.code-block {
+    margin: 12px 0 0;
+    font-size: 0.78rem;
+  }
+
+  /* Faixa escura da constelação */
   .band {
     padding: clamp(52px, 6.5vw, 80px) 0;
     background:
-      radial-gradient(60% 70% at 32% 62%, color-mix(in srgb, var(--band-accent) 10%, transparent), transparent 70%),
+      radial-gradient(60% 70% at 32% 62%, color-mix(in srgb, var(--band-accent) 11%, transparent), transparent 70%),
       radial-gradient(1px 1px at 12% 20%, color-mix(in srgb, var(--band-ink) 40%, transparent), transparent),
       radial-gradient(1px 1px at 78% 14%, color-mix(in srgb, var(--band-ink) 35%, transparent), transparent),
       radial-gradient(1px 1px at 88% 72%, color-mix(in srgb, var(--band-ink) 30%, transparent), transparent),
@@ -454,7 +1101,7 @@ tailscale serve --bg --https=8480 \
     flex-direction: column;
     gap: 6px;
     padding: 28px;
-    border-radius: var(--radius-lg);
+    border-radius: var(--radius-xl);
     background: var(--surface);
     border: 1px solid var(--line);
     box-shadow: var(--shadow-1);
@@ -466,7 +1113,7 @@ tailscale serve --bg --https=8480 \
     width: 48px;
     height: 48px;
     margin-bottom: 10px;
-    border-radius: 12px;
+    border-radius: 14px;
     background: var(--accent-soft);
     color: var(--accent);
   }
@@ -478,10 +1125,6 @@ tailscale serve --bg --https=8480 \
 
   .mode p {
     margin: 0 0 8px;
-  }
-
-  .mode__host {
-    font-size: 0.86rem;
   }
 
   .mode__link {
@@ -497,48 +1140,43 @@ tailscale serve --bg --https=8480 \
     color: var(--accent);
   }
 
-  .steps {
+  .values {
     list-style: none;
-    counter-reset: passo;
-    margin: 40px 0 0;
-    padding: 0;
+    margin: clamp(32px, 4vw, 48px) 0 0;
+    padding: 24px 0 0;
+    border-top: 1px solid var(--line);
     display: grid;
-    grid-template-columns: repeat(3, minmax(0, 1fr));
-    gap: 28px;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 20px;
   }
 
-  .steps li {
-    counter-increment: passo;
-    min-width: 0;
+  .values li {
+    display: flex;
+    align-items: center;
+    gap: 14px;
   }
 
-  .steps li::before {
-    content: counter(passo);
+  .values__icon {
     display: inline-grid;
     place-items: center;
-    width: 30px;
-    height: 30px;
-    margin-bottom: 12px;
-    border-radius: 50%;
-    background: var(--ink);
-    color: var(--bg);
-    font-weight: 700;
-    font-size: 0.88rem;
+    width: 46px;
+    height: 46px;
+    flex-shrink: 0;
+    border-radius: 12px;
+    background: var(--surface);
+    border: 1px solid var(--line);
+    color: var(--accent);
   }
 
-  .steps h3 {
-    font-size: 1.1rem;
-    margin-bottom: 6px;
+  .values strong {
+    display: block;
+    font-size: 0.96rem;
+    line-height: 1.3;
   }
 
-  .steps p {
-    font-size: 0.94rem;
-    margin: 0;
-  }
-
-  .steps pre.code-block {
-    margin: 8px 0 0;
-    font-size: 0.78rem;
+  .values li span span {
+    font-size: 0.86rem;
+    color: var(--ink-3);
   }
 
   /* FAQ */
@@ -590,34 +1228,86 @@ tailscale serve --bg --https=8480 \
     max-width: 64ch;
   }
 
-  /* CTA */
-  .cta {
+  /* CTA final: painel escuro com os apps ao redor */
+  .final {
+    position: relative;
     display: grid;
     grid-template-columns: minmax(0, 1.1fr) minmax(0, 0.9fr);
     gap: clamp(28px, 5vw, 72px);
     align-items: center;
+    padding: clamp(32px, 6vw, 72px);
+    border-radius: var(--radius-xl);
+    overflow: hidden;
+    isolation: isolate;
+    background: var(--band);
+    border: 1px solid var(--band-line);
+    color: var(--band-ink);
   }
 
-  .cta h2 {
-    font-size: clamp(2rem, 4.4vw, 3.3rem);
+  .final__aurora {
+    position: absolute;
+    z-index: -1;
+    inset: 0;
+    background:
+      radial-gradient(50% 70% at 90% 10%, rgb(45 212 191 / 0.22), transparent 70%),
+      radial-gradient(40% 60% at 4% 100%, rgb(251 191 36 / 0.14), transparent 70%);
+  }
+
+  .final__tiles {
+    position: absolute;
+    z-index: -1;
+    inset: 0;
+    pointer-events: none;
+  }
+
+  .final__tile {
+    position: absolute;
+    opacity: 0.45;
+    transform: rotate(var(--r, -8deg));
+  }
+
+  .final__tile--1 { left: 47%; top: 18px; --r: 8deg; }
+  .final__tile--2 { right: 18px; top: 22px; --r: -10deg; }
+  .final__tile--3 { left: 47%; bottom: 18px; --r: -6deg; }
+  .final__tile--4 { right: 18px; bottom: 22px; --r: 12deg; }
+  .final__tile--5 { left: 20px; bottom: 18px; --r: -12deg; }
+  .final__tile--6 { right: 40%; bottom: 14px; --r: 6deg; }
+
+  .final h2 {
+    font-size: var(--step-4);
     font-weight: 800;
     letter-spacing: -0.03em;
+    color: var(--band-ink);
     margin-bottom: 14px;
   }
 
-  .cta__copy p {
+  .final__copy p {
     max-width: 50ch;
     font-size: 1.05rem;
+    color: var(--band-ink-2);
   }
 
-  .cta__actions {
+  .final__copy a:not(.btn) {
+    color: var(--band-ink);
+  }
+
+  .final__actions {
     display: flex;
     flex-wrap: wrap;
     gap: 12px;
     margin-top: 24px;
   }
 
-  .cta__docs {
+  .final .btn--primary {
+    background: var(--band-accent);
+    color: #04251f;
+  }
+
+  .final .btn--primary:hover {
+    background: #5eead4;
+  }
+
+  .final__docs {
     list-style: none;
     margin: 0;
     padding: 0;
@@ -626,44 +1316,50 @@ tailscale serve --bg --https=8480 \
     gap: 10px;
   }
 
-  .cta__docs a {
+  .final__docs a {
     display: flex;
     align-items: center;
     gap: 12px;
     padding: 14px 16px;
+    min-height: 56px;
     border-radius: var(--radius-md);
-    background: var(--surface);
-    border: 1px solid var(--line);
+    background: rgb(255 255 255 / 0.05);
+    border: 1px solid var(--band-line);
+    backdrop-filter: blur(6px);
+    color: var(--band-ink);
     font-weight: 600;
     font-size: 0.92rem;
     text-decoration: none;
-    min-height: 56px;
+    transition: background-color 0.2s var(--ease), border-color 0.2s var(--ease);
   }
 
-  .cta__docs a:hover {
-    border-color: var(--line-strong);
-    box-shadow: var(--shadow-1);
+  .final__docs a:hover {
+    background: rgb(255 255 255 / 0.1);
+    border-color: color-mix(in srgb, var(--band-accent) 50%, var(--band-line));
   }
 
-  .cta__docs :global(svg) {
+  .final__docs :global(svg) {
     flex-shrink: 0;
-    color: var(--accent);
+    color: var(--band-accent);
   }
 
   @media (max-width: 1080px) {
     .catalog {
       grid-template-columns: repeat(3, minmax(0, 1fr));
     }
+    .dock ul {
+      grid-template-columns: repeat(6, minmax(0, 1fr));
+    }
   }
 
   @media (max-width: 960px) {
     .hero__grid,
     .faq,
-    .cta {
+    .final {
       grid-template-columns: minmax(0, 1fr);
     }
     .hero__art {
-      max-width: 560px;
+      max-width: 600px;
       width: 100%;
       margin: 8px auto 0;
     }
@@ -679,8 +1375,17 @@ tailscale serve --bg --https=8480 \
     .catalog {
       grid-template-columns: repeat(2, minmax(0, 1fr));
     }
+    .perk--privacy,
+    .perk--qr,
+    .perk--offline,
+    .perk--open {
+      grid-column: 1 / -1;
+    }
     .steps {
       grid-template-columns: minmax(0, 1fr);
+    }
+    .step:not(:last-child)::after {
+      display: none;
     }
   }
 
@@ -692,13 +1397,64 @@ tailscale serve --bg --https=8480 \
     .featured > :global(:nth-child(n + 2)) {
       display: none;
     }
+    .final__tile {
+      display: none;
+    }
+    .hero__tile--2,
+    .hero__tile--4 {
+      display: none;
+    }
   }
 
   @media (max-width: 520px) {
     .catalog,
     .values,
-    .cta__docs {
+    .final__docs {
       grid-template-columns: minmax(0, 1fr);
+    }
+    .dock ul {
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+    }
+    .hero__pair {
+      left: 0;
+      bottom: 2%;
+      gap: 8px;
+      padding: 8px 10px 8px 8px;
+    }
+    .hero__pair-text span {
+      display: none;
+    }
+    .hero__pair-code {
+      margin-left: 0;
+      font-size: 0.9rem;
+    }
+    .hero__chip {
+      display: none;
+    }
+    .qr {
+      gap: 12px;
+    }
+    .qr__code {
+      flex-wrap: nowrap;
+      gap: 4px;
+    }
+    .qr__code span {
+      width: 26px;
+      height: 36px;
+      font-size: 1rem;
+    }
+    .path {
+      grid-template-columns: minmax(0, 1fr);
+      justify-items: center;
+      gap: 6px;
+    }
+    .path__link {
+      width: 2px;
+      height: 22px;
+      background: repeating-linear-gradient(180deg, var(--accent) 0 5px, transparent 5px 9px);
+    }
+    .path__cut {
+      text-align: center;
     }
   }
 </style>

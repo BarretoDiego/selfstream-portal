@@ -198,3 +198,26 @@ export const DOC_ICONS: Record<string, UiIconName> = {
   amigos: 'friends',
   licenca: 'open-source',
 };
+
+/**
+ * Ícone de cada recurso de uma ficha de app, na mesma ordem de `features`
+ * em src/data/apps.ts. Mantém o desenho ligado ao que o recurso diz.
+ */
+export const FEATURE_ICONS: Record<string, UiIconName[]> = {
+  lobby: ['qr', 'discovery', 'friends', 'key'],
+  'revela-photos': ['lock', 'layers', 'cloud-up', 'friends'],
+  matine: ['list', 'play', 'friends', 'edit'],
+  vitrola: ['audio', 'offline', 'folder', 'feed'],
+  'lume-books': ['book', 'voice', 'sync', 'list'],
+  dita: ['voice', 'clipboard', 'sticker', 'shield'],
+  'bau-drive': ['folder', 'scan', 'friends', 'cloud-up'],
+  'nota-bene': ['edit', 'sync', 'voice', 'sparkle'],
+  folio: ['book', 'feed', 'offline', 'sync'],
+  almanaque: ['contacts', 'friends', 'mail', 'list'],
+  'engine-room': ['mesh', 'pulse', 'broom', 'power'],
+  enxame: ['mesh', 'cloud-up', 'folder', 'shield'],
+};
+
+export function featureIcon(slug: string, index: number): UiIconName {
+  return FEATURE_ICONS[slug]?.[index] ?? 'sparkle';
+}

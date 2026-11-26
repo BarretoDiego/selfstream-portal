@@ -143,3 +143,48 @@ test('metadados SEO completos e únicos por página indexável', () => {
     }
   }
 });
+
+test('tokens de cor e tipografia vivem em um único arquivo, com os dois temas', () => {
+  const tokens = readFileSync('src/styles/tokens.css', 'utf8');
+  assert.match(tokens, /color-scheme:\s*light dark/);
+  assert.match(tokens, /--bg:\s*light-dark\(/);
+  assert.match(tokens, /\[data-theme='dark'\]/);
+  assert.match(tokens, /--font-display:/);
+  const global = readFileSync('src/styles/global.css', 'utf8');
+  assert.match(global, /@import '\.\/tokens\.css'/);
+  assert.doesNotMatch(global, /^\s*--(bg|ink|accent|surface):/m, 'global.css não redefine tokens de cor');
+});
+
+test('home traz benefícios, três passos numerados e a constelação', () => {
+  const home = read('index.html');
+  for (const id of ['beneficios', 'como-funciona', 'integracoes', 'modos-de-rede', 'faq']) {
+    assert.ok(home.includes(`id="${id}"`), id);
+  }
+  const steps = home.slice(home.indexOf('id="como-funciona"'), home.indexOf('id="integracoes"'));
+  assert.equal((steps.match(/<li class="step"/g) ?? []).length, 3);
+  assert.equal((home.match(/<article class="perk /g) ?? []).length, 4, 'quatro benefícios');
+  assert.match(home, /nav class="dock"/, 'fileira com os 12 apps');
+});
+
+test('cada recurso das fichas de app tem ícone próprio', () => {
+  for (const slug of slugs) {
+    const html = read(`apps/${slug}/index.html`);
+    const features = (html.match(/<article class="feature"/g) ?? []).length;
+    const icons = (html.match(/class="feature__icon"/g) ?? []).length;
+    assert.ok(features >= 3, `${slug}: recursos`);
+    assert.equal(icons, features, `${slug}: ícone por recurso`);
+  }
+});
+
+test('texto e link em linha mantêm o espaço entre si', () => {
+  const home = read('index.html');
+  assert.doesNotMatch(home, /sob a<a|sob a<!---->/);
+  assert.match(home, /sob a\s+<a href="\/docs\/licenca"/);
+});
+
+test('animações respeitam prefers-reduced-motion', () => {
+  const css = files.filter((f) => f.endsWith('.css')).map(read).join('\n');
+  const block = css.match(/@media\s*\(prefers-reduced-motion:\s*reduce\)\s*\{[^}]*\{[^}]*\}/)?.[0] ?? '';
+  assert.match(block, /animation-duration/);
+  assert.match(block, /transition-duration/);
+});

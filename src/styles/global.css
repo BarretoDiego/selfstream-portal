@@ -1,143 +1,8 @@
 /* ==========================================================================
-   Portal da suite — design system v2
-   Claro: off-white quente, tinta quase preta, acento vermelho editorial.
-   Escuro: azul-petróleo profundo com acento ciano/teal.
-   Cada app tem cor própria (--app), usada só em formas e ícones.
-   Tipos: Bricolage Grotesque (títulos), Inter (texto), JetBrains Mono (código).
+   Portal da suite — estilos base e componentes compartilhados.
+   Todos os tokens (cor, tipo, raio, sombra) vivem em tokens.css.
    ========================================================================== */
-
-:root {
-  color-scheme: light;
-
-  --font-display: 'Bricolage Grotesque Variable', 'Bricolage Grotesque', system-ui, sans-serif;
-  --font-sans: 'Inter Variable', 'Inter', system-ui, -apple-system, 'Segoe UI', sans-serif;
-  --font-mono: 'JetBrains Mono Variable', 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
-
-  --bg: #f6f3ee;
-  --surface: #ffffff;
-  --surface-2: #efebe4;
-  --ink: #15171c;
-  --ink-2: #3d434d;
-  --ink-3: #5c6370;
-  --line: #e5e0d8;
-  --line-strong: #cfc8bc;
-
-  --accent: #d42a1f;          /* vermelho editorial, 5.0:1 em branco */
-  --accent-strong: #b0211a;
-  --accent-soft: #fbe4e1;
-  --on-accent: #ffffff;
-
-  --ok: #0f7a5c;
-  --ok-soft: #dcf1ea;
-
-  --band: #0a1a20;            /* faixa escura (constelação) nos dois temas */
-  --band-2: #0f242c;
-  --band-ink: #e4f0f1;
-  --band-ink-2: #9db4b9;
-  --band-line: #1e3a43;
-  --band-accent: #2dd4bf;
-
-  --shadow-1: 0 1px 2px rgba(21, 23, 28, 0.05), 0 1px 1px rgba(21, 23, 28, 0.03);
-  --shadow-2: 0 2px 4px rgba(21, 23, 28, 0.04), 0 12px 32px -12px rgba(21, 23, 28, 0.16);
-  --shadow-3: 0 30px 60px -24px rgba(21, 23, 28, 0.35), 0 12px 24px -12px rgba(21, 23, 28, 0.18);
-
-  --radius-sm: 8px;
-  --radius-md: 14px;
-  --radius-lg: 22px;
-  --radius-pill: 999px;
-
-  --max-w: 1200px;
-  --header-h: 68px;
-  --gutter: clamp(16px, 4vw, 32px);
-
-  /* Aliases para conteúdo legado */
-  --bg-elevated: var(--surface);
-  --bg-subtle: var(--surface-2);
-  --bg-code: #f3f0ea;
-  --bg-callout: #f7efe6;
-  --ink-secondary: var(--ink-2);
-  --ink-muted: var(--ink-3);
-  --border: var(--line);
-  --border-strong: var(--line-strong);
-  --accent-ink: var(--on-accent);
-  --mesh: var(--ok);
-  --mesh-soft: var(--ok-soft);
-}
-
-@media (prefers-color-scheme: dark) {
-  :root:not([data-theme='light']) {
-    color-scheme: dark;
-    --bg: #0a1a20;
-    --surface: #0f242c;
-    --surface-2: #132d36;
-    --ink: #e4f0f1;
-    --ink-2: #b9cbcf;
-    --ink-3: #8fa6ac;
-    --line: #1e3a43;
-    --line-strong: #2b4e59;
-    --accent: #2dd4bf;
-    --accent-strong: #5eead4;
-    --accent-soft: rgba(45, 212, 191, 0.12);
-    --on-accent: #052a26;
-    --ok: #34d399;
-    --ok-soft: rgba(52, 211, 153, 0.12);
-    --band: #06141a;
-    --band-2: #0c2129;
-    --band-line: #1a3640;
-    --bg-code: #081419;
-    --bg-callout: #12303a;
-    --shadow-1: 0 1px 2px rgba(0, 0, 0, 0.4);
-    --shadow-2: 0 2px 4px rgba(0, 0, 0, 0.3), 0 16px 36px -14px rgba(0, 0, 0, 0.7);
-    --shadow-3: 0 30px 70px -24px rgba(0, 0, 0, 0.85), 0 0 0 1px rgba(45, 212, 191, 0.06);
-  }
-}
-
-:root[data-theme='dark'] {
-  color-scheme: dark;
-  --bg: #0a1a20;
-  --surface: #0f242c;
-  --surface-2: #132d36;
-  --ink: #e4f0f1;
-  --ink-2: #b9cbcf;
-  --ink-3: #8fa6ac;
-  --line: #1e3a43;
-  --line-strong: #2b4e59;
-  --accent: #2dd4bf;
-  --accent-strong: #5eead4;
-  --accent-soft: rgba(45, 212, 191, 0.12);
-  --on-accent: #052a26;
-  --ok: #34d399;
-  --ok-soft: rgba(52, 211, 153, 0.12);
-  --band: #06141a;
-  --band-2: #0c2129;
-  --band-line: #1a3640;
-  --bg-code: #081419;
-  --bg-callout: #12303a;
-  --shadow-1: 0 1px 2px rgba(0, 0, 0, 0.4);
-  --shadow-2: 0 2px 4px rgba(0, 0, 0, 0.3), 0 16px 36px -14px rgba(0, 0, 0, 0.7);
-  --shadow-3: 0 30px 70px -24px rgba(0, 0, 0, 0.85), 0 0 0 1px rgba(45, 212, 191, 0.06);
-}
-
-/* Cor de app: forma no claro, versão clareada no escuro */
-[style*='--app'] {
-  --app-shape: var(--app);
-  --app-tint: color-mix(in srgb, var(--app) 12%, var(--surface));
-  --app-wash: color-mix(in srgb, var(--app) 7%, var(--bg));
-}
-
-:root[data-theme='dark'] [style*='--app'] {
-  --app-shape: color-mix(in srgb, var(--app) 62%, white);
-  --app-tint: color-mix(in srgb, var(--app) 22%, var(--surface));
-  --app-wash: color-mix(in srgb, var(--app) 12%, var(--bg));
-}
-
-@media (prefers-color-scheme: dark) {
-  :root:not([data-theme='light']) [style*='--app'] {
-    --app-shape: color-mix(in srgb, var(--app) 62%, white);
-    --app-tint: color-mix(in srgb, var(--app) 22%, var(--surface));
-    --app-wash: color-mix(in srgb, var(--app) 12%, var(--bg));
-  }
-}
+@import './tokens.css';
 
 /* Base */
 [hidden] {
@@ -382,6 +247,23 @@ kbd {
 .btn--ghost:hover {
   color: var(--ink);
   background: color-mix(in srgb, var(--ink) 6%, transparent);
+}
+
+.btn--lg {
+  min-height: 52px;
+  padding: 13px 24px;
+  font-size: 1rem;
+}
+
+.btn--light {
+  background: rgb(255 255 255 / 0.08);
+  color: var(--band-ink);
+  border-color: rgb(255 255 255 / 0.22);
+}
+
+.btn--light:hover {
+  background: rgb(255 255 255 / 0.16);
+  border-color: rgb(255 255 255 / 0.4);
 }
 
 .btn--sm {

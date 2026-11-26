@@ -7,12 +7,15 @@ interface Props {
   slug: string;
   /** Tamanho do traço em px; o ladrilho ocupa ~1.9× esse valor. */
   size?: number;
-  /** `tile` desenha o ladrilho colorido; `bare` só o traço na cor do app. */
-  variant?: 'tile' | 'bare';
+  /**
+   * `solid`: ladrilho cheio na cor do app, glifo branco (estilo ícone de app).
+   * `tile`: ladrilho suave tingido. `bare`: só o traço na cor do app.
+   */
+  variant?: 'solid' | 'tile' | 'bare';
 }
 
 const { slug, size = 22, variant = 'tile' } = Astro.props;
-const name = (slug in APP_ICONS ? slug : 'nucleo') as AppIconName;
+const name = (slug in APP_ICONS ? slug : 'lobby') as AppIconName;
 ---
 
 <span
@@ -31,15 +34,34 @@ const name = (slug in APP_ICONS ? slug : 'nucleo') as AppIconName;
     color: var(--app-shape);
   }
 
-  .app-icon--tile {
+  .app-icon--tile,
+  .app-icon--solid {
     width: calc(var(--icon-size) * 1.9);
     height: calc(var(--icon-size) * 1.9);
     border-radius: calc(var(--icon-size) * 0.5);
+  }
+
+  .app-icon--tile {
     background: var(--app-tint);
     box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--app-shape) 22%, transparent);
   }
 
+  .app-icon--solid {
+    color: #fff;
+    background:
+      radial-gradient(120% 90% at 20% 0%, color-mix(in srgb, white 32%, transparent), transparent 55%),
+      linear-gradient(155deg, color-mix(in srgb, var(--app) 86%, white), var(--app) 45%, var(--app-deep));
+    box-shadow:
+      inset 0 0 0 1px color-mix(in srgb, white 22%, transparent),
+      0 8px 20px -8px var(--app-glow);
+  }
+
   .app-icon :global(svg) {
     stroke-width: 1.8;
+  }
+
+  .app-icon--solid :global(svg) {
+    stroke-width: 1.7;
+    filter: drop-shadow(0 1px 1px rgb(0 0 0 / 0.18));
   }
 </style>

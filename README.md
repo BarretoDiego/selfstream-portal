@@ -16,7 +16,7 @@ Requer Node.js 22 ou superior. Execute `npm ci` e `npm run verify` para checar t
 
 O nome da suite fica só em `BRAND`, em `src/data/site.ts` (`name`, `short`, `tagline`, `byline`). Componentes usam `SITE.brand`. Guias em Markdown e frontmatter usam os marcadores `{{marca}}`, `{{marca-curta}}` e `{{marca-minuscula}}`, que o build troca pelo valor de `BRAND`. O teste `tests/brand.test.mjs` falha se o nome aparecer escrito fora de `site.ts`.
 
-Os ícones são SVG próprios em `src/data/icons.ts`, renderizados inline por `Icon.astro` e `AppIcon.astro`. A cor de cada app, as prateleiras dos filtros e a linha curta de cada app ficam em `src/lib/catalog.ts`. Os tokens de cor dos temas claro e escuro ficam em `src/styles/global.css`.
+Os ícones são SVG próprios em `src/data/icons.ts`, renderizados inline por `Icon.astro` e `AppIcon.astro`. A cor de cada app, as prateleiras dos filtros e a linha curta de cada app ficam em `src/lib/catalog.ts`, assim como o ícone de cada recurso das fichas (`FEATURE_ICONS`). Os tokens de cor dos temas claro e escuro ficam em `src/styles/tokens.css`.
 
 ## Publicação estática
 

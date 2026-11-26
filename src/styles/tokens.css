@@ -1,0 +1,120 @@
+/* ==========================================================================
+   Tokens do Portal — ÚNICO lugar com cor, tipografia, espaço, raio e sombra.
+   Cada token de cor é definido uma vez com light-dark(claro, escuro).
+   O tema vem de `color-scheme`: o sistema (prefers-color-scheme) por padrão
+   e o escolhido pelo botão via [data-theme='light' | 'dark'] na raiz.
+
+   Identidade: petróleo profundo e verde-água (a rede privada) com um toque
+   âmbar (a luz acesa da casa). Cada app tem cor própria (--app), usada só em
+   formas e ícones; veja APP_COLORS em src/lib/catalog.ts.
+   Tipos: Bricolage Grotesque (títulos), Inter (texto), JetBrains Mono (código).
+   ========================================================================== */
+
+:root {
+  color-scheme: light dark;
+
+  /* Tipografia */
+  --font-display: 'Bricolage Grotesque Variable', 'Bricolage Grotesque', system-ui, sans-serif;
+  --font-sans: 'Inter Variable', 'Inter', system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --font-mono: 'JetBrains Mono Variable', 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
+
+  --step--1: 0.875rem;
+  --step-0: 1rem;
+  --step-1: 1.125rem;
+  --step-2: clamp(1.25rem, 1.1rem + 0.6vw, 1.5rem);
+  --step-3: clamp(1.6rem, 1.3rem + 1.4vw, 2.2rem);
+  --step-4: clamp(1.9rem, 1.4rem + 2.4vw, 3rem);
+  --step-5: clamp(2.6rem, 1.6rem + 5vw, 5.4rem);
+
+  /* Superfícies e tinta */
+  --bg: light-dark(#f0f5f5, #07131a);
+  --surface: light-dark(#ffffff, #0d1f28);
+  --surface-2: light-dark(#e6eeee, #122a35);
+  --surface-3: light-dark(#dbe7e7, #17333f);
+  --ink: light-dark(#0a1a20, #e8f1f2);
+  --ink-2: light-dark(#34454c, #b9cbcf);
+  --ink-3: light-dark(#536870, #8fa6ac);
+  --line: light-dark(#d7e2e2, #1c3843);
+  --line-strong: light-dark(#bccdcd, #2b4e59);
+
+  /* Marca: verde-água (interação) e âmbar (luz acesa, só em detalhes) */
+  --accent: light-dark(#0b766e, #2dd4bf);
+  --accent-strong: light-dark(#08564f, #5eead4);
+  --accent-soft: light-dark(#d5efec, rgba(45, 212, 191, 0.13));
+  --on-accent: light-dark(#ffffff, #04251f);
+  --glow: light-dark(#d97706, #fbbf24);
+  --glow-soft: light-dark(#fdebd0, rgba(251, 191, 36, 0.14));
+
+  --ok: light-dark(#0f7a5c, #34d399);
+  --ok-soft: light-dark(#d9f1e8, rgba(52, 211, 153, 0.13));
+
+  /* Faixa escura (constelação e CTA): igual nos dois temas */
+  --band: #06141a;
+  --band-2: #0c2129;
+  --band-ink: #e4f0f1;
+  --band-ink-2: #9db4b9;
+  --band-line: #1a3640;
+  --band-accent: #2dd4bf;
+
+  /* Aurora do herói e das fichas: manchas de luz suaves */
+  --aurora-a: light-dark(rgba(11, 118, 110, 0.16), rgba(45, 212, 191, 0.16));
+  --aurora-b: light-dark(rgba(217, 119, 6, 0.13), rgba(251, 191, 36, 0.1));
+  --grid-dot: light-dark(rgba(10, 26, 32, 0.12), rgba(232, 241, 242, 0.1));
+
+  --bg-code: light-dark(#e9f0f0, #081419);
+  --bg-callout: light-dark(#e4f1ef, #12303a);
+
+  /* Sombras */
+  --shadow-1: 0 1px 2px light-dark(rgba(10, 26, 32, 0.06), rgba(0, 0, 0, 0.4));
+  --shadow-2: 0 2px 4px light-dark(rgba(10, 26, 32, 0.04), rgba(0, 0, 0, 0.3)),
+    0 16px 36px -14px light-dark(rgba(10, 26, 32, 0.22), rgba(0, 0, 0, 0.7));
+  --shadow-3: 0 30px 60px -24px light-dark(rgba(10, 26, 32, 0.38), rgba(0, 0, 0, 0.85)),
+    0 12px 24px -12px light-dark(rgba(10, 26, 32, 0.2), rgba(0, 0, 0, 0.5));
+
+  /* Forma e layout */
+  --radius-sm: 8px;
+  --radius-md: 14px;
+  --radius-lg: 22px;
+  --radius-xl: 30px;
+  --radius-pill: 999px;
+
+  --max-w: 1200px;
+  --header-h: 68px;
+  --gutter: clamp(16px, 4vw, 32px);
+  --ease: cubic-bezier(0.22, 0.7, 0.2, 1);
+
+  /* Aliases para o conteúdo dos guias */
+  --bg-elevated: var(--surface);
+  --bg-subtle: var(--surface-2);
+  --ink-secondary: var(--ink-2);
+  --ink-muted: var(--ink-3);
+  --border: var(--line);
+  --border-strong: var(--line-strong);
+  --accent-ink: var(--on-accent);
+  --mesh: var(--ok);
+  --mesh-soft: var(--ok-soft);
+}
+
+:root[data-theme='light'] {
+  color-scheme: light;
+}
+
+:root[data-theme='dark'] {
+  color-scheme: dark;
+}
+
+/* Cor de um app. --app vem do elemento (style="--app:#hex"); estes tokens
+   derivados precisam ser calculados nele, não na raiz. */
+[style*='--app'] {
+  --app-shape: light-dark(var(--app), color-mix(in srgb, var(--app) 62%, white));
+  --app-tint: light-dark(
+    color-mix(in srgb, var(--app) 12%, white),
+    color-mix(in srgb, var(--app) 24%, #0d1f28)
+  );
+  --app-wash: light-dark(
+    color-mix(in srgb, var(--app) 8%, #f0f5f5),
+    color-mix(in srgb, var(--app) 14%, #07131a)
+  );
+  --app-deep: color-mix(in srgb, var(--app) 72%, black);
+  --app-glow: color-mix(in srgb, var(--app) 40%, transparent);
+}
