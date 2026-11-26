@@ -28,7 +28,7 @@ export const SITE = {
   brand: BRAND,
   tagline: BRAND.tagline,
   description:
-    'Coleção integrada de 12 aplicativos open source (GNU AGPL-3.0-or-later) para fotos, cinema, música lossless, livros, notas, arquivos, agenda, ditado e infraestrutura — rodando no seu homelab via Tailscale ou Headscale + Caddy.',
+    'Coleção integrada de 12 aplicativos open source (GNU AGPL-3.0-or-later) para fotos, cinema, música lossless, livros, notas, arquivos, agenda, ditado, downloads e infraestrutura, rodando no seu homelab via Tailscale ou Headscale + Caddy.',
   url: 'https://selfstream.org',
   locale: 'pt_BR',
   lang: 'pt-BR',
@@ -71,7 +71,7 @@ export const HOME_FAQ: readonly FaqItem[] = [
   {
     question: 'Preciso abrir portas no roteador ou expor meu servidor na internet pública?',
     answer:
-      'Não. Todos os serviços da suite escutam exclusivamente em 127.0.0.1 no homelab e ficam acessíveis apenas dentro da sua rede mesh criptografada — seja no Modo Easy com Tailscale (HTTPS automático em *.ts.net via tailscale serve) ou no Modo Full Self-Hosted com Headscale + Caddy (certificados Let’s Encrypt no seu próprio domínio).',
+      'Não. Os serviços da suite ficam no homelab e só são publicados dentro da sua rede mesh criptografada: no Modo Easy, com Tailscale (HTTPS automático em *.ts.net via tailscale serve), ou no Modo Full Self-Hosted, com Headscale + Caddy (certificados Let’s Encrypt no seu próprio domínio).',
   },
   {
     question: 'Qual a diferença entre o Modo Easy (Tailscale) e o Modo Full Self-Hosted (Headscale)?',
@@ -86,7 +86,7 @@ export const HOME_FAQ: readonly FaqItem[] = [
   {
     question: 'Preciso instalar todos os 12 aplicativos de uma vez?',
     answer:
-      'Não. Cada aplicativo funciona de maneira independente com seu próprio contêiner Docker ou serviço systemd e o mesmo protocolo de Pareamento. Quando você adiciona o Lobby ou outros apps da suite, eles se descobrem automaticamente via /.well-known/suite-service.json e habilitam integrações cruzadas.',
+      'Não. Cada aplicativo funciona sozinho, com seu próprio contêiner Docker ou serviço systemd. O Lobby encontra os apps que publicam /.well-known/suite-service.json, e as pontes entre apps entram em funcionamento à medida que ficam prontas: cada ficha mostra quais já funcionam e quais estão planejadas.',
   },
 ];
 

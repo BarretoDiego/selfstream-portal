@@ -50,11 +50,13 @@ const portrait = shots.find((s) => {
 const portraitImg = portrait?.variants.find((v) => v.width >= 400) ?? portrait?.variants.at(-1);
 
 const statusLabels: Record<DistributionStatus, string> = {
-  disponivel: 'Publicação a confirmar',
-  beta: 'Beta a confirmar',
-  'em-preparacao': 'Em preparação',
-  'nao-aplicavel': 'Não aplicável',
+  publicado: 'Publicado',
+  pipeline: 'Pipeline pronto',
+  planejado: 'Planejado',
+  'nao-aplicavel': 'Não se aplica',
 };
+
+const activeBridges = app.integrations.filter((intg) => intg.status === 'ativa').length;
 
 const jsonLd = [
   buildBreadcrumbSchema(
@@ -146,6 +148,7 @@ const jsonLd = [
                 width={portraitImg.width}
                 height={portraitImg.height}
                 alt=""
+                loading="eager"
                 decoding="async"
               />
             </div>
@@ -193,18 +196,27 @@ const jsonLd = [
             <dd><code>{app.localEndpoint}</code></dd>
           </div>
           <div>
-            <dt>Link de pareamento</dt>
-            <dd><code>{app.scheme}pair?v=2…</code></dd>
+            <dt>Esquema da suite</dt>
+            <dd><code>{app.scheme}</code></dd>
           </div>
           <div>
-            <dt>Pacote</dt>
-            <dd><code>{app.bundleId}</code></dd>
+            <dt>ID da suite</dt>
+            <dd>
+              <code>{app.bundleId}</code>
+              {app.suiteIds === 'em-migracao' && (
+                <span class="spec__note">Os builds atuais ainda usam o identificador antigo; a troca está em andamento.</span>
+              )}
+            </dd>
           </div>
           <div>
             <dt>Amigos</dt>
             <dd>{app.friendAccessSummary}</dd>
           </div>
         </dl>
+        <h3 class="spec__sub">Feito com</h3>
+        <ul class="stack">
+          {app.stack.map((item) => <li>{item}</li>)}
+        </ul>
         <h3 class="spec__sub">Plataformas</h3>
         <ul class="platforms">
           {app.platforms.map((p) => (
@@ -242,6 +254,9 @@ const jsonLd = [
       <div class="section-header">
         <h2>Pontes com outros apps</h2>
         <p>
+          {activeBridges > 0
+            ? `${activeBridges} ${activeBridges === 1 ? 'ponte já funciona' : 'pontes já funcionam'}; as marcadas como planejadas ainda não estão no código.`
+            : 'Nenhuma ponte está no código ainda; todas abaixo estão planejadas.'}
           Os apps se encontram por <code>/.well-known/suite-service.json</code>. Veja a
           <a href="/docs/integracao">arquitetura de integração</a>.
         </p>
@@ -250,7 +265,7 @@ const jsonLd = [
         {app.integrations.map((intg) => {
           const target = getAppBySlug(intg.targetSlug);
           return (
-            <li class="bridge" style={`--app:${appColor(intg.targetSlug)}`}>
+            <li class:list={['bridge', { 'bridge--planned': intg.status === 'planejada' }]} style={`--app:${appColor(intg.targetSlug)}`}>
               <span class="bridge__pair" aria-hidden="true">
                 <AppIcon slug={app.slug} size={16} variant="solid" />
                 <span class="bridge__link"><Icon name="sync" size={14} /></span>
@@ -260,7 +275,10 @@ const jsonLd = [
                 <h3>
                   {target ? <a href={`/apps/${target.slug}`}>{target.name} <Icon name="arrow" size={16} /></a> : intg.targetSlug}
                 </h3>
-                <p class="bridge__label">{intg.label}</p>
+                <p class="bridge__label">
+                  {intg.label}
+                  <span class:list={['bridge__status', `bridge__status--${intg.status}`]}>{intg.status === 'ativa' ? 'Ativa' : 'Planejada'}</span>
+                </p>
                 <p class="bridge__desc">{intg.description}</p>
               </div>
             </li>
@@ -320,7 +338,12 @@ const jsonLd = [
       <div>
         <div class="section-header">
           <h2>Lojas e pacotes</h2>
-          <p>Confirme no repositório quais canais estão ativos.</p>
+          <p>
+            Estado conferido no repositório do app.
+            {app.distribution.some((row) => row.status === 'publicado')
+              ? ' Os canais publicados já têm build oficial.'
+              : ' Por enquanto, nenhum canal tem build oficial publicado.'}
+          </p>
         </div>
         <ul class="channels">
           {app.distribution.map((row) => (
@@ -638,6 +661,21 @@ const jsonLd = [
     margin: 20px 0 10px;
   }
 
+  .spec__note {
+    display: block;
+    margin-top: 4px;
+    font-size: 0.82rem;
+    color: var(--ink-3);
+  }
+
+  .stack {
+    margin: 0;
+    padding-left: 1.1em;
+    display: grid;
+    gap: 4px;
+    font-size: 0.9rem;
+  }
+
   .platforms,
   .caps {
     list-style: none;
@@ -766,6 +804,35 @@ const jsonLd = [
     font-size: 0.93rem;
   }
 
+  .bridge__label {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 6px 10px;
+  }
+
+  .bridge__status {
+    padding: 1px 9px;
+    border-radius: var(--radius-pill);
+    font-size: 0.76rem;
+    font-weight: 600;
+    color: var(--ink);
+  }
+
+  .bridge__status--ativa {
+    background: var(--ok-soft);
+  }
+
+  .bridge__status--planejada {
+    background: var(--surface-2);
+    border: 1px dashed var(--line-strong);
+  }
+
+  .bridge--planned {
+    border-style: dashed;
+    box-shadow: none;
+  }
+
   .snippets {
     display: grid;
     grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -832,12 +899,12 @@ const jsonLd = [
     white-space: nowrap;
   }
 
-  .status--disponivel {
+  .status--publicado {
     background: var(--ok-soft);
     color: var(--ink);
   }
 
-  .status--beta {
+  .status--pipeline {
     background: var(--accent-soft);
     color: var(--ink);
   }

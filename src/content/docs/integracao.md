@@ -39,28 +39,27 @@ Cada servidor do {{marca}} publica um manifesto JSON leve e sem segredos em `GET
 }
 ```
 
-### O que esse manifesto habilita automaticamente
+### O que esse manifesto habilita
 
-1. **[Lobby](/apps/lobby) descobre toda a suite sem configuração manual:** ao sondar as portas canônicas nos nós online da tailnet, o Lobby identifica quais apps estão ativos, verifica `/healthz`, exibe versões e oferece o **Seletor da Suite** e o **Pareamento Único (SSO)**.
-2. **[Engine Room](/apps/engine-room) cruza serviços com infraestrutura:** relaciona cada manifesto encontrado com uso de disco, fila de backup e status systemd/Docker no nó onde ele roda.
-3. **Pontes diretas entre aplicativos:** se o Revela Photos detecta o Dita Keyboard na malha, habilita o botão *"Transformar em figurinha"*; se o Matinê detecta o Vitrola e o Lume Books, acende links para trilhas sonoras e livros originais.
+1. **O [Lobby](/apps/lobby) encontra os apps da suite sem configuração manual:** lê os nós pelo `tailscale status`, sonda o manifesto e o `/healthz` de cada serviço, mostra versões e capacidades e oferece o **Pareamento Único** e os convites de amigo.
+2. **Pontes entre aplicativos:** quando dois apps se encontram, um pode entregar conteúdo ao outro. A tabela abaixo separa o que já funciona do que está planejado.
 
-## Mapa completo de integrações cruzadas
+## Mapa de integrações
 
-| Origem | Destino | Fluxo integrado |
-|---|---|---|
-| [Lobby](/apps/lobby) | **Todos os apps** | Descoberta via `/.well-known/suite-service.json`, Pareamento Único e geração de Grants/ACLs para amigos. |
-| [Revela Photos](/apps/revela-photos) | [Dita Keyboard](/apps/dita) | Envia foto ou vídeo curto direto para `POST /v1/sticker` gerar figurinha WebP do WhatsApp. |
-| [Dita Keyboard](/apps/dita) | [Nota Bene](/apps/nota-bene) | Captura por voz (`POST /v1/capture/voice`) extraindo tarefas `- [ ]`, prazos e `#tags` na Caixa de Entrada. |
-| [Dita Keyboard](/apps/dita) | **Todos os apps** | Atalho de busca por voz e área de transferência sincronizada pela rede entre Android, macOS e Linux. |
-| [Nota Bene](/apps/nota-bene) | [Almanaque](/apps/almanaque) | Sincroniza tarefas com prazo para calendários CalDAV sem duplicação. |
-| [Baú Drive](/apps/bau-drive) | [Nota Bene](/apps/nota-bene) | Vincula contratos e PDFs com OCR indexado diretamente a notas Markdown. |
-| [Folio](/apps/folio) | [Lume Books](/apps/lume-books) | Empacota ensaios e artigos longos em EPUB direto para sua estante de leitura. |
-| [Folio](/apps/folio) | [Matinê](/apps/matine) | Move documentários e palestras baixados via `yt-dlp` para a curadoria de cinema. |
-| [Matinê](/apps/matine) | [Vitrola](/apps/vitrola) | Liga filmes às trilhas sonoras (OST) lossless disponíveis no Navidrome/Vitrola. |
-| [Matinê](/apps/matine) | [Lume Books](/apps/lume-books) | Referência cruzada *"Baseado no livro…"* abrindo a obra literária correspondente. |
-| [Enxame](/apps/enxame) | [Vitrola](/apps/vitrola), [Matinê](/apps/matine), [Lume Books](/apps/lume-books) e [Baú Drive](/apps/bau-drive) | Entrega downloads concluídos e verificados por SHA-256 na caixa de entrada de cada app, conforme a regra de destino. |
-| [Engine Room](/apps/engine-room) | **Todos os apps** | Telemetria de disco por app, alertas antes de backups grandes, limpeza profunda e Wake-on-LAN. |
+| Origem | Destino | Fluxo | Estado |
+|---|---|---|---|
+| [Lobby](/apps/lobby) | Apps que publicam o manifesto | Descoberta via `/.well-known/suite-service.json`, Pareamento e geração de Grants/ACLs para amigos. | Funciona |
+| [Enxame](/apps/enxame) | [Vitrola](/apps/vitrola), [Matinê](/apps/matine), [Lume Books](/apps/lume-books) e [Baú Drive](/apps/bau-drive) | Entrega downloads concluídos na caixa de entrada de cada app, conforme a regra de destino. | Funciona |
+| [Folio](/apps/folio) | [Matinê](/apps/matine) | Copia documentários e palestras baixados com `yt-dlp` para a pasta de entrada do Matinê. | Funciona |
+| [Folio](/apps/folio) | [Nota Bene](/apps/nota-bene) | Envia grifos e anotações como notas Markdown. | Funciona |
+| [Almanaque](/apps/almanaque) | [Nota Bene](/apps/nota-bene) | Mostra as tarefas com prazo num calendário virtual, sem duplicar lançamentos. | Funciona |
+| [Dita Keyboard](/apps/dita) | Seus aparelhos | Área de transferência sincronizada entre Android, macOS, Linux e Windows. | Funciona |
+| [Folio](/apps/folio) | [Lume Books](/apps/lume-books) | Entregar na estante o EPUB que o Folio já gera. | Planejado |
+| [Dita Keyboard](/apps/dita) | [Nota Bene](/apps/nota-bene) | Enviar o ditado para `POST /v1/capture/voice`, que o Nota Bene já aceita. | Planejado |
+| [Revela Photos](/apps/revela-photos) | [Dita Keyboard](/apps/dita) | Transformar fotos em figurinhas WebP. | Planejado |
+| [Matinê](/apps/matine) | [Vitrola](/apps/vitrola) e [Lume Books](/apps/lume-books) | Abrir a trilha sonora e o livro original direto da ficha do filme. | Planejado |
+| [Baú Drive](/apps/bau-drive) | [Nota Bene](/apps/nota-bene) | Ligar contratos e PDFs com OCR a notas Markdown. | Planejado |
+| [Engine Room](/apps/engine-room) | [Lobby](/apps/lobby) | Cruzar a descoberta com disco e serviços de cada nó. | Planejado |
 
 ## Independência garantida
 

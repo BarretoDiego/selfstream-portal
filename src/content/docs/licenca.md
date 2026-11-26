@@ -36,7 +36,7 @@ Em conformidade com a Seção 7 da GNU AGPLv3, ao distribuir forks, binários mo
 
 ## Publicação oficial nas lojas (App Store, Google Play & F-Droid)
 
-Assim como projetos open source consolidados (Signal, Immich e Nextcloud), o detentor dos direitos autorais (**Diego Barreto**) publica os binários oficiais na **Apple App Store**, **Google Play**, **F-Droid/Obtainium**, **Homebrew** e **GHCR** mantendo 100% do código-fonte aberto sob AGPL-3.0-or-later no GitHub.
+Assim como projetos open source consolidados (Signal, Immich e Nextcloud), o detentor dos direitos autorais (**Diego Barreto**) vai publicar os binários oficiais na **Apple App Store**, no **Google Play**, no **F-Droid/Obtainium**, no **Homebrew** e no **GHCR**, mantendo 100% do código-fonte aberto sob AGPL-3.0-or-later no GitHub. Vários apps já têm o pipeline de build pronto; a ficha de cada um mostra o estado real de cada canal.
 
 Todos os builds públicos seguem um checklist rigoroso de higiene:
 

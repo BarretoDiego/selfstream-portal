@@ -91,16 +91,17 @@ Consulte o registro oficial para evitar colisões ao subir múltiplos apps no me
 |---|---:|---:|---|
 | [Dita Keyboard](/apps/dita) | `8460` | `3140` | Opcional (token próprio) |
 | [Vitrola](/apps/vitrola) | `8470` / `8475` (`8471–8474` admin) | `4533` / `8475` | Sim (`8470` Navidrome) |
-| [Revela Photos](/apps/revela-photos) | `8480` (`8481–8482` workers) | `4880` | Sim (`8480`) |
-| [Matinê](/apps/matine) | `8490` (`8491–8492` interno) | `4990` | Sim (`8490`) |
-| [Lume Books](/apps/lume-books) | `8500` (`8501–8502` workers) | `4500` | Sim (`8500`) |
+| [Revela Photos](/apps/revela-photos) | `8480` | `4880` | Sim (`8480`) |
+| [Matinê](/apps/matine) | `8490` | `4990` | Sim (`8490`) |
+| [Lume Books](/apps/lume-books) | `8500` | `4318` (proxy + KOSync) | Sim (`8500`) |
 | [Lobby](/apps/lobby) | `8510` | `4510` | Opcional |
-| [Baú Drive](/apps/bau-drive) | `8520` (`8521–8522` workers) | `4520` | Sim (`8520`) |
+| [Baú Drive](/apps/bau-drive) | `8520` | `4520` | Sim (`8520`) |
 | [Nota Bene](/apps/nota-bene) | `8530` | `4530` | Sim (`8530`) |
-| [Folio](/apps/folio) | `8540` (`8541–8542` workers) | `4540` | Sim (`8540`) |
-| [Almanaque](/apps/almanaque) | `8550` (`8551–8552` workers) | `4550` | Sim (`8550`) |
+| [Folio](/apps/folio) | `8540` | `4540` | Opcional (`8540`) |
+| [Almanaque](/apps/almanaque) | `8550` | `4550` | Sim (`8550`) |
+| [Enxame](/apps/enxame) | `8640` / `8641` | `4640` / `4641` | Não |
 
-> O aplicativo [Engine Room](/apps/engine-room) atua na camada operacional de telemetria e gestão de nós, permanecendo restrito aos dispositivos do proprietário. O [Enxame](/apps/enxame) (`8640`) também é de uso exclusivo do dono: ele delega downloads aos seus nós e entrega o resultado nos apps.
+> O agente do [Engine Room](/apps/engine-room) escuta na porta `7420` de cada nó, com o firewall liberando só a interface da malha, e é de uso exclusivo do dono. O [Enxame](/apps/enxame) também é só do dono: ele delega downloads aos seus nós e entrega o resultado nos apps. As faixas de portas vizinhas (por exemplo `8481–8482`) ficam reservadas no registro da suite para workers futuros.
 
 ## Próximos passos
 

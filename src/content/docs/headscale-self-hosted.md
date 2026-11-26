@@ -194,7 +194,7 @@ homelab.mesh.seudominio.com:8490 {
 }
 
 homelab.mesh.seudominio.com:8500 {
-  import suite_proxy 4500
+  import suite_proxy 4318
 }
 
 homelab.mesh.seudominio.com:8510 {

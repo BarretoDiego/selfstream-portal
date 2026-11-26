@@ -51,7 +51,7 @@ function bridgePath(x1: number, y1: number, x2: number, y2: number): string {
 const seen = new Set<string>();
 const edges: Array<{ a: string; b: string; d: string }> = [];
 for (const app of SUITE_APPS) {
-  for (const intg of app.integrations) {
+  for (const intg of app.integrations.filter((item) => item.status === 'ativa')) {
     const p = pos.get(app.slug);
     const q = pos.get(intg.targetSlug);
     if (!p || !q) continue;
@@ -68,7 +68,7 @@ for (const app of SUITE_APPS) {
 
 const bridges = new Map<string, Array<{ other: string; outgoing: boolean; label: string; description: string }>>();
 for (const app of SUITE_APPS) {
-  for (const intg of app.integrations) {
+  for (const intg of app.integrations.filter((item) => item.status === 'ativa')) {
     const add = (slug: string, entry: { other: string; outgoing: boolean; label: string; description: string }) => {
       if (!bridges.has(slug)) bridges.set(slug, []);
       bridges.get(slug)!.push(entry);

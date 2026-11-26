@@ -34,7 +34,7 @@ const example = examples[entry.id];
   keywords={entry.data.keywords}
   headings={headings}
 >
-  {entry.id === 'integracao' && <div class="docs-band"><Constellation idPrefix="guia" /></div>}
+  {entry.id === 'integracao' && <div class="docs-band"><h2 class="visually-hidden">Mapa das pontes que já funcionam</h2><Constellation idPrefix="guia" /></div>}
   <Content />
   {example && (
     <section id="exemplo-em-uso">

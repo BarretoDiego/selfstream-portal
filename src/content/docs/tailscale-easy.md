@@ -52,7 +52,7 @@ tailscale serve --bg --https=8470 http://127.0.0.1:4533
 tailscale serve --bg --https=8475 http://127.0.0.1:8475
 
 # Lume Books (Livros, EPUB e Kokoro TTS)
-tailscale serve --bg --https=8500 http://127.0.0.1:4500
+tailscale serve --bg --https=8500 http://127.0.0.1:4318
 
 # Dita Keyboard (Voice Relay + Clipboard da rede)
 tailscale serve --bg --https=8460 http://127.0.0.1:3140

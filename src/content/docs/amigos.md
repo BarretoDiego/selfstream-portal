@@ -42,15 +42,15 @@ docker exec headscale headscale users create amigos
 
 | Aplicativo | Porta para Amigos | O que o amigo pode ver | Portas que NUNCA devem ser abertas |
 |---|---:|---|---|
-| [Revela Photos](/apps/revela-photos) | `8480` | Álbuns compartilhados ou conta isolada | `8481` (Media Worker), `8482` (Redundância) |
-| [Matinê](/apps/matine) | `8490` | Catálogo liberado e Watch Party | `8491` (Streamer interno), `8492` (Cataloger) |
+| [Revela Photos](/apps/revela-photos) | `8480` | Álbuns compartilhados ou conta isolada | `8481–8482` (reservadas) |
+| [Matinê](/apps/matine) | `8490` | Catálogo liberado e Watch Party | `8491–8492` (reservadas) |
 | [Vitrola](/apps/vitrola) | `8470` | Conta própria no Navidrome | `8471` (Lidarr), `8472` (Beets), `8473` (FileBrowser), `8474` (Importer) |
-| [Lume Books](/apps/lume-books) | `8500` | Catálogo e leitura compartilhada | `8501–8502` (Workers internos) |
-| [Baú Drive](/apps/bau-drive) | `8520` | Pastas compartilhadas / links com senha | `8521` (OCR), `8522` (rclone) |
+| [Lume Books](/apps/lume-books) | `8500` | Catálogo e leitura | `8501–8502` (reservadas) |
+| [Baú Drive](/apps/bau-drive) | `8520` | Pastas compartilhadas / links com senha | `8521–8522` (reservadas) |
 | [Nota Bene](/apps/nota-bene) | `8530` | Notas/cadernos com permissão `read`/`write` | Rotas `/v1/admin/*` (bloqueadas no app) |
-| [Folio](/apps/folio) | `8540` | Coleções temáticas compartilhadas | `8541–8542` (yt-dlp / exportador) |
-| [Almanaque](/apps/almanaque) | `8550` | Calendários familiares CalDAV | `8551–8552` (Workers internos) |
+| [Folio](/apps/folio) | `8540` | Coleções compartilhadas por link | `8541–8542` (reservadas) |
+| [Almanaque](/apps/almanaque) | `8550` | Calendários familiares CalDAV | `8551–8552` (reservadas) |
 
 ## Self-host também para seus amigos
 
-Como todos os builds públicos das lojas (App Store, Google Play, F-Droid e Homebrew) não contêm nenhum endereço pessoal hardcoded, qualquer amigo pode baixar o mesmo app oficial e apontá-lo para o **próprio computador ou homelab** usando o Pareamento.
+A regra da suite proíbe endereços pessoais nos builds públicos. Assim, quando os apps chegarem às lojas (App Store, Google Play, F-Droid e Homebrew), qualquer amigo poderá baixar o mesmo app oficial e apontá-lo para o **próprio computador ou homelab** usando o Pareamento. A ficha de cada app mostra o estado de cada canal.

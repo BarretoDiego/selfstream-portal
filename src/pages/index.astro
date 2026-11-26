@@ -76,7 +76,8 @@ const ctaTiles = ['vitrola', 'nota-bene', 'folio', 'almanaque', 'dita', 'enxame'
       <div class="hero__copy">
         <h1 class="hero__title" style="--d: 0ms" data-rise>A nuvem que mora na sua casa.</h1>
         <p class="hero__lead" style="--d: 90ms" data-rise>
-          Doze aplicativos self-hosted para fotos, filmes, música, livros, arquivos, notas e agenda.
+          Doze aplicativos self-hosted para fotos, filmes, música, livros, arquivos, notas, agenda e
+          downloads.
           Rodam no seu homelab e chegam aos seus aparelhos por uma rede privada Tailscale ou
           Headscale.
         </p>
@@ -125,7 +126,8 @@ const ctaTiles = ['vitrola', 'nota-bene', 'folio', 'almanaque', 'dita', 'enxame'
               width={phoneImg.width}
               height={phoneImg.height}
               alt=""
-              decoding="async"
+              loading="eager"
+                decoding="async"
             />
           </div>
         )}
@@ -305,7 +307,7 @@ const ctaTiles = ['vitrola', 'nota-bene', 'folio', 'almanaque', 'dita', 'enxame'
           <span class="step__num" aria-hidden="true"></span>
           <span class="step__icon"><Icon name="server" size={22} /></span>
           <h3>Suba o app e publique</h3>
-          <p>Um contêiner por app, publicado só dentro da sua rede.</p>
+          <p>Um serviço por app, em contêiner ou systemd, publicado só dentro da sua rede.</p>
           <pre class="code-block"><code>docker compose up -d
 tailscale serve --bg --https=8480 \
   http://127.0.0.1:4880</code></pre>
@@ -326,8 +328,9 @@ tailscale serve --bg --https=8480 \
       <div class="section-header">
         <h2>Como os apps se conectam</h2>
         <p>
-          A trilha do filme abre no Vitrola, o artigo salvo vira EPUB no Lume Books, o ditado
-          vira tarefa no Nota Bene.
+          O Enxame entrega o que baixou no Vitrola, no Matinê, no Lume Books e no Baú Drive; o Folio
+          manda grifos ao Nota Bene; as tarefas com prazo aparecem no Almanaque. O mapa mostra só as
+          pontes que já funcionam.
         </p>
       </div>
       <Constellation idPrefix="pontes" />
