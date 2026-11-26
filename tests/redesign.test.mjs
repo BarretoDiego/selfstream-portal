@@ -15,6 +15,12 @@ const names = [...appsSource.matchAll(/^\s{4}name: '([^']+)'/gm)].map(([, name])
 const iconsSource = readFileSync('src/data/icons.ts', 'utf8');
 const appIconsBlock = iconsSource.slice(iconsSource.indexOf('APP_ICONS'), iconsSource.indexOf('UI_ICONS'));
 
+// CSS publicado: arquivos .css e blocos <style> inline (build.inlineStylesheets).
+const allCss = () => [
+  ...files.filter((f) => f.endsWith('.css')).map(read),
+  ...pages.flatMap((page) => [...read(page).matchAll(/<style[^>]*>([\s\S]*?)<\/style>/g)].map(([, css]) => css)),
+].join('\n');
+
 const meta = (html, attr, key) =>
   html.match(new RegExp(`<meta ${attr}="${key}" content="([^"]*)"`))?.[1];
 
@@ -68,7 +74,7 @@ test('toggle de tema presente e persistido com try/catch em todas as páginas', 
     assert.match(html, /try\s*\{[^}]*localStorage\.getItem\('suite-theme'\)/, `${page}: leitura sem try`);
     assert.match(html, /try\s*\{\s*localStorage\.setItem\('suite-theme'/, `${page}: escrita sem try`);
   }
-  const css = files.filter((f) => f.endsWith('.css')).map(read).join('\n');
+  const css = allCss();
   assert.match(css, /prefers-color-scheme:\s*dark/);
   assert.match(css, /\[data-theme=["']?dark["']?\]/);
   assert.match(css, /prefers-reduced-motion:\s*reduce/);
@@ -183,7 +189,7 @@ test('texto e link em linha mantêm o espaço entre si', () => {
 });
 
 test('animações respeitam prefers-reduced-motion', () => {
-  const css = files.filter((f) => f.endsWith('.css')).map(read).join('\n');
+  const css = allCss();
   const block = css.match(/@media\s*\(prefers-reduced-motion:\s*reduce\)\s*\{[^}]*\{[^}]*\}/)?.[0] ?? '';
   assert.match(block, /animation-duration/);
   assert.match(block, /transition-duration/);

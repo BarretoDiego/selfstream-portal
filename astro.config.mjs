@@ -25,6 +25,8 @@ export default defineConfig({
   trailingSlash: 'never',
   build: {
     format: 'directory',
+    // CSS inline no <head>: sem folhas bloqueando a primeira pintura.
+    inlineStylesheets: 'always',
   },
   redirects: {
     '/apps/nucleo': '/apps/lobby',

@@ -8,17 +8,22 @@
       "caption": "A visão Mês reúne os calendários Pessoal, Estudos e Trabalho. O aniversário foi criado automaticamente a partir de um contato de teste.",
       "variants": [
         {
-          "file": "/screenshots/almanaque/3f517b4c6d91f19acd21.webp",
+          "file": "/screenshots/almanaque/0ea1855a1e8b7806ecf5.webp",
           "width": 480,
           "height": 320
         },
         {
-          "file": "/screenshots/almanaque/a14428fd3eedfaafd6c5.webp",
+          "file": "/screenshots/almanaque/31392dee17f31a892205.webp",
+          "width": 720,
+          "height": 480
+        },
+        {
+          "file": "/screenshots/almanaque/73b2186503abbcc72551.webp",
           "width": 960,
           "height": 640
         },
         {
-          "file": "/screenshots/almanaque/ad74afbb4fe8adba11cd.webp",
+          "file": "/screenshots/almanaque/0809cf5433e68e377505.webp",
           "width": 1440,
           "height": 960
         }
@@ -32,17 +37,22 @@
       "caption": "Ao selecionar Semana, o Almanaque reorganiza os mesmos eventos por dia e distingue compromissos com horário de eventos de dia inteiro.",
       "variants": [
         {
-          "file": "/screenshots/almanaque/15f0fc2824dc1c063639.webp",
+          "file": "/screenshots/almanaque/e5f5ae397f75e82d5512.webp",
           "width": 480,
           "height": 320
         },
         {
-          "file": "/screenshots/almanaque/6fa68ec1d74ce4455066.webp",
+          "file": "/screenshots/almanaque/8273a67328edd19b113b.webp",
+          "width": 720,
+          "height": 480
+        },
+        {
+          "file": "/screenshots/almanaque/d8a9b7447519a0755bd3.webp",
           "width": 960,
           "height": 640
         },
         {
-          "file": "/screenshots/almanaque/ce98376a65e2a048eb5a.webp",
+          "file": "/screenshots/almanaque/4b367b8fad036aac4073.webp",
           "width": 1440,
           "height": 960
         }
@@ -56,17 +66,22 @@
       "caption": "A visão Dia mostra a programação de 24 de novembro com horários, nomes de calendários e os eventos recorrentes.",
       "variants": [
         {
-          "file": "/screenshots/almanaque/3f0fab5f76b079b9aff2.webp",
+          "file": "/screenshots/almanaque/ff07fab34721e9aed7f4.webp",
           "width": 480,
           "height": 320
         },
         {
-          "file": "/screenshots/almanaque/dc417fe3f437b73d8b62.webp",
+          "file": "/screenshots/almanaque/01c1fd22df48c9ea8f28.webp",
+          "width": 720,
+          "height": 480
+        },
+        {
+          "file": "/screenshots/almanaque/57183e9cc9594e5322aa.webp",
           "width": 960,
           "height": 640
         },
         {
-          "file": "/screenshots/almanaque/6812d2d6d67197e6bc97.webp",
+          "file": "/screenshots/almanaque/50d336aa1db532bcc677.webp",
           "width": 1440,
           "height": 960
         }
@@ -80,17 +95,22 @@
       "caption": "A Pauta ordena os eventos por data. O aniversário de dia inteiro aparece em 24 de novembro, a mesma data da grade mensal.",
       "variants": [
         {
-          "file": "/screenshots/almanaque/56e21a39e142b1d94a46.webp",
+          "file": "/screenshots/almanaque/b32b03874a9e6a799961.webp",
           "width": 480,
           "height": 320
         },
         {
-          "file": "/screenshots/almanaque/22d7c499e6f977361a57.webp",
+          "file": "/screenshots/almanaque/b6e4b313ee6d206b8827.webp",
+          "width": 720,
+          "height": 480
+        },
+        {
+          "file": "/screenshots/almanaque/8af3ef953d7172ee26d4.webp",
           "width": 960,
           "height": 640
         },
         {
-          "file": "/screenshots/almanaque/245695ec7f29d0374e26.webp",
+          "file": "/screenshots/almanaque/3dfd9a7c010f0e10a49f.webp",
           "width": 1440,
           "height": 960
         }
@@ -104,17 +124,22 @@
       "caption": "Ao abrir a reunião na semana, o Almanaque exibe o horário, a Sala Aurora, a regra da série de seis reuniões e a ação de baixar o convite .ics.",
       "variants": [
         {
-          "file": "/screenshots/almanaque/9fbf54bb5b7e5c1bafd1.webp",
+          "file": "/screenshots/almanaque/abf0ab182915af77ef6b.webp",
           "width": 480,
           "height": 320
         },
         {
-          "file": "/screenshots/almanaque/8095d912cf69cdb893c9.webp",
+          "file": "/screenshots/almanaque/af45ed9bca6700c231ca.webp",
+          "width": 720,
+          "height": 480
+        },
+        {
+          "file": "/screenshots/almanaque/567063af4f9c30847f21.webp",
           "width": 960,
           "height": 640
         },
         {
-          "file": "/screenshots/almanaque/5011e20b360ff4e89d79.webp",
+          "file": "/screenshots/almanaque/2e1534e29371e5f8dfba.webp",
           "width": 1440,
           "height": 960
         }
@@ -128,17 +153,22 @@
       "caption": "A lista carrega os contatos da base temporária e exibe os grupos disponíveis para filtrar.",
       "variants": [
         {
-          "file": "/screenshots/almanaque/6efe8d0b7552eeff4a0b.webp",
+          "file": "/screenshots/almanaque/407a1149f7b01aabe4c4.webp",
           "width": 480,
           "height": 320
         },
         {
-          "file": "/screenshots/almanaque/54738a58dadabec8dec3.webp",
+          "file": "/screenshots/almanaque/a9658654048f90751afb.webp",
+          "width": 720,
+          "height": 480
+        },
+        {
+          "file": "/screenshots/almanaque/9a35e114a2d3c1bb6b3b.webp",
           "width": 960,
           "height": 640
         },
         {
-          "file": "/screenshots/almanaque/bfb9c925e566b2e4689a.webp",
+          "file": "/screenshots/almanaque/c26ee192568a0784bed0.webp",
           "width": 1440,
           "height": 960
         }
@@ -152,17 +182,22 @@
       "caption": "Depois de editar Clara Exemplo e salvar, o Almanaque recarrega a lista pela API e exibe o grupo Revisados no contato e nos filtros.",
       "variants": [
         {
-          "file": "/screenshots/almanaque/79d7426bed73a707e9cf.webp",
+          "file": "/screenshots/almanaque/7260adbb7128ca32ca08.webp",
           "width": 480,
           "height": 320
         },
         {
-          "file": "/screenshots/almanaque/fd1ee93180965f31878d.webp",
+          "file": "/screenshots/almanaque/dddbcdccef02f929dbea.webp",
+          "width": 720,
+          "height": 480
+        },
+        {
+          "file": "/screenshots/almanaque/615970e6629cf508ed97.webp",
           "width": 960,
           "height": 640
         },
         {
-          "file": "/screenshots/almanaque/8456d84d442aa472b251.webp",
+          "file": "/screenshots/almanaque/04fe06a03f79345a7826.webp",
           "width": 1440,
           "height": 960
         }
@@ -178,17 +213,22 @@
       "caption": "A PWA apresenta a biblioteca de exemplo, com pastas, tags e prévia inline de um documento Markdown.",
       "variants": [
         {
-          "file": "/screenshots/bau-drive/f1f8c9bf901636571f23.webp",
+          "file": "/screenshots/bau-drive/6e7043977d74244368c9.webp",
           "width": 480,
           "height": 307
         },
         {
-          "file": "/screenshots/bau-drive/dad302ec0c094303cea3.webp",
+          "file": "/screenshots/bau-drive/d09931203abb0be963eb.webp",
+          "width": 720,
+          "height": 460
+        },
+        {
+          "file": "/screenshots/bau-drive/a9d6f556fc420f076bc5.webp",
           "width": 960,
           "height": 613
         },
         {
-          "file": "/screenshots/bau-drive/d0011ef7c7199a0ea2dc.webp",
+          "file": "/screenshots/bau-drive/32bc8d22573b6b3b51ef.webp",
           "width": 1440,
           "height": 920
         }
@@ -202,17 +242,22 @@
       "caption": "O envio do recibo sintético pela PWA passa pela verificação de deduplicação antes de o Hub receber os chunks.",
       "variants": [
         {
-          "file": "/screenshots/bau-drive/6994bfeba657b8d621d9.webp",
+          "file": "/screenshots/bau-drive/303edd39b1d24fa3d7e3.webp",
           "width": 480,
           "height": 307
         },
         {
-          "file": "/screenshots/bau-drive/417677d5569eda0db77c.webp",
+          "file": "/screenshots/bau-drive/393d13c2b47906661f32.webp",
+          "width": 720,
+          "height": 460
+        },
+        {
+          "file": "/screenshots/bau-drive/7fcb997b1c5276508b98.webp",
           "width": 960,
           "height": 613
         },
         {
-          "file": "/screenshots/bau-drive/5a30ee8ebcbde0dec97b.webp",
+          "file": "/screenshots/bau-drive/ba5caebe17fd63f48ae5.webp",
           "width": 1440,
           "height": 920
         }
@@ -226,17 +271,22 @@
       "caption": "A busca encontra a palavra hemerocallis extraída do recibo e apresenta a prévia da imagem correspondente.",
       "variants": [
         {
-          "file": "/screenshots/bau-drive/fa0f97b09359ca67a7ac.webp",
+          "file": "/screenshots/bau-drive/5ad4e55448e0d42305c3.webp",
           "width": 480,
           "height": 307
         },
         {
-          "file": "/screenshots/bau-drive/5a9c4755f384f8843201.webp",
+          "file": "/screenshots/bau-drive/15824a5b0363534d6ba8.webp",
+          "width": 720,
+          "height": 460
+        },
+        {
+          "file": "/screenshots/bau-drive/3176ec8d17a15b16c1d1.webp",
           "width": 960,
           "height": 613
         },
         {
-          "file": "/screenshots/bau-drive/63781088bddbb6a1e0d3.webp",
+          "file": "/screenshots/bau-drive/39a40fd09eeced942306.webp",
           "width": 1440,
           "height": 920
         }
@@ -250,17 +300,22 @@
       "caption": "Após o processamento, o painel identifica o Tesseract e mostra o texto indexado no SQLite FTS5, junto da data e do valor detectados.",
       "variants": [
         {
-          "file": "/screenshots/bau-drive/378f69748c949fd6520e.webp",
+          "file": "/screenshots/bau-drive/97877e9d24007f42a6d9.webp",
           "width": 480,
           "height": 307
         },
         {
-          "file": "/screenshots/bau-drive/abd6eb905f13c93d6d79.webp",
+          "file": "/screenshots/bau-drive/0367a654d9122910e7a2.webp",
+          "width": 720,
+          "height": 460
+        },
+        {
+          "file": "/screenshots/bau-drive/a16fd8ce4107e6800daa.webp",
           "width": 960,
           "height": 613
         },
         {
-          "file": "/screenshots/bau-drive/89bdbdffe2726dcd63d4.webp",
+          "file": "/screenshots/bau-drive/2421aa4229e348c3215b.webp",
           "width": 1440,
           "height": 920
         }
@@ -274,17 +329,22 @@
       "caption": "O contrato de exemplo mantém duas versões no Hub. Uma cópia da versão atual foi guardada no cache local pelo comando Manter offline.",
       "variants": [
         {
-          "file": "/screenshots/bau-drive/129291e07a5b520547b2.webp",
+          "file": "/screenshots/bau-drive/af05e8d680e1ddd91e8a.webp",
           "width": 480,
           "height": 307
         },
         {
-          "file": "/screenshots/bau-drive/d9c829fa5251a5a399d3.webp",
+          "file": "/screenshots/bau-drive/f4eb52789cdbe05277b5.webp",
+          "width": 720,
+          "height": 460
+        },
+        {
+          "file": "/screenshots/bau-drive/67ebe612dc84c083f109.webp",
           "width": 960,
           "height": 613
         },
         {
-          "file": "/screenshots/bau-drive/adcdca3f2e293ac86151.webp",
+          "file": "/screenshots/bau-drive/1be9c4d8d6088cce1f3c.webp",
           "width": 1440,
           "height": 920
         }
@@ -298,17 +358,22 @@
       "caption": "O painel lista um compartilhamento temporário de leitura do contrato sintético, criado com senha e revogado ao concluir a captura.",
       "variants": [
         {
-          "file": "/screenshots/bau-drive/293f9369d1d276c1f8c9.webp",
+          "file": "/screenshots/bau-drive/47c3e8da314f71e1bf1a.webp",
           "width": 480,
           "height": 307
         },
         {
-          "file": "/screenshots/bau-drive/7d2444c9cd2dfc61907b.webp",
+          "file": "/screenshots/bau-drive/6a41b64ceb73d093f686.webp",
+          "width": 720,
+          "height": 460
+        },
+        {
+          "file": "/screenshots/bau-drive/5299f2bde3c6c32be461.webp",
           "width": 960,
           "height": 613
         },
         {
-          "file": "/screenshots/bau-drive/fd81e76eff023aa462f1.webp",
+          "file": "/screenshots/bau-drive/6dd1e306d25e466adf2a.webp",
           "width": 1440,
           "height": 920
         }
@@ -322,17 +387,22 @@
       "caption": "O painel mostra o estado real da fila com o adaptador de teste dry_run. Os seis blobs foram conferidos no Hub de demonstração.",
       "variants": [
         {
-          "file": "/screenshots/bau-drive/10efcf9e18a748f77a2a.webp",
+          "file": "/screenshots/bau-drive/0367a00862b759a2748f.webp",
           "width": 480,
           "height": 307
         },
         {
-          "file": "/screenshots/bau-drive/c97f7a7c019457592fab.webp",
+          "file": "/screenshots/bau-drive/8f75beeeaff509f9f20a.webp",
+          "width": 720,
+          "height": 460
+        },
+        {
+          "file": "/screenshots/bau-drive/0723b17b84464af42da9.webp",
           "width": 960,
           "height": 613
         },
         {
-          "file": "/screenshots/bau-drive/6606851e9296c9dd3e21.webp",
+          "file": "/screenshots/bau-drive/001eda2a7320ca5e10a2.webp",
           "width": 1440,
           "height": 920
         }
@@ -348,17 +418,22 @@
       "caption": "As teclas do Dita Keyboard inseriram “Dita em teste” no campo de teste do próprio app.",
       "variants": [
         {
-          "file": "/screenshots/dita/503d711e207070530b44.webp",
+          "file": "/screenshots/dita/a1bf29bfd1d8a52a631a.webp",
           "width": 480,
           "height": 1067
         },
         {
-          "file": "/screenshots/dita/bbbb72cef01ea3fbdf6c.webp",
+          "file": "/screenshots/dita/af64b20b60276120e75c.webp",
+          "width": 720,
+          "height": 1600
+        },
+        {
+          "file": "/screenshots/dita/04487c90df4b0a5a34d6.webp",
           "width": 960,
           "height": 2133
         },
         {
-          "file": "/screenshots/dita/0b2ee0390d44d6e9be3a.webp",
+          "file": "/screenshots/dita/a5469ae6424a163e2ef5.webp",
           "width": 1080,
           "height": 2400
         }
@@ -372,17 +447,22 @@
       "caption": "Um toque na primeira carinha inseriu o emoji no campo em foco e o acrescentou aos recentes.",
       "variants": [
         {
-          "file": "/screenshots/dita/05abac4521bfa814dc28.webp",
+          "file": "/screenshots/dita/d3407923d97207a82f34.webp",
           "width": 480,
           "height": 1067
         },
         {
-          "file": "/screenshots/dita/3ffdeff4f22f4b72f0d2.webp",
+          "file": "/screenshots/dita/5816eea70760be65e34f.webp",
+          "width": 720,
+          "height": 1600
+        },
+        {
+          "file": "/screenshots/dita/ace3f09f3ef24bef0a0b.webp",
           "width": 960,
           "height": 2133
         },
         {
-          "file": "/screenshots/dita/d9b058800b417e72ba0b.webp",
+          "file": "/screenshots/dita/4b2b471fe753c839e441.webp",
           "width": 1080,
           "height": 2400
         }
@@ -396,17 +476,22 @@
       "caption": "Na grade do teclado, Buscar foi movido da segunda linha para a primeira posição usando Organizar.",
       "variants": [
         {
-          "file": "/screenshots/dita/54d7299fcb67624fa330.webp",
+          "file": "/screenshots/dita/e4ee1696528e7ec8080f.webp",
           "width": 480,
           "height": 1067
         },
         {
-          "file": "/screenshots/dita/57bd39570f72edc34eab.webp",
+          "file": "/screenshots/dita/74f911d20b6dadc069c8.webp",
+          "width": 720,
+          "height": 1600
+        },
+        {
+          "file": "/screenshots/dita/c2952d59d5add5b39e4a.webp",
           "width": 960,
           "height": 2133
         },
         {
-          "file": "/screenshots/dita/46e3cfe7300f5b487b8e.webp",
+          "file": "/screenshots/dita/627fc815a710c9d850d5.webp",
           "width": 1080,
           "height": 2400
         }
@@ -420,17 +505,22 @@
       "caption": "O relay transcreveu áudio sintético em português. Um cliente de teste enviou o resultado ao clipboard compartilhado. O Desktop também enviou uma segunda frase copiada na sessão gráfica.",
       "variants": [
         {
-          "file": "/screenshots/dita/605d82caf32855fe2258.webp",
+          "file": "/screenshots/dita/018b533db4f2320dd2b6.webp",
           "width": 480,
           "height": 348
         },
         {
-          "file": "/screenshots/dita/5e0ac04badc4a7e6b23e.webp",
+          "file": "/screenshots/dita/47a8e01b918f117258fd.webp",
+          "width": 720,
+          "height": 523
+        },
+        {
+          "file": "/screenshots/dita/4197ff1aa02e2b51ab1a.webp",
           "width": 960,
           "height": 697
         },
         {
-          "file": "/screenshots/dita/3bfa1cebe0ca9bc9d72c.webp",
+          "file": "/screenshots/dita/826e6f11a02d67b99cf0.webp",
           "width": 1240,
           "height": 900
         }
@@ -444,17 +534,22 @@
       "caption": "O Desktop salvou o tema Pulp e a preferência pelo motor Local no perfil do relay de demonstração.",
       "variants": [
         {
-          "file": "/screenshots/dita/8baef6a68ccc1f007d67.webp",
+          "file": "/screenshots/dita/3a78121c6cb4fd479949.webp",
           "width": 480,
           "height": 348
         },
         {
-          "file": "/screenshots/dita/546a158f7eae06025112.webp",
+          "file": "/screenshots/dita/f6891302ca3095f97141.webp",
+          "width": 720,
+          "height": 523
+        },
+        {
+          "file": "/screenshots/dita/1953fadcd40671f944c1.webp",
           "width": 960,
           "height": 697
         },
         {
-          "file": "/screenshots/dita/fc2be2dae4768e547a3e.webp",
+          "file": "/screenshots/dita/d09712957d05845a392b.webp",
           "width": 1240,
           "height": 900
         }
@@ -468,17 +563,22 @@
       "caption": "Fixar Reescrever acrescentou o lápis à barra do teclado na prévia do tema Néon 86.",
       "variants": [
         {
-          "file": "/screenshots/dita/c62207588b504901d6ef.webp",
+          "file": "/screenshots/dita/bf58632b1f37528cda7d.webp",
           "width": 480,
           "height": 348
         },
         {
-          "file": "/screenshots/dita/e548112c3ce2313a1d91.webp",
+          "file": "/screenshots/dita/dfb972a5e7bdad49df4a.webp",
+          "width": 720,
+          "height": 523
+        },
+        {
+          "file": "/screenshots/dita/295d7e68e81e8a609c85.webp",
           "width": 960,
           "height": 697
         },
         {
-          "file": "/screenshots/dita/a03fa5073baea4f30ab4.webp",
+          "file": "/screenshots/dita/371d367b25f93253ca2b.webp",
           "width": 1240,
           "height": 900
         }
@@ -494,17 +594,22 @@
       "caption": "O Dashboard Web exibe quatro serviços sintéticos no inventário local de demonstração.",
       "variants": [
         {
-          "file": "/screenshots/engine-room/4a7472d0b3f8bd48ac21.webp",
+          "file": "/screenshots/engine-room/b5374b328cf3d56c140f.webp",
           "width": 480,
           "height": 400
         },
         {
-          "file": "/screenshots/engine-room/5e350edafc3cadbe8e28.webp",
+          "file": "/screenshots/engine-room/ca27b29206ae5f31050b.webp",
+          "width": 720,
+          "height": 600
+        },
+        {
+          "file": "/screenshots/engine-room/c13cd6d727c85d7d33f1.webp",
           "width": 960,
           "height": 800
         },
         {
-          "file": "/screenshots/engine-room/cc05e0a6f7e3f4977680.webp",
+          "file": "/screenshots/engine-room/6e34ac58bfa75edb28db.webp",
           "width": 1440,
           "height": 1200
         }
@@ -518,17 +623,22 @@
       "caption": "A consulta grafana filtra o inventário de demonstração para um único serviço.",
       "variants": [
         {
-          "file": "/screenshots/engine-room/8d8194720c618042669f.webp",
+          "file": "/screenshots/engine-room/0655347fbb95aca484d1.webp",
           "width": 480,
           "height": 400
         },
         {
-          "file": "/screenshots/engine-room/bd74967a90904b8ce81d.webp",
+          "file": "/screenshots/engine-room/f49911e520853803d6bd.webp",
+          "width": 720,
+          "height": 600
+        },
+        {
+          "file": "/screenshots/engine-room/33082e4d98674d5343de.webp",
           "width": 960,
           "height": 800
         },
         {
-          "file": "/screenshots/engine-room/90a6d7874dd64fc1ca30.webp",
+          "file": "/screenshots/engine-room/042a1e450e0002bb1ee3.webp",
           "width": 1440,
           "height": 1200
         }
@@ -544,17 +654,22 @@
       "caption": "A mesma fila reúne artigos e newsletters. Cada leitura pode ter tags, progresso e uma coleção.",
       "variants": [
         {
-          "file": "/screenshots/folio/833456d774ae79a72bc2.webp",
+          "file": "/screenshots/folio/1408d8c108a6ceb4d6ea.webp",
           "width": 480,
           "height": 300
         },
         {
-          "file": "/screenshots/folio/72576d6511d461135a51.webp",
+          "file": "/screenshots/folio/cfe08d64672b631180c1.webp",
+          "width": 720,
+          "height": 450
+        },
+        {
+          "file": "/screenshots/folio/3fa120d05e048abe19b7.webp",
           "width": 960,
           "height": 600
         },
         {
-          "file": "/screenshots/folio/487db8f21b865ecaad1d.webp",
+          "file": "/screenshots/folio/705d4d347e6ba71f97e3.webp",
           "width": 1280,
           "height": 800
         }
@@ -568,17 +683,22 @@
       "caption": "O texto extraído abre no leitor com o progresso salvo e controles de tipografia, cópia offline e exportação EPUB.",
       "variants": [
         {
-          "file": "/screenshots/folio/2e8f466d52d48047c262.webp",
+          "file": "/screenshots/folio/9d17deb8b32eaaa44eaf.webp",
           "width": 480,
           "height": 300
         },
         {
-          "file": "/screenshots/folio/190054e801c395082d00.webp",
+          "file": "/screenshots/folio/1392aceabd351a80ce9b.webp",
+          "width": 720,
+          "height": 450
+        },
+        {
+          "file": "/screenshots/folio/3574de70d747407458c9.webp",
           "width": 960,
           "height": 600
         },
         {
-          "file": "/screenshots/folio/9e959ee773547883e44e.webp",
+          "file": "/screenshots/folio/d057aca2b672c471bac1.webp",
           "width": 1280,
           "height": 800
         }
@@ -592,17 +712,22 @@
       "caption": "A tela reúne assinaturas Atom, RSS e JSON Feed por pasta, com controles de atualização, importação e exportação OPML.",
       "variants": [
         {
-          "file": "/screenshots/folio/b013f3d34c7c388e6690.webp",
+          "file": "/screenshots/folio/a08dd4fa94675a0a0ad5.webp",
           "width": 480,
           "height": 300
         },
         {
-          "file": "/screenshots/folio/32016c77aa6d4c931607.webp",
+          "file": "/screenshots/folio/f3de56258022c2a8d9c6.webp",
+          "width": 720,
+          "height": 450
+        },
+        {
+          "file": "/screenshots/folio/d804e205b8edd074ce74.webp",
           "width": 960,
           "height": 600
         },
         {
-          "file": "/screenshots/folio/50e289f590d26faa0de8.webp",
+          "file": "/screenshots/folio/cb222ca56503d6227927.webp",
           "width": 1280,
           "height": 800
         }
@@ -618,17 +743,22 @@
       "caption": "O painel mostra os apps encontrados e permite filtrar por nome, capacidade ou estado. Captura em modo demonstração.",
       "variants": [
         {
-          "file": "/screenshots/lobby/71df25d69cfa47e1a4cd.webp",
+          "file": "/screenshots/lobby/66567c10b61302a86ba7.webp",
           "width": 480,
           "height": 300
         },
         {
-          "file": "/screenshots/lobby/285760aa38be493a6170.webp",
+          "file": "/screenshots/lobby/7b7d992b02b1d91197d2.webp",
+          "width": 720,
+          "height": 450
+        },
+        {
+          "file": "/screenshots/lobby/c14f3f75e5ffb422a149.webp",
           "width": 960,
           "height": 600
         },
         {
-          "file": "/screenshots/lobby/b4bdbe8a0c6df6465578.webp",
+          "file": "/screenshots/lobby/15c81ce75c843169c5ed.webp",
           "width": 1280,
           "height": 800
         }
@@ -642,17 +772,22 @@
       "caption": "O Lobby mostra o pedido de pareamento e o código que o usuário deve conferir antes de aprová-lo. O código exibido pertence à demonstração.",
       "variants": [
         {
-          "file": "/screenshots/lobby/5086e5403e6723ed125d.webp",
+          "file": "/screenshots/lobby/4348eefc84611622e251.webp",
           "width": 480,
           "height": 300
         },
         {
-          "file": "/screenshots/lobby/7e45902846be9bf65119.webp",
+          "file": "/screenshots/lobby/c6d71150539012fa9ab3.webp",
+          "width": 720,
+          "height": 450
+        },
+        {
+          "file": "/screenshots/lobby/5d41767f344bc361e092.webp",
           "width": 960,
           "height": 600
         },
         {
-          "file": "/screenshots/lobby/414a17d9c2c67f8563be.webp",
+          "file": "/screenshots/lobby/5ba2d0abc8b38ee78c88.webp",
           "width": 1280,
           "height": 800
         }
@@ -666,17 +801,22 @@
       "caption": "O Lobby permite escolher permissões por app e recurso antes de gerar o convite. As identidades mostradas são sintéticas.",
       "variants": [
         {
-          "file": "/screenshots/lobby/a7752e8a7037dc63977a.webp",
+          "file": "/screenshots/lobby/a7dd80ee991c8826883f.webp",
           "width": 480,
           "height": 300
         },
         {
-          "file": "/screenshots/lobby/a208d27c1d36550c4807.webp",
+          "file": "/screenshots/lobby/eb18def2c3924db24079.webp",
+          "width": 720,
+          "height": 450
+        },
+        {
+          "file": "/screenshots/lobby/8f516ce862e33b3145be.webp",
           "width": 960,
           "height": 600
         },
         {
-          "file": "/screenshots/lobby/d36bffb81e92bb2db72d.webp",
+          "file": "/screenshots/lobby/d988ec75eb18a0c67d76.webp",
           "width": 1280,
           "height": 800
         }
@@ -692,17 +832,22 @@
       "caption": "A estante lista seis títulos fictícios e mostra qual deles tem um EPUB disponível para leitura.",
       "variants": [
         {
-          "file": "/screenshots/lume-books/8c885237f538c3495a50.webp",
+          "file": "/screenshots/lume-books/31902faac07282019765.webp",
           "width": 480,
           "height": 300
         },
         {
-          "file": "/screenshots/lume-books/6ea0d92e7fafe89918e8.webp",
+          "file": "/screenshots/lume-books/427e594929906b8ab94c.webp",
+          "width": 720,
+          "height": 450
+        },
+        {
+          "file": "/screenshots/lume-books/614514af1b72281b8236.webp",
           "width": 960,
           "height": 600
         },
         {
-          "file": "/screenshots/lume-books/1534e6c743fac5fefd53.webp",
+          "file": "/screenshots/lume-books/4081ac01a986e3697050.webp",
           "width": 1280,
           "height": 800
         }
@@ -716,17 +861,22 @@
       "caption": "Depois de avançar ao segundo capítulo de Atlas das marés, o leitor indica 50% e confirma que a posição foi salva na biblioteca local.",
       "variants": [
         {
-          "file": "/screenshots/lume-books/0a7f1e2f30863dffb735.webp",
+          "file": "/screenshots/lume-books/557256995e2cd554e33f.webp",
           "width": 480,
           "height": 300
         },
         {
-          "file": "/screenshots/lume-books/f2d124fceb28c75a6387.webp",
+          "file": "/screenshots/lume-books/070b9537b783f7e1c034.webp",
+          "width": 720,
+          "height": 450
+        },
+        {
+          "file": "/screenshots/lume-books/6146d90ee3943ee5f063.webp",
           "width": 960,
           "height": 600
         },
         {
-          "file": "/screenshots/lume-books/d3feadf02f3faf7a86b7.webp",
+          "file": "/screenshots/lume-books/f5964bcb81a13df163d7.webp",
           "width": 1280,
           "height": 800
         }
@@ -742,17 +892,22 @@
       "caption": "A Sessão da Noite destaca Nosferatu e mostra o progresso de sessões de exemplo.",
       "variants": [
         {
-          "file": "/screenshots/matine/c746ce3b5fea43cffcb7.webp",
+          "file": "/screenshots/matine/96b31790eb16537fbe27.webp",
           "width": 480,
           "height": 333
         },
         {
-          "file": "/screenshots/matine/762bfaca764170642430.webp",
+          "file": "/screenshots/matine/48d899c364b26ac6594e.webp",
+          "width": 720,
+          "height": 500
+        },
+        {
+          "file": "/screenshots/matine/1150ff626b88f9102b41.webp",
           "width": 960,
           "height": 667
         },
         {
-          "file": "/screenshots/matine/1b5183af74a728207046.webp",
+          "file": "/screenshots/matine/8a1e0d10046e0c55bb05.webp",
           "width": 1440,
           "height": 1000
         }
@@ -766,17 +921,22 @@
       "caption": "Catálogo local de demonstração com os títulos disponíveis para explorar.",
       "variants": [
         {
-          "file": "/screenshots/matine/7b3f3fabd637e7b75d88.webp",
+          "file": "/screenshots/matine/5d969504f7c29b1524fc.webp",
           "width": 480,
           "height": 333
         },
         {
-          "file": "/screenshots/matine/d330674314cea3d02596.webp",
+          "file": "/screenshots/matine/b92b1449521a0eff6920.webp",
+          "width": 720,
+          "height": 500
+        },
+        {
+          "file": "/screenshots/matine/5281696069bd27d693b1.webp",
           "width": 960,
           "height": 667
         },
         {
-          "file": "/screenshots/matine/a7df0177c9f6157c4b2d.webp",
+          "file": "/screenshots/matine/447620158f8f3022462a.webp",
           "width": 1440,
           "height": 1000
         }
@@ -790,17 +950,22 @@
       "caption": "A sessão dupla de demonstração apresenta horários e notas curatoriais para Nosferatu e Metrópolis.",
       "variants": [
         {
-          "file": "/screenshots/matine/aaca90b8187412b4061f.webp",
+          "file": "/screenshots/matine/65b8eb61c716714849f4.webp",
           "width": 480,
           "height": 333
         },
         {
-          "file": "/screenshots/matine/0d7f17a96d1d04a84382.webp",
+          "file": "/screenshots/matine/7698b3b588751d9a23ce.webp",
+          "width": 720,
+          "height": 500
+        },
+        {
+          "file": "/screenshots/matine/a29117afee2fc0887ed1.webp",
           "width": 960,
           "height": 667
         },
         {
-          "file": "/screenshots/matine/6bc8f72131f8bcf8f3ee.webp",
+          "file": "/screenshots/matine/28b21b52df64eed1adf1.webp",
           "width": 1440,
           "height": 1000
         }
@@ -814,17 +979,22 @@
       "caption": "Dossiê expandido no modo demonstração. As notas são dados de exemplo, sem consulta ao vivo.",
       "variants": [
         {
-          "file": "/screenshots/matine/5417c7d21b5563cd12ff.webp",
+          "file": "/screenshots/matine/777cbae382cf0bc1fd61.webp",
           "width": 480,
           "height": 333
         },
         {
-          "file": "/screenshots/matine/8302654b00364a207aaa.webp",
+          "file": "/screenshots/matine/a133f77107729db8f91d.webp",
+          "width": 720,
+          "height": 500
+        },
+        {
+          "file": "/screenshots/matine/d1191a74ef0e349ff4be.webp",
           "width": 960,
           "height": 667
         },
         {
-          "file": "/screenshots/matine/0d786a7dcae56ef174f5.webp",
+          "file": "/screenshots/matine/6562460955297d6051bb.webp",
           "width": 1440,
           "height": 1000
         }
@@ -838,17 +1008,22 @@
       "caption": "Direct Play de um arquivo local no Hub de teste. Big Buck Bunny © 2008, Blender Foundation / www.bigbuckbunny.org, CC BY 3.0.",
       "variants": [
         {
-          "file": "/screenshots/matine/89913e9ae0e00bb2bcc3.webp",
+          "file": "/screenshots/matine/bbdf6f81dd4c42ee00dc.webp",
           "width": 480,
           "height": 333
         },
         {
-          "file": "/screenshots/matine/c533be13d83797412ee2.webp",
+          "file": "/screenshots/matine/0b261249cd0c3a8535bc.webp",
+          "width": 720,
+          "height": 500
+        },
+        {
+          "file": "/screenshots/matine/f8e3cddd5a1cd788e24c.webp",
           "width": 960,
           "height": 667
         },
         {
-          "file": "/screenshots/matine/898a43e993769d3a015c.webp",
+          "file": "/screenshots/matine/ca66d2b52c3fe9bf7860.webp",
           "width": 1440,
           "height": 1000
         }
@@ -862,17 +1037,22 @@
       "caption": "Diário com duas sessões de exemplo, formulário de avaliação e acesso a notas com timecode, Quero Ver e coleções.",
       "variants": [
         {
-          "file": "/screenshots/matine/8d330324758cdbaf38a9.webp",
+          "file": "/screenshots/matine/942d74321cbfe00aac04.webp",
           "width": 480,
           "height": 333
         },
         {
-          "file": "/screenshots/matine/1aadacbc63b23b297690.webp",
+          "file": "/screenshots/matine/0e109c7316a5865f5c42.webp",
+          "width": 720,
+          "height": 500
+        },
+        {
+          "file": "/screenshots/matine/0fca08d57c55faf5f2a2.webp",
           "width": 960,
           "height": 667
         },
         {
-          "file": "/screenshots/matine/9f46f62af46e1d4d67c8.webp",
+          "file": "/screenshots/matine/71e737fc60553c36ab92.webp",
           "width": 1440,
           "height": 1000
         }
@@ -888,17 +1068,22 @@
       "caption": "A caixa de entrada exibe notas Markdown de uma horta fictícia. A nota fixada fica acima dos demais cartões.",
       "variants": [
         {
-          "file": "/screenshots/nota-bene/d20f106024b03c5365b6.webp",
+          "file": "/screenshots/nota-bene/e363b91239eff6b0cbf6.webp",
           "width": 480,
           "height": 300
         },
         {
-          "file": "/screenshots/nota-bene/9b61946b2e43b7eeb239.webp",
+          "file": "/screenshots/nota-bene/01441ac8efa2e7d92f58.webp",
+          "width": 720,
+          "height": 450
+        },
+        {
+          "file": "/screenshots/nota-bene/f3b73c4fe19fe9a3b0c0.webp",
           "width": 960,
           "height": 600
         },
         {
-          "file": "/screenshots/nota-bene/9a847f208554b72775a4.webp",
+          "file": "/screenshots/nota-bene/ab6205efc79b4ca373f6.webp",
           "width": 1440,
           "height": 900
         }
@@ -912,17 +1097,22 @@
       "caption": "O editor renderiza o Markdown, mostra as tarefas da nota e indica quais outras notas apontam para ela.",
       "variants": [
         {
-          "file": "/screenshots/nota-bene/d3df7ab335fa8c42cb87.webp",
+          "file": "/screenshots/nota-bene/9f70baa34893e527b1c3.webp",
           "width": 480,
           "height": 300
         },
         {
-          "file": "/screenshots/nota-bene/e3b74b128a03eae3ed98.webp",
+          "file": "/screenshots/nota-bene/59ffd8fcab83a11d594a.webp",
+          "width": 720,
+          "height": 450
+        },
+        {
+          "file": "/screenshots/nota-bene/ad747b6e4f0a513631c1.webp",
           "width": 960,
           "height": 600
         },
         {
-          "file": "/screenshots/nota-bene/34ac5dc3982e15d200cf.webp",
+          "file": "/screenshots/nota-bene/8384d4811eb3332d728b.webp",
           "width": 1440,
           "height": 900
         }
@@ -936,17 +1126,22 @@
       "caption": "As tarefas vêm das notas. Separar vasos pequenos aparece entre as concluídas após ser marcada durante a captura.",
       "variants": [
         {
-          "file": "/screenshots/nota-bene/451d2d1db58590f1bca8.webp",
+          "file": "/screenshots/nota-bene/cf71b87a1dfe559d97d5.webp",
           "width": 480,
           "height": 300
         },
         {
-          "file": "/screenshots/nota-bene/b2ed563c3b91c1c086ab.webp",
+          "file": "/screenshots/nota-bene/13100cb3a4ca9fbca847.webp",
+          "width": 720,
+          "height": 450
+        },
+        {
+          "file": "/screenshots/nota-bene/06496866ccd152d09121.webp",
           "width": 960,
           "height": 600
         },
         {
-          "file": "/screenshots/nota-bene/76cb50dc862d642c906a.webp",
+          "file": "/screenshots/nota-bene/9bb4192d07c2d535e5ed.webp",
           "width": 1440,
           "height": 900
         }
@@ -960,17 +1155,22 @@
       "caption": "A busca encontra as notas no índice SQLite. Com o Ollama desativado, a pergunta retorna trechos citados via FTS5.",
       "variants": [
         {
-          "file": "/screenshots/nota-bene/917498f5b4d004e6bc30.webp",
+          "file": "/screenshots/nota-bene/0400a0e481442e20f3a2.webp",
           "width": 480,
           "height": 300
         },
         {
-          "file": "/screenshots/nota-bene/95e8dcf292d5d82f74b7.webp",
+          "file": "/screenshots/nota-bene/2d38a0d7f7a9a5fd99a4.webp",
+          "width": 720,
+          "height": 450
+        },
+        {
+          "file": "/screenshots/nota-bene/7b504f237c994233e81d.webp",
           "width": 960,
           "height": 600
         },
         {
-          "file": "/screenshots/nota-bene/372d6895a0a2296264fc.webp",
+          "file": "/screenshots/nota-bene/4103a931939fd56f6f54.webp",
           "width": 1440,
           "height": 900
         }
@@ -986,17 +1186,22 @@
       "caption": "A timeline carrega miniaturas WebP do servidor local e organiza o acervo por mês. Fotografias do acervo NASA Johnson Space Center.",
       "variants": [
         {
-          "file": "/screenshots/revela-photos/0cc2f9b4e700ed799241.webp",
+          "file": "/screenshots/revela-photos/b83c8b92715f9f8c4ffa.webp",
           "width": 480,
           "height": 300
         },
         {
-          "file": "/screenshots/revela-photos/d80236e5744b6a7f8cfa.webp",
+          "file": "/screenshots/revela-photos/3e34448191d1b5f2ee0b.webp",
+          "width": 720,
+          "height": 450
+        },
+        {
+          "file": "/screenshots/revela-photos/df4a90f98c595a47b61b.webp",
           "width": 960,
           "height": 600
         },
         {
-          "file": "/screenshots/revela-photos/07ddaa1da2b126707fc6.webp",
+          "file": "/screenshots/revela-photos/9c051c63a7ab81574121.webp",
           "width": 1280,
           "height": 800
         }
@@ -1010,17 +1215,22 @@
       "caption": "O visualizador carrega a prévia WebP e oferece o original sob demanda. Foto do acervo NASA Johnson Space Center. Data e posição de demonstração.",
       "variants": [
         {
-          "file": "/screenshots/revela-photos/73a2edc77b0c78124156.webp",
+          "file": "/screenshots/revela-photos/6afe5af6dae46d45b5d9.webp",
           "width": 480,
           "height": 300
         },
         {
-          "file": "/screenshots/revela-photos/8b74eecdf34f70af9710.webp",
+          "file": "/screenshots/revela-photos/7621161eb43d0d7d2624.webp",
+          "width": 720,
+          "height": 450
+        },
+        {
+          "file": "/screenshots/revela-photos/16f773d2cef91a27147d.webp",
           "width": 960,
           "height": 600
         },
         {
-          "file": "/screenshots/revela-photos/e1d8f6397d5e74f694c4.webp",
+          "file": "/screenshots/revela-photos/e461026bcb314b79edf4.webp",
           "width": 1280,
           "height": 800
         }
@@ -1034,17 +1244,22 @@
       "caption": "Os três álbuns do acervo local mostram capas, contagens e a ação de criar um link de sete dias. Fotografias do acervo NASA Johnson Space Center.",
       "variants": [
         {
-          "file": "/screenshots/revela-photos/16f6b0cd4fad76ecf89d.webp",
+          "file": "/screenshots/revela-photos/acda7cb6a26e0f3d5630.webp",
           "width": 480,
           "height": 300
         },
         {
-          "file": "/screenshots/revela-photos/1eb772b4fbec27428497.webp",
+          "file": "/screenshots/revela-photos/c669fcc95384d8a2d6f9.webp",
+          "width": 720,
+          "height": 450
+        },
+        {
+          "file": "/screenshots/revela-photos/3c574ecf3f98e312a5bf.webp",
           "width": 960,
           "height": 600
         },
         {
-          "file": "/screenshots/revela-photos/d83bfbb8235ba730bb73.webp",
+          "file": "/screenshots/revela-photos/46a244596965b5ca128c.webp",
           "width": 1280,
           "height": 800
         }
@@ -1058,17 +1273,22 @@
       "caption": "A página do visitante abriu pelo link temporário criado na instância isolada. O link foi revogado após a captura. Fotografias do acervo NASA Johnson Space Center.",
       "variants": [
         {
-          "file": "/screenshots/revela-photos/ce0b57f80da97779d88b.webp",
+          "file": "/screenshots/revela-photos/f81923831f5516ee7283.webp",
           "width": 480,
           "height": 300
         },
         {
-          "file": "/screenshots/revela-photos/99b5ba48c79351d4a386.webp",
+          "file": "/screenshots/revela-photos/906f329d2a1ca7548b57.webp",
+          "width": 720,
+          "height": 450
+        },
+        {
+          "file": "/screenshots/revela-photos/56838ce73ae198cab04e.webp",
           "width": 960,
           "height": 600
         },
         {
-          "file": "/screenshots/revela-photos/20fd54babb311d01219c.webp",
+          "file": "/screenshots/revela-photos/efbff39f58fea91c110f.webp",
           "width": 1280,
           "height": 800
         }
@@ -1082,17 +1302,22 @@
       "caption": "O mapa agrupa as fotos por locais definidos no acervo de demonstração. As coordenadas são dados de teste. Fotografias do acervo NASA Johnson Space Center.",
       "variants": [
         {
-          "file": "/screenshots/revela-photos/206a979567a0c30f3f8c.webp",
+          "file": "/screenshots/revela-photos/80c6d69b28475969f54a.webp",
           "width": 480,
           "height": 300
         },
         {
-          "file": "/screenshots/revela-photos/f6370e9d8f9049b7ad77.webp",
+          "file": "/screenshots/revela-photos/8c324e51a8894ad7b4cd.webp",
+          "width": 720,
+          "height": 450
+        },
+        {
+          "file": "/screenshots/revela-photos/a36adabcc13d4fad2d3f.webp",
           "width": 960,
           "height": 600
         },
         {
-          "file": "/screenshots/revela-photos/2d3b8e8494c0820ecea8.webp",
+          "file": "/screenshots/revela-photos/04824442eca43cefb444.webp",
           "width": 1280,
           "height": 800
         }
@@ -1106,17 +1331,22 @@
       "caption": "O player reproduziu a playlist HLS do clipe sintético a partir do servidor local. A opção de download do original permanece disponível.",
       "variants": [
         {
-          "file": "/screenshots/revela-photos/c3d9f91352a6172d9689.webp",
+          "file": "/screenshots/revela-photos/43077039abee729d73cb.webp",
           "width": 480,
           "height": 300
         },
         {
-          "file": "/screenshots/revela-photos/268a08122614c9571e7f.webp",
+          "file": "/screenshots/revela-photos/3e64f8c719f5323a1649.webp",
+          "width": 720,
+          "height": 450
+        },
+        {
+          "file": "/screenshots/revela-photos/8df726fe3a4ed7096517.webp",
           "width": 960,
           "height": 600
         },
         {
-          "file": "/screenshots/revela-photos/8beec2da3a2061a7dfe7.webp",
+          "file": "/screenshots/revela-photos/2bdd5024f2d4689fb04b.webp",
           "width": 1280,
           "height": 800
         }
@@ -1130,17 +1360,22 @@
       "caption": "O worker local processou os sete itens em dry-run. A fila registrou a validação e manteve zero itens enviados ao Google Photos.",
       "variants": [
         {
-          "file": "/screenshots/revela-photos/613bfeddb6edc3a5fa6e.webp",
+          "file": "/screenshots/revela-photos/37a1f1acd2c762cc4d93.webp",
           "width": 480,
           "height": 394
         },
         {
-          "file": "/screenshots/revela-photos/da542d6512ceed8f1398.webp",
+          "file": "/screenshots/revela-photos/f243a81aa3ac0f86d45a.webp",
+          "width": 720,
+          "height": 591
+        },
+        {
+          "file": "/screenshots/revela-photos/1f7781a41a70df97f7c2.webp",
           "width": 960,
           "height": 788
         },
         {
-          "file": "/screenshots/revela-photos/f88030b1cc491febb246.webp",
+          "file": "/screenshots/revela-photos/3e7ca1e77e0b6412a384.webp",
           "width": 1280,
           "height": 1050
         }
@@ -1156,17 +1391,22 @@
       "caption": "A página inicial organiza o acervo de demonstração por álbum e artista.",
       "variants": [
         {
-          "file": "/screenshots/vitrola/60210d310d2faf15cfb3.webp",
+          "file": "/screenshots/vitrola/f0707d90fba6685382de.webp",
           "width": 480,
           "height": 320
         },
         {
-          "file": "/screenshots/vitrola/6edc616c89deec27bfed.webp",
+          "file": "/screenshots/vitrola/8d35adc9091da521c00a.webp",
+          "width": 720,
+          "height": 480
+        },
+        {
+          "file": "/screenshots/vitrola/cfb700f1b646fc2bf23a.webp",
           "width": 960,
           "height": 640
         },
         {
-          "file": "/screenshots/vitrola/f465b2bb522033f9956a.webp",
+          "file": "/screenshots/vitrola/0308fe17169e1083be0e.webp",
           "width": 1440,
           "height": 960
         }
@@ -1180,17 +1420,22 @@
       "caption": "A aba Músicas lista as nove faixas recebidas do servidor OpenSubsonic de demonstração.",
       "variants": [
         {
-          "file": "/screenshots/vitrola/d509dccdefba30ec765a.webp",
+          "file": "/screenshots/vitrola/6a3f971b56b5d6ca2859.webp",
           "width": 480,
           "height": 320
         },
         {
-          "file": "/screenshots/vitrola/a7f3043a3440fd535d22.webp",
+          "file": "/screenshots/vitrola/006ef60d8ea93bd32511.webp",
+          "width": 720,
+          "height": 480
+        },
+        {
+          "file": "/screenshots/vitrola/38e2d9fdcef7eb1d59ea.webp",
           "width": 960,
           "height": 640
         },
         {
-          "file": "/screenshots/vitrola/b52699ae0fa6798e1a17.webp",
+          "file": "/screenshots/vitrola/9693c3b73e64276d8786.webp",
           "width": 1440,
           "height": 960
         }
@@ -1204,17 +1449,22 @@
       "caption": "O Vitrola exibe os metadados da faixa e as ações de reprodução, cópia offline e playlist.",
       "variants": [
         {
-          "file": "/screenshots/vitrola/4715d891bc2d7e74cc51.webp",
+          "file": "/screenshots/vitrola/722feff8ec3ae1dfefdd.webp",
           "width": 480,
           "height": 320
         },
         {
-          "file": "/screenshots/vitrola/d964f2e69ba6fc06d362.webp",
+          "file": "/screenshots/vitrola/528fe3acef2f82bfe32a.webp",
+          "width": 720,
+          "height": 480
+        },
+        {
+          "file": "/screenshots/vitrola/4f061bf0af398ee8e6f9.webp",
           "width": 960,
           "height": 640
         },
         {
-          "file": "/screenshots/vitrola/288ccbe0a89cda159e12.webp",
+          "file": "/screenshots/vitrola/917912570a5ef6200532.webp",
           "width": 1440,
           "height": 960
         }
@@ -1228,17 +1478,22 @@
       "caption": "O player toca o FLAC de demonstração e destaca a linha do arquivo LRC conforme a posição do áudio.",
       "variants": [
         {
-          "file": "/screenshots/vitrola/b40371b07f352c7ddf4b.webp",
+          "file": "/screenshots/vitrola/bb56bfc7163cf028f4e3.webp",
           "width": 480,
           "height": 320
         },
         {
-          "file": "/screenshots/vitrola/44221dfbc67b5ec99e41.webp",
+          "file": "/screenshots/vitrola/3f55e5a3951c67005e09.webp",
+          "width": 720,
+          "height": 480
+        },
+        {
+          "file": "/screenshots/vitrola/4addc0e815d5a43811fc.webp",
           "width": 960,
           "height": 640
         },
         {
-          "file": "/screenshots/vitrola/d3ae96c6f406f2d22545.webp",
+          "file": "/screenshots/vitrola/c99a9d3cfa2fda78b086.webp",
           "width": 1440,
           "height": 960
         }
@@ -1252,17 +1507,22 @@
       "caption": "O episódio já disponível toca pelo servidor local e pode ser salvo no navegador.",
       "variants": [
         {
-          "file": "/screenshots/vitrola/f309b7d83fb51390be7b.webp",
+          "file": "/screenshots/vitrola/3adbadbcb63038e09e8b.webp",
           "width": 480,
           "height": 320
         },
         {
-          "file": "/screenshots/vitrola/8061d852d32b5a4f3a8a.webp",
+          "file": "/screenshots/vitrola/fb424881d9add3c4fef6.webp",
+          "width": 720,
+          "height": 480
+        },
+        {
+          "file": "/screenshots/vitrola/381d939975e749caefb3.webp",
           "width": 960,
           "height": 640
         },
         {
-          "file": "/screenshots/vitrola/a1cd55ce844a8019b64f.webp",
+          "file": "/screenshots/vitrola/a0b31cd52a6c558df756.webp",
           "width": 1440,
           "height": 960
         }
@@ -1276,17 +1536,22 @@
       "caption": "A tela permite editar o nome e a descrição de uma playlist de demonstração.",
       "variants": [
         {
-          "file": "/screenshots/vitrola/9e040b4f2e0260cd9436.webp",
+          "file": "/screenshots/vitrola/65fd0197ba47dc4ac236.webp",
           "width": 480,
           "height": 320
         },
         {
-          "file": "/screenshots/vitrola/7864dfc34cfaeda0456a.webp",
+          "file": "/screenshots/vitrola/29dda1580f6d18e1dbd6.webp",
+          "width": 720,
+          "height": 480
+        },
+        {
+          "file": "/screenshots/vitrola/16064f877a484d4de84e.webp",
           "width": 960,
           "height": 640
         },
         {
-          "file": "/screenshots/vitrola/621185719435e9f591f8.webp",
+          "file": "/screenshots/vitrola/c884285b754127eff7b1.webp",
           "width": 1440,
           "height": 960
         }
@@ -1300,17 +1565,22 @@
       "caption": "A faixa toca da cópia do navegador após o encerramento do servidor de demonstração.",
       "variants": [
         {
-          "file": "/screenshots/vitrola/fdea06110f5e7271dde2.webp",
+          "file": "/screenshots/vitrola/14cf9d5da13e6e8fbe2f.webp",
           "width": 480,
           "height": 320
         },
         {
-          "file": "/screenshots/vitrola/590ae4a0b4ade1f08a3f.webp",
+          "file": "/screenshots/vitrola/82c76a4ed7f6644bee02.webp",
+          "width": 720,
+          "height": 480
+        },
+        {
+          "file": "/screenshots/vitrola/fa0fa32e84c5ba942b10.webp",
           "width": 960,
           "height": 640
         },
         {
-          "file": "/screenshots/vitrola/6c12e0e53455abdcae2b.webp",
+          "file": "/screenshots/vitrola/9b9fab75a1bf45295ae9.webp",
           "width": 1440,
           "height": 960
         }
@@ -1324,17 +1594,22 @@
       "caption": "A tela aplica a arte de fundo e permite escolher a aparência e o modo de forma de onda.",
       "variants": [
         {
-          "file": "/screenshots/vitrola/81fbcf34edd53f3a1373.webp",
+          "file": "/screenshots/vitrola/66e1ab026ee2aabfe7a8.webp",
           "width": 480,
           "height": 320
         },
         {
-          "file": "/screenshots/vitrola/3e2da7a409b759ad9ae6.webp",
+          "file": "/screenshots/vitrola/9155c85ab2b42f000aff.webp",
+          "width": 720,
+          "height": 480
+        },
+        {
+          "file": "/screenshots/vitrola/87efbcfc226dfe265679.webp",
           "width": 960,
           "height": 640
         },
         {
-          "file": "/screenshots/vitrola/3aee33452a7501941c7e.webp",
+          "file": "/screenshots/vitrola/db017c7ebde5db5f5cc5.webp",
           "width": 1440,
           "height": 960
         }
