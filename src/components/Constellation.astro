@@ -9,6 +9,7 @@ import { SITE } from '../data/site';
 import { APP_LINES, SHELVES, APP_SHELF, appColor, callNumber } from '../lib/catalog';
 import AppIcon from './AppIcon.astro';
 import Icon from './Icon.astro';
+import { ICON_SPRITE_URL } from '../lib/icon-sprite';
 
 interface Props {
   idPrefix?: string;
@@ -77,9 +78,29 @@ for (const app of SUITE_APPS) {
     add(intg.targetSlug, { other: app.slug, outgoing: false, label: intg.label, description: intg.description });
   }
 }
+
+/*
+ * O painel de cada app é montado no navegador a partir deste JSON curto: doze
+ * seções ocultas no HTML custavam ~28 KB em toda visita à home.
+ */
+const panelData = Object.fromEntries(
+  ordered.map((app) => [
+    app.slug,
+    {
+      name: app.name,
+      line: `${APP_LINES[app.slug]}, porta ${callNumber(app)}`,
+      href: `/apps/${app.slug}`,
+      bridges: [...Map.groupBy(bridges.get(app.slug) ?? [], (b) => b.other)].map(([otherSlug, items]) => ({
+        name: getAppBySlug(otherSlug)?.name ?? otherSlug,
+        labels: items.map((b) => `${b.outgoing ? '→' : '←'} ${b.label}`).join('  ·  '),
+        desc: items[0].description,
+      })),
+    },
+  ]),
+);
 ---
 
-<div class="constellation" data-constellation>
+<div class="constellation" data-constellation data-sprite={ICON_SPRITE_URL}>
   <div class="constellation__map">
     <svg class="constellation__lines" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true">
       <circle cx="50" cy="50" r={R} class="orbit" pathLength="1" />
@@ -112,22 +133,32 @@ for (const app of SUITE_APPS) {
             data-node={app.slug}
             data-color={appColor(app.slug)}
             aria-pressed="false"
-            aria-controls={`${idPrefix}-${app.slug}`}
+            aria-controls={`${idPrefix}-app`}
           >
             <AppIcon slug={app.slug} size={20} />
             <span class="node__name">{app.name}</span>
-            <span class="node__port">{callNumber(app)}</span>
+            <span class="node__port"><span class="visually-hidden">, porta </span>{callNumber(app)}</span>
           </button>
         </li>
       ))}
     </ul>
   </div>
 
+  <!-- Em telas estreitas os nomes não cabem na órbita: a legenda mostra os nomes e responde ao toque.
+       Os botões do mapa continuam sendo os controles do leitor de tela e do teclado. -->
+  <ul class="legend" aria-hidden="true">
+    {ordered.map((app) => (
+      <li>
+        <button type="button" class="legend__btn" data-node={app.slug} data-color={appColor(app.slug)} style={`--app:${appColor(app.slug)}`} tabindex="-1" aria-pressed="false">{app.name}</button>
+      </li>
+    ))}
+  </ul>
+
   <div class="constellation__panel" aria-live="polite">
     <section class="panel" data-panel="hub" id={`${idPrefix}-hub`} tabindex="0" aria-label="Mapa de integrações">
       <p class="panel__eyebrow">Mapa de integrações</p>
       <p class="panel__lead">
-        {edges.length} pontes já funcionam entre os apps. Passe o mouse ou selecione um app no mapa
+        {edges.length} pontes já funcionam entre os apps. Toque, clique ou navegue com Tab até um app
         para destacar as conexões dele; as planejadas aparecem na ficha de cada app.
       </p>
       <ul class="panel__facts">
@@ -137,42 +168,8 @@ for (const app of SUITE_APPS) {
       </ul>
     </section>
 
-    {ordered.map((app) => (
-      <section class="panel" data-panel={app.slug} id={`${idPrefix}-${app.slug}`} hidden aria-label={`Pontes de ${app.name}`}>
-        <header class="panel__head">
-          <AppIcon slug={app.slug} size={20} />
-          <div>
-            <h3>{app.name}</h3>
-            <p>{APP_LINES[app.slug]}, porta {callNumber(app)}</p>
-          </div>
-        </header>
-        {(bridges.get(app.slug) ?? []).length === 0 && (
-          <p class="panel__desc">Ainda sem pontes ativas. As planejadas estão na ficha do app.</p>
-        )}
-        <ul class="panel__bridges">
-          {[...Map.groupBy(bridges.get(app.slug) ?? [], (b) => b.other)].map(([otherSlug, items]) => {
-            const other = getAppBySlug(otherSlug);
-            return (
-              <li>
-                <span class="panel__dir" title="Ponte">
-                  <Icon name="arrow" size={14} />
-                </span>
-                <div>
-                  <p class="panel__bridge">
-                    <strong>{other?.name ?? otherSlug}</strong>
-                    <span>
-                      {items.map((b) => `${b.outgoing ? '→' : '←'} ${b.label}`).join('  ·  ')}
-                    </span>
-                  </p>
-                  <p class="panel__desc">{items[0].description}</p>
-                </div>
-              </li>
-            );
-          })}
-        </ul>
-        <a class="panel__more" href={`/apps/${app.slug}`}>Abrir {app.name}</a>
-      </section>
-    ))}
+    <section class="panel" data-panel="app" id={`${idPrefix}-app`} hidden aria-label="Pontes do app selecionado"></section>
+    <script type="application/json" data-panels set:html={JSON.stringify(panelData).replaceAll("<", "\\u003c")}></script>
   </div>
 </div>
 
@@ -181,8 +178,70 @@ for (const app of SUITE_APPS) {
     document.querySelectorAll('[data-constellation]').forEach(function (root) {
       var buttons = Array.prototype.slice.call(root.querySelectorAll('[data-node]'));
       var bridges = Array.prototype.slice.call(root.querySelectorAll('.bridge'));
-      var panels = Array.prototype.slice.call(root.querySelectorAll('[data-panel]'));
+      var hub = root.querySelector('[data-panel="hub"]');
+      var appPanel = root.querySelector('[data-panel="app"]');
+      var data = JSON.parse(root.querySelector('[data-panels]').textContent);
+      var sprite = root.getAttribute('data-sprite');
+      // Os elementos criados aqui recebem a mesma classe de escopo do CSS do componente.
+      var scope = (hub.className.match(/astro-[a-z0-9]+/) || [''])[0];
       var pinned = null;
+
+      function el(tag, cls, text) {
+        var node = document.createElement(tag);
+        node.className = [cls, scope].filter(Boolean).join(' ');
+        if (text != null) node.textContent = text;
+        return node;
+      }
+
+      function arrow() {
+        var svg = document.createElementNS('http://www.w3.org/2000/svg', 'svg');
+        svg.setAttribute('class', 'icon');
+        svg.setAttribute('width', '14');
+        svg.setAttribute('height', '14');
+        svg.setAttribute('viewBox', '0 0 24 24');
+        svg.setAttribute('aria-hidden', 'true');
+        var use = document.createElementNS('http://www.w3.org/2000/svg', 'use');
+        use.setAttribute('href', sprite + '#arrow');
+        svg.appendChild(use);
+        return svg;
+      }
+
+      function render(slug) {
+        var app = data[slug];
+        var btn = root.querySelector('.node__btn[data-node="' + slug + '"]');
+        appPanel.replaceChildren();
+        appPanel.setAttribute('aria-label', 'Pontes de ' + app.name);
+        var head = el('header', 'panel__head');
+        var icon = btn && btn.querySelector('.app-icon');
+        if (icon) head.appendChild(icon.cloneNode(true));
+        var text = el('div');
+        text.appendChild(el('h3', '', app.name));
+        text.appendChild(el('p', '', app.line));
+        head.appendChild(text);
+        appPanel.appendChild(head);
+        if (!app.bridges.length) {
+          appPanel.appendChild(el('p', 'panel__desc', 'Ainda sem pontes ativas. As planejadas estão na ficha do app.'));
+        }
+        var list = el('ul', 'panel__bridges');
+        app.bridges.forEach(function (b) {
+          var li = el('li');
+          var dir = el('span', 'panel__dir');
+          dir.appendChild(arrow());
+          li.appendChild(dir);
+          var body = el('div');
+          var title = el('p', 'panel__bridge');
+          title.appendChild(el('strong', '', b.name));
+          title.appendChild(el('span', '', b.labels));
+          body.appendChild(title);
+          body.appendChild(el('p', 'panel__desc', b.desc));
+          li.appendChild(body);
+          list.appendChild(li);
+        });
+        appPanel.appendChild(list);
+        var more = el('a', 'panel__more', 'Abrir ' + app.name);
+        more.href = app.href;
+        appPanel.appendChild(more);
+      }
 
       function show(slug) {
         var linked = {};
@@ -198,13 +257,13 @@ for (const app of SUITE_APPS) {
         buttons.forEach(function (btn) {
           var s = btn.getAttribute('data-node');
           btn.setAttribute('aria-pressed', String(s === slug));
-          btn.parentElement.classList.toggle('is-dim', Boolean(slug) && !linked[s]);
+          btn.parentElement.classList.toggle('is-dim', Boolean(slug) && !linked[s] && btn.classList.contains('node__btn'));
           if (s === slug) root.style.setProperty('--lit', btn.getAttribute('data-color'));
         });
-        panels.forEach(function (p) {
-          p.hidden = p.getAttribute('data-panel') !== (slug || 'hub');
-          if (!p.hidden) p.scrollTop = 0;
-        });
+        if (slug) render(slug);
+        hub.hidden = Boolean(slug);
+        appPanel.hidden = !slug;
+        (slug ? appPanel : hub).scrollTop = 0;
       }
 
       buttons.forEach(function (btn) {
@@ -217,6 +276,9 @@ for (const app of SUITE_APPS) {
         btn.addEventListener('focus', function () { show(slug); });
       });
       root.querySelector('.constellation__map').addEventListener('mouseleave', function () { show(pinned); });
+      root.addEventListener('keydown', function (event) {
+        if (event.key === 'Escape' && pinned) { pinned = null; show(null); }
+      });
 
       var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
       if (!reduce && 'IntersectionObserver' in window) {
@@ -341,8 +403,13 @@ for (const app of SUITE_APPS) {
     transition: opacity 0.2s ease;
   }
 
-  .node.is-dim {
+  /* Nó fora das pontes: só o ícone esmaece; nome e porta seguem legíveis (AA). */
+  .node.is-dim :global(.app-icon) {
     opacity: 0.32;
+  }
+
+  .node.is-dim .node__name {
+    color: var(--band-ink-2);
   }
 
   .node__btn {
@@ -567,7 +634,7 @@ for (const app of SUITE_APPS) {
   }
 
   .will-enter.is-in .node.is-dim {
-    opacity: 0.32;
+    opacity: 1;
   }
 
   @keyframes draw {
@@ -598,9 +665,46 @@ for (const app of SUITE_APPS) {
     }
   }
 
+  .legend {
+    display: none;
+  }
+
   @media (max-width: 600px) {
     .constellation__map {
       max-width: 340px;
+    }
+    .legend {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 8px;
+      margin: 4px 0 0;
+      padding: 0;
+      list-style: none;
+    }
+    .legend__btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      min-height: 36px;
+      padding: 4px 12px 4px 10px;
+      border: 1px solid color-mix(in srgb, var(--band-ink) 22%, transparent);
+      border-radius: 999px;
+      background: transparent;
+      color: var(--band-ink);
+      font: 600 0.8rem/1.1 var(--font-sans);
+      cursor: pointer;
+    }
+    .legend__btn::before {
+      content: '';
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      background: var(--app-shape);
+    }
+    .legend__btn[aria-pressed='true'] {
+      border-color: var(--lit);
+      background: color-mix(in srgb, var(--lit) 22%, transparent);
     }
     .node__name,
     .node__port {

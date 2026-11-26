@@ -167,16 +167,16 @@ test('home traz benefícios, três passos numerados e a constelação', () => {
     assert.ok(home.includes(`id="${id}"`), id);
   }
   const steps = home.slice(home.indexOf('id="como-funciona"'), home.indexOf('id="integracoes"'));
-  assert.equal((steps.match(/<li class="step"/g) ?? []).length, 3);
+  assert.equal((steps.match(/<li class="step(?: astro-[a-z0-9]+)?"/g) ?? []).length, 3);
   assert.equal((home.match(/<article class="perk /g) ?? []).length, 4, 'quatro benefícios');
-  assert.match(home, /nav class="dock"/, 'fileira com os 12 apps');
+  assert.match(home, /nav class="dock(?: astro-[a-z0-9]+)?"/, 'fileira com os 12 apps');
 });
 
 test('cada recurso das fichas de app tem ícone próprio', () => {
   for (const slug of slugs) {
     const html = read(`apps/${slug}/index.html`);
-    const features = (html.match(/<article class="feature"/g) ?? []).length;
-    const icons = (html.match(/class="feature__icon"/g) ?? []).length;
+    const features = (html.match(/<article class="feature(?: astro-[a-z0-9]+)?"/g) ?? []).length;
+    const icons = (html.match(/class="feature__icon(?: astro-[a-z0-9]+)?"/g) ?? []).length;
     assert.ok(features >= 3, `${slug}: recursos`);
     assert.equal(icons, features, `${slug}: ícone por recurso`);
   }

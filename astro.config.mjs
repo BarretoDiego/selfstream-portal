@@ -1,6 +1,7 @@
 import { defineConfig } from 'astro/config';
 import { unified } from '@astrojs/markdown-remark';
 import sitemap from '@astrojs/sitemap';
+import collapseWhitespace from './integrations/collapse-whitespace.mjs';
 import { brandify } from './src/data/site.ts';
 
 /** Troca {{marca}} e afins nos textos dos guias pela marca definida em src/data/site.ts. */
@@ -23,6 +24,9 @@ export default defineConfig({
   // Mantém o espaço entre texto e links em linha (a compressão o removia).
   compressHTML: false,
   trailingSlash: 'never',
+  // Escopo de CSS por classe (astro-xxxx) em vez de atributo data-astro-cid-xxxx: o mesmo
+  // isolamento com bem menos bytes repetidos em cada elemento do HTML.
+  scopedStyleStrategy: 'class',
   build: {
     format: 'directory',
     // CSS inline no <head>: sem folhas bloqueando a primeira pintura.
@@ -41,6 +45,7 @@ export default defineConfig({
     '/apps/homelab': '/apps/engine-room',
   },
   integrations: [
+    collapseWhitespace(),
     sitemap({
       i18n: {
         defaultLocale: 'pt-BR',

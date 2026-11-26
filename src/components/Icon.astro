@@ -1,5 +1,6 @@
 ---
-import { ICONS, type IconName } from '../data/icons';
+import type { IconName } from '../data/icons';
+import { ICON_SPRITE_URL } from '../lib/icon-sprite';
 
 interface Props {
   name: IconName;
@@ -10,23 +11,16 @@ interface Props {
 }
 
 const { name, size = 20, label, class: className } = Astro.props;
-const markup = ICONS[name];
 ---
 
+<!-- Traço, cantos e cor vêm da classe .icon (global.css), não de atributos repetidos. -->
 <svg
   class:list={['icon', className]}
   width={size}
   height={size}
   viewBox="0 0 24 24"
-  fill="none"
-  stroke="currentColor"
-  stroke-width="1.6"
-  stroke-linecap="round"
-  stroke-linejoin="round"
   data-icon={name}
   role={label ? 'img' : undefined}
   aria-label={label}
   aria-hidden={label ? undefined : 'true'}
-  focusable="false"
-  set:html={markup}
-/>
+><use href={`${ICON_SPRITE_URL}#${name}`} /></svg>

@@ -7,16 +7,16 @@
    Identidade: petróleo profundo e verde-água (a rede privada) com um toque
    âmbar (a luz acesa da casa). Cada app tem cor própria (--app), usada só em
    formas e ícones; veja APP_COLORS em src/lib/catalog.ts.
-   Tipos: Bricolage Grotesque (títulos), Inter (texto), JetBrains Mono (código).
+   Tipos: Bricolage Grotesque (títulos), Inter (texto), monoespaçada do sistema (código).
    ========================================================================== */
 
 :root {
   color-scheme: light dark;
 
   /* Tipografia */
-  --font-display: 'Bricolage Grotesque Variable', 'Bricolage Grotesque', system-ui, sans-serif;
-  --font-sans: 'Inter Variable', 'Inter', system-ui, -apple-system, 'Segoe UI', sans-serif;
-  --font-mono: 'JetBrains Mono Variable', 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
+  --font-display: 'Bricolage Grotesque Variable', 'Bricolage Fallback', system-ui, sans-serif;
+  --font-sans: 'Inter Variable', 'Inter Fallback', system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --font-mono: ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, 'Roboto Mono', 'Liberation Mono', monospace;
 
   --step--1: 0.875rem;
   --step-0: 1rem;

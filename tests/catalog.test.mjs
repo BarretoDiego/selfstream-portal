@@ -64,7 +64,7 @@ test('cada ponte mostra se está ativa ou planejada, e o mapa da home só liga a
   for (const file of appPages) {
     const html = read(file);
     const bridges = (html.match(/<li class="bridge/g) ?? []).length;
-    const states = (html.match(/class="bridge__status bridge__status--(ativa|planejada)"/g) ?? []).length;
+    const states = (html.match(/class="bridge__status bridge__status--(ativa|planejada)(?: astro-[a-z0-9]+)?"/g) ?? []).length;
     assert.ok(bridges > 0, `${file}: sem pontes`);
     assert.equal(states, bridges, `${file}: ponte sem estado`);
   }
@@ -75,7 +75,7 @@ test('cada ponte mostra se está ativa ou planejada, e o mapa da home só liga a
     [...block.matchAll(/targetSlug: '([a-z-]+)',[\s\S]*?status: '(ativa|planejada)'/g)]
       .map(([, to, status]) => ({ from, to, status })));
   const active = new Set(planned.filter((b) => b.status === 'ativa').map((b) => [b.from, b.to].sort().join('|')));
-  for (const [, a, b] of home.matchAll(/class="bridge" data-a="([a-z-]+)" data-b="([a-z-]+)"/g)) {
+  for (const [, a, b] of home.matchAll(/class="bridge(?: astro-[a-z0-9]+)?" data-a="([a-z-]+)" data-b="([a-z-]+)"/g)) {
     assert.ok(active.has([a, b].sort().join('|')), `linha ${a}↔${b} no mapa sem ponte ativa`);
   }
 });
@@ -83,12 +83,12 @@ test('cada ponte mostra se está ativa ou planejada, e o mapa da home só liga a
 test('créditos: toda dependência da ficha tem cartão no ecossistema que cita o app', () => {
   const eco = read('ecossistema/index.html');
   const cards = new Map(
-    [...eco.matchAll(/<article id="([a-z0-9-]+)" class="eco-card"[\s\S]*?<\/article>/g)].map(([html, id]) => [id, html]),
+    [...eco.matchAll(/<article id="([a-z0-9-]+)" class="eco-card(?: astro-[a-z0-9]+)?"[\s\S]*?<\/article>/g)].map(([html, id]) => [id, html]),
   );
   for (const file of appPages) {
     const slug = file.split('/')[1];
     const html = read(file);
-    const list = html.match(/<ul class="deps"[\s\S]*?<\/ul>/)?.[0] ?? '';
+    const list = html.match(/<ul class="deps(?: astro-[a-z0-9]+)?"[\s\S]*?<\/ul>/)?.[0] ?? '';
     const deps = [...list.matchAll(/href="\/ecossistema#([a-z0-9-]+)"/g)].map(([, id]) => id);
     assert.ok(deps.length >= 3, `${slug}: poucas dependências`);
     for (const id of deps) {
@@ -98,11 +98,11 @@ test('créditos: toda dependência da ficha tem cartão no ecossistema que cita 
     }
   }
   for (const [id, card] of cards) {
-    assert.match(card, /class="eco-card__license"[^>]*>[^<]+</, `${id}: licença`);
+    assert.match(card, /class="eco-card__license(?: astro-[a-z0-9]+)?"[^>]*>[^<]+</, `${id}: licença`);
     assert.match(card, /href="https:\/\/[^"]+"/, `${id}: link oficial`);
     for (const [, slug] of card.matchAll(/href="\/apps\/([a-z-]+)"/g)) {
       const page = read(`apps/${slug}/index.html`);
-      const list = page.match(/<ul class="deps"[\s\S]*?<\/ul>/)?.[0] ?? '';
+      const list = page.match(/<ul class="deps(?: astro-[a-z0-9]+)?"[\s\S]*?<\/ul>/)?.[0] ?? '';
       assert.ok(list.includes(`href="/ecossistema#${id}"`), `${id} credita ${slug}, mas a ficha não lista`);
     }
   }
