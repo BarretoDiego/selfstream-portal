@@ -41,7 +41,7 @@ const jsonLd = buildBreadcrumbSchema(
 
 <BaseLayout
   title="Ecossistema & Dependências Open Source"
-  description={`Créditos, licenças e papel arquitetural de todos os projetos open source e ferramentas que tornam o ${SITE.name} possível: Tailscale, Headscale, Caddy, Docker, Navidrome, Beets, Lidarr, FFmpeg, yt-dlp, Ollama, Tesseract OCR, rclone, Expo, Tauri, SQLite, DAVx⁵ e KOReader.`}
+  description={`Créditos e licenças dos projetos open source usados pelo ${SITE.name}, conferidos no código de cada app: Tailscale, Navidrome, beets, Lidarr, FFmpeg, yt-dlp, Ollama, Tesseract, Kokoro, rclone, SQLite, Rust, Go, Node.js, Expo e outros.`}
   canonicalPath="/ecossistema"
   keywords={[
     'tailscale',
@@ -117,20 +117,24 @@ const jsonLd = buildBreadcrumbSchema(
                 <p class="eco-card__summary">{project.summary}</p>
                 <p class="eco-card__role">{project.roleInSuite}</p>
                 <div class="eco-card__apps">
-                  <span class="eco-card__apps-label">Usado em {project.usedBy.length} {project.usedBy.length === 1 ? 'app' : 'apps'}</span>
-                  <ul>
+                  <span class="eco-card__apps-label">
+                    {project.usedBy.length === 0
+                      ? 'Usado neste portal'
+                      : `Usado em ${project.usedBy.length} ${project.usedBy.length === 1 ? 'app' : 'apps'}`}
+                  </span>
+                  {project.usedBy.length > 0 && <ul>
                     {project.usedBy.map((slug) => {
                       const app = getAppBySlug(slug);
                       return app ? (
                         <li>
-                          <a href={`/apps/${app.slug}`} title={app.name}>
+                          <a href={`/apps/${app.slug}`}>
                             <AppIcon slug={app.slug} size={14} />
                             <span>{app.name}</span>
                           </a>
                         </li>
                       ) : null;
                     })}
-                  </ul>
+                  </ul>}
                 </div>
                 <footer class="eco-card__links">
                   <a href={project.url} target="_blank" rel="noopener noreferrer">
