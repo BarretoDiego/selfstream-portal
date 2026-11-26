@@ -209,7 +209,7 @@ export const SUITE_APPS: readonly SuiteApp[] = [
           'Guarda HEIC, RAW, JPEG, MP4, MOV e Live Photos sem recompressão, com deduplicação SHA-256 e leitura completa de EXIF e GPS.',
       },
       {
-        title: 'Navegação leve e "Liberar espaço"',
+        title: 'Navegação leve e “Liberar espaço”',
         description:
           'Gera ThumbHash, miniaturas WebP, prévias de 1600 px e HLS para vídeos. Depois de conferir a cópia no servidor, o app libera espaço no celular.',
       },
@@ -453,7 +453,7 @@ export const SUITE_APPS: readonly SuiteApp[] = [
     shortDescription:
       'Estante pessoal com leitura offline de EPUB, notas, status de leitura, sincronização KOReader e narração neural local com Kokoro.',
     longDescription:
-      'O Lume Books organiza livros e audiobooks num catálogo editorial. Acompanhe o status ("A baixar", "Baixado", "Lendo", "Lido"), anote trechos com gravação atômica no servidor e leia offline no navegador. Os audiobooks são gerados no homelab com Kokoro, com alinhamento palavra a palavra: toque numa palavra para pular a narração até ela. Leitores e-ink sincronizam pelo KOSync e pelo catálogo OPDS.',
+      'O Lume Books organiza livros e audiobooks num catálogo editorial. Acompanhe o status (“A baixar”, “Baixado”, “Lendo”, “Lido”), anote trechos com gravação atômica no servidor e leia offline no navegador. Os audiobooks são gerados no homelab com Kokoro, com alinhamento palavra a palavra: toque numa palavra para pular a narração até ela. Leitores e-ink sincronizam pelo KOSync e pelo catálogo OPDS.',
     replaces: 'Kindle / Audible / Goodreads',
     category: 'midia',
     categoryLabel: 'Mídia & Cultura',
@@ -763,7 +763,7 @@ export const SUITE_APPS: readonly SuiteApp[] = [
       {
         title: 'Captura rápida e por voz',
         description:
-          'Recebe texto em /v1/capture/voice e identifica tarefas (- [ ]), prazos ("hoje", "amanhã") e #tags direto na Caixa de Entrada.',
+          'Recebe texto em /v1/capture/voice e identifica tarefas (- [ ]), prazos (“hoje”, “amanhã”) e #tags direto na Caixa de Entrada.',
       },
       {
         title: 'Busca híbrida e perguntas (Ollama)',
@@ -953,7 +953,7 @@ export const SUITE_APPS: readonly SuiteApp[] = [
       {
         targetSlug: 'nota-bene',
         label: 'Tarefas com prazo',
-        description: 'Busca as tarefas datadas do Nota Bene e as mostra no calendário "Tarefas", sem duplicar lançamentos.',
+        description: 'Busca as tarefas datadas do Nota Bene e as mostra no calendário “Tarefas”, sem duplicar lançamentos.',
         status: 'ativa',
       },
       {

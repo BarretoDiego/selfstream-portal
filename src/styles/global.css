@@ -17,6 +17,7 @@
 
 html {
   background: var(--bg);
+  -webkit-tap-highlight-color: transparent;
   color: var(--ink);
   scroll-behavior: smooth;
   -webkit-font-smoothing: antialiased;
@@ -57,6 +58,13 @@ a {
 
 a:hover {
   text-decoration-color: currentColor;
+}
+
+a,
+button,
+summary,
+[role='button'] {
+  touch-action: manipulation;
 }
 
 :focus-visible {
@@ -386,6 +394,7 @@ kbd {
 }
 
 .data-table {
+  font-variant-numeric: tabular-nums;
   width: 100%;
   border-collapse: collapse;
   font-size: 0.93rem;
@@ -489,8 +498,7 @@ pre.code-block {
   scroll-margin-top: calc(var(--header-h) + 24px);
 }
 
-.prose p,
-.prose li {
+.prose :is(p, li):not(.docs-band *) {
   color: var(--ink-2);
 }
 

@@ -61,7 +61,7 @@
   --aurora-b: light-dark(rgba(217, 119, 6, 0.13), rgba(251, 191, 36, 0.1));
   --grid-dot: light-dark(rgba(10, 26, 32, 0.12), rgba(232, 241, 242, 0.1));
 
-  --bg-code: light-dark(#e9f0f0, #081419);
+  --bg-code: light-dark(#f3f7f7, #081419);
   --bg-callout: light-dark(#e4f1ef, #12303a);
 
   /* Sombras */
@@ -116,5 +116,7 @@
     color-mix(in srgb, var(--app) 14%, #07131a)
   );
   --app-deep: color-mix(in srgb, var(--app) 72%, black);
+  /* Cor do app segura para texto pequeno (contraste AA sobre --app-tint). */
+  --app-ink: light-dark(color-mix(in srgb, var(--app) 58%, black), color-mix(in srgb, var(--app) 45%, white));
   --app-glow: color-mix(in srgb, var(--app) 40%, transparent);
 }

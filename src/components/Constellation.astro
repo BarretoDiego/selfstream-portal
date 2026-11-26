@@ -124,15 +124,15 @@ for (const app of SUITE_APPS) {
   </div>
 
   <div class="constellation__panel" aria-live="polite">
-    <section class="panel" data-panel="hub" id={`${idPrefix}-hub`}>
+    <section class="panel" data-panel="hub" id={`${idPrefix}-hub`} tabindex="0" aria-label="Mapa de integrações">
       <p class="panel__eyebrow">Mapa de integrações</p>
       <p class="panel__lead">
-        {edges.length} pontes diretas ligam os {SUITE_APPS.length} apps. Passe o mouse ou selecione um
-        app no mapa para destacar apenas as conexões dele.
+        {edges.length} pontes já funcionam entre os apps. Passe o mouse ou selecione um app no mapa
+        para destacar as conexões dele; as planejadas aparecem na ficha de cada app.
       </p>
       <ul class="panel__facts">
-        <li><Icon name="discovery" size={18} /> Cada app se anuncia na rede e os outros o encontram sozinhos</li>
-        <li><Icon name="qr" size={18} /> Um pareamento vale para toda a suite</li>
+        <li><Icon name="discovery" size={18} /> Apps que publicam o manifesto aparecem sozinhos no Lobby</li>
+        <li><Icon name="qr" size={18} /> Pareamento por QR e código de 6 dígitos</li>
         <li><Icon name="lock" size={18} /> Tudo dentro da sua malha privada</li>
       </ul>
     </section>
@@ -146,6 +146,9 @@ for (const app of SUITE_APPS) {
             <p>{APP_LINES[app.slug]}, porta {callNumber(app)}</p>
           </div>
         </header>
+        {(bridges.get(app.slug) ?? []).length === 0 && (
+          <p class="panel__desc">Ainda sem pontes ativas. As planejadas estão na ficha do app.</p>
+        )}
         <ul class="panel__bridges">
           {[...Map.groupBy(bridges.get(app.slug) ?? [], (b) => b.other)].map(([otherSlug, items]) => {
             const other = getAppBySlug(otherSlug);

@@ -435,15 +435,33 @@ tailscale serve --bg --https=8480 \
   (function () {
     var pills = document.querySelectorAll('[data-shelf-filter]');
     var cards = document.querySelectorAll('#catalogo [data-shelf]');
+    // A prateleira escolhida fica na URL (?prateleira=midia) para ser compartilhável.
+    function apply(shelf, updateUrl) {
+      var pill = null;
+      pills.forEach(function (p) { if (p.getAttribute('data-shelf-filter') === shelf) pill = p; });
+      if (!pill) return;
+      pills.forEach(function (p) { p.setAttribute('aria-pressed', String(p === pill)); });
+      cards.forEach(function (card) {
+        card.hidden = !(shelf === 'all' || card.getAttribute('data-shelf') === shelf);
+      });
+      if (updateUrl) {
+        try {
+          var url = new URL(window.location.href);
+          if (shelf === 'all') url.searchParams.delete('prateleira');
+          else url.searchParams.set('prateleira', shelf);
+          history.replaceState(null, '', url);
+        } catch (e) {}
+      }
+    }
     pills.forEach(function (pill) {
       pill.addEventListener('click', function () {
-        var shelf = pill.getAttribute('data-shelf-filter');
-        pills.forEach(function (p) { p.setAttribute('aria-pressed', String(p === pill)); });
-        cards.forEach(function (card) {
-          card.hidden = !(shelf === 'all' || card.getAttribute('data-shelf') === shelf);
-        });
+        apply(pill.getAttribute('data-shelf-filter'), true);
       });
     });
+    try {
+      var initial = new URLSearchParams(window.location.search).get('prateleira');
+      if (initial) apply(initial, false);
+    } catch (e) {}
   })();
 </script>
 

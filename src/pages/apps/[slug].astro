@@ -108,7 +108,7 @@ const jsonLd = [
             <span class="app-hero__port"><Icon name="port" size={14} />Porta {callNumber(app)}</span>
             <span class="app-hero__cat"><Icon name="layers" size={14} />{app.categoryLabel}</span>
           </div>
-          <h1>{app.name}</h1>
+          <h1 translate="no">{app.name}</h1>
           <p class="app-hero__tagline">{app.tagline}</p>
           <p class="app-hero__replaces"><Icon name="sync" size={16} />Alternativa a {app.replaces}</p>
           <div class="app-hero__actions">
@@ -298,7 +298,7 @@ const jsonLd = [
           <a href="/docs/headscale-self-hosted">Full Self-Hosted</a>.
         </p>
       </div>
-      <div class="table-wrap">
+      <div class="table-wrap" tabindex="0" role="region" aria-label={`Portas do ${app.name}`}>
         <table class="data-table">
           <thead>
             <tr>
@@ -323,11 +323,11 @@ const jsonLd = [
       <div class="snippets">
         <div class="snippet">
           <h3><Icon name="mesh" size={18} /> Modo Easy, Tailscale Serve</h3>
-          <pre class="code-block"><code>{app.tailscaleServeCmd}</code></pre>
+          <pre class="code-block" tabindex="0" aria-label="Comando do Tailscale Serve"><code>{app.tailscaleServeCmd}</code></pre>
         </div>
         <div class="snippet">
           <h3><Icon name="server" size={18} /> Full Self-Hosted, Caddyfile</h3>
-          <pre class="code-block"><code>{app.caddySnippet}</code></pre>
+          <pre class="code-block" tabindex="0" aria-label="Trecho do Caddyfile"><code>{app.caddySnippet}</code></pre>
         </div>
       </div>
     </div>

@@ -56,7 +56,8 @@ export default defineConfig({
     }),
     shikiConfig: {
       themes: {
-        light: 'github-light',
+        // Alto contraste: comentários e strings passam AA sobre o fundo do bloco.
+        light: 'github-light-high-contrast',
         dark: 'github-dark-dimmed',
       },
       wrap: false,
