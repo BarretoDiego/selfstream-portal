@@ -30,7 +30,7 @@ const apps = appsByCallNumber(SUITE_APPS);
             <a href={`/apps/${app.slug}`}>
               <AppIcon slug={app.slug} size={14} variant="bare" />
               <span>{app.name}</span>
-              <span class="footer-apps__port">{callNumber(app)}</span>
+              <span class="footer-apps__port"><span class="visually-hidden">Porta </span>{callNumber(app)}</span>
             </a>
           </li>
         ))}
@@ -52,7 +52,7 @@ const apps = appsByCallNumber(SUITE_APPS);
         <li><a href="/apps">Catálogo e mapa de portas</a></li>
         <li><a href="/ecossistema">Ecossistema open source</a></li>
         <li>
-          <a href={SITE.author.github} target="_blank" rel="noopener noreferrer">Código no GitHub</a>
+          <a href={SITE.author.github} target="_blank" rel="noopener noreferrer">Perfil no GitHub</a>
         </li>
         <li><a href="/rss.xml">Feed RSS</a></li>
         <li><a href="/sitemap-index.xml">Sitemap XML</a></li>

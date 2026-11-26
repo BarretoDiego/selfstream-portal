@@ -4,27 +4,29 @@ import AppCard from '../components/AppCard.astro';
 import AppIcon from '../components/AppIcon.astro';
 import Constellation from '../components/Constellation.astro';
 import Icon from '../components/Icon.astro';
-import { SUITE_APPS, getAppBySlug } from '../data/apps';
+import ShelfFilter from '../components/ShelfFilter.astro';
+import { SUITE_APPS } from '../data/apps';
 import { DOCS_NAV, HOME_FAQ, SITE } from '../data/site';
 import type { UiIconName } from '../data/icons';
-import { APP_SHELF, SHELVES, appsByCallNumber, screenshotsFor, DOC_ICONS } from '../lib/catalog';
+import { screenshotsFor, showcaseFor, DOC_ICONS } from '../lib/catalog';
 import { buildFaqSchema, buildOrganizationSchema, buildWebSiteSchema } from '../lib/seo';
 
 const siteBase = Astro.site?.toString().replace(/\/+$/, '') || SITE.url;
 const jsonLd = [buildOrganizationSchema(siteBase), buildWebSiteSchema(siteBase), buildFaqSchema(HOME_FAQ)];
 
-const laptopShot = screenshotsFor('vitrola')[0];
-const phoneShot = screenshotsFor('dita').find((s) => s.platform === 'Android');
+// Vitrine do herói: nunca uma captura marcada com nome antigo (ver legacyName em screenshots.json).
+const laptopShot = showcaseFor('vitrola');
+const phoneShot = screenshotsFor('dita').find((s) => s.platform === 'Android' && !s.legacyName);
 const pick = (shot: typeof laptopShot | undefined, min: number) =>
   shot?.variants.find((v) => v.width >= min) ?? shot?.variants.at(-1);
 const laptopImg = pick(laptopShot, 900);
 const phoneImg = pick(phoneShot, 400);
 
-const featured = ['vitrola', 'revela-photos', 'matine']
-  .map((slug) => getAppBySlug(slug))
-  .filter((a): a is NonNullable<typeof a> => Boolean(a));
-const catalog = appsByCallNumber(SUITE_APPS);
+// Uma ordem só na página: a da fileira do herói. Os destaques saem da grade para não repetir.
 const dock = SUITE_APPS.slice().sort((a, b) => a.order - b.order);
+const FEATURED = new Set(['revela-photos', 'matine', 'vitrola']);
+const featured = dock.filter((app) => FEATURED.has(app.slug));
+const catalog = dock.filter((app) => !FEATURED.has(app.slug));
 
 const trust: Array<{ icon: UiIconName; text: string }> = [
   { icon: 'lock', text: 'Nenhuma porta aberta na internet' },
@@ -181,26 +183,17 @@ const ctaTiles = ['vitrola', 'nota-bene', 'folio', 'almanaque', 'dita', 'enxame'
         <a href="/apps" class="btn btn--ghost">Ver todos com detalhes <Icon name="arrow" size={16} /></a>
       </div>
 
-      <div class="featured">
-        {featured.map((app) => <AppCard app={app} variant="showcase" />)}
-      </div>
-
       <div class="catalog-head">
-        <div class="pills" role="group" aria-label="Filtrar aplicativos">
-          <button type="button" class="pill" data-shelf-filter="all" aria-pressed="true">
-            Todos <span class="pill__count">{SUITE_APPS.length}</span>
-          </button>
-          {SHELVES.map((shelf) => (
-            <button type="button" class="pill" data-shelf-filter={shelf.id} aria-pressed="false">
-              {shelf.label}
-              <span class="pill__count">{SUITE_APPS.filter((a) => APP_SHELF[a.slug] === shelf.id).length}</span>
-            </button>
-          ))}
-        </div>
+        <ShelfFilter scope="#catalogo" />
       </div>
 
-      <div class="catalog" id="catalogo">
-        {catalog.map((app) => <AppCard app={app} variant="folder" />)}
+      <div id="catalogo">
+        <div class="featured">
+          {featured.map((app) => <AppCard app={app} variant="showcase" />)}
+        </div>
+        <div class="catalog">
+          {catalog.map((app) => <AppCard app={app} variant="folder" />)}
+        </div>
       </div>
     </div>
   </section>
@@ -267,8 +260,8 @@ const ctaTiles = ['vitrola', 'nota-bene', 'folio', 'almanaque', 'dita', 'enxame'
           <span class="perk__icon"><Icon name="open-source" size={24} /></span>
           <h3>Open source, AGPL-3.0</h3>
           <p>
-            Todo o código da suite é aberto. Você pode auditar o que roda na sua casa e levar o
-            serviço para onde quiser.
+            Toda a suite é licenciada em AGPL-3.0. A publicação dos repositórios está em preparação;
+            com ela, você poderá auditar o que roda na sua casa e levar o serviço para onde quiser.
           </p>
           <ul class="open">
             {openRows.map((row) => (
@@ -280,7 +273,7 @@ const ctaTiles = ['vitrola', 'nota-bene', 'folio', 'almanaque', 'dita', 'enxame'
             <span>Copyright {SITE.author.name}</span>
           </p>
           <a href={SITE.author.github} class="btn btn--secondary btn--sm" target="_blank" rel="noopener noreferrer">
-            <Icon name="github" size={16} /> Ver no GitHub
+            <Icon name="github" size={16} /> Perfil no GitHub
           </a>
         </article>
       </div>
@@ -405,7 +398,7 @@ tailscale serve --bg --https=8480 \
         <div class="final__copy">
           <h2>Instale seu primeiro aplicativo.</h2>
           <p>
-            Os guias vão do primeiro comando ao convite para a família. O código é aberto sob a
+            Os guias vão do primeiro comando ao convite para a família. O código é licenciado sob a
             <a href="/docs/licenca">{SITE.license.name}</a>, com créditos a todo o
             <a href="/ecossistema">ecossistema</a> que a suite usa.
           </p>
@@ -431,39 +424,6 @@ tailscale serve --bg --https=8480 \
   </section>
 </BaseLayout>
 
-<script is:inline>
-  (function () {
-    var pills = document.querySelectorAll('[data-shelf-filter]');
-    var cards = document.querySelectorAll('#catalogo [data-shelf]');
-    // A prateleira escolhida fica na URL (?prateleira=midia) para ser compartilhável.
-    function apply(shelf, updateUrl) {
-      var pill = null;
-      pills.forEach(function (p) { if (p.getAttribute('data-shelf-filter') === shelf) pill = p; });
-      if (!pill) return;
-      pills.forEach(function (p) { p.setAttribute('aria-pressed', String(p === pill)); });
-      cards.forEach(function (card) {
-        card.hidden = !(shelf === 'all' || card.getAttribute('data-shelf') === shelf);
-      });
-      if (updateUrl) {
-        try {
-          var url = new URL(window.location.href);
-          if (shelf === 'all') url.searchParams.delete('prateleira');
-          else url.searchParams.set('prateleira', shelf);
-          history.replaceState(null, '', url);
-        } catch (e) {}
-      }
-    }
-    pills.forEach(function (pill) {
-      pill.addEventListener('click', function () {
-        apply(pill.getAttribute('data-shelf-filter'), true);
-      });
-    });
-    try {
-      var initial = new URLSearchParams(window.location.search).get('prateleira');
-      if (initial) apply(initial, false);
-    } catch (e) {}
-  })();
-</script>
 
 <style>
   /* Entrada do herói: uma sequência só, ao carregar */
@@ -1388,10 +1348,7 @@ tailscale serve --bg --https=8480 \
       grid-template-columns: repeat(2, minmax(0, 1fr));
     }
     .featured {
-      grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
-    }
-    .featured > :global(:last-child) {
-      display: none;
+      grid-template-columns: minmax(0, 1fr);
     }
     .catalog {
       grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -1414,9 +1371,6 @@ tailscale serve --bg --https=8480 \
     .modes,
     .featured {
       grid-template-columns: minmax(0, 1fr);
-    }
-    .featured > :global(:nth-child(n + 2)) {
-      display: none;
     }
     .final__tile {
       display: none;

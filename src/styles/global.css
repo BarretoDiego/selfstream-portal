@@ -113,6 +113,15 @@ kbd {
   overflow-wrap: anywhere;
 }
 
+/* Ícones do sprite (Icon.astro): o desenho herda daqui pelo <use>. */
+.icon {
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.6;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
 .visually-hidden {
   position: absolute !important;
   width: 1px;
@@ -417,6 +426,16 @@ kbd {
 
 .data-table tbody tr:last-child > * {
   border-bottom: none;
+}
+
+/* Endereços e portas não quebram no meio: no celular a tabela rola dentro da moldura. */
+.data-table code {
+  white-space: nowrap;
+  overflow-wrap: normal;
+}
+
+.data-table td:last-child {
+  min-width: 13rem;
 }
 
 /* Code */

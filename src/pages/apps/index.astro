@@ -2,7 +2,8 @@
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import AppCard from '../../components/AppCard.astro';
 import AppIcon from '../../components/AppIcon.astro';
-import { APP_SHELF, SHELVES, appsByCallNumber } from '../../lib/catalog';
+import ShelfFilter from '../../components/ShelfFilter.astro';
+import { appsByCallNumber } from '../../lib/catalog';
 import { SUITE_APPS } from '../../data/apps';
 import { SITE } from '../../data/site';
 import { buildBreadcrumbSchema } from '../../lib/seo';
@@ -57,17 +58,7 @@ const jsonLd = buildBreadcrumbSchema(
         </p>
       </div>
 
-      <div class="pills filter" role="group" aria-label="Filtrar aplicativos">
-        <button type="button" class="pill" data-shelf-filter="all" aria-pressed="true">
-          Todos <span class="pill__count">{SUITE_APPS.length}</span>
-        </button>
-        {SHELVES.map((shelf) => (
-          <button type="button" class="pill" data-shelf-filter={shelf.id} aria-pressed="false">
-            {shelf.label}
-            <span class="pill__count">{SUITE_APPS.filter((a) => APP_SHELF[a.slug] === shelf.id).length}</span>
-          </button>
-        ))}
-      </div>
+      <div class="filter"><ShelfFilter scope="#apps-catalog-grid" /></div>
 
       <div class="catalog-grid" id="apps-catalog-grid">
         {byPort.map((app) => <AppCard app={app} variant="showcase" headingLevel={2} />)}
@@ -81,9 +72,12 @@ const jsonLd = buildBreadcrumbSchema(
       <div class="section-header">
         <h2>Mapa de portas</h2>
         <p>
-          Todos os serviços escutam estritamente em <code>127.0.0.1</code> e são expostos apenas
-          dentro da sua malha privada via <code>tailscale serve</code> ou <strong>Caddy</strong>.
-          Portas administrativas jamais são compartilhadas com amigos.
+          Regra: cada servidor escuta em <code>127.0.0.1</code> e só chega à sua malha privada pelo
+          <code>tailscale serve</code> ou pelo <strong>Caddy</strong>. Há duas exceções declaradas: o
+          agente do Engine Room escuta em <code>:7420</code> com o firewall liberando só a interface
+          <code>tailscale0</code>, e o Dita Keyboard pode abrir HTTPS na rede local (porta
+          <code>3141</code>, certificado próprio com fingerprint no QR). Portas administrativas nunca
+          são compartilhadas com amigos.
         </p>
       </div>
 
@@ -120,21 +114,6 @@ const jsonLd = buildBreadcrumbSchema(
   </section>
 </BaseLayout>
 
-<script is:inline>
-  (function () {
-    var pills = document.querySelectorAll('[data-shelf-filter]');
-    var cards = document.querySelectorAll('#apps-catalog-grid [data-shelf]');
-    pills.forEach(function (pill) {
-      pill.addEventListener('click', function () {
-        var shelf = pill.getAttribute('data-shelf-filter');
-        pills.forEach(function (p) { p.setAttribute('aria-pressed', String(p === pill)); });
-        cards.forEach(function (card) {
-          card.hidden = !(shelf === 'all' || card.getAttribute('data-shelf') === shelf);
-        });
-      });
-    });
-  })();
-</script>
 
 <style>
   .page-head {

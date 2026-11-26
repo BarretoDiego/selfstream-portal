@@ -1,0 +1,79 @@
+---
+/**
+ * Filtro por prateleira dos cartões de apps (home e /apps).
+ * Esconde os cartões com `data-shelf` dentro de `scope`, guarda a escolha na URL
+ * (?prateleira=midia) e anuncia quantos apps ficaram visíveis.
+ */
+import { SUITE_APPS } from '../data/apps';
+import { APP_SHELF, SHELVES } from '../lib/catalog';
+
+interface Props {
+  /** Seletor CSS do bloco que contém os cartões filtráveis. */
+  scope: string;
+  class?: string;
+}
+
+const { scope, class: className } = Astro.props;
+const total = SUITE_APPS.length;
+---
+
+<div class:list={['pills', className]} role="group" aria-label="Filtrar aplicativos" data-shelf-filters={scope}>
+  <button type="button" class="pill" data-shelf-filter="all" data-label="Todos" aria-pressed="true">
+    Todos <span class="pill__count">{total}</span>
+  </button>
+  {SHELVES.map((shelf) => (
+    <button type="button" class="pill" data-shelf-filter={shelf.id} data-label={shelf.label} aria-pressed="false">
+      {shelf.label}
+      <span class="pill__count">{SUITE_APPS.filter((a) => APP_SHELF[a.slug] === shelf.id).length}</span>
+    </button>
+  ))}
+</div>
+<p class="visually-hidden" role="status" aria-live="polite" data-shelf-status></p>
+
+<script is:inline>
+  (function () {
+    // Os cartões vêm depois do filtro no HTML: espera o documento inteiro antes de ligar.
+    function init() {
+    document.querySelectorAll('[data-shelf-filters]').forEach(function (group) {
+      var scope = document.querySelector(group.getAttribute('data-shelf-filters'));
+      var status = group.nextElementSibling;
+      if (!scope) return;
+      var pills = group.querySelectorAll('[data-shelf-filter]');
+      var cards = scope.querySelectorAll('[data-shelf]');
+
+      function apply(shelf, user) {
+        var pill = null;
+        pills.forEach(function (p) { if (p.getAttribute('data-shelf-filter') === shelf) pill = p; });
+        if (!pill) return;
+        var visible = 0;
+        pills.forEach(function (p) { p.setAttribute('aria-pressed', String(p === pill)); });
+        cards.forEach(function (card) {
+          card.hidden = !(shelf === 'all' || card.getAttribute('data-shelf') === shelf);
+          if (!card.hidden) visible++;
+        });
+        if (!user) return;
+        if (status) {
+          status.textContent =
+            pill.getAttribute('data-label') + ': ' + visible + (visible === 1 ? ' aplicativo' : ' aplicativos');
+        }
+        try {
+          var url = new URL(window.location.href);
+          if (shelf === 'all') url.searchParams.delete('prateleira');
+          else url.searchParams.set('prateleira', shelf);
+          history.replaceState(null, '', url);
+        } catch (e) {}
+      }
+
+      pills.forEach(function (pill) {
+        pill.addEventListener('click', function () { apply(pill.getAttribute('data-shelf-filter'), true); });
+      });
+      try {
+        var initial = new URLSearchParams(window.location.search).get('prateleira');
+        if (initial) apply(initial, false);
+      } catch (e) {}
+    });
+    }
+    if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init);
+    else init();
+  })();
+</script>

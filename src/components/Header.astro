@@ -48,7 +48,7 @@ const links = NAV_LINKS.filter((item) => item.href !== '/');
         href={SITE.author.github}
         target="_blank"
         rel="noopener noreferrer"
-        aria-label="Código no GitHub (abre em nova aba)"
+        aria-label="Perfil do autor no GitHub (abre em nova aba)"
       >
         <Icon name="github" size={18} />
       </a>
@@ -93,7 +93,7 @@ const links = NAV_LINKS.filter((item) => item.href !== '/');
         </a>
       ))}
       <a href={SITE.author.github} target="_blank" rel="noopener noreferrer" class="mobile-nav__link">
-        Código no GitHub
+        Perfil no GitHub
       </a>
       <a href="/docs/inicio-rapido" class="btn btn--primary mobile-nav__cta">Instalar</a>
     </div>
@@ -111,8 +111,14 @@ const links = NAV_LINKS.filter((item) => item.href !== '/');
       return window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
     }
 
+    // A barra do navegador acompanha o tema escolhido, não só o do sistema.
+    var THEME_COLORS = { light: '#F0F5F5', dark: '#07131A' };
     function sync() {
-      if (toggle) toggle.setAttribute('aria-pressed', String(currentTheme() === 'dark'));
+      var theme = currentTheme();
+      if (toggle) toggle.setAttribute('aria-pressed', String(theme === 'dark'));
+      document.querySelectorAll('meta[name="theme-color"]').forEach(function (meta) {
+        meta.setAttribute('content', THEME_COLORS[theme]);
+      });
     }
 
     sync();
@@ -133,11 +139,23 @@ const links = NAV_LINKS.filter((item) => item.href !== '/');
     var menuBtn = document.getElementById('mobile-menu-toggle');
     var mobileNav = document.getElementById('mobile-nav');
     if (menuBtn && mobileNav) {
+      var setOpen = function (open, returnFocus) {
+        menuBtn.setAttribute('aria-expanded', String(open));
+        menuBtn.setAttribute('aria-label', open ? 'Fechar menu' : 'Abrir menu');
+        mobileNav.hidden = !open;
+        if (open) {
+          var first = mobileNav.querySelector('a');
+          if (first) first.focus();
+        } else if (returnFocus) {
+          menuBtn.focus();
+        }
+      };
       menuBtn.addEventListener('click', function () {
-        var expanded = menuBtn.getAttribute('aria-expanded') === 'true';
-        menuBtn.setAttribute('aria-expanded', String(!expanded));
-        menuBtn.setAttribute('aria-label', expanded ? 'Abrir menu' : 'Fechar menu');
-        mobileNav.hidden = expanded;
+        setOpen(menuBtn.getAttribute('aria-expanded') !== 'true', false);
+      });
+      // Escape fecha o menu e devolve o foco ao botão que o abriu.
+      document.addEventListener('keydown', function (event) {
+        if (event.key === 'Escape' && !mobileNav.hidden) setOpen(false, true);
       });
     }
   })();
