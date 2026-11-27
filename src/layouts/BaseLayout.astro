@@ -152,15 +152,17 @@ const fontFaces = `
     <!-- Progressive Enhancement: Copy button on code blocks -->
     <script is:inline>
       (function () {
-        if (!navigator.clipboard) return;
+        if (!navigator.clipboard?.writeText) return;
         var status = document.createElement('p');
         status.className = 'visually-hidden';
         status.setAttribute('role', 'status');
         status.setAttribute('aria-live', 'polite');
         document.body.appendChild(status);
+        var announcement;
         function announce(message) {
+          clearTimeout(announcement);
           status.textContent = '';
-          setTimeout(function () { status.textContent = message; }, 50);
+          announcement = setTimeout(function () { status.textContent = message; }, 50);
         }
         document.querySelectorAll('pre.astro-code, pre.code-block').forEach(function (pre) {
           if (pre.parentElement && pre.parentElement.classList.contains('code-wrapper')) return;
@@ -174,11 +176,19 @@ const fontFaces = `
           btn.className = 'copy-btn';
           btn.textContent = 'Copiar';
           btn.setAttribute('aria-label', 'Copiar trecho de código');
+          var reset;
+          var attempt = 0;
           btn.addEventListener('click', function () {
+            var currentAttempt = ++attempt;
+            clearTimeout(reset);
             var code = pre.innerText || '';
             navigator.clipboard.writeText(code).then(
-              function () { feedback('Copiado', 'Código copiado'); },
-              function () { feedback('Falhou', 'Não foi possível copiar o código'); },
+              function () {
+                if (currentAttempt === attempt) feedback('Copiado', 'Código copiado');
+              },
+              function () {
+                if (currentAttempt === attempt) feedback('Falhou', 'Não foi possível copiar o código');
+              },
             );
           });
           // O rótulo acessível acompanha o texto visível; a região viva anuncia o resultado.
@@ -186,12 +196,12 @@ const fontFaces = `
             btn.textContent = text;
             btn.setAttribute('aria-label', spoken);
             announce(spoken);
-            setTimeout(function () {
+            reset = setTimeout(function () {
               btn.textContent = 'Copiar';
               btn.setAttribute('aria-label', 'Copiar trecho de código');
             }, 1600);
           }
-          wrapper.appendChild(btn);
+          wrapper.prepend(btn);
         });
       })();
     </script>

@@ -17,7 +17,7 @@ const { scope, class: className } = Astro.props;
 const total = SUITE_APPS.length;
 ---
 
-<div class:list={['pills', className]} role="group" aria-label="Filtrar aplicativos" data-shelf-filters={scope}>
+<div class:list={['pills', className]} role="group" aria-label="Filtrar aplicativos" data-shelf-filters={scope} hidden>
   <button type="button" class="pill" data-shelf-filter="all" data-label="Todos" aria-pressed="true">
     Todos <span class="pill__count">{total}</span>
   </button>
@@ -34,44 +34,51 @@ const total = SUITE_APPS.length;
   (function () {
     // Os cartões vêm depois do filtro no HTML: espera o documento inteiro antes de ligar.
     function init() {
-    document.querySelectorAll('[data-shelf-filters]').forEach(function (group) {
-      var scope = document.querySelector(group.getAttribute('data-shelf-filters'));
-      var status = group.nextElementSibling;
-      if (!scope) return;
-      var pills = group.querySelectorAll('[data-shelf-filter]');
-      var cards = scope.querySelectorAll('[data-shelf]');
+      document.querySelectorAll('[data-shelf-filters]').forEach(function (group) {
+        var scope = document.querySelector(group.dataset.shelfFilters);
+        var status = group.nextElementSibling;
+        if (!scope) return;
+        var pills = Array.from(group.querySelectorAll('[data-shelf-filter]'));
+        var cards = scope.querySelectorAll('[data-shelf]');
+        var selected;
 
-      function apply(shelf, user) {
-        var pill = null;
-        pills.forEach(function (p) { if (p.getAttribute('data-shelf-filter') === shelf) pill = p; });
-        if (!pill) return;
-        var visible = 0;
-        pills.forEach(function (p) { p.setAttribute('aria-pressed', String(p === pill)); });
-        cards.forEach(function (card) {
-          card.hidden = !(shelf === 'all' || card.getAttribute('data-shelf') === shelf);
-          if (!card.hidden) visible++;
-        });
-        if (!user) return;
-        if (status) {
-          status.textContent =
-            pill.getAttribute('data-label') + ': ' + visible + (visible === 1 ? ' aplicativo' : ' aplicativos');
+        function apply(pill, announce) {
+          if (pill === selected) return;
+          selected = pill;
+          var shelf = pill.dataset.shelfFilter;
+          var visible = 0;
+          pills.forEach(function (p) { p.setAttribute('aria-pressed', String(p === pill)); });
+          cards.forEach(function (card) {
+            card.hidden = shelf !== 'all' && card.dataset.shelf !== shelf;
+            if (!card.hidden) visible++;
+          });
+          if (announce) {
+            status.textContent = pill.dataset.label + ': ' + visible +
+              (visible === 1 ? ' aplicativo' : ' aplicativos');
+          }
         }
-        try {
-          var url = new URL(window.location.href);
-          if (shelf === 'all') url.searchParams.delete('prateleira');
-          else url.searchParams.set('prateleira', shelf);
-          history.replaceState(null, '', url);
-        } catch (e) {}
-      }
 
-      pills.forEach(function (pill) {
-        pill.addEventListener('click', function () { apply(pill.getAttribute('data-shelf-filter'), true); });
+        function restore(announce) {
+          var shelf = new URLSearchParams(window.location.search).get('prateleira');
+          var pill = pills.find(function (p) { return p.dataset.shelfFilter === shelf; });
+          apply(pill || pills[0], announce);
+        }
+
+        pills.forEach(function (pill) {
+          pill.addEventListener('click', function () {
+            if (pill === selected) return;
+            apply(pill, true);
+            var url = new URL(window.location.href);
+            var shelf = pill.dataset.shelfFilter;
+            if (shelf === 'all') url.searchParams.delete('prateleira');
+            else url.searchParams.set('prateleira', shelf);
+            history.pushState(null, '', url);
+          });
+        });
+        window.addEventListener('popstate', function () { restore(true); });
+        restore(false);
+        group.hidden = false;
       });
-      try {
-        var initial = new URLSearchParams(window.location.search).get('prateleira');
-        if (initial) apply(initial, false);
-      } catch (e) {}
-    });
     }
     if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init);
     else init();

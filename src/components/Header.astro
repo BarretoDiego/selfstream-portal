@@ -61,6 +61,7 @@ const links = NAV_LINKS.filter((item) => item.href !== '/');
         aria-label="Tema escuro"
         title="Alternar tema claro e escuro"
         data-theme-toggle
+        hidden
       >
         <Icon name="moon" size={18} class="icon-moon" />
         <Icon name="sun" size={18} class="icon-sun" />
@@ -75,6 +76,7 @@ const links = NAV_LINKS.filter((item) => item.href !== '/');
         aria-label="Abrir menu"
         aria-expanded="false"
         aria-controls="mobile-nav"
+        hidden
       >
         <Icon name="menu" size={20} />
       </button>
@@ -99,6 +101,13 @@ const links = NAV_LINKS.filter((item) => item.href !== '/');
     </div>
   </nav>
 </header>
+<noscript>
+  <nav class="container mobile-nav-fallback" aria-label="Navegação no celular">
+    {links.map((item) => (
+      <a href={item.href} aria-current={isActive(item.href) ? 'page' : undefined}>{item.label}</a>
+    ))}
+  </nav>
+</noscript>
 
 <script is:inline>
   (function () {
@@ -124,6 +133,7 @@ const links = NAV_LINKS.filter((item) => item.href !== '/');
     sync();
 
     if (toggle) {
+      toggle.hidden = false;
       toggle.addEventListener('click', function () {
         var next = currentTheme() === 'dark' ? 'light' : 'dark';
         root.setAttribute('data-theme', next);
@@ -139,6 +149,7 @@ const links = NAV_LINKS.filter((item) => item.href !== '/');
     var menuBtn = document.getElementById('mobile-menu-toggle');
     var mobileNav = document.getElementById('mobile-nav');
     if (menuBtn && mobileNav) {
+      menuBtn.hidden = false;
       var setOpen = function (open, returnFocus) {
         menuBtn.setAttribute('aria-expanded', String(open));
         menuBtn.setAttribute('aria-label', open ? 'Fechar menu' : 'Abrir menu');
@@ -155,7 +166,26 @@ const links = NAV_LINKS.filter((item) => item.href !== '/');
       });
       // Escape fecha o menu e devolve o foco ao botão que o abriu.
       document.addEventListener('keydown', function (event) {
-        if (event.key === 'Escape' && !mobileNav.hidden) setOpen(false, true);
+        if (event.key === 'Escape' && !mobileNav.hidden && !document.querySelector('dialog[open]')) {
+          setOpen(false, true);
+        }
+      });
+      mobileNav.addEventListener('click', function (event) {
+        if (event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+        var link = event.target.closest('a');
+        if (link && !link.target) setOpen(false, true);
+      });
+      window.matchMedia('(max-width: 900px)').addEventListener('change', function (event) {
+        if (event.matches || mobileNav.hidden) return;
+        var focused = document.activeElement;
+        var focusWasInMenu = mobileNav.contains(focused) || focused === menuBtn;
+        var destination = focusWasInMenu
+          ? Array.from(document.querySelectorAll('.desktop-nav a')).find(function (link) {
+              return link.href === focused.href;
+            })
+          : null;
+        setOpen(false, false);
+        if (focusWasInMenu) (destination || document.querySelector('.brand')).focus();
       });
     }
   })();
@@ -271,11 +301,17 @@ const links = NAV_LINKS.filter((item) => item.href !== '/');
     display: none;
   }
 
-  .mobile-only {
+  .mobile-only,
+  .mobile-nav,
+  .mobile-nav-fallback {
     display: none;
   }
 
   .mobile-nav {
+    max-height: calc(100vh - var(--header-h) - 1px);
+    max-height: calc(100dvh - var(--header-h) - 1px);
+    overflow-y: auto;
+    overscroll-behavior-y: contain;
     border-top: 1px solid var(--line);
     background: var(--bg);
     padding: 8px 0 20px;
@@ -312,6 +348,21 @@ const links = NAV_LINKS.filter((item) => item.href !== '/');
     }
     .mobile-only {
       display: inline-grid;
+    }
+    .mobile-nav {
+      display: block;
+    }
+    .mobile-nav-fallback {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0 16px;
+      padding-bottom: 8px;
+    }
+    .mobile-nav-fallback a {
+      display: inline-flex;
+      align-items: center;
+      min-height: 36px;
+      color: var(--ink-2);
     }
   }
 </style>

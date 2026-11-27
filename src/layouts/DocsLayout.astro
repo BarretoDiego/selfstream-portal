@@ -70,7 +70,62 @@ const jsonLd = [
   jsonLd={jsonLd}
 >
   <div class="container docs-shell">
-    <!-- Left Sidebar -->
+    <article class="docs-article">
+      <nav aria-label="Navegação estrutural">
+        <ol class="breadcrumbs">
+          <li><a href="/">Início</a></li>
+          <li aria-hidden="true">/</li>
+          <li><a href="/docs">Documentação</a></li>
+          <li aria-hidden="true">/</li>
+          <li aria-current="page">{title}</li>
+        </ol>
+      </nav>
+
+      <header class="docs-header">
+        <div class="docs-meta">
+          <span class="badge badge--mesh">{section}</span>
+          <span class="docs-meta__item">Leitura: {readingTime}</span>
+          <span class="docs-meta__item">Atualizado em {updatedAt}</span>
+        </div>
+        <h1>{title}</h1>
+        <p class="docs-lead">{description}</p>
+      </header>
+
+      {tocHeadings.length > 0 && (
+        <details class="docs-toc-compact">
+          <summary>Nesta página</summary>
+          <nav aria-label="Nesta página">
+            <ul class="docs-toc__list">
+              {tocHeadings.map((h) => (
+                <li class:list={[`depth-${h.depth}`]}>
+                  <a href={`#${h.slug}`}>{h.text}</a>
+                </li>
+              ))}
+            </ul>
+          </nav>
+        </details>
+      )}
+
+      <div class="prose">
+        <slot />
+      </div>
+
+      <nav class="docs-pager" aria-label="Próximo e anterior na documentação">
+        {prevDoc ? (
+          <a href={`/docs/${prevDoc.slug}`} class="docs-pager__link">
+            <span class="docs-pager__dir">Anterior</span>
+            <strong>{prevDoc.title}</strong>
+          </a>
+        ) : <span />}
+        {nextDoc ? (
+          <a href={`/docs/${nextDoc.slug}`} class="docs-pager__link docs-pager__link--next">
+            <span class="docs-pager__dir">Próximo</span>
+            <strong>{nextDoc.title}</strong>
+          </a>
+        ) : <span />}
+      </nav>
+    </article>
+
     <aside class="docs-sidebar" aria-label="Guias da documentação">
       <div class="docs-sidebar__inner">
         <a href="/docs" class="docs-sidebar__heading">Documentação</a>
@@ -103,49 +158,6 @@ const jsonLd = [
       </div>
     </aside>
 
-    <!-- Main Article -->
-    <article class="docs-article">
-      <nav aria-label="Navegação estrutural">
-        <ol class="breadcrumbs">
-          <li><a href="/">Início</a></li>
-          <li aria-hidden="true">/</li>
-          <li><a href="/docs">Documentação</a></li>
-          <li aria-hidden="true">/</li>
-          <li aria-current="page">{title}</li>
-        </ol>
-      </nav>
-
-      <header class="docs-header">
-        <div class="docs-meta">
-          <span class="badge badge--mesh">{section}</span>
-          <span class="docs-meta__item">Leitura: {readingTime}</span>
-          <span class="docs-meta__item">Atualizado em {updatedAt}</span>
-        </div>
-        <h1>{title}</h1>
-        <p class="docs-lead">{description}</p>
-      </header>
-
-      <div class="prose">
-        <slot />
-      </div>
-
-      <nav class="docs-pager" aria-label="Próximo e anterior na documentação">
-        {prevDoc ? (
-          <a href={`/docs/${prevDoc.slug}`} class="docs-pager__link">
-            <span class="docs-pager__dir">Anterior</span>
-            <strong>{prevDoc.title}</strong>
-          </a>
-        ) : <span />}
-        {nextDoc ? (
-          <a href={`/docs/${nextDoc.slug}`} class="docs-pager__link docs-pager__link--next">
-            <span class="docs-pager__dir">Próximo</span>
-            <strong>{nextDoc.title}</strong>
-          </a>
-        ) : <span />}
-      </nav>
-    </article>
-
-    <!-- Right Table of Contents -->
     {tocHeadings.length > 0 && (
       <aside class="docs-toc" aria-label="Nesta página">
         <div class="docs-toc__inner">
@@ -166,11 +178,20 @@ const jsonLd = [
 <style>
   .docs-shell {
     display: grid;
+    grid-template-areas: 'sidebar article toc';
     grid-template-columns: 250px minmax(0, 1fr) 200px;
     gap: 40px;
     padding-top: 40px;
     padding-bottom: 72px;
     align-items: start;
+  }
+
+  .docs-sidebar {
+    grid-area: sidebar;
+  }
+
+  .docs-toc {
+    grid-area: toc;
   }
 
   .docs-sidebar__inner,
@@ -253,6 +274,7 @@ const jsonLd = [
   }
 
   .docs-article {
+    grid-area: article;
     min-width: 0;
   }
 
@@ -366,17 +388,48 @@ const jsonLd = [
     color: var(--accent);
   }
 
+  .docs-toc-compact {
+    display: none;
+    margin-bottom: 24px;
+    border: 1px solid var(--line);
+    border-radius: var(--radius-sm);
+    background: var(--surface);
+  }
+
+  .docs-toc-compact summary {
+    min-height: 44px;
+    padding: 9px 14px;
+    font-family: var(--font-display);
+    font-weight: 700;
+    cursor: pointer;
+  }
+
+  .docs-toc-compact .docs-toc__list {
+    margin: 0 14px 14px;
+    gap: 0;
+  }
+
+  .docs-toc-compact .docs-toc__list a {
+    padding-block: 8px;
+    font-size: 0.95rem;
+  }
+
   @media (max-width: 1120px) {
     .docs-shell {
+      grid-template-areas: 'sidebar article';
       grid-template-columns: 230px minmax(0, 1fr);
     }
     .docs-toc {
       display: none;
     }
+    .docs-toc-compact {
+      display: block;
+    }
   }
 
   @media (max-width: 840px) {
     .docs-shell {
+      grid-template-areas: 'article' 'sidebar';
       grid-template-columns: minmax(0, 1fr);
       gap: 24px;
       padding-top: 24px;
