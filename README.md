@@ -10,7 +10,9 @@ Site institucional, catálogo otimizado para SEO e central de documentação do 
 
 ## Desenvolvimento
 
-Requer Node.js 22 ou superior. Execute `npm ci` e `npm run verify` para checar tipos, gerar `dist/` e testar as páginas renderizadas. Use `npm run dev` para edição local.
+Requer Node.js 22.23.4 ou superior. Execute `npm ci` e `npm run verify` para checar tipos, gerar `dist/` e testar as páginas renderizadas. Use `npm run dev` para edição local.
+
+Para rodar as interações em navegador, instale o Chromium com `npx playwright install chromium` e execute `npm run test:browser` após o build. O Playwright abre um preview local do `dist/` na porta 4391 e o encerra após o teste. O CI usa o mesmo fluxo.
 
 ## Marca e identidade visual
 
