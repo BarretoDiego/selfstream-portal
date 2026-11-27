@@ -124,14 +124,9 @@ const fontFaces = `
       (function () {
         try {
           var stored = localStorage.getItem('suite-theme');
-          var theme =
-            stored === 'light' || stored === 'dark'
-              ? stored
-              : window.matchMedia('(prefers-color-scheme: dark)').matches
-                ? 'dark'
-                : 'light';
-          document.documentElement.setAttribute('data-theme', theme);
-          var color = theme === 'dark' ? '#07131A' : '#F0F5F5';
+          if (stored !== 'light' && stored !== 'dark') return;
+          document.documentElement.setAttribute('data-theme', stored);
+          var color = stored === 'dark' ? '#07131A' : '#F0F5F5';
           document.querySelectorAll('meta[name="theme-color"]').forEach(function (meta) {
             meta.setAttribute('content', color);
           });

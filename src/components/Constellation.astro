@@ -2,7 +2,7 @@
 /**
  * Constelação da suite: o hub no centro, os 12 apps em órbita e as pontes
  * declaradas em `integrations` (src/data/apps.ts) como linhas retas suaves.
- * Passar o mouse, focar ou tocar um app acende apenas as pontes dele e mostra a lista.
+ * Selecionar um app acende as pontes dele e mostra a lista.
  */
 import { SUITE_APPS, getAppBySlug } from '../data/apps';
 import { SITE } from '../data/site';
@@ -134,6 +134,7 @@ const panelData = Object.fromEntries(
             data-color={appColor(app.slug)}
             aria-pressed="false"
             aria-controls={`${idPrefix}-app`}
+            disabled
           >
             <AppIcon slug={app.slug} size={20} />
             <span class="node__name">{app.name}</span>
@@ -144,12 +145,11 @@ const panelData = Object.fromEntries(
     </ul>
   </div>
 
-  <!-- Em telas estreitas os nomes não cabem na órbita: a legenda mostra os nomes e responde ao toque.
-       Os botões do mapa continuam sendo os controles do leitor de tela e do teclado. -->
-  <ul class="legend" aria-hidden="true">
+  <!-- Em telas estreitas a legenda oferece os nomes dos apps em alvos maiores. -->
+  <ul class="legend" aria-label="Aplicativos da constelação" inert>
     {ordered.map((app) => (
       <li>
-        <button type="button" class="legend__btn" data-node={app.slug} data-color={appColor(app.slug)} style={`--app:${appColor(app.slug)}`} tabindex="-1" aria-pressed="false">{app.name}</button>
+        <button type="button" class="legend__btn" data-node={app.slug} data-color={appColor(app.slug)} style={`--app:${appColor(app.slug)}`} aria-pressed="false" aria-controls={`${idPrefix}-app`} disabled>{app.name}</button>
       </li>
     ))}
   </ul>
@@ -158,8 +158,8 @@ const panelData = Object.fromEntries(
     <section class="panel" data-panel="hub" id={`${idPrefix}-hub`} tabindex="0" aria-label="Mapa de integrações">
       <p class="panel__eyebrow">Mapa de integrações</p>
       <p class="panel__lead">
-        {edges.length} pontes já funcionam entre os apps. Toque, clique ou navegue com Tab até um app
-        para destacar as conexões dele; as planejadas aparecem na ficha de cada app.
+        {edges.length} pontes já funcionam entre os apps. Selecione um app para destacar as conexões
+        dele. As planejadas aparecem na ficha de cada app.
       </p>
       <ul class="panel__facts">
         <li><Icon name="discovery" size={18} /> Apps que publicam o manifesto aparecem sozinhos no Lobby</li>
@@ -168,7 +168,7 @@ const panelData = Object.fromEntries(
       </ul>
     </section>
 
-    <section class="panel" data-panel="app" id={`${idPrefix}-app`} hidden aria-label="Pontes do app selecionado"></section>
+    <section class="panel" data-panel="app" id={`${idPrefix}-app`} hidden tabindex="-1" aria-label="Pontes do app selecionado"></section>
     <script type="application/json" data-panels set:html={JSON.stringify(panelData).replaceAll("<", "\\u003c")}></script>
   </div>
 </div>
@@ -180,11 +180,24 @@ const panelData = Object.fromEntries(
       var bridges = Array.prototype.slice.call(root.querySelectorAll('.bridge'));
       var hub = root.querySelector('[data-panel="hub"]');
       var appPanel = root.querySelector('[data-panel="app"]');
+      var nodes = root.querySelector('.nodes');
+      var legend = root.querySelector('.legend');
+      var compact = window.matchMedia('(max-width: 600px)');
       var data = JSON.parse(root.querySelector('[data-panels]').textContent);
       var sprite = root.getAttribute('data-sprite');
       // Os elementos criados aqui recebem a mesma classe de escopo do CSS do componente.
       var scope = (hub.className.match(/astro-[a-z0-9]+/) || [''])[0];
-      var pinned = null;
+      var selected = null;
+
+      function syncControls() {
+        var active = document.activeElement;
+        var shown = compact.matches ? legend : nodes;
+        var hidden = compact.matches ? nodes : legend;
+        var focusedSlug = hidden.contains(active) ? active.dataset.node : null;
+        shown.inert = false;
+        if (focusedSlug) shown.querySelector('[data-node="' + focusedSlug + '"]').focus();
+        hidden.inert = true;
+      }
 
       function el(tag, cls, text) {
         var node = document.createElement(tag);
@@ -244,6 +257,7 @@ const panelData = Object.fromEntries(
       }
 
       function show(slug) {
+        selected = slug;
         var linked = {};
         if (slug) linked[slug] = true;
         root.classList.toggle('has-active', Boolean(slug));
@@ -268,16 +282,21 @@ const panelData = Object.fromEntries(
 
       buttons.forEach(function (btn) {
         var slug = btn.getAttribute('data-node');
-        btn.addEventListener('click', function () {
-          pinned = pinned === slug ? null : slug;
-          show(pinned);
+        btn.disabled = false;
+        btn.addEventListener('click', function (event) {
+          show(selected === slug ? null : slug);
+          if (selected && event.detail === 0) appPanel.focus();
         });
-        btn.addEventListener('mouseenter', function () { show(slug); });
-        btn.addEventListener('focus', function () { show(slug); });
       });
-      root.querySelector('.constellation__map').addEventListener('mouseleave', function () { show(pinned); });
+      syncControls();
+      compact.addEventListener('change', syncControls);
       root.addEventListener('keydown', function (event) {
-        if (event.key === 'Escape' && pinned) { pinned = null; show(null); }
+        if (event.key !== 'Escape' || !selected) return;
+        var group = compact.matches ? legend : nodes;
+        if (appPanel.contains(document.activeElement)) {
+          group.querySelector('[data-node="' + selected + '"]').focus();
+        }
+        show(null);
       });
 
       var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -431,6 +450,7 @@ const panelData = Object.fromEntries(
   }
 
   .node__btn:hover :global(.app-icon),
+  .node__btn:focus-visible :global(.app-icon),
   .node__btn[aria-pressed='true'] :global(.app-icon) {
     transform: scale(1.12);
     box-shadow:
@@ -473,6 +493,7 @@ const panelData = Object.fromEntries(
     display: flex;
     flex-direction: column;
     justify-content: center;
+    justify-content: safe center;
     border-radius: var(--radius-lg);
     background: var(--band-2);
     border: 1px solid var(--band-line);
@@ -660,6 +681,7 @@ const panelData = Object.fromEntries(
       transition: none;
     }
     .node__btn:hover :global(.app-icon),
+    .node__btn:focus-visible :global(.app-icon),
     .node__btn[aria-pressed='true'] :global(.app-icon) {
       transform: none;
     }
