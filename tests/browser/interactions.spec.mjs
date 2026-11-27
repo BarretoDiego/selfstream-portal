@@ -1,5 +1,17 @@
 import { expect, test } from '@playwright/test';
 
+test('o comando longo da home pode ser rolado com o teclado em 360px', async ({ page }) => {
+  await page.setViewportSize({ width: 360, height: 800 });
+  await page.goto('/');
+  const code = page.locator('pre[aria-label="Comandos para publicar na malha"]');
+
+  await expect(code).toHaveAttribute('tabindex', '0');
+  await code.focus();
+  await expect(code).toBeFocused();
+  await page.keyboard.press('ArrowRight');
+  await expect.poll(() => code.evaluate((block) => block.scrollLeft)).toBeGreaterThan(0);
+});
+
 test('ampliar captura exibe a imagem e devolve o foco ao fechar com Escape', async ({ page }) => {
   await page.goto('/apps/matine');
   const capture = page.getByRole('link', { name: /Ampliar captura: Em Cartaz/ }).first();
