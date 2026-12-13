@@ -15,9 +15,13 @@ const SLUGS = blocks.map(([, slug]) => slug);
 const bridges = blocks.flatMap(([block, from]) =>
   [...block.matchAll(/targetSlug: '([a-z-]+)',[\s\S]*?status: '(ativa|planejada)'/g)]
     .map(([, to, status]) => ({ from, to, status })));
-const publicRepos = blocks
-  .filter(([block]) => /sourcePublic: true/.test(block))
-  .map(([block]) => block.match(/repoName: '([a-z-]+)'/)[1]);
+const publicRepos = [
+  'selfstream-hub',
+  'selfstream-portal',
+  ...blocks
+    .filter(([block]) => /sourcePublic: true/.test(block))
+    .map(([block]) => block.match(/repoName: '([a-z-]+)'/)[1]),
+];
 const legacyFiles = new Set(Object.values(shots).flat()
   .filter((shot) => shot.legacyName)
   .flatMap((shot) => shot.variants.map((variant) => variant.file)));
@@ -46,7 +50,7 @@ test('nenhum link nem JSON-LD aponta para repositório que não é público', ()
 
 test('cada app registra o commit conferido e o runtime padrão sem Node onde já migrou', () => {
   for (const [block, slug] of blocks) {
-    assert.match(block, /\/\/ Conferido em apps\/[a-z]+@[0-9a-f]{7}/, `${slug}: commit conferido`);
+    assert.match(block, /\/\/ Conferido em apps\/[a-z-]+@[0-9a-f]{7}/, `${slug}: commit conferido`);
     const stack = block.match(/stack: \[([^\]]*)\]/)[1];
     // Node só como legado, exceto no relay do Dita (Windows e serviço avulso).
     for (const item of stack.match(/'[^']*'/g)) {

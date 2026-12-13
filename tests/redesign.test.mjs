@@ -24,10 +24,10 @@ const allCss = () => [
 const meta = (html, attr, key) =>
   html.match(new RegExp(`<meta ${attr}="${key}" content="([^"]*)"`))?.[1];
 
-test('o catálogo declara exatamente 12 apps com slugs únicos', () => {
-  assert.equal(slugs.length, 12);
-  assert.equal(new Set(slugs).size, 12);
-  assert.equal(names.length, 12);
+test('o catálogo declara exatamente 15 apps com slugs únicos', () => {
+  assert.equal(slugs.length, 15);
+  assert.equal(new Set(slugs).size, 15);
+  assert.equal(names.length, 15);
   assert.ok(!slugs.includes('network-console'), 'network-console descontinuado não deve constar');
 });
 
@@ -62,7 +62,7 @@ test('a página inicial mostra ícone, cartão e nó da constelação de todos o
     assert.ok(home.includes(`data-node="${slug}"`), `nó ${slug}`);
   }
   assert.equal((home.match(/<article class="showcase/g) ?? []).length, 3, 'vitrine com 3 apps');
-  assert.equal((home.match(/data-shelf-filter="/g) ?? []).length, 5, 'filtros Todos + 4 prateleiras');
+  assert.equal((home.match(/data-shelf-filter="/g) ?? []).length, 6, 'filtros Todos + 5 prateleiras');
   assert.match(home, /class="hero__laptop/);
   assert.match(home, /class="hero__phone/);
 });

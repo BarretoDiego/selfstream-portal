@@ -1,0 +1,456 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import AppIcon from '../components/AppIcon.astro';
+import Icon from '../components/Icon.astro';
+import { SUITE_APPS, binaryDownloadLinks, releasesUrl, sourceRepoUrl } from '../data/apps';
+import { SITE } from '../data/site';
+import { APP_LINES, appColor, callNumber } from '../lib/catalog';
+import { buildBreadcrumbSchema } from '../lib/seo';
+
+const siteBase = Astro.site?.toString().replace(/\/+$/, '') || SITE.url;
+const apps = SUITE_APPS.slice().sort((a, b) => a.order - b.order);
+const jsonLd = buildBreadcrumbSchema(
+  [
+    { name: 'Início', path: '/' },
+    { name: 'Downloads', path: '/downloads' },
+  ],
+  siteBase,
+);
+
+const HUB_REPO = 'https://github.com/BarretoDiego/selfstream-hub';
+---
+
+<BaseLayout
+  title="Downloads — Executáveis para macOS, Windows e Linux"
+  description={`Baixe executáveis prontos para macOS, Windows e Linux de todos os 15 aplicativos do ${SITE.name}, conecte ao Lobby e publique na sua rede privada Tailscale ou Headscale.`}
+  canonicalPath="/downloads"
+  keywords={[
+    `download ${SITE.name.toLowerCase()}`,
+    'executáveis macos windows linux',
+    'tailscale homelab',
+    'self-hosted open source',
+    'lobby pareamento',
+  ]}
+  jsonLd={jsonLd}
+>
+  <section class="section section--hero dl-hero">
+    <div class="container">
+      <nav aria-label="Navegação estrutural">
+        <ol class="breadcrumbs">
+          <li><a href="/">Início</a></li>
+          <li aria-hidden="true">/</li>
+          <li aria-current="page">Downloads</li>
+        </ol>
+      </nav>
+
+      <div class="page-head">
+        <h1>Baixe para macOS, Windows e Linux</h1>
+        <p class="page-lead">
+          Cada um dos 15 aplicativos do {SITE.name} é um repositório independente com executáveis
+          compilados para <strong>macOS</strong>, <strong>Windows</strong> e <strong>Linux</strong>
+          (além de Docker e código-fonte via Git submodules). Instale só um app ou toda a suíte
+          conectada pelo <strong>Lobby</strong> via Tailscale.
+        </p>
+        <div class="dl-hero__actions">
+          <a href="#executaveis" class="btn btn--primary btn--lg">
+            <Icon name="download" size={18} /> Escolher aplicativo
+          </a>
+          <a href="#como-conectar" class="btn btn--secondary btn--lg">
+            Conectar com Tailscale + Lobby
+          </a>
+          <a href={HUB_REPO} target="_blank" rel="noopener noreferrer" class="btn btn--ghost btn--lg">
+            <Icon name="github" size={18} /> Repositório principal
+          </a>
+        </div>
+      </div>
+
+      <div class="dl-suite-box">
+        <div class="dl-suite-box__copy">
+          <h2>Quer a suíte inteira em um comando?</h2>
+          <p>
+            O repositório principal <code>BarretoDiego/selfstream-hub</code> reúne a arquitetura
+            compartilhada e vincula todos os 15 apps + Portal como <strong>Git submodules</strong>.
+          </p>
+        </div>
+        <pre class="code-block dl-code" tabindex="0" aria-label="Comando para clonar a suíte completa com submódulos"><code>git clone --recurse-submodules https://github.com/BarretoDiego/selfstream-hub.git</code></pre>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="executaveis">
+    <div class="container">
+      <div class="section-header">
+        <h2>Executáveis por aplicativo (15 apps)</h2>
+        <p>
+          Escolha seu sistema operacional abaixo ou acesse a página de Releases do GitHub para
+          baixar binários, checksums <code>SHA256SUMS.txt</code> e notas de versão.
+        </p>
+      </div>
+
+      <div class="os-filter" role="group" aria-label="Filtrar por sistema operacional">
+        <button type="button" class="os-pill is-active" data-os-filter="all" aria-pressed="true">Todos os sistemas</button>
+        <button type="button" class="os-pill" data-os-filter="macOS" aria-pressed="false">macOS</button>
+        <button type="button" class="os-pill" data-os-filter="Windows" aria-pressed="false">Windows</button>
+        <button type="button" class="os-pill" data-os-filter="Linux" aria-pressed="false">Linux</button>
+      </div>
+
+      <div class="dl-grid" id="downloads-grid">
+        {apps.map((app) => {
+          const links = binaryDownloadLinks(app);
+          const repo = sourceRepoUrl(app);
+          const relUrl = releasesUrl(app);
+          return (
+            <article class="dl-card" style={`--app:${appColor(app.slug)}`}>
+              <div class="dl-card__head">
+                <AppIcon slug={app.slug} size={22} variant="solid" />
+                <div class="dl-card__title">
+                  <h3>
+                    <a href={`/apps/${app.slug}`}>{app.name}</a>
+                  </h3>
+                  <p>{APP_LINES[app.slug]}</p>
+                </div>
+                <span class="dl-card__port">:{callNumber(app)}</span>
+              </div>
+
+              <ul class="dl-links" aria-label={`Downloads do ${app.name}`}>
+                {links.map((item) => (
+                  <li data-os={item.os}>
+                    <a href={item.url} target="_blank" rel="noopener noreferrer" class="dl-btn">
+                      <Icon name="download" size={15} />
+                      <span>
+                        <strong>{item.label}</strong>
+                        <small>{item.filename}</small>
+                      </span>
+                    </a>
+                  </li>
+                ))}
+              </ul>
+
+              <div class="dl-card__foot">
+                <a href={relUrl} target="_blank" rel="noopener noreferrer">Todas as releases</a>
+                {repo && <a href={repo} target="_blank" rel="noopener noreferrer">Código-fonte</a>}
+                <a href={`/apps/${app.slug}#rede`}>Tailscale / Caddy</a>
+              </div>
+            </article>
+          );
+        })}
+      </div>
+    </div>
+  </section>
+
+  <section class="section section--subtle" id="como-conectar">
+    <div class="container">
+      <div class="section-header">
+        <h2>Como integrar tudo de forma seamless com Tailscale e Lobby</h2>
+        <p>
+          Em menos de 5 minutos, todos os apps rodando no seu Mac, Windows, Linux ou homelab se
+          descobrem automaticamente na sua malha privada — sem abrir nenhuma porta no roteador.
+        </p>
+      </div>
+
+      <ol class="steps-grid">
+        <li class="step-card">
+          <span class="step-num">1</span>
+          <h3>Conecte seus aparelhos na malha privada</h3>
+          <p>
+            Instale o <a href="https://tailscale.com/download" target="_blank" rel="noopener noreferrer">Tailscale</a>
+            (Modo Easy, grátis até 100 aparelhos) ou suba seu próprio <a href="/docs/headscale-self-hosted">Headscale + Caddy</a>.
+            Ative o MagicDNS e o HTTPS no painel do Tailscale.
+          </p>
+        </li>
+        <li class="step-card">
+          <span class="step-num">2</span>
+          <h3>Inicie o Lobby (hub central)</h3>
+          <p>
+            Baixe e rode o executável do <a href="/apps/lobby">Lobby</a> no servidor ou computador
+            principal e exponha apenas na sua rede privada:
+          </p>
+          <pre class="code-block" tabindex="0"><code>tailscale serve --bg --https=8510 http://127.0.0.1:4510</code></pre>
+        </li>
+        <li class="step-card">
+          <span class="step-num">3</span>
+          <h3>Rode os aplicativos que você quiser</h3>
+          <p>
+            Baixe os executáveis (ou rode via Docker) de qualquer app acima e publique a porta
+            correspondente via <code>tailscale serve</code>. Todo app expõe
+            <code>/.well-known/suite-service.json</code> automaticamente.
+          </p>
+          <pre class="code-block" tabindex="0"><code>tailscale serve --bg --https=8480 http://127.0.0.1:4880</code></pre>
+        </li>
+        <li class="step-card">
+          <span class="step-num">4</span>
+          <h3>Pareie uma vez pelo QR Code</h3>
+          <p>
+            Abra o Lobby em <code>https://&lt;seu-host&gt;.&lt;sua-tailnet&gt;.ts.net:8510</code>,
+            escaneie o QR Code no celular ou computador e confirme o código de 6 dígitos
+            (HMAC-SHA256). O Lobby lista cada serviço ativo e emite convites seguros para amigos.
+          </p>
+        </li>
+      </ol>
+
+      <div class="dl-docs-links">
+        <a href="/docs/inicio-rapido" class="btn btn--primary">Ler guia completo de Início Rápido</a>
+        <a href="/docs/tailscale-easy" class="btn btn--secondary">Modo Easy (Tailscale)</a>
+        <a href="/docs/headscale-self-hosted" class="btn btn--secondary">Full Self-Hosted (Headscale)</a>
+        <a href="/docs/pareamento" class="btn btn--ghost">Protocolo de Pareamento</a>
+      </div>
+    </div>
+  </section>
+</BaseLayout>
+
+<script is:inline>
+  (function () {
+    var buttons = document.querySelectorAll('[data-os-filter]');
+    var items = document.querySelectorAll('#downloads-grid [data-os]');
+    buttons.forEach(function (btn) {
+      btn.addEventListener('click', function () {
+        var target = btn.getAttribute('data-os-filter');
+        buttons.forEach(function (b) {
+          var active = b === btn;
+          b.classList.toggle('is-active', active);
+          b.setAttribute('aria-pressed', String(active));
+        });
+        items.forEach(function (li) {
+          var show = target === 'all' || li.getAttribute('data-os') === target;
+          li.hidden = !show;
+        });
+      });
+    });
+  })();
+</script>
+
+<style>
+  .dl-hero__actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin-top: 22px;
+  }
+
+  .dl-suite-box {
+    margin-top: 32px;
+    padding: 20px 24px;
+    border-radius: var(--radius-lg, 16px);
+    background: var(--surface);
+    border: 1px solid var(--line);
+    display: grid;
+    gap: 14px;
+  }
+
+  .dl-suite-box h2 {
+    font-size: 1.08rem;
+    margin: 0 0 6px;
+  }
+
+  .dl-suite-box p {
+    margin: 0;
+    color: var(--ink-muted);
+    font-size: 0.94rem;
+  }
+
+  .dl-code {
+    margin: 0;
+  }
+
+  .os-filter {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-bottom: 24px;
+  }
+
+  .os-pill {
+    border: 1px solid var(--line);
+    background: var(--surface);
+    color: var(--ink);
+    padding: 8px 16px;
+    border-radius: 999px;
+    font: inherit;
+    font-size: 0.9rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background 150ms ease, border-color 150ms ease, color 150ms ease;
+  }
+
+  .os-pill.is-active {
+    background: var(--ink);
+    color: var(--bg);
+    border-color: var(--ink);
+  }
+
+  .dl-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(310px, 1fr));
+    gap: 20px;
+  }
+
+  .dl-card {
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-radius: var(--radius-lg, 16px);
+    padding: 20px;
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+  }
+
+  .dl-card__head {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+  }
+
+  .dl-card__title {
+    min-width: 0;
+    flex: 1;
+  }
+
+  .dl-card__title h3 {
+    margin: 0;
+    font-size: 1.06rem;
+  }
+
+  .dl-card__title h3 a {
+    text-decoration: none;
+    color: var(--ink);
+  }
+
+  .dl-card__title h3 a:hover {
+    text-decoration: underline;
+  }
+
+  .dl-card__title p {
+    margin: 2px 0 0;
+    font-size: 0.86rem;
+    color: var(--ink-muted);
+  }
+
+  .dl-card__port {
+    font-family: var(--font-mono, ui-monospace, monospace);
+    font-size: 0.8rem;
+    font-weight: 600;
+    color: var(--ink-muted);
+    background: var(--bg-subtle, var(--bg));
+    padding: 3px 8px;
+    border-radius: 6px;
+    border: 1px solid var(--line);
+  }
+
+  .dl-links {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: grid;
+    gap: 8px;
+  }
+
+  .dl-btn {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 9px 12px;
+    border-radius: 10px;
+    border: 1px solid var(--line);
+    background: var(--bg);
+    color: var(--ink);
+    text-decoration: none;
+    font-size: 0.88rem;
+    transition: border-color 150ms ease, transform 150ms ease;
+  }
+
+  .dl-btn:hover {
+    border-color: var(--app, var(--accent));
+    transform: translateY(-1px);
+  }
+
+  .dl-btn span {
+    display: flex;
+    flex-direction: column;
+    min-width: 0;
+  }
+
+  .dl-btn strong {
+    font-size: 0.88rem;
+    line-height: 1.2;
+  }
+
+  .dl-btn small {
+    font-family: var(--font-mono, ui-monospace, monospace);
+    font-size: 0.75rem;
+    color: var(--ink-muted);
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+
+  .dl-card__foot {
+    margin-top: auto;
+    padding-top: 12px;
+    border-top: 1px solid var(--line);
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+    font-size: 0.84rem;
+  }
+
+  .dl-card__foot a {
+    color: var(--ink-muted);
+    text-decoration: none;
+    font-weight: 500;
+  }
+
+  .dl-card__foot a:hover {
+    color: var(--ink);
+    text-decoration: underline;
+  }
+
+  .steps-grid {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+    gap: 20px;
+  }
+
+  .step-card {
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-radius: var(--radius-lg, 16px);
+    padding: 22px;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+  }
+
+  .step-num {
+    width: 30px;
+    height: 30px;
+    border-radius: 999px;
+    background: var(--ink);
+    color: var(--bg);
+    display: inline-grid;
+    place-items: center;
+    font-weight: 700;
+    font-size: 0.88rem;
+  }
+
+  .step-card h3 {
+    margin: 0;
+    font-size: 1.02rem;
+  }
+
+  .step-card p {
+    margin: 0;
+    font-size: 0.9rem;
+    color: var(--ink-muted);
+    line-height: 1.55;
+  }
+
+  .dl-docs-links {
+    margin-top: 28px;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+  }
+</style>

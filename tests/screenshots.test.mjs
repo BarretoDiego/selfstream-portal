@@ -6,7 +6,7 @@ import sharp from 'sharp';
 const index = JSON.parse(await readFile('src/data/screenshots.json', 'utf8'));
 
 /** Apps ainda sem captura real: a ficha mostra o estado pendente. */
-const PENDING_CAPTURES = new Set(['enxame']);
+const PENDING_CAPTURES = new Set(['enxame', 'esteira']);
 
 test('fichas declaram cobertura real e referenciam variantes responsivas válidas', async () => {
   const apps = await readdir('dist/apps', { withFileTypes: true });
@@ -39,8 +39,8 @@ test('fichas declaram cobertura real e referenciam variantes responsivas válida
       }
     }
   }
-  assert.equal(verifiedApps, 11);
-  assert.equal(PENDING_CAPTURES.size, 1);
+  assert.equal(verifiedApps, 13);
+  assert.equal(PENDING_CAPTURES.size, 2);
 });
 
 test('guias exibem somente a captura pertinente ao fluxo', async () => {

@@ -1100,6 +1100,95 @@
       "legacyName": "Cinemateca"
     }
   ],
+  "muro": [
+    {
+      "file": "galeria-desktop.png",
+      "feature": "Galeria e ateliê de projetos",
+      "platform": "Desktop",
+      "alt": "Galeria do Muro no desktop mostrando projetos .muro sincronizados, paletas e opções de tela livre e muro 3D",
+      "caption": "Galeria de projetos .muro com sincronização pela malha, histórico de versões e abertura instantânea em WebGL2.",
+      "variants": [
+        {
+          "file": "/screenshots/muro/133a61c1c9fa8294385d.webp",
+          "width": 480,
+          "height": 300
+        },
+        {
+          "file": "/screenshots/muro/e6ca4b0aa71ee0fea37a.webp",
+          "width": 720,
+          "height": 450
+        },
+        {
+          "file": "/screenshots/muro/f547486fed3f437d9a6e.webp",
+          "width": 960,
+          "height": 600
+        },
+        {
+          "file": "/screenshots/muro/68a93e6d4a329fe7b345.webp",
+          "width": 1440,
+          "height": 900
+        }
+      ]
+    },
+    {
+      "file": "letras-desktop.png",
+      "feature": "Letras, vetores e estêncil",
+      "platform": "Desktop",
+      "alt": "Editor do Muro no desktop com ferramentas de letras vetoriais, spray com escorrido e controle de camadas",
+      "caption": "Ferramentas de graffiti e lettering com curvas vetoriais, spray com física de escorrido e camadas.",
+      "variants": [
+        {
+          "file": "/screenshots/muro/a579573317f71d7c8689.webp",
+          "width": 480,
+          "height": 300
+        },
+        {
+          "file": "/screenshots/muro/23ad40ca3dde5f2538ad.webp",
+          "width": 720,
+          "height": 450
+        },
+        {
+          "file": "/screenshots/muro/4f23bc1e0782548879e0.webp",
+          "width": 960,
+          "height": 600
+        },
+        {
+          "file": "/screenshots/muro/9868da5653daf9d58b1d.webp",
+          "width": 1440,
+          "height": 900
+        }
+      ]
+    },
+    {
+      "file": "grade-desktop.png",
+      "feature": "Grade de perspectiva e projetor",
+      "platform": "Desktop",
+      "alt": "Tela de desenho do Muro com grade de perspectiva ativa e barra lateral de pincéis e cores",
+      "caption": "Grade de perspectiva, modo estêncil e projetor para composição precisa em tela livre ou muro 3D.",
+      "variants": [
+        {
+          "file": "/screenshots/muro/cc4fcfb085f867dcab87.webp",
+          "width": 480,
+          "height": 300
+        },
+        {
+          "file": "/screenshots/muro/059cf31c1a2f35cbefe7.webp",
+          "width": 720,
+          "height": 450
+        },
+        {
+          "file": "/screenshots/muro/616c8a9e3775b9c660d1.webp",
+          "width": 960,
+          "height": 600
+        },
+        {
+          "file": "/screenshots/muro/e73a6acabac4ba75a7a7.webp",
+          "width": 1440,
+          "height": 900
+        }
+      ]
+    }
+  ],
   "nota-bene": [
     {
       "file": "notas-rapidas.png",
@@ -1430,6 +1519,124 @@
         }
       ],
       "legacyName": "Fototeca"
+    }
+  ],
+  "sarau": [
+    {
+      "file": "home-desktop.png",
+      "feature": "Início e escolha de modo",
+      "platform": "Desktop",
+      "alt": "Tela inicial do Sarau no macOS com acesso rápido aos modos DJ, Pads e Estúdio conectados ao Acervo",
+      "caption": "Tela inicial do Sarau com atalho direto para DJ, Pads/Sampler e Estúdio sobre o acervo do homelab.",
+      "variants": [
+        {
+          "file": "/screenshots/sarau/d50e5b133a9b8f230445.webp",
+          "width": 480,
+          "height": 360
+        },
+        {
+          "file": "/screenshots/sarau/71c9d967501c564ae3f8.webp",
+          "width": 720,
+          "height": 540
+        },
+        {
+          "file": "/screenshots/sarau/301291bdb4abcc09b169.webp",
+          "width": 960,
+          "height": 720
+        },
+        {
+          "file": "/screenshots/sarau/79ae8d935a29fa178a2a.webp",
+          "width": 1024,
+          "height": 768
+        }
+      ]
+    },
+    {
+      "file": "dj-decks.png",
+      "feature": "Modo DJ com decks e mixer",
+      "platform": "Desktop",
+      "alt": "Interface de DJ do Sarau com dois decks, formas de onda, controles de pitch, EQ e crossfader",
+      "caption": "Decks sincronizados com formas de onda em tempo real, análise de BPM/tom e leitura direta da biblioteca do Vitrola.",
+      "variants": [
+        {
+          "file": "/screenshots/sarau/aec13778985bd513cb85.webp",
+          "width": 480,
+          "height": 360
+        },
+        {
+          "file": "/screenshots/sarau/cb683d0f4fbab348ed3c.webp",
+          "width": 720,
+          "height": 540
+        },
+        {
+          "file": "/screenshots/sarau/e18f12991b2d050c7612.webp",
+          "width": 960,
+          "height": 720
+        },
+        {
+          "file": "/screenshots/sarau/8af45c270423c6b2d45b.webp",
+          "width": 1024,
+          "height": 768
+        }
+      ]
+    },
+    {
+      "file": "pads-sampler.png",
+      "feature": "Modo Pads e sampler estilo MPC",
+      "platform": "Desktop",
+      "alt": "Grade de pads do Sarau carregada com samples WAV do Acervo e controles de volume e envelope",
+      "caption": "Sampler de 16 pads com baixa latência em Rust, bancos sincronizados pelo Acervo e gravação de loops.",
+      "variants": [
+        {
+          "file": "/screenshots/sarau/2704330ed78dc1108e95.webp",
+          "width": 480,
+          "height": 360
+        },
+        {
+          "file": "/screenshots/sarau/60378ae8303695aea617.webp",
+          "width": 720,
+          "height": 540
+        },
+        {
+          "file": "/screenshots/sarau/b80889c53b7817b6044c.webp",
+          "width": 960,
+          "height": 720
+        },
+        {
+          "file": "/screenshots/sarau/21069d0701cb1de77f76.webp",
+          "width": 1024,
+          "height": 768
+        }
+      ]
+    },
+    {
+      "file": "studio-daw.png",
+      "feature": "Estúdio multipista (DAW)",
+      "platform": "Desktop",
+      "alt": "Linha do tempo multipista do Estúdio do Sarau com faixas de áudio importadas, metrônomo e mixer",
+      "caption": "Estúdio multipista para arranjos, gravação de takes e exportação direto no motor de áudio em Rust.",
+      "variants": [
+        {
+          "file": "/screenshots/sarau/05aaee635d775e3f1a97.webp",
+          "width": 480,
+          "height": 360
+        },
+        {
+          "file": "/screenshots/sarau/7eb971ac1e572b5dba78.webp",
+          "width": 720,
+          "height": 540
+        },
+        {
+          "file": "/screenshots/sarau/b89b4cdf07637c2b11ee.webp",
+          "width": 960,
+          "height": 720
+        },
+        {
+          "file": "/screenshots/sarau/c65ac7d72e5738dcb674.webp",
+          "width": 1024,
+          "height": 768
+        }
+      ]
     }
   ],
   "vitrola": [

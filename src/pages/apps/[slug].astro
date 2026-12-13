@@ -4,7 +4,7 @@ import FilmSources from '../../components/FilmSources.astro';
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import AppIcon from '../../components/AppIcon.astro';
 import Icon from '../../components/Icon.astro';
-import { SUITE_APPS, getAppBySlug, sourceRepoUrl, type DistributionStatus, type SuiteApp } from '../../data/apps';
+import { SUITE_APPS, binaryDownloadLinks, getAppBySlug, releasesUrl, sourceRepoUrl, type DistributionStatus, type SuiteApp } from '../../data/apps';
 import { getEcosystemById } from '../../data/ecosystem';
 import { PLATFORM_ICONS } from '../../data/icons';
 import { SITE } from '../../data/site';
@@ -30,6 +30,8 @@ const { app } = Astro.props;
 const siteBase = Astro.site?.toString().replace(/\/+$/, '') || SITE.url;
 const color = appColor(app.slug);
 const repoUrl = sourceRepoUrl(app);
+const appDownloads = binaryDownloadLinks(app);
+const appReleasesUrl = releasesUrl(app);
 
 const deps = app.dependencies
   .map((id) => getEcosystemById(id))
@@ -114,14 +116,14 @@ const jsonLd = [
           <p class="app-hero__tagline">{app.tagline}</p>
           <p class="app-hero__replaces"><Icon name="sync" size={16} />Alternativa a {app.replaces}</p>
           <div class="app-hero__actions">
-            {repoUrl ? (
-              <a href={repoUrl} target="_blank" rel="noopener noreferrer" class="btn btn--primary">
+            <a href="#baixar" class="btn btn--primary">
+              <Icon name="download" size={18} /> Baixar executável
+            </a>
+            {repoUrl && (
+              <a href={repoUrl} target="_blank" rel="noopener noreferrer" class="btn btn--secondary">
                 <Icon name="github" size={18} /> Código no GitHub
               </a>
-            ) : (
-              <a href="/docs/inicio-rapido" class="btn btn--primary">Guia de instalação</a>
             )}
-            {repoUrl && <a href="/docs/inicio-rapido" class="btn btn--secondary">Guia de instalação</a>}
             {shots.length > 0 && <a href="#capturas" class="btn btn--ghost">Ver capturas</a>}
           </div>
         </div>
@@ -349,7 +351,38 @@ const jsonLd = [
     </div>
   </section>
 
-  <section class="section" id="distribuicao">
+  <section class="section" id="baixar" style={`--app:${color}`}>
+    <div class="container">
+      <div class="section-header">
+        <h2>Baixar {app.name} (macOS, Windows e Linux)</h2>
+        <p>
+          Executáveis nativos publicados via GitHub Releases, prontos para rodar no seu computador
+          ou homelab e conectar automaticamente ao <a href="/apps/lobby">Lobby</a> pela malha
+          Tailscale ou Headscale. Veja todos os apps na <a href="/downloads">Central de Downloads</a>.
+        </p>
+      </div>
+      <div class="app-dl-grid">
+        {appDownloads.map((item) => (
+          <a href={item.url} target="_blank" rel="noopener noreferrer" class="app-dl-card">
+            <span class="app-dl-card__icon"><Icon name="download" size={18} /></span>
+            <span class="app-dl-card__info">
+              <strong>{item.label}</strong>
+              <small>{item.filename}</small>
+            </span>
+          </a>
+        ))}
+        <a href={appReleasesUrl} target="_blank" rel="noopener noreferrer" class="app-dl-card app-dl-card--all">
+          <span class="app-dl-card__icon"><Icon name="github" size={18} /></span>
+          <span class="app-dl-card__info">
+            <strong>Todas as versões e SHA256SUMS</strong>
+            <small>github.com/BarretoDiego/{app.repoName}/releases</small>
+          </span>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <section class="section section--subtle" id="distribuicao">
     <div class="container split">
       <div>
         <div class="section-header">
@@ -999,6 +1032,62 @@ const jsonLd = [
   .pager__link strong {
     font-family: var(--font-display);
     font-size: 1.15rem;
+  }
+
+  .app-dl-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+    gap: 14px;
+  }
+
+  .app-dl-card {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 14px 16px;
+    border-radius: var(--radius-md, 12px);
+    border: 1px solid var(--line);
+    background: var(--surface);
+    color: var(--ink);
+    text-decoration: none;
+    transition: border-color 150ms ease, transform 150ms ease, box-shadow 150ms ease;
+  }
+
+  .app-dl-card:hover {
+    border-color: var(--app, var(--accent));
+    transform: translateY(-1px);
+    box-shadow: var(--shadow-1);
+  }
+
+  .app-dl-card__icon {
+    width: 36px;
+    height: 36px;
+    border-radius: 10px;
+    display: inline-grid;
+    place-items: center;
+    background: var(--app-tint, var(--bg-subtle));
+    color: var(--app-shape, var(--ink));
+    flex-shrink: 0;
+  }
+
+  .app-dl-card__info {
+    display: flex;
+    flex-direction: column;
+    min-width: 0;
+  }
+
+  .app-dl-card__info strong {
+    font-size: 0.94rem;
+    line-height: 1.25;
+  }
+
+  .app-dl-card__info small {
+    font-family: var(--font-mono, ui-monospace, monospace);
+    font-size: 0.76rem;
+    color: var(--ink-3);
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
   }
 
   @media (max-width: 960px) {

@@ -63,6 +63,9 @@ const ALL_SERVER_APPS = [
   'almanaque',
   'engine-room',
   'enxame',
+  'sarau',
+  'muro',
+  'esteira',
 ];
 
 export const ECOSYSTEM_PROJECTS: readonly EcosystemProject[] = [
@@ -101,7 +104,7 @@ export const ECOSYSTEM_PROJECTS: readonly EcosystemProject[] = [
     summary: 'Servidor web e proxy reverso com HTTPS automático via Let’s Encrypt.',
     roleInSuite:
       'No Modo Full Self-Hosted, termina o TLS no seu domínio para os serviços que escutam em 127.0.0.1. O Lobby exporta um Caddyfile pronto.',
-    usedBy: ['lobby', 'revela-photos', 'matine', 'vitrola', 'lume-books', 'bau-drive', 'nota-bene', 'folio', 'almanaque'],
+    usedBy: ['lobby', 'revela-photos', 'matine', 'vitrola', 'lume-books', 'bau-drive', 'nota-bene', 'folio', 'almanaque', 'sarau', 'muro', 'esteira'],
   },
   {
     id: 'wireguard',
@@ -199,7 +202,7 @@ export const ECOSYSTEM_PROJECTS: readonly EcosystemProject[] = [
     summary: 'Processamento de áudio, vídeo e imagem.',
     roleInSuite:
       'HLS por hardware (NVENC/VAAPI) no Matinê, prévias de vídeo no Revela Photos, ReplayGain e podcasts no Vitrola, figurinhas animadas no Dita Keyboard, áudio dos audiobooks no Lume Books e junção de áudio e vídeo no Folio.',
-    usedBy: ['revela-photos', 'matine', 'vitrola', 'lume-books', 'dita', 'folio'],
+    usedBy: ['revela-photos', 'matine', 'vitrola', 'lume-books', 'dita', 'folio', 'sarau'],
   },
   {
     id: 'hls-js',
@@ -390,7 +393,7 @@ export const ECOSYSTEM_PROJECTS: readonly EcosystemProject[] = [
     summary: 'Linguagem de sistemas com servidor HTTP assíncrono.',
     roleInSuite:
       'Servidores do Revela Photos e do Baú Drive e agente dos nós do Engine Room. A CLI e o servidor MCP do Enxame também são escritos em Rust.',
-    usedBy: ['revela-photos', 'bau-drive', 'engine-room'],
+    usedBy: ['revela-photos', 'bau-drive', 'engine-room', 'sarau'],
   },
   {
     id: 'rust-hyper',
@@ -413,7 +416,7 @@ export const ECOSYSTEM_PROJECTS: readonly EcosystemProject[] = [
     license: 'MIT',
     summary: 'Acesso ergonômico ao SQLite em Rust, com o SQLite embutido no binário.',
     roleInSuite: 'Banco do Revela Photos e do Baú Drive, inclusive a busca FTS5 dos documentos.',
-    usedBy: ['revela-photos', 'bau-drive'],
+    usedBy: ['revela-photos', 'bau-drive', 'sarau'],
   },
   {
     id: 'go',
@@ -425,7 +428,7 @@ export const ECOSYSTEM_PROJECTS: readonly EcosystemProject[] = [
     summary: 'Linguagem compilada com servidor HTTP na biblioteca padrão.',
     roleInSuite:
       'Servidores do Lobby, Matinê, Lume Books, Nota Bene, Folio e Almanaque, o catálogo e o importador do Vitrola e o controlador e os agentes do Enxame.',
-    usedBy: ['lobby', 'matine', 'vitrola', 'lume-books', 'nota-bene', 'folio', 'almanaque', 'enxame'],
+    usedBy: ['lobby', 'matine', 'vitrola', 'lume-books', 'nota-bene', 'folio', 'almanaque', 'enxame', 'muro', 'esteira'],
   },
   {
     id: 'go-chi',
@@ -457,7 +460,7 @@ export const ECOSYSTEM_PROJECTS: readonly EcosystemProject[] = [
     license: 'BSD-3-Clause',
     summary: 'SQLite traduzido para Go puro, sem CGO.',
     roleInSuite: 'Banco do Matinê, do catálogo do Vitrola, do Nota Bene (com FTS5), do Almanaque e do Enxame.',
-    usedBy: ['matine', 'vitrola', 'nota-bene', 'almanaque', 'enxame'],
+    usedBy: ['matine', 'vitrola', 'nota-bene', 'almanaque', 'enxame', 'muro', 'esteira'],
   },
   {
     id: 'go-sqlite3',
@@ -512,7 +515,7 @@ export const ECOSYSTEM_PROJECTS: readonly EcosystemProject[] = [
     license: 'MIT',
     summary: 'Biblioteca de interface e ferramenta de build para a web.',
     roleInSuite: 'Base das Web PWAs de quase todos os apps da suite.',
-    usedBy: ['lobby', 'revela-photos', 'matine', 'lume-books', 'bau-drive', 'nota-bene', 'folio', 'almanaque', 'enxame'],
+    usedBy: ['lobby', 'revela-photos', 'matine', 'lume-books', 'bau-drive', 'nota-bene', 'folio', 'almanaque', 'enxame', 'muro', 'esteira'],
   },
   {
     id: 'expo',
@@ -524,7 +527,7 @@ export const ECOSYSTEM_PROJECTS: readonly EcosystemProject[] = [
     summary: 'Ecossistema para apps nativos de iOS e Android.',
     roleInSuite:
       'Base dos apps móveis, com Keychain/Keystore para os tokens de pareamento e módulos nativos próprios (Swift e Kotlin) onde é preciso.',
-    usedBy: ['lobby', 'revela-photos', 'matine', 'vitrola', 'bau-drive', 'nota-bene', 'folio', 'almanaque', 'engine-room', 'enxame'],
+    usedBy: ['lobby', 'revela-photos', 'matine', 'vitrola', 'bau-drive', 'nota-bene', 'folio', 'almanaque', 'engine-room', 'enxame', 'sarau', 'esteira'],
   },
   {
     id: 'kotlin-compose',
@@ -547,7 +550,7 @@ export const ECOSYSTEM_PROJECTS: readonly EcosystemProject[] = [
     summary: 'Framework leve com núcleo em Rust para apps de desktop.',
     roleInSuite:
       'Dita Desktop (relay local e área de transferência da rede) e o app de desktop do Enxame, para macOS, Linux e Windows.',
-    usedBy: ['dita', 'enxame'],
+    usedBy: ['dita', 'enxame', 'esteira'],
   },
   {
     id: 'sqlite',
@@ -559,7 +562,7 @@ export const ECOSYSTEM_PROJECTS: readonly EcosystemProject[] = [
     summary: 'Banco embarcado em arquivo único, com busca de texto completo (FTS5).',
     roleInSuite:
       'Guarda catálogos, metadados, notas indexadas, documentos com OCR, eventos e filas sem servidor de banco: backups simples e atômicos.',
-    usedBy: ['lobby', 'revela-photos', 'matine', 'vitrola', 'bau-drive', 'nota-bene', 'folio', 'almanaque', 'enxame'],
+    usedBy: ['lobby', 'revela-photos', 'matine', 'vitrola', 'bau-drive', 'nota-bene', 'folio', 'almanaque', 'enxame', 'sarau', 'muro', 'esteira'],
   },
   {
     id: 'docker',
@@ -571,7 +574,7 @@ export const ECOSYSTEM_PROJECTS: readonly EcosystemProject[] = [
     summary: 'Empacotamento e orquestração de serviços em contêineres.',
     roleInSuite:
       'Sobe os servidores no homelab (x86_64 e arm64) com volumes isolados e bind em 127.0.0.1. O Engine Room limpa imagens sem uso e reinicia contêineres.',
-    usedBy: ['lobby', 'revela-photos', 'matine', 'vitrola', 'bau-drive', 'nota-bene', 'folio', 'almanaque', 'engine-room', 'enxame'],
+    usedBy: ['lobby', 'revela-photos', 'matine', 'vitrola', 'bau-drive', 'nota-bene', 'folio', 'almanaque', 'engine-room', 'enxame', 'sarau', 'muro', 'esteira'],
   },
   {
     id: 'rclone',

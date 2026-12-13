@@ -106,6 +106,9 @@ export const APP_COLORS: Record<string, string> = {
   dita: '#db2777',
   'engine-room': '#475569',
   enxame: '#0891b2',
+  sarau: '#9333ea',
+  muro: '#f59e0b',
+  esteira: '#059669',
 };
 
 export function appColor(slug: string): string {
@@ -113,12 +116,13 @@ export function appColor(slug: string): string {
 }
 
 /** Prateleiras usadas nos filtros do catálogo. */
-export type Shelf = 'midia' | 'conhecimento' | 'produtividade' | 'infra';
+export type Shelf = 'midia' | 'conhecimento' | 'produtividade' | 'criacao' | 'infra';
 
 export const SHELVES: Array<{ id: Shelf; label: string }> = [
   { id: 'midia', label: 'Mídia' },
   { id: 'conhecimento', label: 'Conhecimento' },
   { id: 'produtividade', label: 'Produtividade' },
+  { id: 'criacao', label: 'Criação' },
   { id: 'infra', label: 'Infra' },
 ];
 
@@ -132,9 +136,12 @@ export const APP_SHELF: Record<string, Shelf> = {
   dita: 'produtividade',
   'bau-drive': 'produtividade',
   almanaque: 'produtividade',
+  sarau: 'criacao',
+  muro: 'criacao',
   lobby: 'infra',
   'engine-room': 'infra',
   enxame: 'infra',
+  esteira: 'infra',
 };
 
 /** Uma linha que diz o que o app guarda ou faz. */
@@ -151,6 +158,9 @@ export const APP_LINES: Record<string, string> = {
   almanaque: 'Calendário e contatos',
   'engine-room': 'Saúde dos nós e serviços',
   enxame: 'Torrents e downloads na malha',
+  sarau: 'DJ, pads e estúdio multipista',
+  muro: 'Pintura, spray 3D e vetores',
+  esteira: 'CI/CD pessoal e builds locais',
 };
 
 export const CATEGORY_META: Record<AppCategory, { label: string; drawer: string; summary: string }> = {
@@ -224,6 +234,18 @@ export const CAPABILITIES: Record<string, { label: string; icon: UiIconName }> =
   'bittorrent-engine': { label: 'Torrent, HTTP e magnet', icon: 'cloud-up' },
   'inbox-routing': { label: 'Entrega na caixa de entrada dos apps', icon: 'folder' },
   'sha256-verify': { label: 'Verificação SHA-256', icon: 'shield' },
+  'dj-decks': { label: 'Decks de DJ e análise BPM/tom', icon: 'audio' },
+  'mpc-sampler': { label: 'Pads/Sampler de baixa latência', icon: 'layers' },
+  'multitrack-daw': { label: 'Estúdio multipista (DAW)', icon: 'play' },
+  'sound-library': { label: 'Acervo de samples e kits', icon: 'folder' },
+  'spray-physics': { label: 'Spray com física de escorrido', icon: 'sparkle' },
+  'vector-lettering': { label: 'Letras vetoriais e estêncil', icon: 'edit' },
+  '3d-walls': { label: 'Muros em cenários 3D', icon: 'layers' },
+  'muro-sync': { label: 'Sincronização de projetos .muro', icon: 'sync' },
+  'git-push-ci': { label: 'CI/CD via git push HTTPS', icon: 'terminal' },
+  'rootless-builds': { label: 'Builds em Docker rootless', icon: 'server' },
+  'local-attestations': { label: 'Builds locais sem duplicar trabalho', icon: 'check' },
+  'git-mirrors': { label: 'Espelhamento e status no GitHub', icon: 'open-source' },
 };
 
 export function capabilityMeta(id: string) {
@@ -258,6 +280,9 @@ export const FEATURE_ICONS: Record<string, UiIconName[]> = {
   almanaque: ['contacts', 'friends', 'mail', 'list'],
   'engine-room': ['mesh', 'pulse', 'broom', 'power', 'terminal', 'phone'],
   enxame: ['mesh', 'cloud-up', 'folder', 'shield'],
+  sarau: ['audio', 'layers', 'play', 'folder'],
+  muro: ['sparkle', 'edit', 'layers', 'sync'],
+  esteira: ['terminal', 'server', 'check', 'open-source'],
 };
 
 export function featureIcon(slug: string, index: number): UiIconName {

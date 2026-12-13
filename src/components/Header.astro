@@ -53,6 +53,11 @@ const links = NAV_LINKS.filter((item) => item.href !== '/');
         <Icon name="github" size={18} />
       </a>
 
+      <div class="lang-switch" role="group" aria-label="Idioma">
+        <button type="button" class="lang-btn" data-lang="pt-BR" aria-pressed="true">PT</button>
+        <button type="button" class="lang-btn" data-lang="en" aria-pressed="false">EN</button>
+      </div>
+
       <button
         type="button"
         id="theme-toggle"
@@ -67,7 +72,7 @@ const links = NAV_LINKS.filter((item) => item.href !== '/');
         <Icon name="sun" size={18} class="icon-sun" />
       </button>
 
-      <a href="/docs/inicio-rapido" class="btn btn--primary btn--sm install-cta">Instalar</a>
+      <a href="/downloads" class="btn btn--primary btn--sm install-cta">Baixar</a>
 
       <button
         type="button"
@@ -97,7 +102,7 @@ const links = NAV_LINKS.filter((item) => item.href !== '/');
       <a href={SITE.author.github} target="_blank" rel="noopener noreferrer" class="mobile-nav__link">
         Perfil no GitHub
       </a>
-      <a href="/docs/inicio-rapido" class="btn btn--primary mobile-nav__cta">Instalar</a>
+      <a href="/downloads" class="btn btn--primary mobile-nav__cta">Baixar</a>
     </div>
   </nav>
 </header>
@@ -133,6 +138,61 @@ const links = NAV_LINKS.filter((item) => item.href !== '/');
 
     sync();
     systemTheme.addEventListener('change', sync);
+
+    var EN_MAP = {
+      'Aplicativos': 'Apps',
+      'Downloads': 'Downloads',
+      'Ecossistema': 'Ecosystem',
+      'Integrações': 'Integrations',
+      'Documentação': 'Docs',
+      'Início': 'Home',
+      'Baixar': 'Download',
+      'A nuvem que mora na sua casa.': 'The cloud that lives at home.',
+      'Baixar executáveis': 'Download binaries',
+      'Conhecer os 15 apps': 'Explore all 15 apps',
+      'Guia Tailscale + Lobby': 'Tailscale + Lobby Guide',
+      'Baixe para macOS, Windows e Linux': 'Download for macOS, Windows & Linux',
+      'Escolher aplicativo': 'Pick an app',
+      'Conectar com Tailscale + Lobby': 'Connect with Tailscale + Lobby',
+      'Repositório principal': 'Main repository',
+      'Quinze aplicativos, uma rede privada': 'Fifteen apps, one private mesh',
+    };
+    var PT_CACHE = new WeakMap();
+    var langBtns = document.querySelectorAll('.lang-btn');
+    function applyLang(lang) {
+      root.setAttribute('data-lang', lang);
+      langBtns.forEach(function (b) {
+        b.setAttribute('aria-pressed', String(b.getAttribute('data-lang') === lang));
+      });
+      document.querySelectorAll('header a, main h1, main .btn').forEach(function (el) {
+        var walker = document.createTreeWalker(el, NodeFilter.SHOW_TEXT);
+        var node;
+        while ((node = walker.nextNode())) {
+          var raw = node.nodeValue || '';
+          var trimmed = raw.trim();
+          if (!trimmed) continue;
+          if (!PT_CACHE.has(node)) PT_CACHE.set(node, raw);
+          var orig = PT_CACHE.get(node);
+          if (lang === 'en' && EN_MAP[orig.trim()]) {
+            node.nodeValue = orig.replace(orig.trim(), EN_MAP[orig.trim()]);
+          } else if (lang !== 'en') {
+            node.nodeValue = orig;
+          }
+        }
+      });
+    }
+    var urlLang = new URLSearchParams(window.location.search).get('lang');
+    var savedLang = null;
+    try { savedLang = localStorage.getItem('suite-lang'); } catch (e) {}
+    var initLang = (urlLang === 'en' || urlLang === 'pt-BR') ? urlLang : (savedLang || 'pt-BR');
+    if (initLang === 'en') applyLang('en');
+    langBtns.forEach(function (btn) {
+      btn.addEventListener('click', function () {
+        var next = btn.getAttribute('data-lang') || 'pt-BR';
+        try { localStorage.setItem('suite-lang', next); } catch (e) {}
+        applyLang(next);
+      });
+    });
 
     if (toggle) {
       toggle.hidden = false;
@@ -340,6 +400,33 @@ const links = NAV_LINKS.filter((item) => item.href !== '/');
 
   .mobile-nav__cta {
     margin-top: 16px;
+  }
+
+  .lang-switch {
+    display: inline-flex;
+    align-items: center;
+    border: 1px solid var(--line);
+    border-radius: 999px;
+    padding: 2px;
+    background: var(--surface);
+  }
+
+  .lang-btn {
+    border: 0;
+    background: transparent;
+    color: var(--ink-2);
+    font: inherit;
+    font-size: 0.72rem;
+    font-weight: 700;
+    padding: 4px 8px;
+    border-radius: 999px;
+    cursor: pointer;
+    line-height: 1;
+  }
+
+  .lang-btn[aria-pressed="true"] {
+    background: var(--ink);
+    color: var(--bg);
   }
 
   @media (max-width: 900px) {

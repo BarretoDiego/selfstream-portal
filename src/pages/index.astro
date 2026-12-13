@@ -49,7 +49,7 @@ const offlineRows: Array<{ icon: UiIconName; label: string }> = [
 const openRows = ['Usar, estudar e modificar', 'Compartilhar melhorias sob a AGPL'];
 
 const orbit = ['revela-photos', 'matine', 'lume-books', 'bau-drive'];
-const ctaTiles = ['vitrola', 'nota-bene', 'folio', 'almanaque', 'dita', 'enxame'];
+const ctaTiles = ['vitrola', 'nota-bene', 'folio', 'almanaque', 'dita', 'enxame', 'sarau', 'muro', 'esteira'];
 ---
 
 <BaseLayout
@@ -78,14 +78,14 @@ const ctaTiles = ['vitrola', 'nota-bene', 'folio', 'almanaque', 'dita', 'enxame'
       <div class="hero__copy">
         <h1 class="hero__title" style="--d: 0ms" data-rise>A nuvem que mora na sua casa.</h1>
         <p class="hero__lead" style="--d: 90ms" data-rise>
-          Doze aplicativos self-hosted para fotos, filmes, música, livros, arquivos, notas, agenda e
-          downloads.
-          Rodam no seu homelab e chegam aos seus aparelhos por uma rede privada Tailscale ou
-          Headscale.
+          Quinze aplicativos self-hosted para fotos, filmes, música, livros, arquivos, notas, agenda,
+          downloads, criação musical, desenho e CI/CD. Rodam no seu homelab e chegam aos seus
+          aparelhos por uma rede privada Tailscale ou Headscale.
         </p>
         <div class="hero__actions" style="--d: 180ms" data-rise>
-          <a href="#aplicativos" class="btn btn--primary btn--lg">Conhecer os 12 apps <Icon name="arrow" size={18} /></a>
-          <a href="/docs/inicio-rapido" class="btn btn--secondary btn--lg">Começar a instalar</a>
+          <a href="/downloads" class="btn btn--primary btn--lg"><Icon name="download" size={18} /> Baixar executáveis</a>
+          <a href="#aplicativos" class="btn btn--secondary btn--lg">Conhecer os 15 apps <Icon name="arrow" size={18} /></a>
+          <a href="/docs/inicio-rapido" class="btn btn--ghost btn--lg">Guia Tailscale + Lobby</a>
         </div>
         <ul class="trust" style="--d: 260ms" data-rise>
           {trust.map((t) => (
@@ -155,9 +155,9 @@ const ctaTiles = ['vitrola', 'nota-bene', 'folio', 'almanaque', 'dita', 'enxame'
       </div>
     </div>
 
-    <!-- Os 12 apps em fileira -->
+    <!-- Os 15 apps em fileira -->
     <div class="container">
-      <nav class="dock" aria-label="Atalhos para os 12 aplicativos">
+      <nav class="dock" aria-label="Atalhos para os 15 aplicativos">
         <ul>
           {dock.map((app) => (
             <li>

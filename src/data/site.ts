@@ -28,7 +28,7 @@ export const SITE = {
   brand: BRAND,
   tagline: BRAND.tagline,
   description:
-    'Coleção integrada de 12 aplicativos open source (GNU AGPL-3.0-or-later) para fotos, cinema, música lossless, livros, notas, arquivos, agenda, ditado, downloads e infraestrutura, rodando no seu homelab via Tailscale ou Headscale + Caddy.',
+    'Coleção integrada de 15 aplicativos open source (GNU AGPL-3.0-or-later) para fotos, cinema, música lossless, livros, notas, arquivos, agenda, ditado, downloads, criação musical, desenho, CI/CD e infraestrutura, rodando no seu homelab via Tailscale ou Headscale + Caddy.',
   url: 'https://selfstream.org',
   locale: 'pt_BR',
   lang: 'pt-BR',
@@ -52,6 +52,7 @@ export const SITE = {
 export const NAV_LINKS = [
   { href: '/', label: 'Início' },
   { href: '/apps', label: 'Aplicativos' },
+  { href: '/downloads', label: 'Downloads' },
   { href: '/ecossistema', label: 'Ecossistema' },
   { href: '/#integracoes', label: 'Integrações' },
   { href: '/docs/inicio-rapido', label: 'Documentação' },
@@ -84,7 +85,7 @@ export const HOME_FAQ: readonly FaqItem[] = [
       'O compartilhamento combina isolamento de rede (Tailscale Sharing com Grants restritos às portas de cliente, ou ACLs HuJSON no Headscale) com convites escopados na aplicação. Amigos acessam apenas álbuns, salas de Watch Party, calendários ou catálogos autorizados — nunca portas administrativas como Lidarr, importadores ou SSH.',
   },
   {
-    question: 'Preciso instalar todos os 12 aplicativos de uma vez?',
+    question: 'Preciso instalar todos os 15 aplicativos de uma vez?',
     answer:
       'Não. Cada aplicativo funciona sozinho, com seu próprio contêiner Docker ou serviço systemd. O Lobby encontra os apps que publicam /.well-known/suite-service.json, e as pontes entre apps entram em funcionamento à medida que ficam prontas: cada ficha mostra quais já funcionam e quais estão planejadas.',
   },

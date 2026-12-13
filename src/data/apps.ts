@@ -90,6 +90,73 @@ export function sourceRepoUrl(app: Pick<SuiteApp, 'repoName' | 'sourcePublic'>):
   return app.sourcePublic ? `${GITHUB_ORG}/${app.repoName}` : null;
 }
 
+export interface BinaryDownloadLink {
+  os: 'macOS' | 'Windows' | 'Linux';
+  arch: string;
+  label: string;
+  filename: string;
+  url: string;
+}
+
+const PURE_GO_SLUGS = new Set([
+  'almanaque',
+  'lume-books',
+  'matine',
+  'nota-bene',
+  'vitrola',
+  'enxame',
+  'esteira',
+  'muro',
+]);
+
+export function releasesUrl(app: Pick<SuiteApp, 'repoName'>): string {
+  return `${GITHUB_ORG}/${app.repoName}/releases`;
+}
+
+export function binaryDownloadLinks(app: Pick<SuiteApp, 'slug' | 'repoName'>): BinaryDownloadLink[] {
+  const base = `${GITHUB_ORG}/${app.repoName}/releases/latest/download`;
+  const links: BinaryDownloadLink[] = [
+    {
+      os: 'macOS',
+      arch: 'Apple Silicon (arm64)',
+      label: 'macOS (Apple Silicon)',
+      filename: `${app.slug}-macos-arm64.tar.gz`,
+      url: `${base}/${app.slug}-macos-arm64.tar.gz`,
+    },
+    {
+      os: 'Windows',
+      arch: 'x64 (amd64)',
+      label: 'Windows (x64)',
+      filename: `${app.slug}-windows-amd64.zip`,
+      url: `${base}/${app.slug}-windows-amd64.zip`,
+    },
+    {
+      os: 'Linux',
+      arch: 'x64 (amd64)',
+      label: 'Linux (x64)',
+      filename: `${app.slug}-linux-amd64.tar.gz`,
+      url: `${base}/${app.slug}-linux-amd64.tar.gz`,
+    },
+  ];
+  if (PURE_GO_SLUGS.has(app.slug)) {
+    links.splice(1, 0, {
+      os: 'macOS',
+      arch: 'Intel (amd64)',
+      label: 'macOS (Intel)',
+      filename: `${app.slug}-macos-amd64.tar.gz`,
+      url: `${base}/${app.slug}-macos-amd64.tar.gz`,
+    });
+    links.push({
+      os: 'Linux',
+      arch: 'ARM64 (Raspberry Pi)',
+      label: 'Linux (ARM64)',
+      filename: `${app.slug}-linux-arm64.tar.gz`,
+      url: `${base}/${app.slug}-linux-arm64.tar.gz`,
+    });
+  }
+  return links;
+}
+
 export const SUITE_APPS: readonly SuiteApp[] = [
   {
     slug: 'lobby',
@@ -121,8 +188,8 @@ export const SUITE_APPS: readonly SuiteApp[] = [
     platforms: ['Web PWA', 'Android', 'iOS', 'Homelab'],
     // Conferido em apps/nucleo@f35ca0e: Dockerfile ENTRYPOINT /app/lobby (Go); server/src em Node fica como legado (start:legacy).
     stack: ['Servidor Go (biblioteca padrão + go-sqlite3)', 'SQLite embutido', 'Web React + Vite', 'Mobile Expo (React Native)', 'Legado: servidor Node.js + TypeScript, mantido como retorno'],
-    repoName: 'nucleo',
-    sourcePublic: false,
+    repoName: 'lobby',
+    sourcePublic: true,
     features: [
       {
         title: 'Pareamento único da suite',
@@ -213,8 +280,8 @@ export const SUITE_APPS: readonly SuiteApp[] = [
     platforms: ['Web PWA', 'Android', 'iOS', 'Homelab'],
     // Conferido em apps/fototeca@4e648b0: server/Dockerfile CMD revela-photos (Rust, axum); o TS em server/src não é mais executado.
     stack: ['Servidor Rust (axum + Tokio)', 'SQLite embutido (rusqlite)', 'Imagens com o crate image, WebP e ThumbHash', 'Web React + Vite', 'Mobile Expo, com módulo Swift para originais do iOS'],
-    repoName: 'fototeca',
-    sourcePublic: false,
+    repoName: 'revela-photos',
+    sourcePublic: true,
     features: [
       {
         title: 'Originais intactos no homelab',
@@ -299,8 +366,8 @@ export const SUITE_APPS: readonly SuiteApp[] = [
     platforms: ['Web PWA', 'Android', 'iOS', 'Homelab'],
     // Conferido em apps/cinemateca@397183f: Dockerfile CMD matine (Go, server-go/); Node em server/src só em build:legacy e testes antigos.
     stack: ['Servidor Go (biblioteca padrão + gorilla/websocket)', 'SQLite embutido (modernc.org/sqlite)', 'Web React + Vite + hls.js', 'Mobile Expo (React Native)', 'Legado: servidor Node.js + TypeScript, fora do runtime padrão'],
-    repoName: 'cinemateca',
-    sourcePublic: false,
+    repoName: 'matine',
+    sourcePublic: true,
     features: [
       {
         title: 'Programação editorial e mostras',
@@ -410,8 +477,8 @@ export const SUITE_APPS: readonly SuiteApp[] = [
     // Conferido em apps/discoteca@26f33ea: docker-compose sobe o catálogo Go (vitrola-catalog) e o importador Go (music-importer);
     // podcasts seguem num script Python (systemd) e o server.py antigo virou legado.
     stack: ['Catálogo e importador em Go (modernc.org/sqlite)', 'Navidrome, Beets e Lidarr via Docker Compose', 'Podcasts por script Python com yt-dlp', 'Web PWA em JavaScript', 'Mobile Expo (React Native)', 'macOS nativo em SwiftUI', 'Legado: servidor Python (server.py)'],
-    repoName: 'discoteca',
-    sourcePublic: false,
+    repoName: 'vitrola',
+    sourcePublic: true,
     features: [
       {
         title: 'Streaming lossless em FLAC',
@@ -504,8 +571,8 @@ export const SUITE_APPS: readonly SuiteApp[] = [
     // Conferido em apps/biblioteca@4f5f0c9: npm start e biblioteca.service rodam server-go/dist/lume-books (Go);
     // o servidor Node (server/index.mjs, biblioteca-node.service) fica como retorno da migração.
     stack: ['Servidor Go (biblioteca padrão)', 'Estado em arquivos JSON com gravação atômica', 'Web React + Vite + epub.js', 'Worker de áudio em Python com Kokoro e FFmpeg', 'Legado: servidor Node.js, mantido como retorno'],
-    repoName: 'biblioteca',
-    sourcePublic: false,
+    repoName: 'lume-books',
+    sourcePublic: true,
     features: [
       {
         title: 'Leitor EPUB e cópias offline',
@@ -604,7 +671,7 @@ export const SUITE_APPS: readonly SuiteApp[] = [
     // no Windows e no serviço systemd avulso (voice-relay.service) o relay ainda é o Node.js + TypeScript.
     stack: ['Teclado Android em Kotlin + Jetpack Compose', 'Relay Rust (hyper + Tokio), empacotado no Dita Desktop para macOS e Linux', 'Relay Node.js + TypeScript no Windows e no serviço systemd avulso', 'Dita Desktop em Tauri (Rust + TypeScript)'],
     repoName: 'dita',
-    sourcePublic: false,
+    sourcePublic: true,
     features: [
       {
         title: 'Ditado local ou pelas suas contas',
@@ -689,8 +756,8 @@ export const SUITE_APPS: readonly SuiteApp[] = [
     platforms: ['Web PWA', 'Android', 'iOS', 'Homelab'],
     // Conferido em apps/arquivoteca@9c3daf8: server/Dockerfile CMD baud (Rust, axum); TS só em build:legacy.
     stack: ['Servidor Rust (axum + Tokio)', 'SQLite com FTS5 (rusqlite)', 'Web React + Vite', 'Mobile Expo, com módulo TLS em Swift e Kotlin'],
-    repoName: 'arquivoteca',
-    sourcePublic: false,
+    repoName: 'bau-drive',
+    sourcePublic: true,
     features: [
       {
         title: 'Arquivos deduplicados e versionados',
@@ -775,8 +842,8 @@ export const SUITE_APPS: readonly SuiteApp[] = [
     platforms: ['Web PWA', 'Android', 'iOS', 'Homelab'],
     // Conferido em apps/caderno@3243ae7: Dockerfile CMD caderno e npm start em server-go (Go); TS em server/src não é mais executado.
     stack: ['Servidor Go (biblioteca padrão)', 'SQLite com FTS5 (modernc.org/sqlite)', 'Web React + Vite', 'Mobile Expo, com módulo TLS em Swift e Kotlin'],
-    repoName: 'caderno',
-    sourcePublic: false,
+    repoName: 'nota-bene',
+    sourcePublic: true,
     features: [
       {
         title: 'Cofre Markdown aberto',
@@ -861,8 +928,8 @@ export const SUITE_APPS: readonly SuiteApp[] = [
     platforms: ['Web PWA', 'Android', 'iOS', 'Homelab'],
     // Conferido em apps/hemeroteca@92e434c: Dockerfile ENTRYPOINT folio (Go, CGO com sqlite_fts5); Node em server/src é legado (dev:legacy).
     stack: ['Servidor Go (biblioteca padrão + go-readability)', 'SQLite com FTS5 (go-sqlite3)', 'Web React + Vite', 'Mobile Expo (React Native)', 'Legado: servidor Node.js + TypeScript, fora do runtime padrão'],
-    repoName: 'hemeroteca',
-    sourcePublic: false,
+    repoName: 'folio',
+    sourcePublic: true,
     features: [
       {
         title: 'Arquivo permanente de artigos',
@@ -947,8 +1014,8 @@ export const SUITE_APPS: readonly SuiteApp[] = [
     platforms: ['Web PWA', 'Android', 'iOS', 'macOS', 'Homelab'],
     // Conferido em apps/agenda@47c7d23: server/Dockerfile CMD agenda e npm start em server-go (Go); TS em server/src não é mais executado.
     stack: ['Servidor Go (biblioteca padrão + rrule-go)', 'SQLite embutido (modernc.org/sqlite)', 'Web React + Vite', 'Mobile Expo, com módulo TLS em Kotlin e Swift'],
-    repoName: 'agenda',
-    sourcePublic: false,
+    repoName: 'almanaque',
+    sourcePublic: true,
     features: [
       {
         title: 'CalDAV e CardDAV padrão',
@@ -1028,8 +1095,8 @@ export const SUITE_APPS: readonly SuiteApp[] = [
     // Conferido em apps/homelab@fe73982: homelab-agentd (Rust, axum) via install-homelab.sh e install-mac.sh, porta 7420;
     // /api/v1/shell, /api/v1/android/* (adb) e /api/v1/cmd/<comando>, que repassa TV e PS4 aos scripts Python do host.
     stack: ['Agente Rust (axum + Tokio)', 'Scripts Python do host para TV, PS4 e comandos', 'App Android em Expo (React Native) com módulo Kotlin'],
-    repoName: 'homelab',
-    sourcePublic: false,
+    repoName: 'engine-room',
+    sourcePublic: true,
     features: [
       {
         title: 'Agente em cada nó',
@@ -1132,7 +1199,7 @@ export const SUITE_APPS: readonly SuiteApp[] = [
     // Conferido em apps/enxame@cccb349: Dockerfile alvos enxame-server e enxame-node (Go, chi + modernc.org/sqlite); motor nativo em Go.
     stack: ['Controlador e agente em Go (chi + modernc.org/sqlite)', 'CLI e servidor MCP em Rust', 'Web React + Vite', 'Desktop Tauri e mobile Expo'],
     repoName: 'enxame',
-    sourcePublic: false,
+    sourcePublic: true,
     features: [
       {
         title: 'Controlador e agentes na malha',
@@ -1198,6 +1265,252 @@ export const SUITE_APPS: readonly SuiteApp[] = [
     tailscaleServeCmd: 'tailscale serve --bg --https=8640 http://127.0.0.1:4640',
     caddySnippet: `homelab.mesh.seudominio.com:8640 {\n  reverse_proxy 127.0.0.1:4640\n}`,
     capabilities: ['distributed-downloads', 'bittorrent-engine', 'inbox-routing', 'sha256-verify'],
+  },
+  {
+    slug: 'sarau',
+    order: 13,
+    name: 'Sarau',
+    tagline: 'DJ, pads estilo MPC e estúdio multipista sobre sua biblioteca musical.',
+    shortDescription:
+      'Estação criativa de áudio com motor DSP em Rust: decks de DJ ligados ao Vitrola, sampler de 16 pads e estúdio multipista com acervo sincronizado.',
+    longDescription:
+      `O Sarau reúne três superfícies musicais sobre o mesmo motor de áudio de baixa latência em Rust: modo DJ com decks, formas de onda e leitura direta da sua biblioteca do Vitrola; modo Pads/Sampler estilo MPC conectado ao servidor Acervo do homelab; e modo Estúdio (DAW) para arranjos, gravação de takes e exportação sem depender de assinaturas ou nuvens proprietárias.`,
+    replaces: 'djay / Koala Sampler / GarageBand em nuvem proprietária',
+    category: 'midia',
+    categoryLabel: 'Mídia & Cultura',
+    tailnetPorts: '8560–8562',
+    primaryPort: 8560,
+    localEndpoint: '127.0.0.1:4560',
+    ports: [
+      {
+        tailnetPort: '8560',
+        localPort: '127.0.0.1:4560',
+        service: 'Sarau Acervo Hub (catálogo de samples/kits, projetos, blobs, previews e Pareamento)',
+        friendAccess: 'Opcional (packs com licença compartilhável)',
+      },
+      {
+        tailnetPort: '8561',
+        localPort: '127.0.0.1:4561',
+        service: 'Sarau Worker (análise BPM/tom, previews e conversão de kits)',
+        friendAccess: 'Não (interno)',
+      },
+    ],
+    scheme: 'sarau://',
+    bundleId: 'org.selfstream.sarau',
+    suiteIds: 'adotado',
+    friendAccessSummary: 'Opcional — packs e kits com licença aberta na porta 8560.',
+    platforms: ['macOS', 'Linux', 'Windows', 'iOS', 'Android', 'Homelab'],
+    // Conferido em apps/sarau@e1482e4: motor DSP Rust (engine/) e servidor Acervo Rust (server/, axum + rusqlite).
+    stack: ['Motor de áudio DSP em Rust (ssa-core/ssa-dsp)', 'Servidor Acervo em Rust (axum + rusqlite)', 'App multiplataforma Expo (React Native)', 'CLI de análise e empacotamento em Rust'],
+    repoName: 'sarau',
+    sourcePublic: true,
+    features: [
+      {
+        title: 'Decks de DJ ligados ao Vitrola',
+        description:
+          'Misture faixas lossless direto da sua biblioteca do Vitrola com formas de onda em tempo real, análise de BPM/tom, EQ e sync.',
+      },
+      {
+        title: 'Pads e sampler estilo MPC',
+        description:
+          'Grade de pads responsiva com baixa latência em Rust, bancos de samples sincronizados do Acervo e gravação de loops.',
+      },
+      {
+        title: 'Estúdio multipista (DAW)',
+        description:
+          'Grave takes de áudio, monte padrões rítmicos e combine trilhas com mixagem e exportação local.',
+      },
+      {
+        title: 'Acervo pessoal sincronizado',
+        description:
+          'Samples, kits, projetos e cache de análise ficam no seu homelab e sincronizam entre dispositivos pela malha.',
+      },
+    ],
+    dependencies: ['tailscale', 'wireguard', 'caddy', 'docker', 'rust-axum', 'rusqlite', 'sqlite', 'ffmpeg', 'expo'],
+    distribution: [
+      { channel: 'Docker (GHCR)', status: 'pipeline', note: 'Servidor Acervo em Rust com workflow de build multiplataforma' },
+      { channel: 'Homebrew', status: 'pipeline', note: 'Workflow release-binaries gera executáveis para macOS, Windows e Linux' },
+      { channel: 'App Store', status: 'planejado', note: 'App Expo com motor nativo em Rust; sem envio à loja ainda' },
+      { channel: 'Google Play', status: 'planejado', note: 'App Expo com motor nativo em Rust; sem envio à loja ainda' },
+      { channel: 'F-Droid', status: 'planejado', note: 'Sem empacotamento F-Droid ainda' },
+    ],
+    integrations: [
+      {
+        targetSlug: 'vitrola',
+        label: 'Biblioteca musical para DJ',
+        description: 'Lê faixas, playlists e metadados do Vitrola para tocar nos decks do Sarau com análise de BPM e tom.',
+        status: 'ativa',
+      },
+      {
+        targetSlug: 'lobby',
+        label: 'Descoberta',
+        description: 'Publica /.well-known/suite-service.json e aparece no mapa de serviços do Lobby.',
+        status: 'ativa',
+      },
+    ],
+    tailscaleServeCmd: 'tailscale serve --bg --https=8560 http://127.0.0.1:4560',
+    caddySnippet: `homelab.mesh.seudominio.com:8560 {\n  reverse_proxy 127.0.0.1:4560\n}`,
+    capabilities: ['dj-decks', 'mpc-sampler', 'multitrack-daw', 'sound-library'],
+  },
+  {
+    slug: 'muro',
+    order: 14,
+    name: 'Muro',
+    tagline: 'Desenho, pintura e graffiti em WebGL2 com muros 3D e projetos sincronizados.',
+    shortDescription:
+      'Ateliê digital de pintura e graffiti: pincéis e spray com física de escorrido, vetores, letras, estêncil, muros 3D e sincronização de projetos .muro pela malha.',
+    longDescription:
+      `O Muro é o app de desenho, pintura e graffiti do ${BRAND.name}. Combina um motor de pintura em WebGL2 de alta fluidez com spray que simula pressão e escorrido, letras vetoriais, estêncil, projetor e cenários de muros em 3D. Os projetos em formato .muro e a biblioteca de pincéis, paletas e texturas ficam guardados no servidor em Go no seu homelab e sincronizam automaticamente entre web, macOS e Android.`,
+    replaces: 'Procreate / Fresco com nuvem fechada',
+    category: 'midia',
+    categoryLabel: 'Mídia & Cultura',
+    tailnetPorts: '8570–8572',
+    primaryPort: 8570,
+    localEndpoint: '127.0.0.1:4570',
+    ports: [
+      {
+        tailnetPort: '8570',
+        localPort: '127.0.0.1:4570',
+        service: 'Muro Hub (sincronização de projetos .muro, biblioteca de pincéis/paletas, Web PWA e Pareamento)',
+        friendAccess: 'Não (acervo criativo pessoal)',
+      },
+    ],
+    scheme: 'muro://',
+    bundleId: 'org.selfstream.muro',
+    suiteIds: 'adotado',
+    friendAccessSummary: 'Não — ateliê e biblioteca sincronizados apenas nos seus aparelhos.',
+    platforms: ['Web PWA', 'macOS', 'Linux', 'Windows', 'Android', 'Homelab'],
+    // Conferido em apps/muro@b2bf550: servidor Go (cmd/muro-server + modernc.org/sqlite) e editor React/WebGL2 (web/).
+    stack: ['Editor React + WebGL2 de baixa latência', 'Servidor de sincronização em Go (modernc.org/sqlite)', 'Clientes nativos macOS (Swift) e Android', 'Formato aberto de projeto .muro'],
+    repoName: 'muro',
+    sourcePublic: true,
+    features: [
+      {
+        title: 'Spray com física de escorrido',
+        description:
+          'Simulação de bicos, distância, acúmulo de tinta e escorrido em tempo real sobre WebGL2, com resposta a pressão e inclinação.',
+      },
+      {
+        title: 'Letras vetoriais, estêncil e projetor',
+        description:
+          'Construa peças de graffiti e ilustrações com curvas vetoriais editáveis, máscaras de estêncil, grade de perspectiva e projetor.',
+      },
+      {
+        title: 'Tela livre e muros em cenários 3D',
+        description:
+          'Pinte em tela livre tradicional ou projete sua arte sobre muros 3D com iluminação realista e textura de superfície.',
+      },
+      {
+        title: 'Sincronização .muro na malha',
+        description:
+          'Projetos, pincéis, paletas e histórico sincronizam com o servidor Go no seu homelab sem depender de nuvens de terceiros.',
+      },
+    ],
+    dependencies: ['tailscale', 'wireguard', 'caddy', 'docker', 'go', 'modernc-sqlite', 'sqlite', 'react-vite'],
+    distribution: [
+      { channel: 'Docker (GHCR)', status: 'pipeline', note: 'Servidor Go empacotável em contêiner; workflow de release pronto' },
+      { channel: 'Homebrew', status: 'pipeline', note: 'Workflow release-binaries gera executáveis do servidor para macOS, Windows e Linux' },
+      { channel: 'Google Play', status: 'pipeline', note: 'Fastlane e build Android configurados; sem envio à loja' },
+      { channel: 'App Store', status: 'planejado', note: 'Cliente macOS em Swift; sem envio à loja' },
+      { channel: 'F-Droid', status: 'planejado', note: 'Sem publicação de APK no F-Droid ainda' },
+    ],
+    integrations: [
+      {
+        targetSlug: 'lobby',
+        label: 'Descoberta',
+        description: 'Publica /.well-known/suite-service.json e aparece no mapa de serviços do Lobby.',
+        status: 'ativa',
+      },
+      {
+        targetSlug: 'bau-drive',
+        label: 'Exportação de artes',
+        description: 'Exportar imagens finais e arquivos .muro direto para pastas arquivadas no Baú Drive.',
+        status: 'planejada',
+      },
+    ],
+    tailscaleServeCmd: 'tailscale serve --bg --https=8570 http://127.0.0.1:4570',
+    caddySnippet: `homelab.mesh.seudominio.com:8570 {\n  reverse_proxy 127.0.0.1:4570\n}`,
+    capabilities: ['spray-physics', 'vector-lettering', '3d-walls', 'muro-sync'],
+  },
+  {
+    slug: 'esteira',
+    order: 15,
+    name: 'Esteira',
+    tagline: 'CI/CD pessoal com git push HTTPS, Docker rootless e builds sem duplicação.',
+    shortDescription:
+      'Controlador Go no homelab que recebe git push pela malha, compila em contêineres Docker rootless, espelha para o GitHub e reaproveita builds feitos localmente no Mac.',
+    longDescription:
+      `O Esteira é o motor de CI/CD pessoal do ${BRAND.name}. Ele recebe git push por HTTPS dentro da sua malha Tailscale/Headscale, executa receitas .esteira.yml em contêineres Docker rootless, publica artefatos, faz deploy e espelha os commits para o GitHub ou Bitbucket com status atualizado. A CLI local roda os mesmos jobs no seu Mac ou Linux e registra atestados por árvore Git para que nada seja compilado duas vezes.`,
+    replaces: 'GitHub Actions privados / Drone / Woodpecker CI',
+    category: 'nucleo-infra',
+    categoryLabel: 'Hub & Infraestrutura',
+    tailnetPorts: '8580–8582',
+    primaryPort: 8580,
+    localEndpoint: '127.0.0.1:4580',
+    ports: [
+      {
+        tailnetPort: '8580',
+        localPort: '127.0.0.1:4580',
+        service: 'Esteira Hub (git push HTTPS, API de pipelines/atestados, logs, Web UI e Pareamento)',
+        friendAccess: 'Não (somente o dono)',
+      },
+    ],
+    scheme: 'esteira://',
+    bundleId: 'org.selfstream.esteira',
+    suiteIds: 'adotado',
+    friendAccessSummary: 'Não — pipelines, segredos e deploys são exclusivos do dono.',
+    platforms: ['Web PWA', 'macOS', 'Linux', 'Windows', 'Android', 'iOS', 'Homelab'],
+    // Conferido em apps/esteira@6e351c7: controlador e CLI em Go (cmd/esteira + modernc.org/sqlite), web React/Vite e Tauri.
+    stack: ['Controlador e CLI em Go (modernc.org/sqlite)', 'Runners em Docker rootless', 'Web React + Vite', 'Desktop Tauri e mobile Expo'],
+    repoName: 'esteira',
+    sourcePublic: true,
+    features: [
+      {
+        title: 'Git push HTTPS na malha privada',
+        description:
+          'Envie código direto para o homelab sem expor SSH na internet, disparando pipelines definidos em .esteira.yml.',
+      },
+      {
+        title: 'Execução isolada em Docker rootless',
+        description:
+          'Cada job roda em contêiner isolado com limite de CPU, memória e timeout configuráveis, salvando logs e artefatos.',
+      },
+      {
+        title: 'Atestados locais sem retrabalho',
+        description:
+          'Rode os mesmos checks pela CLI no seu computador; o servidor reconhece o hash da árvore e evita recompilar o que já passou.',
+      },
+      {
+        title: 'Espelhamento e status no GitHub',
+        description:
+          'Espelha branches e tags para GitHub ou Bitbucket automaticamente e publica o status dos commits em cada remoto.',
+      },
+    ],
+    dependencies: ['tailscale', 'wireguard', 'caddy', 'docker', 'go', 'modernc-sqlite', 'sqlite', 'react-vite', 'tauri', 'expo'],
+    distribution: [
+      { channel: 'Homebrew', status: 'pipeline', note: 'Workflow release-binaries gera binários da CLI e controlador para macOS, Windows e Linux' },
+      { channel: 'Docker (GHCR)', status: 'pipeline', note: 'Controlador Go pronto para contêiner e serviço systemd' },
+      { channel: 'App Store', status: 'planejado', note: 'App mobile Expo para acompanhar runs; sem envio à loja' },
+      { channel: 'Google Play', status: 'planejado', note: 'App mobile Expo para acompanhar runs; sem envio à loja' },
+      { channel: 'F-Droid', status: 'nao-aplicavel', note: 'Ferramenta de CI/CD exclusiva do dono' },
+    ],
+    integrations: [
+      {
+        targetSlug: 'lobby',
+        label: 'Descoberta',
+        description: 'Expõe /.well-known/suite-service.json via kit-go e aparece no painel de serviços do Lobby.',
+        status: 'ativa',
+      },
+      {
+        targetSlug: 'engine-room',
+        label: 'Telemetria de runners',
+        description: 'Acompanhar disco, carga e contêineres dos nós de build diretamente no Engine Room.',
+        status: 'planejada',
+      },
+    ],
+    tailscaleServeCmd: 'tailscale serve --bg --https=8580 http://127.0.0.1:4580',
+    caddySnippet: `homelab.mesh.seudominio.com:8580 {\n  reverse_proxy 127.0.0.1:4580\n}`,
+    capabilities: ['git-push-ci', 'rootless-builds', 'local-attestations', 'git-mirrors'],
   },
 ];
 

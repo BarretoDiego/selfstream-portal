@@ -12,19 +12,7 @@ if (!slugs.includes(slug) || !approvedFiles.length || new Set(approvedFiles).siz
   throw new Error('Uso: npm run screenshots:import -- <app> <arquivo revisado> [...]');
 }
 
-const APP_SLUG_TO_DIR = {
-  lobby: 'nucleo',
-  'revela-photos': 'fototeca',
-  matine: 'cinemateca',
-  vitrola: 'discoteca',
-  'lume-books': 'biblioteca',
-  dita: 'dita',
-  'bau-drive': 'arquivoteca',
-  'nota-bene': 'caderno',
-  folio: 'hemeroteca',
-  almanaque: 'agenda',
-  'engine-room': 'homelab',
-};
+const APP_SLUG_TO_DIR = {};
 
 const source = await realpath(resolve(root, '..', APP_SLUG_TO_DIR[slug] ?? slug, 'docs/screenshots'));
 const manifest = JSON.parse(await readFile(resolve(source, 'manifest.json'), 'utf8'));
@@ -53,7 +41,7 @@ for (const file of approvedFiles) {
   const portrait = metadata.autoOrient.height > metadata.autoOrient.width;
   const widths = portrait ? [320, 480, 720, 960, 1600] : [480, 720, 960, 1600];
   for (const width of [...new Set(widths.map((size) => Math.min(size, metadata.autoOrient.width)))]) {
-    const { data, info } = await sharp(original).autoOrient().resize({ width }).webp({ quality: 82, effort: 6, smartSubsample: true }).toBuffer({ resolveWithObject: true });
+    const { data, info } = await sharp(original).autoOrient().flatten({ background: '#0e1116' }).resize({ width }).webp({ quality: 82, effort: 6, smartSubsample: true }).toBuffer({ resolveWithObject: true });
     const hash = createHash('sha256').update(data).digest('hex').slice(0, 20);
     variants.push({ file: `/screenshots/${slug}/${hash}.webp`, width: info.width, height: info.height, data });
   }

@@ -23,11 +23,14 @@ const ROSTER = {
   dita: 'Dita Keyboard',
   'engine-room': 'Engine Room',
   enxame: 'Enxame',
+  sarau: 'Sarau',
+  muro: 'Muro',
+  esteira: 'Esteira',
 };
 
 const appPages = pages.filter((file) => /^apps\/[^/]+\/index\.html$/.test(file));
 
-test('o roster publicado é exatamente o dos 12 apps entregues', () => {
+test('o roster publicado é exatamente o dos 15 apps entregues', () => {
   const published = appPages.map((file) => file.split('/')[1]).sort();
   assert.deepEqual(published, Object.keys(ROSTER).sort());
   for (const [slug, name] of Object.entries(ROSTER)) {
@@ -38,10 +41,12 @@ test('o roster publicado é exatamente o dos 12 apps entregues', () => {
   for (const slug of Object.keys(ROSTER)) assert.ok(sitemap.includes(`/apps/${slug}</loc>`), `sitemap sem ${slug}`);
 });
 
-test('apps em breve (Sarau, Muro) não aparecem no site publicado', () => {
-  assert.ok(!files.some((file) => /^apps\/(sarau|muro)\//.test(file)));
-  for (const file of textual) {
-    assert.doesNotMatch(read(file), /\/apps\/(sarau|muro)\b/, file);
+test('página /downloads lista executáveis macOS, Windows e Linux para os 15 apps', () => {
+  const html = read('downloads/index.html');
+  for (const slug of Object.keys(ROSTER)) {
+    assert.ok(html.includes(`${slug}-macos-arm64.tar.gz`), `downloads sem macOS para ${slug}`);
+    assert.ok(html.includes(`${slug}-windows-amd64.zip`), `downloads sem Windows para ${slug}`);
+    assert.ok(html.includes(`${slug}-linux-amd64.tar.gz`), `downloads sem Linux para ${slug}`);
   }
 });
 

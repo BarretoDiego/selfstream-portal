@@ -4,7 +4,7 @@ description: "Requisitos de hardware, filosofia de segurança sem portas públic
 section: "Fundamentos"
 order: 1
 readingTime: "5 min"
-updatedAt: "2026-11-24"
+updatedAt: "2026-12-13"
 keywords:
   - inicio rapido {{marca-minuscula}}
   - homelab linux raspberry pi
@@ -18,14 +18,14 @@ O **{{marca}}** foi projetado para rodar em hardware comum que você já possui 
 
 - **Servidor / Homelab:** qualquer PC Linux (`x86_64`), mini-PC, Raspberry Pi 4/5 (`arm64`) ou Mac ligado na sua casa.
 - **Armazenamento:** SSD/NVMe para bancos SQLite/FTS5 e previews + HD/NAS para originais de fotos, músicas lossless e filmes.
-- **Runtime:** Docker + Docker Compose (recomendado) ou binários nativos (Go e Rust) como serviços systemd ou launchd. Só o relay do Dita Keyboard no Windows ou como serviço avulso ainda pede Node.js `>= 22.18`.
+- **Runtime:** executáveis nativos prontos para **macOS, Windows e Linux** na [Central de Downloads](/downloads), Docker + Docker Compose (recomendado para homelab) ou código-fonte via Git submodules (`git clone --recurse-submodules https://github.com/BarretoDiego/selfstream-hub.git`).
 - **Rede privada:** **Tailscale** (Modo Easy) ou **Headscale + Caddy** (Modo Full Self-Hosted).
 
 > **Regra fundamental de segurança:** os servidores da suite fazem bind em `127.0.0.1` e chegam à malha pelo `tailscale serve` ou pelo Caddy. As exceções são declaradas: o agente do Engine Room escuta em `:7420` com o firewall restrito à interface `tailscale0`, e o Dita Keyboard pode abrir HTTPS na rede local (porta `3141`, com fingerprint no QR). Você **nunca** precisa abrir portas no roteador doméstico (port forwarding) nem expor painéis administrativos na internet pública.
 
 ## Escolha o seu modo de rede
 
-Os 12 aplicativos da suite operam de forma idêntica nos dois modos. A diferença está apenas em quem coordena a troca de chaves WireGuard e emite os certificados HTTPS:
+Os 15 aplicativos da suite operam de forma idêntica nos dois modos. A diferença está apenas em quem coordena a troca de chaves WireGuard e emite os certificados HTTPS:
 
 | Aspecto | Modo Easy (Tailscale) | Modo Full Self-Hosted (Headscale + Caddy) |
 |---|---|---|
@@ -54,11 +54,18 @@ No **Modo Full Self-Hosted**, aponte para o seu servidor Headscale:
 tailscale up --login-server https://headscale.seudominio.com
 ```
 
-### 2. Suba os aplicativos desejados em `127.0.0.1`
+### 2. Baixe os executáveis (macOS, Windows ou Linux) ou suba via Docker em `127.0.0.1`
 
-Você não precisa subir os 12 apps de uma vez. Comece pelos mais úteis no seu dia a dia (por exemplo, [Lobby](/apps/lobby), [Revela Photos](/apps/revela-photos) e [Nota Bene](/apps/nota-bene)):
+Você não precisa subir os 15 apps de uma vez. Comece pelo [Lobby](/apps/lobby) (o hub central que descobre e pareia os outros serviços) e pelos apps mais úteis no seu dia a dia (por exemplo, [Revela Photos](/apps/revela-photos), [Nota Bene](/apps/nota-bene) ou [Vitrola](/apps/vitrola)):
+
+- **Executáveis prontos:** baixe para **macOS, Windows ou Linux** na [Central de Downloads](/downloads) e rode o binário diretamente.
+- **Docker Compose ou código-fonte completo (submódulos):**
 
 ```bash
+# Clonar a suíte inteira com todos os 15 apps + Portal como submódulos
+git clone --recurse-submodules https://github.com/BarretoDiego/selfstream-hub.git
+cd selfstream-hub/apps/lobby
+
 # Exemplo com Docker Compose na pasta do app escolhido
 cp .env.example .env
 docker compose up -d
@@ -99,6 +106,9 @@ Consulte o registro oficial para evitar colisões ao subir múltiplos apps no me
 | [Nota Bene](/apps/nota-bene) | `8530` | `4530` | Sim (`8530`) |
 | [Folio](/apps/folio) | `8540` | `4540` | Opcional (`8540`) |
 | [Almanaque](/apps/almanaque) | `8550` | `4550` | Sim (`8550`) |
+| [Sarau](/apps/sarau) | `8560` | `4560` | Opcional (`8560`) |
+| [Muro](/apps/muro) | `8570` | `4570` | Não |
+| [Esteira](/apps/esteira) | `8580` | `4580` | Não |
 | [Enxame](/apps/enxame) | `8640` / `8641` | `4640` / `4641` | Não |
 
 > O agente do [Engine Room](/apps/engine-room) escuta na porta `7420` de cada nó, com o firewall liberando só a interface da malha, e é de uso exclusivo do dono. O [Enxame](/apps/enxame) também é só do dono: ele delega downloads aos seus nós e entrega o resultado nos apps. As faixas de portas vizinhas (por exemplo `8481–8482`) ficam reservadas no registro da suite para workers futuros.
