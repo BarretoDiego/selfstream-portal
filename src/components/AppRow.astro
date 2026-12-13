@@ -1,0 +1,111 @@
+---
+import type { SuiteApp } from '../data/apps';
+import { APP_LINES, APP_SHELF, appColor, callNumber } from '../lib/catalog';
+import AppIcon from './AppIcon.astro';
+
+interface Props {
+  app: SuiteApp;
+  headingLevel?: 3 | 4;
+}
+
+const { app, headingLevel = 4 } = Astro.props;
+const Heading = `h${headingLevel}` as 'h3' | 'h4';
+const line = APP_LINES[app.slug] ?? app.tagline;
+const platforms = app.platforms.filter((p) => p !== 'Homelab');
+---
+
+<article
+  class="row"
+  data-slug={app.slug}
+  data-shelf={APP_SHELF[app.slug]}
+  data-category={app.category}
+  style={`--app:${appColor(app.slug)}`}
+>
+  <AppIcon slug={app.slug} size={22} variant="solid" />
+  <div class="row__text">
+    <Heading class="row__name"><a href={`/apps/${app.slug}`}>{app.name}</a></Heading>
+    <p class="row__line">{line}</p>
+  </div>
+  <ul class="row__platforms" aria-label={`Plataformas de ${app.name}`}>
+    {platforms.map((p) => <li>{p}</li>)}
+  </ul>
+  <span class="row__port" title="Porta na rede privada"><span class="visually-hidden">Porta </span>{callNumber(app)}</span>
+</article>
+
+<style>
+  .row {
+    position: relative;
+    display: grid;
+    grid-template-columns: auto minmax(0, 1fr) minmax(0, 18rem) 4.5rem;
+    align-items: center;
+    gap: 6px 20px;
+    padding: 14px 0;
+  }
+
+  .row__name {
+    margin: 0;
+    font-size: var(--step-1);
+    font-weight: 600;
+    letter-spacing: -0.015em;
+  }
+
+  .row__name a {
+    color: var(--ink);
+    text-decoration: none;
+  }
+
+  /* A linha inteira é clicável pelo nome. */
+  .row__name a::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+  }
+
+  .row:hover .row__name a {
+    text-decoration: underline;
+    text-underline-offset: 4px;
+  }
+
+  .row__line {
+    margin: 2px 0 0;
+    font-size: var(--step--1);
+    color: var(--ink-2);
+  }
+
+  .row__platforms {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 4px;
+    justify-content: flex-end;
+  }
+
+  .row__platforms li {
+    padding: 1px 7px;
+    border-radius: var(--radius-sm);
+    background: var(--surface-2);
+    font-size: 0.75rem;
+    color: var(--ink-2);
+  }
+
+  .row__port {
+    font-family: var(--font-mono);
+    font-size: 0.8125rem;
+    text-align: right;
+    color: var(--ink-3);
+  }
+
+  @media (max-width: 760px) {
+    .row {
+      grid-template-columns: auto minmax(0, 1fr) auto;
+    }
+
+    .row__platforms {
+      grid-column: 2 / -1;
+      grid-row: 2;
+      justify-content: flex-start;
+    }
+  }
+</style>

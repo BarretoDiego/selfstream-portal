@@ -8,13 +8,13 @@ interface Props {
   /**
    * Todas as variantes mostram o ícone oficial do app (`public/icons/<slug>.webp`);
    * mudam só o tamanho e o acabamento (`solid`: com brilho; `tile`: com contorno suave;
-   * `bare`: compacto, sem sombra).
+   * `bare`: compacto, sem sombra; `fill`: preenche o contêiner, quadrado).
    */
-  variant?: 'solid' | 'tile' | 'bare';
+  variant?: 'solid' | 'tile' | 'bare' | 'fill';
 }
 
 const { slug, size = 22, variant = 'tile' } = Astro.props;
-const dim = Math.round(size * (variant === 'bare' ? 1.4 : 1.9));
+const dim = variant === 'fill' ? size * 4 : Math.round(size * (variant === 'bare' ? 1.4 : 1.9));
 ---
 
 <span
@@ -51,6 +51,14 @@ const dim = Math.round(size * (variant === 'bare' ? 1.4 : 1.9));
     box-shadow:
       0 0 0 1px color-mix(in srgb, white 14%, transparent),
       0 8px 20px -8px var(--app-glow);
+  }
+
+  .app-icon--fill {
+    width: 100%;
+    height: auto;
+    aspect-ratio: 1;
+    border-radius: 22.5%;
+    box-shadow: 0 0 0 1px color-mix(in srgb, white 10%, transparent);
   }
 
   .app-icon--bare {

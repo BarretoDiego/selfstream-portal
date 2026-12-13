@@ -6,10 +6,14 @@ interface Props {
   feature?: string;
   /** `lead` destaca a primeira captura em largura total. */
   layout?: 'lead' | 'grid';
+  /** Arquivo da captura já exibida como capa da página. */
+  exclude?: string;
 }
 
-const { slug, feature, layout = feature ? 'grid' : 'lead' } = Astro.props;
-const screenshots = screenshotsFor(slug).filter((capture) => !feature || capture.feature === feature);
+const { slug, feature, exclude, layout = feature || exclude ? 'grid' : 'lead' } = Astro.props;
+const screenshots = screenshotsFor(slug)
+  .filter((capture) => !feature || capture.feature === feature)
+  .filter((capture) => !exclude || capture.variants.at(-1)?.file !== exclude);
 const dialogId = `ampliar-${slug}${feature ? '-' + feature.toLowerCase().normalize('NFD').replace(/[^a-z0-9]+/g, '-') : ''}`;
 /** Capturas em retrato ficam limitadas a 34rem de altura: a largura exibida sai da proporção. */
 const PORTRAIT_MAX_HEIGHT = 544;

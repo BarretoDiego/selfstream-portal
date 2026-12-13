@@ -1,8 +1,6 @@
 ---
 import FilmSources from '../components/FilmSources.astro';
 import AppIcon from '../components/AppIcon.astro';
-import Icon from '../components/Icon.astro';
-import type { UiIconName } from '../data/icons';
 import BaseLayout from '../layouts/BaseLayout.astro';
 import {
   ECOSYSTEM_CATEGORIES,
@@ -21,14 +19,6 @@ const categoryOrder: EcosystemCategory[] = [
   'clientes-infra',
   'protocolos',
 ];
-
-const categoryIcons: Record<EcosystemCategory, UiIconName> = {
-  rede: 'mesh',
-  midia: 'play',
-  'ia-busca': 'sparkle',
-  'clientes-infra': 'layers',
-  protocolos: 'sync',
-};
 
 const jsonLd = buildBreadcrumbSchema(
   [
@@ -83,7 +73,6 @@ const jsonLd = buildBreadcrumbSchema(
         <nav class="eco-jump" aria-label="Categorias do ecossistema">
           {categoryOrder.map((catKey) => (
             <a href={`#cat-${catKey}`}>
-              <Icon name={categoryIcons[catKey]} size={18} />
               <span>{ECOSYSTEM_CATEGORIES[catKey].label}</span>
               <span class="eco-jump__count">{ECOSYSTEM_PROJECTS.filter((p) => p.category === catKey).length}</span>
             </a>
@@ -93,18 +82,15 @@ const jsonLd = buildBreadcrumbSchema(
     </div>
   </section>
 
-  {categoryOrder.map((catKey, idx) => {
+  {categoryOrder.map((catKey) => {
     const meta = ECOSYSTEM_CATEGORIES[catKey];
     const items = ECOSYSTEM_PROJECTS.filter((p) => p.category === catKey);
     return (
-      <section id={`cat-${catKey}`} class:list={['section', { 'section--subtle': idx % 2 === 0 }]}>
+      <section id={`cat-${catKey}`} class="section section--rule">
         <div class="container">
           <div class="section-header eco-section-head">
-            <span class="eco-section-icon"><Icon name={categoryIcons[catKey]} size={24} /></span>
-            <div>
-              <h2>{meta.label}</h2>
-              <p>{meta.description}</p>
-            </div>
+            <h2>{meta.label}</h2>
+            <p>{meta.description}</p>
           </div>
 
           <div class="eco-grid">
@@ -138,11 +124,11 @@ const jsonLd = buildBreadcrumbSchema(
                 </div>
                 <footer class="eco-card__links">
                   <a href={project.url} target="_blank" rel="noopener noreferrer">
-                    Site oficial <Icon name="external" size={14} />
+                    Site oficial
                   </a>
                   {project.repoUrl && project.repoUrl !== project.url && (
                     <a href={project.repoUrl} target="_blank" rel="noopener noreferrer">
-                      Código-fonte <Icon name="external" size={14} />
+                      Código-fonte
                     </a>
                   )}
                 </footer>
@@ -158,18 +144,18 @@ const jsonLd = buildBreadcrumbSchema(
 
 <style>
   .eco-head {
-    max-width: 52rem;
+    max-width: 56rem;
   }
 
   .eco-head h1 {
-    font-size: clamp(2.4rem, 5.5vw, 4.2rem);
-    
-    line-height: 0.98;
-    margin-bottom: 16px;
+    font-size: var(--step-5);
+    letter-spacing: -0.035em;
+    line-height: 1;
+    margin-bottom: 18px;
   }
 
   .eco-lead {
-    font-size: 1.1rem;
+    font-size: var(--step-1);
     max-width: 60ch;
     margin-bottom: 26px;
   }
@@ -177,120 +163,108 @@ const jsonLd = buildBreadcrumbSchema(
   .eco-jump {
     display: flex;
     flex-wrap: wrap;
-    gap: 8px;
+    gap: 8px 24px;
   }
 
   .eco-jump a {
     display: inline-flex;
-    align-items: center;
+    align-items: baseline;
     gap: 8px;
-    min-height: 44px;
-    padding: 8px 14px;
-    border: 1px solid var(--line-strong);
-    border-radius: var(--radius-sm);
-    background: var(--surface);
-    font-family: var(--font-display);
     font-weight: 600;
-    font-size: 0.95rem;
     text-decoration: none;
+    color: var(--ink);
+    border-bottom: 1px solid var(--line-strong);
+    padding-bottom: 2px;
   }
 
   .eco-jump a:hover {
-    border-color: var(--ink);
-    color: var(--ink);
+    border-color: var(--accent);
   }
 
   .eco-jump__count {
-    
+    font-family: var(--font-mono);
+    font-size: 0.8125rem;
     color: var(--ink-3);
+  }
+
+  .section--rule {
+    border-top: 1px solid var(--line);
   }
 
   .eco-section-head {
-    display: flex;
-    gap: 18px;
-    align-items: flex-start;
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    gap: 8px clamp(24px, 5vw, 72px);
+    align-items: start;
   }
 
-  .eco-section-icon {
-    flex-shrink: 0;
-    display: inline-grid;
-    place-items: center;
-    width: 52px;
-    height: 52px;
-    border-radius: 50%;
-    border: 1.5px solid var(--ink);
-    margin-top: 2px;
+  .eco-section-head h2 {
+    font-size: var(--step-3);
+    letter-spacing: -0.03em;
+  }
+
+  .eco-section-head p {
+    margin: 0;
+    color: var(--ink-2);
+    font-size: var(--step-1);
+    max-width: 52ch;
   }
 
   .eco-grid {
-    display: grid;
-    grid-template-columns: repeat(auto-fill, minmax(min(100%, 340px), 1fr));
-    gap: 20px;
+    margin-top: clamp(24px, 4vw, 40px);
+    border-top: 1px solid var(--line-strong);
   }
 
   .eco-card {
-    display: flex;
-    flex-direction: column;
-    gap: 12px;
-    padding: 22px;
-    background: var(--surface);
-    border: 1px solid var(--line);
-    border-radius: var(--radius-md);
-    box-shadow: var(--shadow-1);
-    scroll-margin-top: calc(var(--header-h) + 24px);
-    min-width: 0;
-  }
-
-  .eco-card:target {
-    border-color: var(--accent);
-    box-shadow: 0 0 0 3px var(--accent-soft), var(--shadow-1);
+    display: grid;
+    grid-template-columns: minmax(0, 3fr) minmax(0, 5fr) minmax(0, 4fr);
+    gap: 8px clamp(20px, 3vw, 40px);
+    align-content: start;
+    padding: 20px 0;
+    border-bottom: 1px solid var(--line);
+    scroll-margin-top: calc(var(--header-h) + 16px);
   }
 
   .eco-card__top {
-    display: flex;
-    flex-wrap: wrap;
-    justify-content: space-between;
-    align-items: baseline;
-    gap: 6px 12px;
-    padding-bottom: 10px;
-    border-bottom: 2px solid var(--accent);
+    display: grid;
+    gap: 2px;
+    align-content: start;
   }
 
   .eco-card__top h3 {
-    font-size: 1.35rem;
-    
+    font-size: var(--step-1);
   }
 
   .eco-card__license {
-    font-family: var(--font-display);
-    font-size: 0.84rem;
+    font-size: 0.8125rem;
     color: var(--ink-3);
+  }
+
+  .eco-card p {
+    margin: 0;
+    font-size: var(--step--1);
   }
 
   .eco-card__summary {
-    margin: 0;
     color: var(--ink);
-    font-size: 0.98rem;
   }
 
   .eco-card__role {
-    margin: 0;
-    font-size: 0.93rem;
-    line-height: 1.6;
+    grid-column: 2;
+    color: var(--ink-2);
   }
 
   .eco-card__apps {
-    margin-top: auto;
-    padding-top: 12px;
-    border-top: 1px dashed var(--line);
+    grid-column: 3;
+    grid-row: 1 / span 3;
+    display: grid;
+    gap: 8px;
+    align-content: start;
   }
 
   .eco-card__apps-label {
-    display: block;
-    font-family: var(--font-display);
-    font-size: 0.86rem;
+    font-size: 0.8125rem;
     color: var(--ink-3);
-    margin-bottom: 8px;
   }
 
   .eco-card__apps ul {
@@ -299,39 +273,41 @@ const jsonLd = buildBreadcrumbSchema(
     padding: 0;
     display: flex;
     flex-wrap: wrap;
-    gap: 6px;
+    gap: 4px 14px;
   }
 
   .eco-card__apps a {
     display: inline-flex;
     align-items: center;
     gap: 6px;
-    padding: 2px 8px 2px 2px;
-    border: 1px solid var(--line);
-    border-radius: var(--radius-sm);
-    font-family: var(--font-display);
-    font-size: 0.84rem;
-    font-weight: 600;
-    text-decoration: none;
+    font-size: 0.8125rem;
     color: var(--ink-2);
+    text-decoration: none;
   }
 
   .eco-card__apps a:hover {
-    border-color: var(--ink);
     color: var(--ink);
+    text-decoration: underline;
   }
 
   .eco-card__links {
+    grid-column: 2;
     display: flex;
-    flex-wrap: wrap;
-    gap: 16px;
-    font-family: var(--font-display);
-    font-size: 0.9rem;
+    gap: 20px;
+    font-size: var(--step--1);
   }
 
-  .eco-card__links a {
-    display: inline-flex;
-    align-items: center;
-    gap: 5px;
+  @media (max-width: 900px) {
+    .eco-section-head,
+    .eco-card {
+      grid-template-columns: minmax(0, 1fr);
+    }
+
+    .eco-card__role,
+    .eco-card__apps,
+    .eco-card__links {
+      grid-column: auto;
+      grid-row: auto;
+    }
   }
 </style>

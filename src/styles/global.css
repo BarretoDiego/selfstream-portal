@@ -34,7 +34,7 @@ body {
   font-family: var(--font-sans);
   font-size: 1rem;
   line-height: 1.6;
-  font-feature-settings: 'cv11', 'ss01';
+  font-variant-numeric: proportional-nums;
   background: var(--bg);
   color: var(--ink);
   overflow-x: clip;
@@ -84,9 +84,9 @@ h2,
 h3,
 h4 {
   font-family: var(--font-display);
-  font-weight: 750;
-  line-height: 1.08;
-  letter-spacing: -0.02em;
+  font-weight: 600;
+  line-height: 1.1;
+  letter-spacing: -0.022em;
   color: var(--ink);
   margin: 0;
   text-wrap: balance;

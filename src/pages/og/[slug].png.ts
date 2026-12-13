@@ -70,7 +70,7 @@ function svg({ title, subtitle, eyebrow, color }: Card): string {
       <stop offset="1" stop-color="${color}" stop-opacity="0"/>
     </radialGradient>
   </defs>
-  <rect width="1200" height="630" fill="#07131A"/>
+  <rect width="1200" height="630" fill="#101214"/>
   <rect width="1200" height="630" fill="url(#glow)"/>
   <rect x="80" y="96" width="96" height="10" rx="5" fill="${color}"/>
   <g transform="translate(980 70) scale(4.2)" fill="none">
@@ -78,7 +78,7 @@ function svg({ title, subtitle, eyebrow, color }: Card): string {
     <path d="m5 16.2 11 5.6 11-5.6M5 21.4l11 5.6 11-5.6" stroke="${color}" stroke-width="2" stroke-linejoin="round"/>
   </g>
   <text x="80" y="170" font-family="${font}" font-size="34" font-weight="600" fill="#9fb6bc">${escape(eyebrow)}</text>
-  <text x="76" y="${170 + titleSize + 40}" font-family="${font}" font-size="${titleSize}" font-weight="800" fill="#F0F5F5" letter-spacing="-2">${escape(title)}</text>
+  <text x="76" y="${170 + titleSize + 40}" font-family="${font}" font-size="${titleSize}" font-weight="800" fill="#F5F6F6" letter-spacing="-2">${escape(title)}</text>
   ${sub
     .map(
       (line, i) =>

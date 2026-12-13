@@ -1,6 +1,6 @@
 import { expect, test } from '@playwright/test';
 
-test('o comando longo da home pode ser rolado com o teclado em 360px', async ({ page }) => {
+test('o comando longo da home cabe em 360px e segue focável pelo teclado', async ({ page }) => {
   await page.setViewportSize({ width: 360, height: 800 });
   await page.goto('/');
   const code = page.locator('pre[aria-label="Comandos para publicar na malha"]');
@@ -8,8 +8,7 @@ test('o comando longo da home pode ser rolado com o teclado em 360px', async ({ 
   await expect(code).toHaveAttribute('tabindex', '0');
   await code.focus();
   await expect(code).toBeFocused();
-  await page.keyboard.press('ArrowRight');
-  await expect.poll(() => code.evaluate((block) => block.scrollLeft)).toBeGreaterThan(0);
+  await expect.poll(() => code.evaluate((block) => block.scrollWidth <= block.clientWidth + 1)).toBe(true);
 });
 
 test('ampliar captura exibe a imagem e devolve o foco ao fechar com Escape', async ({ page }) => {
@@ -92,7 +91,7 @@ test('tema escolhido é anunciado e persiste na próxima página', async ({ page
   await toggle.click();
   await expect(toggle).toHaveAttribute('aria-pressed', 'true');
   await expect(page.locator('html')).toHaveAttribute('data-theme', 'dark');
-  await expect(page.locator('meta[name="theme-color"]').first()).toHaveAttribute('content', '#07131A');
+  await expect(page.locator('meta[name="theme-color"]').first()).toHaveAttribute('content', '#101214');
   await page.goto('/apps');
   await expect(toggle).toHaveAttribute('aria-pressed', 'true');
   await expect(page.locator('html')).toHaveAttribute('data-theme', 'dark');
@@ -109,13 +108,13 @@ test('tema acompanha o sistema até o usuário escolher um tema', async ({ page 
   await expect(toggle).toHaveAttribute('aria-pressed', 'false');
   await page.emulateMedia({ colorScheme: 'dark' });
   await expect(toggle).toHaveAttribute('aria-pressed', 'true');
-  await expect(themeColor).toHaveAttribute('content', '#07131A');
+  await expect(themeColor).toHaveAttribute('content', '#101214');
   await toggle.click();
   await expect(toggle).toHaveAttribute('aria-pressed', 'false');
   await page.emulateMedia({ colorScheme: 'light' });
   await page.emulateMedia({ colorScheme: 'dark' });
   await expect(toggle).toHaveAttribute('aria-pressed', 'false');
-  await expect(themeColor).toHaveAttribute('content', '#F0F5F5');
+  await expect(themeColor).toHaveAttribute('content', '#F5F6F6');
 });
 
 test('a constelação permite consultar, limpar e seguir a ponte com teclado', async ({ page }) => {

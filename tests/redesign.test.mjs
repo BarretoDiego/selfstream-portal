@@ -54,18 +54,15 @@ for (const [index, slug] of slugs.entries()) {
   });
 }
 
-test('a página inicial mostra ícone, cartão e nó da constelação de todos os apps', () => {
+test('a página inicial mostra ícone, linha do catálogo e nó da constelação de todos os apps', () => {
   const home = read('index.html');
   const catalog = home.slice(home.indexOf('id="catalogo"'), home.indexOf('id="integracoes"'));
   for (const slug of slugs) {
     assert.ok(home.includes(`data-app-icon="${slug}"`), slug);
-    assert.ok(catalog.includes(`data-slug="${slug}"`), `cartão ${slug}`);
+    assert.ok(catalog.includes(`data-slug="${slug}"`), `linha ${slug}`);
     assert.ok(home.includes(`data-node="${slug}"`), `nó ${slug}`);
   }
-  assert.equal((home.match(/<article class="showcase/g) ?? []).length, 3, 'vitrine com 3 apps');
-  assert.equal((home.match(/data-shelf-filter="/g) ?? []).length, 6, 'filtros Todos + 5 prateleiras');
-  assert.match(home, /class="hero__laptop/);
-  assert.match(home, /class="hero__phone/);
+  assert.equal((home.match(/<figure class="inuse__item/g) ?? []).length, 4, 'quatro capturas em uso');
 });
 
 test('toggle de tema presente e persistido com try/catch em todas as páginas', () => {
@@ -168,18 +165,17 @@ test('home traz benefícios, três passos numerados e a constelação', () => {
     assert.ok(home.includes(`id="${id}"`), id);
   }
   const steps = home.slice(home.indexOf('id="como-funciona"'), home.indexOf('id="integracoes"'));
-  assert.equal((steps.match(/<li class="step(?: astro-[a-z0-9]+)?"/g) ?? []).length, 3);
-  assert.equal((home.match(/<article class="perk /g) ?? []).length, 4, 'quatro benefícios');
-  assert.match(home, /nav class="dock(?: astro-[a-z0-9]+)?"/, 'fileira com os 16 apps');
+  assert.equal((steps.match(/<li(?: class="[^"]*")?>/g) ?? []).length, 3);
+  const principles = home.slice(home.indexOf('class="principles'), home.indexOf('id="modos-de-rede"'));
+  assert.equal((principles.match(/<li(?: class="[^"]*")?>/g) ?? []).length, 4, 'quatro benefícios');
+  assert.match(home, /nav class="shelf(?: astro-[a-z0-9]+)?"/, 'fileira com os 16 apps');
 });
 
-test('cada recurso das fichas de app tem ícone próprio', () => {
+test('cada ficha de app lista ao menos três recursos', () => {
   for (const slug of slugs) {
     const html = read(`apps/${slug}/index.html`);
-    const features = (html.match(/<article class="feature(?: astro-[a-z0-9]+)?"/g) ?? []).length;
-    const icons = (html.match(/class="feature__icon(?: astro-[a-z0-9]+)?"/g) ?? []).length;
-    assert.ok(features >= 3, `${slug}: recursos`);
-    assert.equal(icons, features, `${slug}: ícone por recurso`);
+    const list = html.match(/<ul class="features[^"]*">([\s\S]*?)<\/ul>/)?.[1] ?? '';
+    assert.ok((list.match(/<li(?: class="[^"]*")?>/g) ?? []).length >= 3, `${slug}: recursos`);
   }
 });
 

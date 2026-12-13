@@ -4,82 +4,82 @@
    O tema vem de `color-scheme`: o sistema (prefers-color-scheme) por padrão
    e o escolhido pelo botão via [data-theme='light' | 'dark'] na raiz.
 
-   Identidade: petróleo profundo e verde-água (a rede privada) com um toque
-   âmbar (a luz acesa da casa). Cada app tem cor própria (--app), usada só em
-   formas e ícones; veja APP_COLORS em src/lib/catalog.ts.
-   Tipos: Bricolage Grotesque (títulos), Inter (texto), monoespaçada do sistema (código).
+   Identidade: grafite neutro, sem tinta de cor nas superfícies. Quem traz cor
+   são os ícones dos apps (ilustrações saturadas) e um único verde-água de
+   interação. Cada app tem cor própria (--app), usada só em formas pequenas;
+   veja APP_COLORS em src/lib/catalog.ts.
+   Tipos: IBM Plex Sans (títulos e texto; largura condensada em portas e
+   números) e IBM Plex Mono (código, portas, comandos).
    ========================================================================== */
 
 :root {
   color-scheme: light dark;
 
   /* Tipografia */
-  --font-display: 'Bricolage Grotesque Variable', 'Bricolage Fallback', system-ui, sans-serif;
-  --font-sans: 'Inter Variable', 'Inter Fallback', system-ui, -apple-system, 'Segoe UI', sans-serif;
-  --font-mono: ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, 'Roboto Mono', 'Liberation Mono', monospace;
+  --font-display: 'IBM Plex Sans Variable', 'Plex Fallback', system-ui, sans-serif;
+  --font-sans: 'IBM Plex Sans Variable', 'Plex Fallback', system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --font-mono: 'IBM Plex Mono', ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, monospace;
 
   --step--1: 0.875rem;
   --step-0: 1rem;
   --step-1: 1.125rem;
   --step-2: clamp(1.25rem, 1.1rem + 0.6vw, 1.5rem);
-  --step-3: clamp(1.6rem, 1.3rem + 1.4vw, 2.2rem);
-  --step-4: clamp(1.9rem, 1.4rem + 2.4vw, 3rem);
-  --step-5: clamp(2.6rem, 1.6rem + 5vw, 5.4rem);
+  --step-3: clamp(1.6rem, 1.3rem + 1.2vw, 2.1rem);
+  --step-4: clamp(1.9rem, 1.4rem + 2vw, 2.8rem);
+  --step-5: clamp(2.5rem, 1.6rem + 4.4vw, 4.8rem);
 
   /* Superfícies e tinta */
-  --bg: light-dark(#f0f5f5, #07131a);
-  --surface: light-dark(#ffffff, #0d1f28);
-  --surface-2: light-dark(#e6eeee, #122a35);
-  --surface-3: light-dark(#dbe7e7, #17333f);
-  --ink: light-dark(#0a1a20, #e8f1f2);
-  --ink-2: light-dark(#34454c, #b9cbcf);
-  --ink-3: light-dark(#536870, #8fa6ac);
-  --line: light-dark(#d7e2e2, #1c3843);
-  --line-strong: light-dark(#bccdcd, #2b4e59);
+  --bg: light-dark(#f5f6f6, #101214);
+  --surface: light-dark(#ffffff, #16191c);
+  --surface-2: light-dark(#eceeef, #1c2024);
+  --surface-3: light-dark(#e1e4e6, #252a2f);
+  --ink: light-dark(#14181b, #e9eae8);
+  --ink-2: light-dark(#3d464c, #b6bbbf);
+  --ink-3: light-dark(#5a646b, #8b9298);
+  --line: light-dark(#dcdfe1, #262b30);
+  --line-strong: light-dark(#c3c8cb, #383f45);
 
-  /* Marca: verde-água (interação) e âmbar (luz acesa, só em detalhes) */
-  --accent: light-dark(#0b766e, #2dd4bf);
-  --accent-strong: light-dark(#08564f, #5eead4);
-  --accent-soft: light-dark(#d5efec, rgba(45, 212, 191, 0.13));
-  --on-accent: light-dark(#ffffff, #04251f);
-  --glow: light-dark(#d97706, #fbbf24);
-  --glow-soft: light-dark(#fdebd0, rgba(251, 191, 36, 0.14));
+  /* Interação: um único verde-água. Âmbar só em detalhes raros. */
+  --accent: light-dark(#0b6f66, #3fd4bd);
+  --accent-strong: light-dark(#07534c, #7be8d6);
+  --accent-soft: light-dark(#dcefec, rgba(63, 212, 189, 0.12));
+  --on-accent: light-dark(#ffffff, #04201b);
+  --glow: light-dark(#a8530a, #f0b429);
+  --glow-soft: light-dark(#f6e8d6, rgba(240, 180, 41, 0.12));
 
-  --ok: light-dark(#0f7a5c, #34d399);
-  --ok-soft: light-dark(#d9f1e8, rgba(52, 211, 153, 0.13));
+  --ok: light-dark(#0f7a5c, #3ddc97);
+  --ok-soft: light-dark(#dbf0e7, rgba(61, 220, 151, 0.12));
 
   /* Faixa escura (constelação e CTA): igual nos dois temas */
-  --band: #06141a;
-  --band-2: #0c2129;
-  --band-ink: #e4f0f1;
-  --band-ink-2: #9db4b9;
-  --band-line: #1a3640;
-  --band-accent: #2dd4bf;
+  --band: #0c0e10;
+  --band-2: #14171a;
+  --band-ink: #e9eae8;
+  --band-ink-2: #a3aab0;
+  --band-line: #262b30;
+  --band-accent: #3fd4bd;
 
-  /* Aurora do herói e das fichas: manchas de luz suaves */
-  --aurora-a: light-dark(rgba(11, 118, 110, 0.16), rgba(45, 212, 191, 0.16));
-  --aurora-b: light-dark(rgba(217, 119, 6, 0.13), rgba(251, 191, 36, 0.1));
-  --grid-dot: light-dark(rgba(10, 26, 32, 0.12), rgba(232, 241, 242, 0.1));
+  /* Sem manchas de luz: as superfícies são lisas. */
+  --aurora-a: transparent;
+  --aurora-b: transparent;
+  --grid-dot: light-dark(rgba(20, 24, 27, 0.1), rgba(233, 234, 232, 0.07));
 
-  --bg-code: light-dark(#f3f7f7, #081419);
-  --bg-callout: light-dark(#e4f1ef, #12303a);
+  --bg-code: light-dark(#eef0f1, #0c0e10);
+  --bg-callout: light-dark(#e6efee, #172321);
 
-  /* Sombras */
-  --shadow-1: 0 1px 2px light-dark(rgba(10, 26, 32, 0.06), rgba(0, 0, 0, 0.4));
-  --shadow-2: 0 2px 4px light-dark(rgba(10, 26, 32, 0.04), rgba(0, 0, 0, 0.3)),
-    0 16px 36px -14px light-dark(rgba(10, 26, 32, 0.22), rgba(0, 0, 0, 0.7));
-  --shadow-3: 0 30px 60px -24px light-dark(rgba(10, 26, 32, 0.38), rgba(0, 0, 0, 0.85)),
-    0 12px 24px -12px light-dark(rgba(10, 26, 32, 0.2), rgba(0, 0, 0, 0.5));
+  /* Sombras: só para o que flutua de verdade (janelas de captura, menus). */
+  --shadow-1: 0 1px 2px light-dark(rgba(20, 24, 27, 0.06), rgba(0, 0, 0, 0.4));
+  --shadow-2: 0 10px 28px -14px light-dark(rgba(20, 24, 27, 0.24), rgba(0, 0, 0, 0.7));
+  --shadow-3: 0 32px 64px -28px light-dark(rgba(20, 24, 27, 0.4), rgba(0, 0, 0, 0.85));
 
-  /* Forma e layout */
-  --radius-sm: 8px;
-  --radius-md: 14px;
-  --radius-lg: 22px;
-  --radius-xl: 30px;
+  /* Forma e layout: cantos pequenos e hierárquicos */
+  --radius-sm: 4px;
+  --radius-md: 6px;
+  --radius-lg: 8px;
+  --radius-xl: 12px;
   --radius-pill: 999px;
 
-  --max-w: 1200px;
-  --header-h: 68px;
+  --max-w: 1180px;
+  --header-h: 64px;
   --gutter: clamp(16px, 4vw, 32px);
   --ease: cubic-bezier(0.22, 0.7, 0.2, 1);
 
@@ -108,13 +108,10 @@
 [style*='--app'] {
   --app-shape: light-dark(var(--app), color-mix(in srgb, var(--app) 62%, white));
   --app-tint: light-dark(
-    color-mix(in srgb, var(--app) 12%, white),
-    color-mix(in srgb, var(--app) 24%, #0d1f28)
+    color-mix(in srgb, var(--app) 9%, white),
+    color-mix(in srgb, var(--app) 16%, #16191c)
   );
-  --app-wash: light-dark(
-    color-mix(in srgb, var(--app) 8%, #f0f5f5),
-    color-mix(in srgb, var(--app) 14%, #07131a)
-  );
+  --app-wash: var(--bg);
   --app-deep: color-mix(in srgb, var(--app) 72%, black);
   /* Cor do app segura para texto pequeno (contraste AA sobre --app-tint). */
   --app-ink: light-dark(color-mix(in srgb, var(--app) 58%, black), color-mix(in srgb, var(--app) 45%, white));
