@@ -73,7 +73,7 @@ for (const page of pages) {
     for (const type of requiredTypes) {
       assert.ok(schemas.some((schema) => schema['@type'] === type && schema['@context'] === 'https://schema.org'), type);
     }
-    assert.doesNotMatch(html, /sua-tailnet\.ts\.net/i);
+    assert.doesNotMatch(html, /tail[0-9a-f]{5,}\.ts\.net/i);
   });
 }
 

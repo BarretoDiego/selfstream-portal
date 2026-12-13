@@ -88,7 +88,7 @@ test('nenhum host *.ts.net pessoal nos artefatos publicados', () => {
     for (const [host] of content.matchAll(/\b(?:[a-z0-9-]+\.)+ts\.net\b/gi)) {
       assert.ok(allowed.has(host.toLowerCase()), `${file}: host ${host}`);
     }
-    assert.doesNotMatch(content, /sua-tailnet/i, file);
+    assert.doesNotMatch(content, /tail[0-9a-f]{5,}/i, file);
   }
 });
 
