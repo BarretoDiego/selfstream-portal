@@ -2,7 +2,7 @@
 import BaseLayout from '../layouts/BaseLayout.astro';
 import AppIcon from '../components/AppIcon.astro';
 import Icon from '../components/Icon.astro';
-import { SUITE_APPS, binaryDownloadLinks, releasesUrl, sourceRepoUrl } from '../data/apps';
+import { SUITE_APPS, binaryDownloadLinks, homebrewInstallCmd, releasesUrl, sourceRepoUrl, terminalInstallCmd } from '../data/apps';
 import { SITE } from '../data/site';
 import { APP_LINES, appColor, callNumber } from '../lib/catalog';
 import { buildBreadcrumbSchema } from '../lib/seo';
@@ -66,13 +66,19 @@ const HUB_REPO = 'https://github.com/BarretoDiego/selfstream-hub';
 
       <div class="dl-suite-box">
         <div class="dl-suite-box__copy">
-          <h2>Quer a suíte inteira em um comando?</h2>
+          <h2>Três formas de instalar qualquer app (DMG, Homebrew ou Terminal)</h2>
           <p>
-            O repositório principal <code>BarretoDiego/selfstream-hub</code> reúne a arquitetura
-            compartilhada e vincula todos os 16 apps + Portal como <strong>Git submodules</strong>.
+            No macOS, cada app oferece <strong>.dmg</strong>, cask no tap <code>barretodiego/tap</code>
+            e instalador via <code>curl</code> (que limpa a quarentena do Gatekeeper). No Windows,
+            use o <code>.zip</code> ou o instalador PowerShell (<code>install.ps1</code>). Para a suíte inteira em código-fonte, clone com Git submodules:
           </p>
         </div>
-        <pre class="code-block dl-code" tabindex="0" aria-label="Comando para clonar a suíte completa com submódulos"><code>git clone --recurse-submodules https://github.com/BarretoDiego/selfstream-hub.git</code></pre>
+        <div class="dl-quick-cmds">
+          <pre class="code-block dl-code" tabindex="0" aria-label="Instalar via Homebrew"><code>brew install --cask barretodiego/tap/lobby</code></pre>
+          <pre class="code-block dl-code" tabindex="0" aria-label="Instalar via Terminal macOS ou Linux"><code>curl -fsSL https://selfsuite.diegobarreto.dev/install.sh | bash -s -- lobby</code></pre>
+          <pre class="code-block dl-code" tabindex="0" aria-label="Instalar via PowerShell no Windows"><code>&amp; ([scriptblock]::Create((irm https://selfsuite.diegobarreto.dev/install.ps1))) lobby</code></pre>
+          <pre class="code-block dl-code" tabindex="0" aria-label="Clonar a suíte completa com submódulos"><code>git clone --recurse-submodules https://github.com/BarretoDiego/selfstream-hub.git</code></pre>
+        </div>
       </div>
     </div>
   </section>
@@ -125,6 +131,11 @@ const HUB_REPO = 'https://github.com/BarretoDiego/selfstream-hub';
                   </li>
                 ))}
               </ul>
+
+              <div class="dl-cli-box">
+                <code>{homebrewInstallCmd(app)}</code>
+                <code>{terminalInstallCmd(app)}</code>
+              </div>
 
               <div class="dl-card__foot">
                 <a href={relUrl} target="_blank" rel="noopener noreferrer">Todas as releases</a>
@@ -250,6 +261,27 @@ const HUB_REPO = 'https://github.com/BarretoDiego/selfstream-hub';
 
   .dl-code {
     margin: 0;
+  }
+
+  .dl-quick-cmds {
+    display: grid;
+    gap: 8px;
+  }
+
+  .dl-cli-box {
+    display: grid;
+    gap: 6px;
+    padding: 10px 12px;
+    border-radius: 10px;
+    background: var(--bg);
+    border: 1px solid var(--line);
+    overflow-x: auto;
+  }
+
+  .dl-cli-box code {
+    font-size: 0.75rem;
+    white-space: nowrap;
+    color: var(--ink-muted);
   }
 
   .os-filter {

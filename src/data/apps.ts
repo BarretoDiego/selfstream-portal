@@ -120,7 +120,7 @@ export function binaryDownloadLinks(app: Pick<SuiteApp, 'slug' | 'repoName'>): B
       {
         os: 'macOS',
         arch: 'Universal (Apple Silicon + Intel)',
-        label: 'macOS (DMG assinado)',
+        label: 'macOS (.dmg assinado)',
         filename: 'AltSpace.dmg',
         url: `${base}/AltSpace.dmg`,
       },
@@ -129,8 +129,15 @@ export function binaryDownloadLinks(app: Pick<SuiteApp, 'slug' | 'repoName'>): B
   const links: BinaryDownloadLink[] = [
     {
       os: 'macOS',
-      arch: 'Apple Silicon (arm64)',
-      label: 'macOS (Apple Silicon)',
+      arch: 'Instalador DMG (Apple Silicon)',
+      label: 'macOS (.dmg)',
+      filename: `${app.slug}-macos.dmg`,
+      url: `${base}/${app.slug}-macos.dmg`,
+    },
+    {
+      os: 'macOS',
+      arch: 'Binário Apple Silicon (arm64)',
+      label: 'macOS (CLI/Server arm64)',
       filename: `${app.slug}-macos-arm64.tar.gz`,
       url: `${base}/${app.slug}-macos-arm64.tar.gz`,
     },
@@ -150,7 +157,7 @@ export function binaryDownloadLinks(app: Pick<SuiteApp, 'slug' | 'repoName'>): B
     },
   ];
   if (PURE_GO_SLUGS.has(app.slug)) {
-    links.splice(1, 0, {
+    links.splice(2, 0, {
       os: 'macOS',
       arch: 'Intel (amd64)',
       label: 'macOS (Intel)',
@@ -166,6 +173,17 @@ export function binaryDownloadLinks(app: Pick<SuiteApp, 'slug' | 'repoName'>): B
     });
   }
   return links;
+}
+
+export function homebrewInstallCmd(app: Pick<SuiteApp, 'slug'>): string {
+  return `brew install --cask barretodiego/tap/${app.slug}`;
+}
+
+export function terminalInstallCmd(app: Pick<SuiteApp, 'slug'>): string {
+  if (app.slug === 'altspace') {
+    return 'curl -fsSL https://altspace.diegobarreto.dev/install.sh | bash';
+  }
+  return `curl -fsSL https://selfsuite.diegobarreto.dev/install.sh | bash -s -- ${app.slug}`;
 }
 
 export const SUITE_APPS: readonly SuiteApp[] = [

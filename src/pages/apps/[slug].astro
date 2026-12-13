@@ -4,7 +4,7 @@ import FilmSources from '../../components/FilmSources.astro';
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import AppIcon from '../../components/AppIcon.astro';
 import Icon from '../../components/Icon.astro';
-import { SUITE_APPS, binaryDownloadLinks, getAppBySlug, releasesUrl, sourceRepoUrl, type DistributionStatus, type SuiteApp } from '../../data/apps';
+import { SUITE_APPS, binaryDownloadLinks, getAppBySlug, homebrewInstallCmd, releasesUrl, sourceRepoUrl, terminalInstallCmd, type DistributionStatus, type SuiteApp } from '../../data/apps';
 import { getEcosystemById } from '../../data/ecosystem';
 import { PLATFORM_ICONS } from '../../data/icons';
 import { SITE } from '../../data/site';
@@ -32,6 +32,8 @@ const color = appColor(app.slug);
 const repoUrl = sourceRepoUrl(app);
 const appDownloads = binaryDownloadLinks(app);
 const appReleasesUrl = releasesUrl(app);
+const appBrewCmd = homebrewInstallCmd(app);
+const appTermCmd = terminalInstallCmd(app);
 
 const deps = app.dependencies
   .map((id) => getEcosystemById(id))
@@ -354,12 +356,23 @@ const jsonLd = [
   <section class="section" id="baixar" style={`--app:${color}`}>
     <div class="container">
       <div class="section-header">
-        <h2>Baixar {app.name} (macOS, Windows e Linux)</h2>
+        <h2>Baixar {app.name} (DMG, Homebrew, Terminal, Windows e Linux)</h2>
         <p>
-          Executáveis nativos publicados via GitHub Releases, prontos para rodar no seu computador
-          ou homelab e conectar automaticamente ao <a href="/apps/lobby">Lobby</a> pela malha
-          Tailscale ou Headscale. Veja todos os apps na <a href="/downloads">Central de Downloads</a>.
+          Três caminhos para o mesmo app, no padrão do <a href="/apps/altspace">AltSpace</a>:
+          instale por <strong>Homebrew</strong>, por <strong>Terminal</strong> (sem aviso do
+          Gatekeeper no macOS) ou baixe diretamente o <strong>.dmg</strong>, <strong>.zip</strong>
+          ou <strong>.tar.gz</strong>. Veja todos na <a href="/downloads">Central de Downloads</a>.
         </p>
+      </div>
+      <div class="snippets app-install-methods">
+        <div class="snippet">
+          <h3><Icon name="terminal" size={18} /> Homebrew (macOS)</h3>
+          <pre class="code-block" tabindex="0" aria-label={`Comando Homebrew para ${app.name}`}><code>{appBrewCmd}</code></pre>
+        </div>
+        <div class="snippet">
+          <h3><Icon name="download" size={18} /> Terminal (macOS / Linux)</h3>
+          <pre class="code-block" tabindex="0" aria-label={`Comando Terminal para ${app.name}`}><code>{appTermCmd}</code></pre>
+        </div>
       </div>
       <div class="app-dl-grid">
         {appDownloads.map((item) => (
