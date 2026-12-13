@@ -1,21 +1,20 @@
 ---
-import Icon from './Icon.astro';
-import { APP_ICONS, type AppIconName } from '../data/icons';
 import { appColor } from '../lib/catalog';
 
 interface Props {
   slug: string;
-  /** Tamanho do traço em px; o ladrilho ocupa ~1.9× esse valor. */
+  /** Tamanho-base em px; o ícone ocupa ~1.9× esse valor (1.4× no `bare`). */
   size?: number;
   /**
-   * `solid`: ladrilho cheio na cor do app, glifo branco (estilo ícone de app).
-   * `tile`: ladrilho suave tingido. `bare`: só o traço na cor do app.
+   * Todas as variantes mostram o ícone oficial do app (`public/icons/<slug>.webp`);
+   * mudam só o tamanho e o acabamento (`solid`: com brilho; `tile`: com contorno suave;
+   * `bare`: compacto, sem sombra).
    */
   variant?: 'solid' | 'tile' | 'bare';
 }
 
 const { slug, size = 22, variant = 'tile' } = Astro.props;
-const name = (slug in APP_ICONS ? slug : 'lobby') as AppIconName;
+const dim = Math.round(size * (variant === 'bare' ? 1.4 : 1.9));
 ---
 
 <span
@@ -23,7 +22,7 @@ const name = (slug in APP_ICONS ? slug : 'lobby') as AppIconName;
   data-app-icon={slug}
   style={`--app:${appColor(slug)};--icon-size:${size}px`}
 >
-  <Icon name={name} size={size} />
+  <img src={`/icons/${slug}.webp`} alt="" width={dim} height={dim} loading="lazy" decoding="async" />
 </span>
 
 <style>
@@ -31,37 +30,32 @@ const name = (slug in APP_ICONS ? slug : 'lobby') as AppIconName;
     flex-shrink: 0;
     display: inline-grid;
     place-items: center;
-    color: var(--app-shape);
-  }
-
-  .app-icon--tile,
-  .app-icon--solid {
     width: calc(var(--icon-size) * 1.9);
     height: calc(var(--icon-size) * 1.9);
-    border-radius: calc(var(--icon-size) * 0.5);
+    border-radius: calc(var(--icon-size) * 0.46);
+    overflow: hidden;
+  }
+
+  .app-icon img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
   }
 
   .app-icon--tile {
-    background: var(--app-tint);
-    box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--app-shape) 22%, transparent);
+    box-shadow: 0 0 0 1px color-mix(in srgb, var(--app) 28%, transparent);
   }
 
   .app-icon--solid {
-    color: #fff;
-    background:
-      radial-gradient(120% 90% at 20% 0%, color-mix(in srgb, white 32%, transparent), transparent 55%),
-      linear-gradient(155deg, color-mix(in srgb, var(--app) 86%, white), var(--app) 45%, var(--app-deep));
     box-shadow:
-      inset 0 0 0 1px color-mix(in srgb, white 22%, transparent),
+      0 0 0 1px color-mix(in srgb, white 14%, transparent),
       0 8px 20px -8px var(--app-glow);
   }
 
-  .app-icon :global(svg) {
-    stroke-width: 1.8;
-  }
-
-  .app-icon--solid :global(svg) {
-    stroke-width: 1.7;
-    filter: drop-shadow(0 1px 1px rgb(0 0 0 / 0.18));
+  .app-icon--bare {
+    width: calc(var(--icon-size) * 1.4);
+    height: calc(var(--icon-size) * 1.4);
+    border-radius: calc(var(--icon-size) * 0.34);
   }
 </style>

@@ -40,7 +40,8 @@ for (const [index, slug] of slugs.entries()) {
     // Ícone próprio no conjunto e renderizado na ficha.
     assert.match(appIconsBlock, new RegExp(`(^|\\s)'?${slug}'?:\\s*\``, 'm'), `ícone de ${slug} ausente em APP_ICONS`);
     assert.ok(html.includes(`data-app-icon="${slug}"`), 'placa do ícone ausente');
-    assert.ok(html.includes(`data-icon="${slug}"`), 'svg do ícone ausente');
+    assert.ok(html.includes(`/icons/${slug}.webp`), 'imagem do ícone ausente');
+    assert.ok(existsSync(join('public', 'icons', `${slug}.webp`)), 'arquivo do ícone ausente');
 
     // Título principal com o nome do app.
     const h1 = html.match(/<h1[^>]*>([\s\S]*?)<\/h1>/)?.[1] ?? '';
@@ -169,7 +170,7 @@ test('home traz benefícios, três passos numerados e a constelação', () => {
   const steps = home.slice(home.indexOf('id="como-funciona"'), home.indexOf('id="integracoes"'));
   assert.equal((steps.match(/<li class="step(?: astro-[a-z0-9]+)?"/g) ?? []).length, 3);
   assert.equal((home.match(/<article class="perk /g) ?? []).length, 4, 'quatro benefícios');
-  assert.match(home, /nav class="dock(?: astro-[a-z0-9]+)?"/, 'fileira com os 12 apps');
+  assert.match(home, /nav class="dock(?: astro-[a-z0-9]+)?"/, 'fileira com os 16 apps');
 });
 
 test('cada recurso das fichas de app tem ícone próprio', () => {
