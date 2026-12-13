@@ -311,7 +311,10 @@ const jsonLd = [
           </tbody>
         </table>
       </div>
-      <p class="note"><a href={appReleasesUrl} target="_blank" rel="noopener noreferrer">Todas as versões e SHA256SUMS no GitHub</a></p>
+      <p class="note">
+        <a href={appReleasesUrl} target="_blank" rel="noopener noreferrer">Todas as versões e SHA256SUMS no GitHub</a>
+        <a href="/docs/inicio-rapido">Guia de instalação</a>
+      </p>
     </div>
   </section>
 
@@ -802,6 +805,9 @@ const jsonLd = [
   }
 
   .note {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px 24px;
     margin: 16px 0 0;
     font-size: var(--step--1);
   }

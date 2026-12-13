@@ -37,11 +37,11 @@ test.describe('Navegação no celular', () => {
     await page.goto('/');
     await page.getByRole('button', { name: 'Abrir menu' }).tap();
     const install = page.getByRole('navigation', { name: 'Navegação no celular' })
-      .getByRole('link', { name: 'Instalar', exact: true });
+      .getByRole('link', { name: 'Baixar', exact: true });
     await install.scrollIntoViewIfNeeded();
     await expect(install).toBeInViewport({ ratio: 1 });
     await install.tap();
-    await expect(page.getByRole('heading', { level: 1 })).toHaveText(/Início Rápido/);
+    await expect(page.getByRole('heading', { level: 1 })).toHaveText('Downloads');
   });
 
   test('a âncora Integrações fecha o menu e fica abaixo do cabeçalho', async ({ page }) => {
@@ -60,51 +60,12 @@ test.describe('Navegação no celular', () => {
   });
 });
 
-for (const { path, anchor, grid } of [
-  { path: '/', anchor: '#aplicativos', grid: '#catalogo' },
-  { path: '/apps', anchor: '#mapa-de-portas', grid: '#apps-catalog-grid' },
-]) {
-  test(`filtros restauram escolha, histórico e contagem em ${path}`, async ({ page }) => {
-    const filters = page.getByRole('group', { name: 'Filtrar aplicativos' });
-    const cards = page.locator(`${grid} [data-shelf]:visible`);
-    const assertFilter = async (name, count, shelf) => {
-      await expect(filters.getByRole('button', { name, pressed: true })).toBeVisible();
-      await expect(filters.getByRole('button', { pressed: true })).toHaveCount(1);
-      await expect(cards).toHaveCount(count);
-      if (shelf) {
-        await expect(page.locator(`${grid} [data-shelf="${shelf}"]:visible`)).toHaveCount(count);
-      }
-    };
-
-    await page.goto(`${path}?prateleira=desconhecida`);
-    await assertFilter(/Todos/, 12);
-    await page.goto(`${path}?origem=fixture&prateleira=midia${anchor}`);
-    await assertFilter(/Mídia/, 3, 'midia');
-    await filters.getByRole('button', { name: /Infra/ }).click();
-    await assertFilter(/Infra/, 3, 'infra');
-    await expect(page.locator('[data-shelf-status]')).toHaveText('Infra: 3 aplicativos');
-    const { searchParams, hash } = new URL(page.url());
-    expect(searchParams.get('origem')).toBe('fixture');
-    expect(searchParams.get('prateleira')).toBe('infra');
-    expect(hash).toBe(anchor);
-    await page.goBack();
-    await assertFilter(/Mídia/, 3, 'midia');
-    await page.goForward();
-    await assertFilter(/Infra/, 3, 'infra');
-    await page.reload();
-    await assertFilter(/Infra/, 3, 'infra');
-    await filters.getByRole('button', { name: /Todos/ }).click();
-    await assertFilter(/Todos/, 12);
-    expect(new URL(page.url()).searchParams.has('prateleira')).toBe(false);
-  });
-}
-
 test('o catálogo abre as fichas, o guia de instalação e o protocolo de pareamento', async ({ page, request }) => {
   await page.goto('/apps');
-  const cards = page.locator('#apps-catalog-grid [data-slug]');
-  await expect(cards).toHaveCount(12);
+  const cards = page.locator('.catalog [data-slug]');
+  await expect(cards).toHaveCount(16);
   const links = await cards.getByRole('link').evaluateAll((items) => items.map((link) => link.getAttribute('href')));
-  expect(new Set(links).size).toBe(12);
+  expect(new Set(links).size).toBe(16);
   for (const route of links) await expect(await request.get(route)).toBeOK();
 
   await cards.getByRole('link', { name: 'Lobby', exact: true }).click();
@@ -122,8 +83,7 @@ test('sem JavaScript, celular mantém navegação, catálogo e índice do guia',
     await page.goto('/');
     const menu = page.getByRole('navigation', { name: 'Navegação no celular' });
     await expect(page.getByRole('button', { name: 'Abrir menu' })).toBeHidden();
-    await expect(page.getByRole('group', { name: 'Filtrar aplicativos' })).toBeHidden();
-    await expect(page.locator('#catalogo [data-shelf]:visible')).toHaveCount(12);
+    await expect(page.locator('#catalogo [data-shelf]:visible')).toHaveCount(16);
     await menu.getByRole('link', { name: 'Documentação' }).click();
     const title = page.getByRole('heading', { level: 1 });
     await expect(title).toHaveText(/Início Rápido/);

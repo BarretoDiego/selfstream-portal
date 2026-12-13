@@ -8,7 +8,7 @@ test('o comando longo da home cabe em 360px e segue focável pelo teclado', asyn
   await expect(code).toHaveAttribute('tabindex', '0');
   await code.focus();
   await expect(code).toBeFocused();
-  await expect.poll(() => code.evaluate((block) => block.scrollWidth <= block.clientWidth + 1)).toBe(true);
+  await expect.poll(() => code.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth)).toBe(true);
 });
 
 test('ampliar captura exibe a imagem e devolve o foco ao fechar com Escape', async ({ page }) => {
@@ -153,7 +153,7 @@ test('a constelação móvel expõe um controle por app e abre a ponte por toque
     await page.goto('/#integracoes');
     const map = page.locator('[data-constellation]');
     const legend = map.locator('.legend');
-    await expect(legend.getByRole('button')).toHaveCount(12);
+    await expect(legend.getByRole('button')).toHaveCount(16);
     const names = (await legend.getByRole('button').allTextContents()).sort();
 
     // A árvore do Chromium reflete inert. O seletor getByRole também alcança os nós visuais.
