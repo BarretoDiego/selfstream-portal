@@ -29,7 +29,7 @@ export const SITE = {
   tagline: BRAND.tagline,
   description:
     'Coleção integrada de 15 aplicativos open source (GNU AGPL-3.0-or-later) para fotos, cinema, música lossless, livros, notas, arquivos, agenda, ditado, downloads, criação musical, desenho, CI/CD e infraestrutura, rodando no seu homelab via Tailscale ou Headscale + Caddy.',
-  url: 'https://selfstream.org',
+  url: 'https://selfsuite.diegobarreto.dev',
   locale: 'pt_BR',
   lang: 'pt-BR',
   author: {

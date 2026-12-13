@@ -26,7 +26,7 @@ jobs:
       - run: npm ci
       - run: npm run build && npm test
         env:
-          SITE_URL: ${{ vars.SITE_URL || 'https://selfstream.org' }}
+          SITE_URL: ${{ vars.SITE_URL || 'https://selfsuite.diegobarreto.dev' }}
       - uses: actions/upload-pages-artifact@v3
         with:
           path: dist

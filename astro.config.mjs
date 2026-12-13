@@ -16,7 +16,7 @@ function remarkBrand() {
   return (tree) => visit(tree);
 }
 
-const SITE_URL = process.env.SITE_URL || 'https://selfstream.org';
+const SITE_URL = process.env.SITE_URL || 'https://selfsuite.diegobarreto.dev';
 
 export default defineConfig({
   site: SITE_URL,
