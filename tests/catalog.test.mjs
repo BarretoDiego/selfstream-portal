@@ -50,7 +50,11 @@ test('página /downloads lista executáveis para todos os 16 apps', () => {
       continue;
     }
     assert.ok(html.includes(`${slug}-macos-arm64.tar.gz`), `downloads sem macOS para ${slug}`);
-    assert.ok(html.includes(`${slug}-windows-amd64.zip`), `downloads sem Windows para ${slug}`);
+    if (['dita', 'engine-room'].includes(slug)) {
+      assert.ok(!html.includes(`${slug}-windows-amd64.zip`), `${slug} é Unix-only e não deve oferecer Windows`);
+    } else {
+      assert.ok(html.includes(`${slug}-windows-amd64.zip`), `downloads sem Windows para ${slug}`);
+    }
     assert.ok(html.includes(`${slug}-linux-amd64.tar.gz`), `downloads sem Linux para ${slug}`);
   }
 });
