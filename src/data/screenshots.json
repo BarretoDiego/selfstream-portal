@@ -737,21 +737,21 @@
       "file": "dashboard-inventario.png",
       "feature": "Inventário de serviços",
       "platform": "Web",
-      "alt": "Dashboard Engine Room com contadores, atalhos e cartões de serviços rotulados por estado e escopo.",
+      "alt": "Dashboard Homelab com contadores, atalhos e cartões de serviços rotulados por estado e escopo.",
       "caption": "O Dashboard Web exibe quatro serviços sintéticos no inventário local de demonstração.",
       "variants": [
         {
-          "file": "/screenshots/engine-room/b5374b328cf3d56c140f.webp",
+          "file": "/screenshots/engine-room/c90075c4d0897f79ebd1.webp",
           "width": 480,
           "height": 400
         },
         {
-          "file": "/screenshots/engine-room/ca27b29206ae5f31050b.webp",
+          "file": "/screenshots/engine-room/cf55c1c55b208b5e9125.webp",
           "width": 720,
           "height": 600
         },
         {
-          "file": "/screenshots/engine-room/c13cd6d727c85d7d33f1.webp",
+          "file": "/screenshots/engine-room/9e687f88b5080ee82b9e.webp",
           "width": 960,
           "height": 800
         },
@@ -771,17 +771,17 @@
       "caption": "A consulta grafana filtra o inventário de demonstração para um único serviço.",
       "variants": [
         {
-          "file": "/screenshots/engine-room/0655347fbb95aca484d1.webp",
+          "file": "/screenshots/engine-room/562e7254657f06c34af2.webp",
           "width": 480,
           "height": 400
         },
         {
-          "file": "/screenshots/engine-room/f49911e520853803d6bd.webp",
+          "file": "/screenshots/engine-room/49e4b68adbf2bdbf7989.webp",
           "width": 720,
           "height": 600
         },
         {
-          "file": "/screenshots/engine-room/33082e4d98674d5343de.webp",
+          "file": "/screenshots/engine-room/24a244bd87fc7d0316cf.webp",
           "width": 960,
           "height": 800
         },
@@ -791,6 +791,142 @@
           "height": 1200
         }
       ]
+    },
+    {
+      "file": "celular-visao-geral.png",
+      "feature": "Saúde do nó no celular",
+      "platform": "Celular (Expo Web)",
+      "alt": "Visão geral do app móvel com anel de 100% de saúde, cartões de CPU, memória, GPU e rede com gráficos, ações rápidas e armazenamento por volume",
+      "caption": "A tela inicial resume a saúde do servidor, mostra CPU, memória, GPU e rede em tempo real e dá atalhos para limpar cache ou reiniciar serviços.",
+      "variants": [
+        {
+          "file": "/screenshots/engine-room/588ff7b7cd548beb53ac.webp",
+          "width": 320,
+          "height": 693
+        },
+        {
+          "file": "/screenshots/engine-room/214f74039a016bec04ff.webp",
+          "width": 480,
+          "height": 1039
+        },
+        {
+          "file": "/screenshots/engine-room/378c2b8e08d0d25b1cf9.webp",
+          "width": 720,
+          "height": 1558
+        },
+        {
+          "file": "/screenshots/engine-room/bce3fc08c7126cb26e24.webp",
+          "width": 960,
+          "height": 2078
+        },
+        {
+          "file": "/screenshots/engine-room/ee19e6eea6a6709323e7.webp",
+          "width": 1170,
+          "height": 2532
+        }
+      ]
+    },
+    {
+      "file": "celular-docker.png",
+      "feature": "Containers Docker no celular",
+      "platform": "Celular (Expo Web)",
+      "alt": "Aba Docker com lista de containers em execução, imagem, tempo ativo, estado de saúde e rede de cada um",
+      "caption": "A aba Docker lista os containers com imagem, tempo ativo e saúde, com filtro por nome para achar o serviço rapidamente.",
+      "variants": [
+        {
+          "file": "/screenshots/engine-room/9c1b8021f779c9a7ab60.webp",
+          "width": 320,
+          "height": 693
+        },
+        {
+          "file": "/screenshots/engine-room/b1dfe7d5200aa1115951.webp",
+          "width": 480,
+          "height": 1039
+        },
+        {
+          "file": "/screenshots/engine-room/fd450aac5220a939ade5.webp",
+          "width": 720,
+          "height": 1558
+        },
+        {
+          "file": "/screenshots/engine-room/7881220d9b0f760d0931.webp",
+          "width": 960,
+          "height": 2078
+        },
+        {
+          "file": "/screenshots/engine-room/26e54430943079340071.webp",
+          "width": 1170,
+          "height": 2532
+        }
+      ]
+    },
+    {
+      "file": "celular-rede-dispositivos.png",
+      "feature": "Dispositivos da rede local",
+      "platform": "Celular (Expo Web)",
+      "alt": "Aba Dispositivos com resumo da rede local, botão de escanear LAN e cartões de cada máquina com ações de acordar, ping e energia",
+      "caption": "Em Rede, o inventário da LAN mostra quem está online e permite acordar, pingar ou reiniciar cada máquina.",
+      "variants": [
+        {
+          "file": "/screenshots/engine-room/6431df7169c44fbfc342.webp",
+          "width": 320,
+          "height": 693
+        },
+        {
+          "file": "/screenshots/engine-room/e6e53cb3683ca5b2c8d0.webp",
+          "width": 480,
+          "height": 1039
+        },
+        {
+          "file": "/screenshots/engine-room/0105fe3862be94f74d20.webp",
+          "width": 720,
+          "height": 1558
+        },
+        {
+          "file": "/screenshots/engine-room/f7a362e965033c73f47a.webp",
+          "width": 960,
+          "height": 2078
+        },
+        {
+          "file": "/screenshots/engine-room/f741acfbed8d3af91333.webp",
+          "width": 1170,
+          "height": 2532
+        }
+      ]
+    },
+    {
+      "file": "celular-memoria.png",
+      "feature": "Memória e swap no celular",
+      "platform": "Celular (Expo Web)",
+      "alt": "Aba Memória com composição de RAM em anel e barra, ações de limpeza, uso de swap e RAM por container",
+      "caption": "Na aba Hardware, o usuário vê a composição da RAM, esvazia cache ou swap e descobre qual container mais consome memória.",
+      "variants": [
+        {
+          "file": "/screenshots/engine-room/18a06b0d590eca4bf915.webp",
+          "width": 320,
+          "height": 693
+        },
+        {
+          "file": "/screenshots/engine-room/5fad39cadd9a4d8b7558.webp",
+          "width": 480,
+          "height": 1039
+        },
+        {
+          "file": "/screenshots/engine-room/62687683b3ab68abc65f.webp",
+          "width": 720,
+          "height": 1558
+        },
+        {
+          "file": "/screenshots/engine-room/08093c27c56428abb183.webp",
+          "width": 960,
+          "height": 2078
+        },
+        {
+          "file": "/screenshots/engine-room/67693e5d2b101e1a0877.webp",
+          "width": 1170,
+          "height": 2532
+        }
+      ]
     }
   ],
   "folio": [
@@ -798,21 +934,21 @@
       "file": "fila-de-leitura.png",
       "feature": "Fila de leitura",
       "platform": "Web",
-      "alt": "Fila do Folio com uma newsletter, artigos, tags, progresso e uma coleção",
+      "alt": "Fila da Hemeroteca com uma newsletter, artigos, tags, progresso e uma coleção",
       "caption": "A mesma fila reúne artigos e newsletters. Cada leitura pode ter tags, progresso e uma coleção.",
       "variants": [
         {
-          "file": "/screenshots/folio/1408d8c108a6ceb4d6ea.webp",
+          "file": "/screenshots/folio/0afee5d712f17eda7177.webp",
           "width": 480,
           "height": 300
         },
         {
-          "file": "/screenshots/folio/cfe08d64672b631180c1.webp",
+          "file": "/screenshots/folio/613d1df15fdeacceb0f5.webp",
           "width": 720,
           "height": 450
         },
         {
-          "file": "/screenshots/folio/3fa120d05e048abe19b7.webp",
+          "file": "/screenshots/folio/e849059677fcb11ff0bb.webp",
           "width": 960,
           "height": 600
         },
@@ -828,21 +964,21 @@
       "file": "leitor.png",
       "feature": "Leitor de artigos",
       "platform": "Web",
-      "alt": "Artigo aberto no leitor do Folio, com progresso e controles de tipografia e exportação",
+      "alt": "Artigo aberto no leitor da Hemeroteca, com progresso e controles de tipografia e exportação",
       "caption": "O texto extraído abre no leitor com o progresso salvo e controles de tipografia, cópia offline e exportação EPUB.",
       "variants": [
         {
-          "file": "/screenshots/folio/9d17deb8b32eaaa44eaf.webp",
+          "file": "/screenshots/folio/35c2c9a7d6173ec6bb08.webp",
           "width": 480,
           "height": 300
         },
         {
-          "file": "/screenshots/folio/1392aceabd351a80ce9b.webp",
+          "file": "/screenshots/folio/7b2b07eed30b5780ec7c.webp",
           "width": 720,
           "height": 450
         },
         {
-          "file": "/screenshots/folio/3574de70d747407458c9.webp",
+          "file": "/screenshots/folio/50e2e255cb044776bd1c.webp",
           "width": 960,
           "height": 600
         },
@@ -858,21 +994,21 @@
       "file": "feeds.png",
       "feature": "Assinaturas de feeds",
       "platform": "Web",
-      "alt": "Aba Feeds do Folio com assinaturas Atom, RSS e JSON Feed organizadas em pastas",
+      "alt": "Aba Feeds da Hemeroteca com assinaturas Atom, RSS e JSON Feed organizadas em pastas",
       "caption": "A tela reúne assinaturas Atom, RSS e JSON Feed por pasta, com controles de atualização, importação e exportação OPML.",
       "variants": [
         {
-          "file": "/screenshots/folio/a08dd4fa94675a0a0ad5.webp",
+          "file": "/screenshots/folio/8960e5b64061b3b53f7b.webp",
           "width": 480,
           "height": 300
         },
         {
-          "file": "/screenshots/folio/f3de56258022c2a8d9c6.webp",
+          "file": "/screenshots/folio/ec62bbec3e4262b382a3.webp",
           "width": 720,
           "height": 450
         },
         {
-          "file": "/screenshots/folio/d804e205b8edd074ce74.webp",
+          "file": "/screenshots/folio/4d438ec8ba1b25dd15ca.webp",
           "width": 960,
           "height": 600
         },
@@ -883,6 +1019,135 @@
         }
       ],
       "legacyName": "Hemeroteca"
+    },
+    {
+      "file": "videos-offline.png",
+      "feature": "Vídeos offline",
+      "platform": "Web",
+      "alt": "Aba Vídeos da Folio com um download em 64%, e um vídeo pronto offline em reprodução no player do navegador",
+      "caption": "A aba Vídeos acompanha o progresso de cada download, mostra o que já está pronto offline e reproduz direto no navegador.",
+      "variants": [
+        {
+          "file": "/screenshots/folio/0ab9ff0b3819ab94a6dc.webp",
+          "width": 480,
+          "height": 300
+        },
+        {
+          "file": "/screenshots/folio/6fe6ebef7c86ff9a6438.webp",
+          "width": 720,
+          "height": 450
+        },
+        {
+          "file": "/screenshots/folio/883cbe78e69704319b13.webp",
+          "width": 960,
+          "height": 600
+        },
+        {
+          "file": "/screenshots/folio/0fed39196f9dc18fb8e6.webp",
+          "width": 1600,
+          "height": 1000
+        }
+      ],
+      "legacyName": "Hemeroteca"
+    },
+    {
+      "file": "busca-texto-completo.png",
+      "feature": "Busca em texto completo",
+      "platform": "Web",
+      "alt": "Busca pela palavra mapa mostrando três leituras da fila, uma delas com barra de progresso",
+      "caption": "A busca no topo varre o texto completo, as tags e os destaques e reduz a fila às leituras que mencionam o termo.",
+      "variants": [
+        {
+          "file": "/screenshots/folio/82ad5f9ef4b355daa486.webp",
+          "width": 480,
+          "height": 300
+        },
+        {
+          "file": "/screenshots/folio/56a5d3f2ce600ae8b441.webp",
+          "width": 720,
+          "height": 450
+        },
+        {
+          "file": "/screenshots/folio/4486d2f6fdf5eb73575e.webp",
+          "width": 960,
+          "height": 600
+        },
+        {
+          "file": "/screenshots/folio/2f47dc3703c2d85cd299.webp",
+          "width": 1600,
+          "height": 1000
+        }
+      ],
+      "legacyName": "Hemeroteca"
+    },
+    {
+      "file": "celular-fila.png",
+      "feature": "Fila de leitura no celular",
+      "platform": "Celular (PWA)",
+      "alt": "Fila Para Ler no celular com a newsletter Boletim de Domingo e artigos com tags, EPUB e Arquivar, e a barra de abas inferior",
+      "caption": "No celular, a fila ocupa a tela inteira e a barra inferior alterna entre leituras, feeds, vídeos, destaques e arquivo.",
+      "variants": [
+        {
+          "file": "/screenshots/folio/e800a5144e93fefbec53.webp",
+          "width": 320,
+          "height": 693
+        },
+        {
+          "file": "/screenshots/folio/286df6243ad7dbbc0df9.webp",
+          "width": 480,
+          "height": 1039
+        },
+        {
+          "file": "/screenshots/folio/423f4336858a2e5675b7.webp",
+          "width": 720,
+          "height": 1558
+        },
+        {
+          "file": "/screenshots/folio/e5d509bc378cfc428a8b.webp",
+          "width": 960,
+          "height": 2078
+        },
+        {
+          "file": "/screenshots/folio/804fbfbfc776e3707cf1.webp",
+          "width": 1170,
+          "height": 2532
+        }
+      ],
+      "legacyName": "Hemeroteca"
+    },
+    {
+      "file": "celular-leitor.png",
+      "feature": "Leitor de artigos no celular",
+      "platform": "Celular (PWA)",
+      "alt": "Artigo O mapa que cabe num caderno aberto no celular com 35% lido, botões de tipografia, offline, EPUB e arquivar, e texto em fonte serifada",
+      "caption": "O artigo extraído abre em coluna única, retoma do ponto lido e oferece tipografia, cópia offline e exportação em EPUB.",
+      "variants": [
+        {
+          "file": "/screenshots/folio/77d72b661a0b7d618ff5.webp",
+          "width": 320,
+          "height": 693
+        },
+        {
+          "file": "/screenshots/folio/5f3bc175359e2e9b00b0.webp",
+          "width": 480,
+          "height": 1039
+        },
+        {
+          "file": "/screenshots/folio/29847826f6bebf2acd9f.webp",
+          "width": 720,
+          "height": 1558
+        },
+        {
+          "file": "/screenshots/folio/2797dbe90b72b8357aab.webp",
+          "width": 960,
+          "height": 2078
+        },
+        {
+          "file": "/screenshots/folio/c294e5acc940ce131880.webp",
+          "width": 1170,
+          "height": 2532
+        }
+      ]
     }
   ],
   "lobby": [
@@ -982,21 +1247,21 @@
       "file": "catalogo-estante.png",
       "feature": "Catálogo e navegação",
       "platform": "Web",
-      "alt": "Estante do Lume Books com livros de demonstração, busca e navegação lateral",
+      "alt": "Estante da Biblioteca com livros de demonstração, busca e navegação lateral",
       "caption": "A estante lista seis títulos fictícios e mostra qual deles tem um EPUB disponível para leitura.",
       "variants": [
         {
-          "file": "/screenshots/lume-books/31902faac07282019765.webp",
+          "file": "/screenshots/lume-books/dc8a3451d5bce8bbfc61.webp",
           "width": 480,
           "height": 300
         },
         {
-          "file": "/screenshots/lume-books/427e594929906b8ab94c.webp",
+          "file": "/screenshots/lume-books/4ce5a11851468ea48f6e.webp",
           "width": 720,
           "height": 450
         },
         {
-          "file": "/screenshots/lume-books/614514af1b72281b8236.webp",
+          "file": "/screenshots/lume-books/1cbc17bc3df77ba28d7a.webp",
           "width": 960,
           "height": 600
         },
@@ -1015,17 +1280,17 @@
       "caption": "Depois de avançar ao segundo capítulo de Atlas das marés, o leitor indica 50% e confirma que a posição foi salva na biblioteca local.",
       "variants": [
         {
-          "file": "/screenshots/lume-books/557256995e2cd554e33f.webp",
+          "file": "/screenshots/lume-books/cc250df3f73080078025.webp",
           "width": 480,
           "height": 300
         },
         {
-          "file": "/screenshots/lume-books/070b9537b783f7e1c034.webp",
+          "file": "/screenshots/lume-books/f05b757fbfc13f189ada.webp",
           "width": 720,
           "height": 450
         },
         {
-          "file": "/screenshots/lume-books/6146d90ee3943ee5f063.webp",
+          "file": "/screenshots/lume-books/f2734028ff062ded400c.webp",
           "width": 960,
           "height": 600
         },
@@ -1033,6 +1298,161 @@
           "file": "/screenshots/lume-books/f5964bcb81a13df163d7.webp",
           "width": 1280,
           "height": 800
+        }
+      ]
+    },
+    {
+      "file": "ficha-livro-detalhes.png",
+      "feature": "Ficha do livro",
+      "platform": "Web",
+      "alt": "Painel lateral da ficha de Atlas das marés com capa, status Lendo, sinopse, edição e botões para ouvir, ler e salvar o EPUB",
+      "caption": "Ao abrir um título, o usuário acompanha o status de leitura, vê a sinopse e escolhe entre ouvir, ler ou salvar o EPUB local.",
+      "variants": [
+        {
+          "file": "/screenshots/lume-books/a4b93f4a5daf1c269f9b.webp",
+          "width": 480,
+          "height": 300
+        },
+        {
+          "file": "/screenshots/lume-books/d9f29fb64ab016dfbbef.webp",
+          "width": 720,
+          "height": 450
+        },
+        {
+          "file": "/screenshots/lume-books/ab3d954d0921c0805430.webp",
+          "width": 960,
+          "height": 600
+        },
+        {
+          "file": "/screenshots/lume-books/a81d16d3bc5222118246.webp",
+          "width": 1600,
+          "height": 1000
+        }
+      ]
+    },
+    {
+      "file": "selecoes-colecoes.png",
+      "feature": "Seleções e coleções",
+      "platform": "Web",
+      "alt": "Estante filtrada pela seleção Leituras de verão, com cinco capas coloridas e o menu lateral de seleções com contagens",
+      "caption": "Em Organizar e filtrar, o usuário agrupa o acervo por seleções e vê só os livros da coleção escolhida, com status e atalhos de leitura.",
+      "variants": [
+        {
+          "file": "/screenshots/lume-books/54679a59bb9dcc7c8397.webp",
+          "width": 480,
+          "height": 300
+        },
+        {
+          "file": "/screenshots/lume-books/bfd3a176a45d2f4ed1db.webp",
+          "width": 720,
+          "height": 450
+        },
+        {
+          "file": "/screenshots/lume-books/03815ea7f5337f36ce9e.webp",
+          "width": 960,
+          "height": 600
+        },
+        {
+          "file": "/screenshots/lume-books/4c02a1c1e0930c95daa2.webp",
+          "width": 1600,
+          "height": 1000
+        }
+      ]
+    },
+    {
+      "file": "audiobook-narracao.png",
+      "feature": "Audiobook com texto sincronizado",
+      "platform": "Web",
+      "alt": "Leitor EPUB com narração em andamento, palavra conchas destacada no texto e player com tempo 0:03 de 0:21",
+      "caption": "O usuário ouve o capítulo narrado enquanto o leitor destaca a palavra falada e permite pausar, trocar a velocidade ou continuar no texto.",
+      "variants": [
+        {
+          "file": "/screenshots/lume-books/1f0df1da0a39118a846a.webp",
+          "width": 480,
+          "height": 300
+        },
+        {
+          "file": "/screenshots/lume-books/649ac67eba2bc080f16a.webp",
+          "width": 720,
+          "height": 450
+        },
+        {
+          "file": "/screenshots/lume-books/781c31abb2bc59e9d3e7.webp",
+          "width": 960,
+          "height": 600
+        },
+        {
+          "file": "/screenshots/lume-books/ff304d026921822ac6f1.webp",
+          "width": 1600,
+          "height": 1000
+        }
+      ]
+    },
+    {
+      "file": "celular-estante.png",
+      "feature": "Estante no celular",
+      "platform": "Celular (PWA)",
+      "alt": "Estante em duas colunas no celular com capas de Atlas das marés e O jardim das nuvens, status e botões Ler e Ouvir",
+      "caption": "No celular, a estante mostra as capas em duas colunas com busca, abas de acervo e acesso direto a ler ou ouvir cada livro.",
+      "variants": [
+        {
+          "file": "/screenshots/lume-books/bfb22be65068939ca28e.webp",
+          "width": 320,
+          "height": 693
+        },
+        {
+          "file": "/screenshots/lume-books/b4d6198192e17b35c4ea.webp",
+          "width": 480,
+          "height": 1039
+        },
+        {
+          "file": "/screenshots/lume-books/71a5e7218a5c88e96a36.webp",
+          "width": 720,
+          "height": 1558
+        },
+        {
+          "file": "/screenshots/lume-books/591d95e48c27d8fae2d6.webp",
+          "width": 960,
+          "height": 2078
+        },
+        {
+          "file": "/screenshots/lume-books/81615c8e17bff1923fff.webp",
+          "width": 1170,
+          "height": 2532
+        }
+      ]
+    },
+    {
+      "file": "celular-leitor-narracao.png",
+      "feature": "Leitor com narração no celular",
+      "platform": "Celular (PWA)",
+      "alt": "Leitor EPUB em tela de celular com a palavra conchas destacada e controles de áudio embaixo",
+      "caption": "O mesmo leitor narrado funciona em tela pequena, com player, velocidade e destaque da palavra sincronizados ao áudio.",
+      "variants": [
+        {
+          "file": "/screenshots/lume-books/c8647a4691cfca5e07a0.webp",
+          "width": 320,
+          "height": 693
+        },
+        {
+          "file": "/screenshots/lume-books/ccc2ac846f2e5f718702.webp",
+          "width": 480,
+          "height": 1039
+        },
+        {
+          "file": "/screenshots/lume-books/c07b24faa94099e4b257.webp",
+          "width": 720,
+          "height": 1558
+        },
+        {
+          "file": "/screenshots/lume-books/acf6f1b0730b635cc845.webp",
+          "width": 960,
+          "height": 2078
+        },
+        {
+          "file": "/screenshots/lume-books/cfcbc55459b2e3d911c7.webp",
+          "width": 1170,
+          "height": 2532
         }
       ]
     }
@@ -1755,6 +2175,137 @@
           "height": 768
         }
       ]
+    },
+    {
+      "file": "codigo-padrao-ativo.png",
+      "feature": "Modo Código: editor e grafo de nós",
+      "platform": "Web (demonstração)",
+      "alt": "Modo Código do Sarau com um beat escrito em mini-notação no editor à esquerda e, à direita, o mesmo padrão como grafo de nós com fontes, controles, camadas e saída, com a cabeça de reprodução percorrendo os passos",
+      "caption": "O usuário escreve o padrão em código, vê o mesmo grafo de nós ao lado e aperta Tocar para ouvir e acompanhar cada passo em tempo real.",
+      "variants": [
+        {
+          "file": "/screenshots/sarau/1876f6143fd6742154b2.webp",
+          "width": 480,
+          "height": 300
+        },
+        {
+          "file": "/screenshots/sarau/f6cd9bc91ecac794d7b7.webp",
+          "width": 720,
+          "height": 450
+        },
+        {
+          "file": "/screenshots/sarau/8a8cb061e1802b42ce52.webp",
+          "width": 960,
+          "height": 600
+        },
+        {
+          "file": "/screenshots/sarau/6e62a7b36f593d0153cc.webp",
+          "width": 1600,
+          "height": 1000
+        }
+      ]
+    },
+    {
+      "file": "celular-codigo-nos.png",
+      "feature": "Editor de nós no celular",
+      "platform": "Celular (Expo Web)",
+      "alt": "Aba Nós do modo Código no celular com nós Fonte e Controle conectados por cabos e barras de passos animadas durante a reprodução do padrão",
+      "caption": "No celular, a aba Nós mostra o padrão como grafo editável, com botões para adicionar, organizar e ajustar nós enquanto o beat toca.",
+      "variants": [
+        {
+          "file": "/screenshots/sarau/3c69edfefbd838b41d20.webp",
+          "width": 320,
+          "height": 693
+        },
+        {
+          "file": "/screenshots/sarau/8087a732b87102a5a536.webp",
+          "width": 480,
+          "height": 1039
+        },
+        {
+          "file": "/screenshots/sarau/db3c497df6a2db6d228a.webp",
+          "width": 720,
+          "height": 1558
+        },
+        {
+          "file": "/screenshots/sarau/9a2ea6e9702449be2fd1.webp",
+          "width": 960,
+          "height": 2078
+        },
+        {
+          "file": "/screenshots/sarau/f93121bd7a09c4542106.webp",
+          "width": 1170,
+          "height": 2532
+        }
+      ]
+    },
+    {
+      "file": "celular-violao.png",
+      "feature": "Violão com acordes da escala",
+      "platform": "Celular (Expo Web)",
+      "alt": "Instrumento Cordas no celular com a grade de acordes da escala de Dó maior, acorde Lám selecionado e violão de nylon com seis cordas para rasguear",
+      "caption": "Em Instrumentos, o usuário escolhe um acorde da escala e rasgueia ou dedilha as seis cordas do violão direto na tela.",
+      "variants": [
+        {
+          "file": "/screenshots/sarau/93d672496c223792935a.webp",
+          "width": 320,
+          "height": 693
+        },
+        {
+          "file": "/screenshots/sarau/bbfb70686efa7b45422a.webp",
+          "width": 480,
+          "height": 1039
+        },
+        {
+          "file": "/screenshots/sarau/ee1c18a5d69d902b727a.webp",
+          "width": 720,
+          "height": 1558
+        },
+        {
+          "file": "/screenshots/sarau/2cb7e9cc3a9179c3a2f0.webp",
+          "width": 960,
+          "height": 2078
+        },
+        {
+          "file": "/screenshots/sarau/f6422f5dace74cdf348d.webp",
+          "width": 1170,
+          "height": 2532
+        }
+      ]
+    },
+    {
+      "file": "celular-bateria.png",
+      "feature": "Bateria com kit e ritmo",
+      "platform": "Celular (Expo Web)",
+      "alt": "Instrumento Bateria no celular com sequência de passos tocando, kit de oito peças e grade de intensidade por complexidade para o bumbo",
+      "caption": "A aba Bateria monta o ritmo escolhendo cada peça do kit e a intensidade e complexidade na grade, com a sequência tocando no topo.",
+      "variants": [
+        {
+          "file": "/screenshots/sarau/21c02f3b26d2167cdf5d.webp",
+          "width": 320,
+          "height": 693
+        },
+        {
+          "file": "/screenshots/sarau/f864efe7f5419a1c8e39.webp",
+          "width": 480,
+          "height": 1039
+        },
+        {
+          "file": "/screenshots/sarau/03530da6b6428df091b6.webp",
+          "width": 720,
+          "height": 1558
+        },
+        {
+          "file": "/screenshots/sarau/c1ca3c7f0e60a6128ca2.webp",
+          "width": 960,
+          "height": 2078
+        },
+        {
+          "file": "/screenshots/sarau/e03755a968697daeb464.webp",
+          "width": 1170,
+          "height": 2532
+        }
+      ]
     }
   ],
   "vitrola": [
@@ -1766,17 +2317,17 @@
       "caption": "A página inicial organiza o acervo de demonstração por álbum e artista.",
       "variants": [
         {
-          "file": "/screenshots/vitrola/f0707d90fba6685382de.webp",
+          "file": "/screenshots/vitrola/1ee3c881e32d1be8c802.webp",
           "width": 480,
           "height": 320
         },
         {
-          "file": "/screenshots/vitrola/8d35adc9091da521c00a.webp",
+          "file": "/screenshots/vitrola/f3639df964b2a2ddc62d.webp",
           "width": 720,
           "height": 480
         },
         {
-          "file": "/screenshots/vitrola/cfb700f1b646fc2bf23a.webp",
+          "file": "/screenshots/vitrola/4186f8d6fac4e8165599.webp",
           "width": 960,
           "height": 640
         },
@@ -1796,17 +2347,17 @@
       "caption": "A aba Músicas lista as nove faixas recebidas do servidor OpenSubsonic de demonstração.",
       "variants": [
         {
-          "file": "/screenshots/vitrola/6a3f971b56b5d6ca2859.webp",
+          "file": "/screenshots/vitrola/c031e3faf017024c903f.webp",
           "width": 480,
           "height": 320
         },
         {
-          "file": "/screenshots/vitrola/006ef60d8ea93bd32511.webp",
+          "file": "/screenshots/vitrola/f2c64e97a15482778bc7.webp",
           "width": 720,
           "height": 480
         },
         {
-          "file": "/screenshots/vitrola/38e2d9fdcef7eb1d59ea.webp",
+          "file": "/screenshots/vitrola/b8238b11bb5cff4ccfd9.webp",
           "width": 960,
           "height": 640
         },
@@ -1823,20 +2374,20 @@
       "feature": "Detalhes FLAC",
       "platform": "Web",
       "alt": "Janela de Primeira Luz com formato FLAC, 16 bits, 44.100 Hz e dois canais",
-      "caption": "O Vitrola exibe os metadados da faixa e as ações de reprodução, cópia offline e playlist.",
+      "caption": "A Discoteca exibe os metadados da faixa e as ações de reprodução, cópia offline e playlist.",
       "variants": [
         {
-          "file": "/screenshots/vitrola/722feff8ec3ae1dfefdd.webp",
+          "file": "/screenshots/vitrola/c41af20c0994df07bf68.webp",
           "width": 480,
           "height": 320
         },
         {
-          "file": "/screenshots/vitrola/528fe3acef2f82bfe32a.webp",
+          "file": "/screenshots/vitrola/57f80437847f3e4f689a.webp",
           "width": 720,
           "height": 480
         },
         {
-          "file": "/screenshots/vitrola/4f061bf0af398ee8e6f9.webp",
+          "file": "/screenshots/vitrola/706da17051cbb301a84e.webp",
           "width": 960,
           "height": 640
         },
@@ -1856,17 +2407,17 @@
       "caption": "O player toca o FLAC de demonstração e destaca a linha do arquivo LRC conforme a posição do áudio.",
       "variants": [
         {
-          "file": "/screenshots/vitrola/bb56bfc7163cf028f4e3.webp",
+          "file": "/screenshots/vitrola/4fc4726f610213a2cd0b.webp",
           "width": 480,
           "height": 320
         },
         {
-          "file": "/screenshots/vitrola/3f55e5a3951c67005e09.webp",
+          "file": "/screenshots/vitrola/420055ef1d2f342172b6.webp",
           "width": 720,
           "height": 480
         },
         {
-          "file": "/screenshots/vitrola/4addc0e815d5a43811fc.webp",
+          "file": "/screenshots/vitrola/c808117ff20d55202fc3.webp",
           "width": 960,
           "height": 640
         },
@@ -1885,17 +2436,17 @@
       "caption": "O episódio já disponível toca pelo servidor local e pode ser salvo no navegador.",
       "variants": [
         {
-          "file": "/screenshots/vitrola/3adbadbcb63038e09e8b.webp",
+          "file": "/screenshots/vitrola/9a813cbd5ccebb9a7a47.webp",
           "width": 480,
           "height": 320
         },
         {
-          "file": "/screenshots/vitrola/fb424881d9add3c4fef6.webp",
+          "file": "/screenshots/vitrola/8a7ebd757b035b391153.webp",
           "width": 720,
           "height": 480
         },
         {
-          "file": "/screenshots/vitrola/381d939975e749caefb3.webp",
+          "file": "/screenshots/vitrola/79afe19752fab3029599.webp",
           "width": 960,
           "height": 640
         },
@@ -1915,17 +2466,17 @@
       "caption": "A tela permite editar o nome e a descrição de uma playlist de demonstração.",
       "variants": [
         {
-          "file": "/screenshots/vitrola/65fd0197ba47dc4ac236.webp",
+          "file": "/screenshots/vitrola/61ec53aadaa76f630729.webp",
           "width": 480,
           "height": 320
         },
         {
-          "file": "/screenshots/vitrola/29dda1580f6d18e1dbd6.webp",
+          "file": "/screenshots/vitrola/cb7893599746e8b32f3e.webp",
           "width": 720,
           "height": 480
         },
         {
-          "file": "/screenshots/vitrola/16064f877a484d4de84e.webp",
+          "file": "/screenshots/vitrola/f1a73e68aff35e92560a.webp",
           "width": 960,
           "height": 640
         },
@@ -1945,17 +2496,17 @@
       "caption": "A faixa toca da cópia do navegador após o encerramento do servidor de demonstração.",
       "variants": [
         {
-          "file": "/screenshots/vitrola/14cf9d5da13e6e8fbe2f.webp",
+          "file": "/screenshots/vitrola/d8e9438e5d1f59e99714.webp",
           "width": 480,
           "height": 320
         },
         {
-          "file": "/screenshots/vitrola/82c76a4ed7f6644bee02.webp",
+          "file": "/screenshots/vitrola/aa4f8fa37eaf62858445.webp",
           "width": 720,
           "height": 480
         },
         {
-          "file": "/screenshots/vitrola/fa0fa32e84c5ba942b10.webp",
+          "file": "/screenshots/vitrola/413c83d768b0cae8989c.webp",
           "width": 960,
           "height": 640
         },
@@ -1975,17 +2526,17 @@
       "caption": "A tela aplica a arte de fundo e permite escolher a aparência e o modo de forma de onda.",
       "variants": [
         {
-          "file": "/screenshots/vitrola/66e1ab026ee2aabfe7a8.webp",
+          "file": "/screenshots/vitrola/ddcff8a882596595cd0c.webp",
           "width": 480,
           "height": 320
         },
         {
-          "file": "/screenshots/vitrola/9155c85ab2b42f000aff.webp",
+          "file": "/screenshots/vitrola/0068e6e46196211736c6.webp",
           "width": 720,
           "height": 480
         },
         {
-          "file": "/screenshots/vitrola/87efbcfc226dfe265679.webp",
+          "file": "/screenshots/vitrola/47697176432f5ce3b606.webp",
           "width": 960,
           "height": 640
         },
@@ -1996,6 +2547,109 @@
         }
       ],
       "legacyName": "Discoteca"
+    },
+    {
+      "file": "celular-inicio.png",
+      "feature": "Início no celular",
+      "platform": "Celular (PWA)",
+      "alt": "Tela inicial da Vitrola no celular com contadores da coleção, álbum em destaque com botões de ouvir prévia e ver álbum, e atalhos para discografias, álbuns e artistas",
+      "caption": "No celular, o Início resume a coleção em contadores, destaca um álbum para ouvir a prévia e leva a cada seção da biblioteca.",
+      "variants": [
+        {
+          "file": "/screenshots/vitrola/603fa47c4d6d25ae40eb.webp",
+          "width": 320,
+          "height": 693
+        },
+        {
+          "file": "/screenshots/vitrola/c90898d3b0a2b0a07176.webp",
+          "width": 480,
+          "height": 1039
+        },
+        {
+          "file": "/screenshots/vitrola/e96bc9c2fcf6ac176a32.webp",
+          "width": 720,
+          "height": 1558
+        },
+        {
+          "file": "/screenshots/vitrola/4b06e5809fc68abb1c91.webp",
+          "width": 960,
+          "height": 2078
+        },
+        {
+          "file": "/screenshots/vitrola/7d2bf17516da62185f49.webp",
+          "width": 1170,
+          "height": 2532
+        }
+      ],
+      "legacyName": "Discoteca"
+    },
+    {
+      "file": "celular-albuns.png",
+      "feature": "Álbuns no celular",
+      "platform": "Celular (PWA)",
+      "alt": "Grade de álbuns no celular com painel Tudo no servidor, filtros por situação e capas com o selo No servidor",
+      "caption": "A aba Álbuns mostra o progresso do que já está no servidor, filtra por situação e abre cada álbum pela grade de capas.",
+      "variants": [
+        {
+          "file": "/screenshots/vitrola/d3276203302230532c26.webp",
+          "width": 320,
+          "height": 693
+        },
+        {
+          "file": "/screenshots/vitrola/68c55ccb086e1d011f5f.webp",
+          "width": 480,
+          "height": 1039
+        },
+        {
+          "file": "/screenshots/vitrola/85b496a44cd5f6e04591.webp",
+          "width": 720,
+          "height": 1558
+        },
+        {
+          "file": "/screenshots/vitrola/b0394d42faa71b0d5eda.webp",
+          "width": 960,
+          "height": 2078
+        },
+        {
+          "file": "/screenshots/vitrola/fed105a2f00674f3ac27.webp",
+          "width": 1170,
+          "height": 2532
+        }
+      ]
+    },
+    {
+      "file": "celular-player.png",
+      "feature": "Player com toca-discos no celular",
+      "platform": "Celular (PWA)",
+      "alt": "Player aberto no celular com toca-discos em 3D girando, faixa Primeira Luz em reprodução, botões de voltar e avançar cinco segundos e forma de onda de progresso",
+      "caption": "Ao tocar uma faixa, o player abre com o toca-discos, o progresso em forma de onda e controles de pausa e salto de cinco segundos.",
+      "variants": [
+        {
+          "file": "/screenshots/vitrola/02d0d2674cd3b45f190a.webp",
+          "width": 320,
+          "height": 693
+        },
+        {
+          "file": "/screenshots/vitrola/9099f13f46f23603ccac.webp",
+          "width": 480,
+          "height": 1039
+        },
+        {
+          "file": "/screenshots/vitrola/31d007940992e59fff5e.webp",
+          "width": 720,
+          "height": 1558
+        },
+        {
+          "file": "/screenshots/vitrola/bf6c064f3baad0a95b86.webp",
+          "width": 960,
+          "height": 2078
+        },
+        {
+          "file": "/screenshots/vitrola/4bae6e44af7f907c2e42.webp",
+          "width": 1170,
+          "height": 2532
+        }
+      ]
     }
   ]
 }
