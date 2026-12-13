@@ -109,6 +109,9 @@ const PURE_GO_SLUGS = new Set([
   'muro',
 ]);
 
+/** Apps Unix-only (processos, sinais, disco): sem executável para Windows. */
+const NO_WINDOWS_BINARY_SLUGS = new Set(['dita', 'engine-room']);
+
 export function releasesUrl(app: Pick<SuiteApp, 'repoName'>): string {
   return `${GITHUB_ORG}/${app.repoName}/releases`;
 }
@@ -156,6 +159,9 @@ export function binaryDownloadLinks(app: Pick<SuiteApp, 'slug' | 'repoName'>): B
       url: `${base}/${app.slug}-linux-amd64.tar.gz`,
     },
   ];
+  if (NO_WINDOWS_BINARY_SLUGS.has(app.slug)) {
+    links.splice(links.findIndex((link) => link.os === 'Windows'), 1);
+  }
   if (PURE_GO_SLUGS.has(app.slug)) {
     links.splice(2, 0, {
       os: 'macOS',

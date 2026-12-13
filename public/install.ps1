@@ -9,7 +9,7 @@ param(
 )
 
 $ErrorActionPreference = "Stop"
-$Apps = @("lobby","revela-photos","matine","vitrola","lume-books","dita","bau-drive","nota-bene","folio","almanaque","engine-room","enxame","sarau","muro","esteira")
+$Apps = @("lobby","revela-photos","matine","vitrola","lume-books","bau-drive","nota-bene","folio","almanaque","enxame","sarau","muro","esteira")
 
 if (-not $App) {
   Write-Host "SelfStream Hub Installer — https://selfsuite.diegobarreto.dev"
