@@ -929,6 +929,581 @@
       ]
     }
   ],
+  "enxame": [
+    {
+      "file": "downloads-desktop.png",
+      "feature": "Fila de downloads",
+      "platform": "Desktop",
+      "alt": "Fila de downloads do Enxame com torrents, links HTTP e vídeos em andamento, na fila, semeando, concluídos e com erro, com progresso, velocidade e nó de destino",
+      "caption": "Você cola um magnet ou link, acompanha toda a fila da malha e pausa, retoma ou remove downloads em lote.",
+      "variants": [
+        {
+          "file": "/screenshots/enxame/19b7aad6417d3ed3fef5.webp",
+          "width": 480,
+          "height": 300
+        },
+        {
+          "file": "/screenshots/enxame/3e7c894b81ee99a32158.webp",
+          "width": 720,
+          "height": 450
+        },
+        {
+          "file": "/screenshots/enxame/786488ce6442925348b7.webp",
+          "width": 960,
+          "height": 600
+        },
+        {
+          "file": "/screenshots/enxame/e490064a57fa31cc9c4a.webp",
+          "width": 1600,
+          "height": 1000
+        }
+      ]
+    },
+    {
+      "file": "download-detalhe-desktop.png",
+      "feature": "Detalhe do download",
+      "platform": "Desktop",
+      "alt": "Painel lateral com o detalhe de um download: progresso, velocidades, pares, nó e inbox de destino, origem do magnet e linha do tempo de eventos",
+      "caption": "Você abre um download para ver velocidade, pares, onde ele está caindo na malha e a linha do tempo, e pode pausar ou cancelar.",
+      "variants": [
+        {
+          "file": "/screenshots/enxame/53746b1d0e6569888170.webp",
+          "width": 480,
+          "height": 300
+        },
+        {
+          "file": "/screenshots/enxame/8ce1385ffb817eebbd86.webp",
+          "width": 720,
+          "height": 450
+        },
+        {
+          "file": "/screenshots/enxame/82bfab823fb58c6ac86f.webp",
+          "width": 960,
+          "height": 600
+        },
+        {
+          "file": "/screenshots/enxame/e83e54d095543378a452.webp",
+          "width": 1600,
+          "height": 1000
+        }
+      ]
+    },
+    {
+      "file": "novo-download-desktop.png",
+      "feature": "Novo download",
+      "platform": "Desktop",
+      "alt": "Janela Novo download com dois magnets colados, nome, tamanho e categoria detectados automaticamente e o destino sugerido pelas regras",
+      "caption": "Você cola magnets ou links e o Enxame preenche nome, categoria e nó de destino antes de iniciar.",
+      "variants": [
+        {
+          "file": "/screenshots/enxame/ee578f2654703141daab.webp",
+          "width": 480,
+          "height": 300
+        },
+        {
+          "file": "/screenshots/enxame/09067c07e8433388904c.webp",
+          "width": 720,
+          "height": 450
+        },
+        {
+          "file": "/screenshots/enxame/b05d28ceb64708aa5477.webp",
+          "width": 960,
+          "height": 600
+        },
+        {
+          "file": "/screenshots/enxame/591608a8a47a26340d82.webp",
+          "width": 1600,
+          "height": 1000
+        }
+      ]
+    },
+    {
+      "file": "nos-desktop.png",
+      "feature": "Nós da malha",
+      "platform": "Desktop",
+      "alt": "Cartões dos nós da malha (HomeLab, Raspberry Pi 5, Mac mini do estúdio e NAS offline) com armazenamento, tarefas, velocidade e motor de download",
+      "caption": "Você vê a saúde e o espaço livre de cada máquina da malha, sonda um nó ou registra um novo.",
+      "variants": [
+        {
+          "file": "/screenshots/enxame/b142a70f7dd4d9e684df.webp",
+          "width": 480,
+          "height": 300
+        },
+        {
+          "file": "/screenshots/enxame/a3aa613ee96b0cf197d7.webp",
+          "width": 720,
+          "height": 450
+        },
+        {
+          "file": "/screenshots/enxame/ca4863fdbd1b0c7320cf.webp",
+          "width": 960,
+          "height": 600
+        },
+        {
+          "file": "/screenshots/enxame/0276fe80c8d6175da077.webp",
+          "width": 1600,
+          "height": 1000
+        }
+      ]
+    },
+    {
+      "file": "regras-desktop.png",
+      "feature": "Regras de destino",
+      "platform": "Desktop",
+      "alt": "Lista ordenada de regras de destino e atalhos para os apps da Suite (Matinê, Vitrola, Lume Books, Baú Drive)",
+      "caption": "Você define para qual app e nó cada tipo de download vai; a primeira regra que combinar vence.",
+      "variants": [
+        {
+          "file": "/screenshots/enxame/f83583cc691f44f46191.webp",
+          "width": 480,
+          "height": 300
+        },
+        {
+          "file": "/screenshots/enxame/bb0ce03d5fa23e55c1e7.webp",
+          "width": 720,
+          "height": 450
+        },
+        {
+          "file": "/screenshots/enxame/86b107d891985851be33.webp",
+          "width": 960,
+          "height": 600
+        },
+        {
+          "file": "/screenshots/enxame/ad20f44f2eda470fc7ed.webp",
+          "width": 1600,
+          "height": 1000
+        }
+      ]
+    },
+    {
+      "file": "ajustes-desktop.png",
+      "feature": "Ajustes",
+      "platform": "Desktop",
+      "alt": "Ajustes de fila e velocidade, limites por horário e lista de aparelhos pareados",
+      "caption": "Você limita downloads simultâneos e velocidade, agenda limites por horário e gerencia os aparelhos pareados.",
+      "variants": [
+        {
+          "file": "/screenshots/enxame/5f697be41f953cbe538c.webp",
+          "width": 480,
+          "height": 300
+        },
+        {
+          "file": "/screenshots/enxame/e19055aaf964fd9c2796.webp",
+          "width": 720,
+          "height": 450
+        },
+        {
+          "file": "/screenshots/enxame/4db4ca07c5ffe067c70e.webp",
+          "width": 960,
+          "height": 600
+        },
+        {
+          "file": "/screenshots/enxame/eba8dbe703f622ec10f8.webp",
+          "width": 1600,
+          "height": 1000
+        }
+      ]
+    },
+    {
+      "file": "downloads-mobile.png",
+      "feature": "Fila no celular",
+      "platform": "Celular (PWA)",
+      "alt": "Fila de downloads no celular com campo para colar links, abas de estado e barra de navegação inferior",
+      "caption": "Você acompanha e adiciona downloads da malha pelo celular, instalado como app (PWA).",
+      "variants": [
+        {
+          "file": "/screenshots/enxame/dda06e83443b77a2e974.webp",
+          "width": 320,
+          "height": 693
+        },
+        {
+          "file": "/screenshots/enxame/09ee1fdc927727bca608.webp",
+          "width": 480,
+          "height": 1039
+        },
+        {
+          "file": "/screenshots/enxame/3c325a67987adbd7b463.webp",
+          "width": 720,
+          "height": 1558
+        },
+        {
+          "file": "/screenshots/enxame/57333ae596e22a1b2912.webp",
+          "width": 960,
+          "height": 2078
+        },
+        {
+          "file": "/screenshots/enxame/898d870b0aa00deedb68.webp",
+          "width": 1170,
+          "height": 2532
+        }
+      ]
+    },
+    {
+      "file": "nos-mobile.png",
+      "feature": "Nós no celular",
+      "platform": "Celular (PWA)",
+      "alt": "Nós da malha no celular, com armazenamento, tarefas e velocidade de cada máquina",
+      "caption": "Você confere de onde está se cada nó da malha está online e quanto espaço tem.",
+      "variants": [
+        {
+          "file": "/screenshots/enxame/2bd728e1651194f25acb.webp",
+          "width": 320,
+          "height": 693
+        },
+        {
+          "file": "/screenshots/enxame/383876bd2b63bd3e1342.webp",
+          "width": 480,
+          "height": 1039
+        },
+        {
+          "file": "/screenshots/enxame/0525e63fe7fdb4f12e5c.webp",
+          "width": 720,
+          "height": 1558
+        },
+        {
+          "file": "/screenshots/enxame/0aa2e299a5387e6a8886.webp",
+          "width": 960,
+          "height": 2078
+        },
+        {
+          "file": "/screenshots/enxame/3a7ce61ff7a1ce6a8487.webp",
+          "width": 1170,
+          "height": 2532
+        }
+      ]
+    }
+  ],
+  "esteira": [
+    {
+      "file": "execucoes-desktop.png",
+      "feature": "Execuções (pipelines)",
+      "platform": "Desktop",
+      "alt": "Lista de execuções da Esteira com pipelines de três repositórios, status, commit, gatilho e jobs reaproveitados",
+      "caption": "Cada push, reexecução ou disparo manual vira uma execução; aqui você acompanha todas, filtra por repositório e vê o que foi reaproveitado.",
+      "variants": [
+        {
+          "file": "/screenshots/esteira/994efcedc06e6518f198.webp",
+          "width": 480,
+          "height": 300
+        },
+        {
+          "file": "/screenshots/esteira/b3ecc3b03d8d3924875b.webp",
+          "width": 720,
+          "height": 450
+        },
+        {
+          "file": "/screenshots/esteira/919dafa9742b94257ee2.webp",
+          "width": 960,
+          "height": 600
+        },
+        {
+          "file": "/screenshots/esteira/51b2c8c576812988baa2.webp",
+          "width": 1600,
+          "height": 1000
+        }
+      ]
+    },
+    {
+      "file": "execucao-detalhe-desktop.png",
+      "feature": "Detalhe da execução",
+      "platform": "Desktop",
+      "alt": "Detalhe de um pipeline com o grafo Build, Espelhos e Deploy, relatório de testes e passos do job ci",
+      "caption": "Você vê o caminho do commit do build ao deploy e os espelhos GitHub e Bitbucket, e pode reexecutar ou forçar um novo build.",
+      "variants": [
+        {
+          "file": "/screenshots/esteira/2a1eca7a202b0b58c512.webp",
+          "width": 480,
+          "height": 300
+        },
+        {
+          "file": "/screenshots/esteira/f3bfbe9e6264d1b884a6.webp",
+          "width": 720,
+          "height": 450
+        },
+        {
+          "file": "/screenshots/esteira/f10e0630bf96b8dbad1e.webp",
+          "width": 960,
+          "height": 600
+        },
+        {
+          "file": "/screenshots/esteira/e16ca10974357aa26e19.webp",
+          "width": 1600,
+          "height": 1000
+        }
+      ]
+    },
+    {
+      "file": "execucao-log-desktop.png",
+      "feature": "Log por passo e grupos",
+      "platform": "Desktop",
+      "alt": "Job ci com o passo Testes expandido mostrando grupos de subtarefas e o log de cada um",
+      "caption": "Cada passo tem status, duração e o próprio log, com grupos recolhíveis para achar rápido o trecho que interessa.",
+      "variants": [
+        {
+          "file": "/screenshots/esteira/bca56b02e2797e70c7a3.webp",
+          "width": 480,
+          "height": 300
+        },
+        {
+          "file": "/screenshots/esteira/a14fe52bd771c855231b.webp",
+          "width": 720,
+          "height": 450
+        },
+        {
+          "file": "/screenshots/esteira/c1e61ca04aa3f603cdb5.webp",
+          "width": 960,
+          "height": 600
+        },
+        {
+          "file": "/screenshots/esteira/79d1304c4ca131462ea8.webp",
+          "width": 1600,
+          "height": 1000
+        }
+      ]
+    },
+    {
+      "file": "execucao-falha-desktop.png",
+      "feature": "Execução com falha",
+      "platform": "Desktop",
+      "alt": "Execução falha com resumo JUnit apontando dois testes quebrados e o log do passo que falhou",
+      "caption": "Quando um build quebra, o painel mostra quais testes falharam e a saída do passo, sem precisar abrir o servidor.",
+      "variants": [
+        {
+          "file": "/screenshots/esteira/76ae2a69fe6d6a3b150c.webp",
+          "width": 480,
+          "height": 300
+        },
+        {
+          "file": "/screenshots/esteira/47b7ae83bd111d40f637.webp",
+          "width": 720,
+          "height": 450
+        },
+        {
+          "file": "/screenshots/esteira/32db2f02889a6f39433b.webp",
+          "width": 960,
+          "height": 600
+        },
+        {
+          "file": "/screenshots/esteira/a7a1036481211c9411c3.webp",
+          "width": 1600,
+          "height": 1000
+        }
+      ]
+    },
+    {
+      "file": "execucao-ao-vivo-desktop.png",
+      "feature": "Log ao vivo",
+      "platform": "Desktop",
+      "alt": "Job em andamento com passos concluídos, o passo Build em execução e o indicador de log ao vivo",
+      "caption": "Você acompanha o build enquanto ele roda e pode cancelar o job se algo estiver errado.",
+      "variants": [
+        {
+          "file": "/screenshots/esteira/bde629fd655bbfc621f5.webp",
+          "width": 480,
+          "height": 300
+        },
+        {
+          "file": "/screenshots/esteira/d7e44f83ac194c9e405b.webp",
+          "width": 720,
+          "height": 450
+        },
+        {
+          "file": "/screenshots/esteira/98806270376bf1607671.webp",
+          "width": 960,
+          "height": 600
+        },
+        {
+          "file": "/screenshots/esteira/bba91ad2bfce1790c2f9.webp",
+          "width": 1600,
+          "height": 1000
+        }
+      ]
+    },
+    {
+      "file": "receitas-desktop.png",
+      "feature": "Receitas e runners por job",
+      "platform": "Desktop",
+      "alt": "Tela de receitas com jobs, plataformas, gatilhos, onde cada job pode rodar e se o tree já foi buildado",
+      "caption": "Aqui você confere o que o .esteira.yml pede, onde cada job roda e dispara uma execução manual na hora.",
+      "variants": [
+        {
+          "file": "/screenshots/esteira/1dca15eac1d08f3dffd5.webp",
+          "width": 480,
+          "height": 300
+        },
+        {
+          "file": "/screenshots/esteira/4a518ffe8ab4e6157af4.webp",
+          "width": 720,
+          "height": 450
+        },
+        {
+          "file": "/screenshots/esteira/a46ad40098eaffcad0a9.webp",
+          "width": 960,
+          "height": 600
+        },
+        {
+          "file": "/screenshots/esteira/db6a7c052039877da78a.webp",
+          "width": 1600,
+          "height": 1000
+        }
+      ]
+    },
+    {
+      "file": "runners-desktop.png",
+      "feature": "Runners e aparelhos pareados",
+      "platform": "Desktop",
+      "alt": "Painel de runners com o servidor do homelab, a ocupação da fila e os aparelhos pareados online e offline",
+      "caption": "Você vê onde os jobs podem rodar, quanto o servidor está ocupado e quais aparelhos estão pareados para builds nativos.",
+      "variants": [
+        {
+          "file": "/screenshots/esteira/805abc0270468e4073b1.webp",
+          "width": 480,
+          "height": 300
+        },
+        {
+          "file": "/screenshots/esteira/84100bd89a67f25360b5.webp",
+          "width": 720,
+          "height": 450
+        },
+        {
+          "file": "/screenshots/esteira/bc43aec07b2cd5b08f4d.webp",
+          "width": 960,
+          "height": 600
+        },
+        {
+          "file": "/screenshots/esteira/6737a17b6a627cd99093.webp",
+          "width": 1600,
+          "height": 1000
+        }
+      ]
+    },
+    {
+      "file": "insights-desktop.png",
+      "feature": "Insights de builds",
+      "platform": "Desktop",
+      "alt": "Painel de insights com execuções por dia, taxa de reaproveitamento, tempo economizado e métricas por job",
+      "caption": "Mede quanto a Esteira buildou, quanto reaproveitou e quanto tempo isso poupou ao longo de 30 dias.",
+      "variants": [
+        {
+          "file": "/screenshots/esteira/0f74e2831fb2cdb71dca.webp",
+          "width": 480,
+          "height": 300
+        },
+        {
+          "file": "/screenshots/esteira/ec4458de67c3829065b5.webp",
+          "width": 720,
+          "height": 450
+        },
+        {
+          "file": "/screenshots/esteira/7bdd9a86c7d9acc84a7c.webp",
+          "width": 960,
+          "height": 600
+        },
+        {
+          "file": "/screenshots/esteira/a39ef855b5a95c26742d.webp",
+          "width": 1600,
+          "height": 1000
+        }
+      ]
+    },
+    {
+      "file": "configuracao-desktop.png",
+      "feature": "Configuração e espelhos",
+      "platform": "Desktop",
+      "alt": "Tela de configuração com dados do servidor, repositórios, comandos de remote e espelhos para forges",
+      "caption": "Você cria repositórios, copia o remote para o git push e gerencia os espelhos GitHub, Bitbucket ou Forgejo.",
+      "variants": [
+        {
+          "file": "/screenshots/esteira/9fa43e44acae43071252.webp",
+          "width": 480,
+          "height": 300
+        },
+        {
+          "file": "/screenshots/esteira/a31cfcbbc14575326cd8.webp",
+          "width": 720,
+          "height": 450
+        },
+        {
+          "file": "/screenshots/esteira/2b0c68a4992601a58ed2.webp",
+          "width": 960,
+          "height": 600
+        },
+        {
+          "file": "/screenshots/esteira/de1e86adaa2b7607482c.webp",
+          "width": 1600,
+          "height": 1000
+        }
+      ]
+    },
+    {
+      "file": "execucoes-mobile.png",
+      "feature": "Execuções no celular",
+      "platform": "Celular (PWA)",
+      "alt": "Lista de execuções da Esteira em tela de celular, com cartões de status, repositório e commit",
+      "caption": "Acompanhe os pipelines do homelab pelo celular, instalando a interface web como PWA.",
+      "variants": [
+        {
+          "file": "/screenshots/esteira/d6e0ef8f02f6dd5a9309.webp",
+          "width": 320,
+          "height": 693
+        },
+        {
+          "file": "/screenshots/esteira/e310a54fde9f98f50610.webp",
+          "width": 480,
+          "height": 1039
+        },
+        {
+          "file": "/screenshots/esteira/e400eac03aab4eedee43.webp",
+          "width": 720,
+          "height": 1558
+        },
+        {
+          "file": "/screenshots/esteira/cb00e26e9a3a1ba3830c.webp",
+          "width": 960,
+          "height": 2078
+        },
+        {
+          "file": "/screenshots/esteira/3864b97f5c387ed62112.webp",
+          "width": 1170,
+          "height": 2532
+        }
+      ]
+    },
+    {
+      "file": "execucao-detalhe-mobile.png",
+      "feature": "Detalhe da execução no celular",
+      "platform": "Celular (PWA)",
+      "alt": "Detalhe de uma execução no celular com o grafo de Build, Espelhos e Deploy em coluna",
+      "caption": "No celular o grafo vira uma coluna e você reexecuta ou confere cada job com um toque.",
+      "variants": [
+        {
+          "file": "/screenshots/esteira/c89aaa4bea311776469f.webp",
+          "width": 320,
+          "height": 693
+        },
+        {
+          "file": "/screenshots/esteira/09bf7eeadfff03b26f64.webp",
+          "width": 480,
+          "height": 1039
+        },
+        {
+          "file": "/screenshots/esteira/5cb993ba93f5b875d84d.webp",
+          "width": 720,
+          "height": 1558
+        },
+        {
+          "file": "/screenshots/esteira/1091a49b87041e571570.webp",
+          "width": 960,
+          "height": 2078
+        },
+        {
+          "file": "/screenshots/esteira/bf0cb8a89c98d585634d.webp",
+          "width": 1170,
+          "height": 2532
+        }
+      ]
+    }
+  ],
   "folio": [
     {
       "file": "fila-de-leitura.png",
@@ -1723,6 +2298,156 @@
           "file": "/screenshots/muro/e73a6acabac4ba75a7a7.webp",
           "width": 1440,
           "height": 900
+        }
+      ]
+    },
+    {
+      "file": "grafite-desktop.png",
+      "feature": "Lettering no muro de tijolos",
+      "platform": "Desktop",
+      "alt": "Editor do Muro no desktop com a palavra MURO pintada a pincel em amarelo, rosa e branco sobre um muro de tijolos, com a barra de ferramentas e a paleta de cores",
+      "caption": "Peça de lettering sobre o muro 3 × 2 m com camadas de cor, sombra e realce, desenhada com o pincel e a paleta recente.",
+      "variants": [
+        {
+          "file": "/screenshots/muro/c4a4ad4850daf574150a.webp",
+          "width": 480,
+          "height": 300
+        },
+        {
+          "file": "/screenshots/muro/b6f874053bb03e9b7db2.webp",
+          "width": 720,
+          "height": 450
+        },
+        {
+          "file": "/screenshots/muro/f2b5cbfee6193f8e099a.webp",
+          "width": 960,
+          "height": 600
+        },
+        {
+          "file": "/screenshots/muro/f2bd2d78b884cb7d3087.webp",
+          "width": 1600,
+          "height": 1000
+        }
+      ]
+    },
+    {
+      "file": "cores-desktop.png",
+      "feature": "Seletor de cores e harmonias",
+      "platform": "Desktop",
+      "alt": "Painel de cor do Muro aberto na aba Harmonia, com roda de cores, brilho, opacidade, código hexadecimal e cores recentes",
+      "caption": "Seletor de cor com disco, clássico, harmonias, valores e paletas, mais as cores usadas recentemente.",
+      "variants": [
+        {
+          "file": "/screenshots/muro/61c28e8d77933f2df094.webp",
+          "width": 480,
+          "height": 300
+        },
+        {
+          "file": "/screenshots/muro/ee8c00fc43ff3fd7403c.webp",
+          "width": 720,
+          "height": 450
+        },
+        {
+          "file": "/screenshots/muro/75e130a50310fe4acf48.webp",
+          "width": 960,
+          "height": 600
+        },
+        {
+          "file": "/screenshots/muro/9085dae8a5171d80defc.webp",
+          "width": 1600,
+          "height": 1000
+        }
+      ]
+    },
+    {
+      "file": "planejar-muro-desktop.png",
+      "feature": "Planejar muro e grade de transferência",
+      "platform": "Desktop",
+      "alt": "Painel Planejar muro do Muro com grade de transferência numerada sobre a pintura e cálculo de latas de tinta",
+      "caption": "Grade de transferência em células de 50 cm, numeração A1/B2, exportação para impressão e estimativa de latas de tinta.",
+      "variants": [
+        {
+          "file": "/screenshots/muro/e6bc7cc53b837680ec50.webp",
+          "width": 480,
+          "height": 300
+        },
+        {
+          "file": "/screenshots/muro/f2172003cf65717852d1.webp",
+          "width": 720,
+          "height": 450
+        },
+        {
+          "file": "/screenshots/muro/006ca7ee9ebc95ba57a3.webp",
+          "width": 960,
+          "height": 600
+        },
+        {
+          "file": "/screenshots/muro/4a336b75bd09af5c7b84.webp",
+          "width": 1600,
+          "height": 1000
+        }
+      ]
+    },
+    {
+      "file": "nova-tela-desktop.png",
+      "feature": "Nova tela e predefinições",
+      "platform": "Desktop",
+      "alt": "Diálogo Nova tela do Muro com tela livre, formatos digitais e predefinições de blackbook e murais, sobre a galeria de projetos",
+      "caption": "Predefinições para tela livre, 4K, A4, Instagram, Blackbook A5, muros de 3 × 2 m e 6 × 3 m e vagão de trem.",
+      "variants": [
+        {
+          "file": "/screenshots/muro/5d91c8ef1fd1b4a8a7d0.webp",
+          "width": 480,
+          "height": 300
+        },
+        {
+          "file": "/screenshots/muro/fc33f0db450d536a8d37.webp",
+          "width": 720,
+          "height": 450
+        },
+        {
+          "file": "/screenshots/muro/82e60c4ef4a74126b95c.webp",
+          "width": 960,
+          "height": 600
+        },
+        {
+          "file": "/screenshots/muro/65ad4cb21db3612f7c0c.webp",
+          "width": 1600,
+          "height": 1000
+        }
+      ]
+    },
+    {
+      "file": "editor-mobile.png",
+      "feature": "Editor no celular",
+      "platform": "Mobile",
+      "alt": "Editor do Muro no celular com a palavra MURO desenhada em tela Instagram e a barra de ferramentas do pincel com tamanho, opacidade e estabilização",
+      "caption": "Editor otimizado para toque, com barra inferior de ferramentas, opções do pincel e seletor de cor sempre ao alcance do polegar.",
+      "variants": [
+        {
+          "file": "/screenshots/muro/6dc93cda65f1fd8e3a6f.webp",
+          "width": 320,
+          "height": 693
+        },
+        {
+          "file": "/screenshots/muro/d190823b8a596eeec6ba.webp",
+          "width": 480,
+          "height": 1039
+        },
+        {
+          "file": "/screenshots/muro/36f690a6d0488a6faf84.webp",
+          "width": 720,
+          "height": 1558
+        },
+        {
+          "file": "/screenshots/muro/eeb99159919e9fe180fc.webp",
+          "width": 960,
+          "height": 2078
+        },
+        {
+          "file": "/screenshots/muro/db521728aa5b4c90a585.webp",
+          "width": 1170,
+          "height": 2532
         }
       ]
     }
