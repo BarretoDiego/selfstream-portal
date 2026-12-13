@@ -23,6 +23,7 @@ export const APP_ICONS = {
   sarau: `<circle cx="9" cy="12" r="5.5"/><circle cx="9" cy="12" r="1.8" ${F}/><rect x="16.5" y="5.5" width="4" height="13" rx="1.5"/><path d="M18.5 8.5v3"/>`,
   muro: `<rect x="3.5" y="4.5" width="17" height="15" rx="2.2"/><path d="M3.5 9.5h17M3.5 14.5h17M9.5 4.5v5M15 9.5v5M9.5 14.5v5"/><circle cx="16.5" cy="7" r="1.1" ${F}/>`,
   esteira: `<rect x="3" y="8" width="18" height="8" rx="4"/><circle cx="7.5" cy="12" r="1.6" ${F}/><circle cx="12" cy="12" r="1.6" ${F}/><circle cx="16.5" cy="12" r="1.6" ${F}/>`,
+  altspace: `<rect x="3" y="4" width="8" height="7" rx="1.5"/><rect x="13" y="4" width="8" height="7" rx="1.5"/><rect x="3" y="13" width="8" height="7" rx="1.5"/><rect x="13" y="13" width="8" height="7" rx="1.5" ${F}/>`,
 } as const;
 
 export const UI_ICONS = {

@@ -115,6 +115,17 @@ export function releasesUrl(app: Pick<SuiteApp, 'repoName'>): string {
 
 export function binaryDownloadLinks(app: Pick<SuiteApp, 'slug' | 'repoName'>): BinaryDownloadLink[] {
   const base = `${GITHUB_ORG}/${app.repoName}/releases/latest/download`;
+  if (app.slug === 'altspace') {
+    return [
+      {
+        os: 'macOS',
+        arch: 'Universal (Apple Silicon + Intel)',
+        label: 'macOS (DMG assinado)',
+        filename: 'AltSpace.dmg',
+        url: `${base}/AltSpace.dmg`,
+      },
+    ];
+  }
   const links: BinaryDownloadLink[] = [
     {
       os: 'macOS',
@@ -1511,6 +1522,86 @@ export const SUITE_APPS: readonly SuiteApp[] = [
     tailscaleServeCmd: 'tailscale serve --bg --https=8580 http://127.0.0.1:4580',
     caddySnippet: `homelab.mesh.seudominio.com:8580 {\n  reverse_proxy 127.0.0.1:4580\n}`,
     capabilities: ['git-push-ci', 'rootless-builds', 'local-attestations', 'git-mirrors'],
+  },
+  {
+    slug: 'altspace',
+    order: 16,
+    name: 'AltSpace',
+    tagline: 'Spaces, seletor de janelas, Exposé, Snap e Launchpad no macOS.',
+    shortDescription:
+      'Complemento nativo em Swift para macOS 14+: troque de Space sem atraso, visualize todas as janelas, organize telas por monitor e controle pelo Launchpad ou MCP local.',
+    longDescription:
+      `O AltSpace é o app complementar de produtividade para macOS do ${BRAND.name}, escrito em Swift (SwiftUI e AppKit) e publicado sob licença aberta (GPL-3.0-or-later) em altspace.diegobarreto.dev. Ele reúne visão geral de todos os Spaces com prévias ao vivo, troca instantânea sem animação lenta, seletor de janelas e apps (⌥Tab / ⌘Tab), Exposé, Snap estilo Rectangle, Launchpad completo, perfis por combinação de monitores e automação local via altspace:// e MCP — sem conta e sem telemetria.`,
+    replaces: 'Mission Control / AltTab / Rectangle / Launchpad',
+    category: 'produtividade',
+    categoryLabel: 'Produtividade & Conhecimento',
+    tailnetPorts: '8590–8592',
+    primaryPort: 8590,
+    localEndpoint: '127.0.0.1:4590',
+    ports: [
+      {
+        tailnetPort: '8590',
+        localPort: '127.0.0.1:4590',
+        service: 'AltSpace Companion (controle local e integração opcional na malha)',
+        friendAccess: 'Não (exclusivo do dono do Mac)',
+      },
+    ],
+    scheme: 'altspace://',
+    bundleId: 'org.selfstream.altspace',
+    suiteIds: 'adotado',
+    friendAccessSummary: 'Não — controle de janelas e Spaces exclusivo do dono.',
+    platforms: ['macOS'],
+    // Conferido em apps/altspace@c9f2178: app nativo Swift (SwiftUI + AppKit) para macOS 14+ e servidor MCP local em Node.
+    stack: ['App nativo macOS em Swift (SwiftUI + AppKit)', 'Sparkle para atualizações automáticas', 'Servidor MCP local opcional para automação'],
+    repoName: 'altspace',
+    sourcePublic: true,
+    features: [
+      {
+        title: 'Visão geral de Spaces com prévias ao vivo',
+        description:
+          'Veja todos os desktops de cada monitor em um só painel, dê nome, ícone e cor a cada Space, busque janelas e arraste entre mesas.',
+      },
+      {
+        title: 'Troca instantânea e seletor ⌥Tab / ⌘Tab',
+        description:
+          'Alterne de Space sem a animação lenta do sistema e navegue por todas as janelas abertas com busca e ações rápidas.',
+      },
+      {
+        title: 'Exposé, Snap e Launchpad modular',
+        description:
+          'Cada recurso é um módulo independente: Snap estilo Rectangle, Exposé por app ou geral e Launchpad com pastas e busca.',
+      },
+      {
+        title: 'Ambientes por monitor e automação MCP',
+        description:
+          'Salva layouts por arranjo de monitores, oferece esquema altspace:// e expõe servidor MCP local sem tocar na internet.',
+      },
+    ],
+    dependencies: ['tailscale', 'wireguard', 'caddy'],
+    distribution: [
+      { channel: 'Homebrew', status: 'pipeline', note: 'DMG universal no GitHub Releases e cask via BarretoDiego/homebrew-tap' },
+      { channel: 'Docker (GHCR)', status: 'nao-aplicavel', note: 'Aplicativo nativo de barra de menus para macOS 14+' },
+      { channel: 'App Store', status: 'nao-aplicavel', note: 'Usa APIs de Acessibilidade e Spaces fora do sandbox da Mac App Store' },
+      { channel: 'Google Play', status: 'nao-aplicavel', note: 'Exclusivo para macOS' },
+      { channel: 'F-Droid', status: 'nao-aplicavel', note: 'Exclusivo para macOS' },
+    ],
+    integrations: [
+      {
+        targetSlug: 'lobby',
+        label: 'Descoberta e Companion',
+        description: 'Integrar o Companion na porta 8590 com descoberta e Pareamento Único via Lobby.',
+        status: 'planejada',
+      },
+      {
+        targetSlug: 'engine-room',
+        label: 'Gestão do nó Mac',
+        description: 'Acompanhar sessões e estado do Mac gerenciado pelo AltSpace junto aos nós do Engine Room.',
+        status: 'planejada',
+      },
+    ],
+    tailscaleServeCmd: 'tailscale serve --bg --https=8590 http://127.0.0.1:4590',
+    caddySnippet: `homelab.mesh.seudominio.com:8590 {\n  reverse_proxy 127.0.0.1:4590\n}`,
+    capabilities: ['spaces-overview', 'window-switcher', 'snap-tiling', 'mcp-automation'],
   },
 ];
 

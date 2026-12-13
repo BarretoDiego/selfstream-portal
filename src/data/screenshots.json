@@ -211,6 +211,124 @@
       "legacyName": "Agenda, Caderno"
     }
   ],
+  "altspace": [
+    {
+      "file": "overview-pt-BR.png",
+      "feature": "Visão geral de Spaces",
+      "platform": "macOS",
+      "alt": "Visão geral do AltSpace exibindo múltiplos desktops com prévias ao vivo das janelas e campo de busca no topo",
+      "caption": "Todos os Spaces de cada monitor em um painel único com nome, ícone, cor e arraste de janelas entre mesas.",
+      "variants": [
+        {
+          "file": "/screenshots/altspace/574aab5b2eeffe514a84.webp",
+          "width": 480,
+          "height": 300
+        },
+        {
+          "file": "/screenshots/altspace/eb12bb2e898adaab3412.webp",
+          "width": 720,
+          "height": 450
+        },
+        {
+          "file": "/screenshots/altspace/f55e16554ab9f42a7744.webp",
+          "width": 960,
+          "height": 600
+        },
+        {
+          "file": "/screenshots/altspace/7c52689e6e82038d410a.webp",
+          "width": 1600,
+          "height": 1000
+        }
+      ]
+    },
+    {
+      "file": "switcher-pt-BR.png",
+      "feature": "Seletor de janelas e apps",
+      "platform": "macOS",
+      "alt": "Seletor de janelas do AltSpace com miniaturas ao vivo de todos os Spaces e busca instantânea",
+      "caption": "Seletor estilo AltTab em ⌥Tab e ⌘Tab com prévias ao vivo, busca por texto e ações rápidas de janela.",
+      "variants": [
+        {
+          "file": "/screenshots/altspace/366fe0d4e80b59e1f261.webp",
+          "width": 480,
+          "height": 300
+        },
+        {
+          "file": "/screenshots/altspace/63d96e0bf69630cf723d.webp",
+          "width": 720,
+          "height": 450
+        },
+        {
+          "file": "/screenshots/altspace/76703995e1e7e3e8b0a4.webp",
+          "width": 960,
+          "height": 600
+        },
+        {
+          "file": "/screenshots/altspace/9a4e20c2ef8ceffb5f6b.webp",
+          "width": 1600,
+          "height": 1000
+        }
+      ]
+    },
+    {
+      "file": "launchpad-pt-BR.png",
+      "feature": "Launchpad completo",
+      "platform": "macOS",
+      "alt": "Grade de aplicativos do Launchpad do AltSpace em tela cheia com pastas e barra de busca",
+      "caption": "Grade em tela cheia de apps instalados com pastas, reordenação por arraste e resposta à tecla Launchpad.",
+      "variants": [
+        {
+          "file": "/screenshots/altspace/132890cd9d7472965737.webp",
+          "width": 480,
+          "height": 300
+        },
+        {
+          "file": "/screenshots/altspace/a83af63e322f05518392.webp",
+          "width": 720,
+          "height": 450
+        },
+        {
+          "file": "/screenshots/altspace/e8575bb144055bdb56c6.webp",
+          "width": 960,
+          "height": 600
+        },
+        {
+          "file": "/screenshots/altspace/449fd7affc1cfc90c36a.webp",
+          "width": 1600,
+          "height": 1000
+        }
+      ]
+    },
+    {
+      "file": "snap-pt-BR.png",
+      "feature": "Snap de janelas",
+      "platform": "macOS",
+      "alt": "Prévia de encaixe de janela do AltSpace ao arrastar para a borda da tela no macOS",
+      "caption": "Encaixe estilo Rectangle em metades, terços e quartos por atalho ou arraste para as bordas, com prévia visual.",
+      "variants": [
+        {
+          "file": "/screenshots/altspace/762d9a303f7e121c1a58.webp",
+          "width": 480,
+          "height": 300
+        },
+        {
+          "file": "/screenshots/altspace/b40fc24d79c701cea9f5.webp",
+          "width": 720,
+          "height": 450
+        },
+        {
+          "file": "/screenshots/altspace/87780178188a2e9e3e86.webp",
+          "width": 960,
+          "height": 600
+        },
+        {
+          "file": "/screenshots/altspace/bdf15201874b1bd38e55.webp",
+          "width": 1600,
+          "height": 1000
+        }
+      ]
+    }
+  ],
   "bau-drive": [
     {
       "file": "biblioteca-previa-markdown.png",

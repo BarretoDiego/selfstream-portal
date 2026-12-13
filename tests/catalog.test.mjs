@@ -26,11 +26,12 @@ const ROSTER = {
   sarau: 'Sarau',
   muro: 'Muro',
   esteira: 'Esteira',
+  altspace: 'AltSpace',
 };
 
 const appPages = pages.filter((file) => /^apps\/[^/]+\/index\.html$/.test(file));
 
-test('o roster publicado é exatamente o dos 15 apps entregues', () => {
+test('o roster publicado é exatamente o dos 16 apps entregues', () => {
   const published = appPages.map((file) => file.split('/')[1]).sort();
   assert.deepEqual(published, Object.keys(ROSTER).sort());
   for (const [slug, name] of Object.entries(ROSTER)) {
@@ -41,9 +42,13 @@ test('o roster publicado é exatamente o dos 15 apps entregues', () => {
   for (const slug of Object.keys(ROSTER)) assert.ok(sitemap.includes(`/apps/${slug}</loc>`), `sitemap sem ${slug}`);
 });
 
-test('página /downloads lista executáveis macOS, Windows e Linux para os 15 apps', () => {
+test('página /downloads lista executáveis para todos os 16 apps', () => {
   const html = read('downloads/index.html');
   for (const slug of Object.keys(ROSTER)) {
+    if (slug === 'altspace') {
+      assert.ok(html.includes('AltSpace.dmg'), 'downloads sem AltSpace.dmg');
+      continue;
+    }
     assert.ok(html.includes(`${slug}-macos-arm64.tar.gz`), `downloads sem macOS para ${slug}`);
     assert.ok(html.includes(`${slug}-windows-amd64.zip`), `downloads sem Windows para ${slug}`);
     assert.ok(html.includes(`${slug}-linux-amd64.tar.gz`), `downloads sem Linux para ${slug}`);

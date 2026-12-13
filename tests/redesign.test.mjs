@@ -24,10 +24,10 @@ const allCss = () => [
 const meta = (html, attr, key) =>
   html.match(new RegExp(`<meta ${attr}="${key}" content="([^"]*)"`))?.[1];
 
-test('o catálogo declara exatamente 15 apps com slugs únicos', () => {
-  assert.equal(slugs.length, 15);
-  assert.equal(new Set(slugs).size, 15);
-  assert.equal(names.length, 15);
+test('o catálogo declara exatamente 16 apps com slugs únicos', () => {
+  assert.equal(slugs.length, 16);
+  assert.equal(new Set(slugs).size, 16);
+  assert.equal(names.length, 16);
   assert.ok(!slugs.includes('network-console'), 'network-console descontinuado não deve constar');
 });
 

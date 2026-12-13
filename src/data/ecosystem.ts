@@ -80,7 +80,7 @@ export const ECOSYSTEM_PROJECTS: readonly EcosystemProject[] = [
     summary: 'Rede mesh privada sobre WireGuard, com MagicDNS e HTTPS automático.',
     roleInSuite:
       'Base do Modo Easy: conecta os aparelhos sem abrir portas no roteador, publica cada app com tailscale serve e isola amigos com Sharing + Grants. O Lobby lê os nós pelo tailscale status.',
-    usedBy: ALL_SERVER_APPS,
+    usedBy: [...ALL_SERVER_APPS, 'altspace'],
   },
   {
     id: 'headscale',
@@ -104,7 +104,7 @@ export const ECOSYSTEM_PROJECTS: readonly EcosystemProject[] = [
     summary: 'Servidor web e proxy reverso com HTTPS automático via Let’s Encrypt.',
     roleInSuite:
       'No Modo Full Self-Hosted, termina o TLS no seu domínio para os serviços que escutam em 127.0.0.1. O Lobby exporta um Caddyfile pronto.',
-    usedBy: ['lobby', 'revela-photos', 'matine', 'vitrola', 'lume-books', 'bau-drive', 'nota-bene', 'folio', 'almanaque', 'sarau', 'muro', 'esteira'],
+    usedBy: ['lobby', 'revela-photos', 'matine', 'vitrola', 'lume-books', 'bau-drive', 'nota-bene', 'folio', 'almanaque', 'sarau', 'muro', 'esteira', 'altspace'],
   },
   {
     id: 'wireguard',
@@ -116,7 +116,7 @@ export const ECOSYSTEM_PROJECTS: readonly EcosystemProject[] = [
     summary: 'Protocolo de VPN moderno, enxuto e auditável.',
     roleInSuite:
       'Transporte criptografado por baixo do Tailscale e do Headscale em todos os nós da malha.',
-    usedBy: ALL_SERVER_APPS,
+    usedBy: [...ALL_SERVER_APPS, 'altspace'],
   },
 
   // Mídia
