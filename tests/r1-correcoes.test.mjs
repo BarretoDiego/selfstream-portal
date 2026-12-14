@@ -97,7 +97,7 @@ test('catálogo da home lista cada app uma vez, agrupado por prateleira', () => 
   assert.deepEqual([...rows].sort(), [...SLUGS].sort(), 'cada app uma vez');
   const shelf = [...home.slice(home.indexOf('class="shelf'), home.indexOf('id="em-uso"'))
     .matchAll(/href="\/apps\/([a-z-]+)"/g)].map(([, slug]) => slug);
-  assert.deepEqual([...shelf].sort(), [...SLUGS].sort(), 'fileira de ícones com os 16 apps');
+  assert.deepEqual([...shelf].sort(), [...SLUGS].sort(), 'fileira de ícones com os 17 apps');
 });
 
 test('portas acessíveis, tabela sem quebra no endereço e capturas em retrato com sizes estreito', () => {

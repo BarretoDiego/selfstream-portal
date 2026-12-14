@@ -153,7 +153,7 @@ test('a constelação móvel expõe um controle por app e abre a ponte por toque
     await page.goto('/#integracoes');
     const map = page.locator('[data-constellation]');
     const legend = map.locator('.legend');
-    await expect(legend.getByRole('button')).toHaveCount(16);
+    await expect(legend.getByRole('button')).toHaveCount(17);
     const names = (await legend.getByRole('button').allTextContents()).sort();
 
     // A árvore do Chromium reflete inert. O seletor getByRole também alcança os nós visuais.

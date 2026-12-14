@@ -168,7 +168,7 @@ test('home traz benefícios, três passos numerados e a constelação', () => {
   assert.equal((steps.match(/<li(?: class="[^"]*")?>/g) ?? []).length, 3);
   const principles = home.slice(home.indexOf('class="principles'), home.indexOf('id="modos-de-rede"'));
   assert.equal((principles.match(/<li(?: class="[^"]*")?>/g) ?? []).length, 4, 'quatro benefícios');
-  assert.match(home, /nav class="shelf(?: astro-[a-z0-9]+)?"/, 'fileira com os 16 apps');
+  assert.match(home, /nav class="shelf(?: astro-[a-z0-9]+)?"/, 'fileira com os 17 apps');
 });
 
 test('cada ficha de app lista ao menos três recursos', () => {
