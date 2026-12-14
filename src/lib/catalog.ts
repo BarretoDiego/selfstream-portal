@@ -110,6 +110,7 @@ export const APP_COLORS: Record<string, string> = {
   muro: '#f59e0b',
   esteira: '#059669',
   altspace: '#3b82f6',
+  'homelab-controller': '#6366f1',
 };
 
 export function appColor(slug: string): string {
@@ -144,6 +145,7 @@ export const APP_SHELF: Record<string, Shelf> = {
   enxame: 'infra',
   esteira: 'infra',
   altspace: 'produtividade',
+  'homelab-controller': 'infra',
 };
 
 /** Uma linha que diz o que o app guarda ou faz. */
@@ -164,6 +166,7 @@ export const APP_LINES: Record<string, string> = {
   muro: 'Pintura, spray 3D e vetores',
   esteira: 'CI/CD pessoal e builds locais',
   altspace: 'Spaces, janelas, Exposé e Launchpad no Mac',
+  'homelab-controller': 'Cockpit macOS para Linux e Mac via SSH/RDP',
 };
 
 export const CATEGORY_META: Record<AppCategory, { label: string; drawer: string; summary: string }> = {
@@ -253,6 +256,10 @@ export const CAPABILITIES: Record<string, { label: string; icon: UiIconName }> =
   'window-switcher': { label: 'Seletor de janelas e apps (⌘Tab / ⌥Tab)', icon: 'laptop' },
   'snap-tiling': { label: 'Snap, Exposé e Launchpad no macOS', icon: 'desktop' },
   'mcp-automation': { label: 'Esquema URL e servidor MCP local', icon: 'terminal' },
+  'virtual-rdp': { label: 'RDP com tela virtual sem monitor físico', icon: 'desktop' },
+  'hardware-smart': { label: 'Hardware, GPU, RAM, sensores e SMART', icon: 'pulse' },
+  'docker-systemd': { label: 'Docker, systemd, portas e firewall', icon: 'server' },
+  'lan-wol': { label: 'Orquestrador de LAN e Wake-on-LAN', icon: 'power' },
 };
 
 export function capabilityMeta(id: string) {
@@ -291,6 +298,7 @@ export const FEATURE_ICONS: Record<string, UiIconName[]> = {
   muro: ['sparkle', 'edit', 'layers', 'sync'],
   esteira: ['terminal', 'server', 'check', 'open-source'],
   altspace: ['layers', 'laptop', 'desktop', 'terminal'],
+  'homelab-controller': ['desktop', 'pulse', 'server', 'power'],
 };
 
 export function featureIcon(slug: string, index: number): UiIconName {

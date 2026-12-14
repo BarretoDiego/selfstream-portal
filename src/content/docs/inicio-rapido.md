@@ -25,7 +25,7 @@ O **{{marca}}** foi projetado para rodar em hardware comum que você já possui 
 
 ## Escolha o seu modo de rede
 
-Os 16 aplicativos da suite operam de forma idêntica nos dois modos. A diferença está apenas em quem coordena a troca de chaves WireGuard e emite os certificados HTTPS:
+Os 17 aplicativos da suite operam de forma idêntica nos dois modos. A diferença está apenas em quem coordena a troca de chaves WireGuard e emite os certificados HTTPS:
 
 | Aspecto | Modo Easy (Tailscale) | Modo Full Self-Hosted (Headscale + Caddy) |
 |---|---|---|
@@ -56,13 +56,13 @@ tailscale up --login-server https://headscale.seudominio.com
 
 ### 2. Baixe os executáveis (macOS, Windows ou Linux) ou suba via Docker em `127.0.0.1`
 
-Você não precisa subir os 16 apps de uma vez. Comece pelo [Lobby](/apps/lobby) (o hub central que descobre e pareia os outros serviços) e pelos apps mais úteis no seu dia a dia (por exemplo, [Revela Photos](/apps/revela-photos), [Nota Bene](/apps/nota-bene) ou [Vitrola](/apps/vitrola)):
+Você não precisa subir os 17 apps de uma vez. Comece pelo [Lobby](/apps/lobby) (o hub central que descobre e pareia os outros serviços) e pelos apps mais úteis no seu dia a dia (por exemplo, [Revela Photos](/apps/revela-photos), [Nota Bene](/apps/nota-bene) ou [Vitrola](/apps/vitrola)):
 
 - **Executáveis prontos:** baixe para **macOS, Windows ou Linux** na [Central de Downloads](/downloads) e rode o binário diretamente.
 - **Docker Compose ou código-fonte completo (submódulos):**
 
 ```bash
-# Clonar a suíte inteira com todos os 16 apps + Portal como submódulos
+# Clonar a suíte inteira com todos os 17 apps + Portal como submódulos
 git clone --recurse-submodules https://github.com/BarretoDiego/selfstream-hub.git
 cd selfstream-hub/apps/lobby
 
@@ -110,6 +110,7 @@ Consulte o registro oficial para evitar colisões ao subir múltiplos apps no me
 | [Muro](/apps/muro) | `8570` | `4570` | Não |
 | [Esteira](/apps/esteira) | `8580` | `4580` | Não |
 | [AltSpace](/apps/altspace) | `8590` | `4590` | Não (macOS) |
+| [Home Lab](/apps/homelab-controller) | `SSH / RDP` | `:22 / :3389–3390` | Não (macOS + Linux host) |
 | [Enxame](/apps/enxame) | `8640` / `8641` | `4640` / `4641` | Não |
 
 > O agente do [Engine Room](/apps/engine-room) escuta na porta `7420` de cada nó, com o firewall liberando só a interface da malha, e é de uso exclusivo do dono. O [Enxame](/apps/enxame) também é só do dono: ele delega downloads aos seus nós e entrega o resultado nos apps. As faixas de portas vizinhas (por exemplo `8481–8482`) ficam reservadas no registro da suite para workers futuros.

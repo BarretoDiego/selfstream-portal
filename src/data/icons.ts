@@ -24,6 +24,7 @@ export const APP_ICONS = {
   muro: `<rect x="3.5" y="4.5" width="17" height="15" rx="2.2"/><path d="M3.5 9.5h17M3.5 14.5h17M9.5 4.5v5M15 9.5v5M9.5 14.5v5"/><circle cx="16.5" cy="7" r="1.1" ${F}/>`,
   esteira: `<rect x="3" y="8" width="18" height="8" rx="4"/><circle cx="7.5" cy="12" r="1.6" ${F}/><circle cx="12" cy="12" r="1.6" ${F}/><circle cx="16.5" cy="12" r="1.6" ${F}/>`,
   altspace: `<rect x="3" y="4" width="8" height="7" rx="1.5"/><rect x="13" y="4" width="8" height="7" rx="1.5"/><rect x="3" y="13" width="8" height="7" rx="1.5"/><rect x="13" y="13" width="8" height="7" rx="1.5" ${F}/>`,
+  'homelab-controller': `<rect x="3" y="4" width="18" height="12" rx="2.2"/><path d="M8 20h8M12 16v4"/><path d="M7 11l2.5-2.5L12 11l3.5-3.5L17 9"/>`,
 } as const;
 
 export const UI_ICONS = {

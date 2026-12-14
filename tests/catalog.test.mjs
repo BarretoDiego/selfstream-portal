@@ -27,11 +27,12 @@ const ROSTER = {
   muro: 'Muro',
   esteira: 'Esteira',
   altspace: 'AltSpace',
+  'homelab-controller': 'Home Lab',
 };
 
 const appPages = pages.filter((file) => /^apps\/[^/]+\/index\.html$/.test(file));
 
-test('o roster publicado é exatamente o dos 16 apps entregues', () => {
+test('o roster publicado é exatamente o dos 17 apps entregues', () => {
   const published = appPages.map((file) => file.split('/')[1]).sort();
   assert.deepEqual(published, Object.keys(ROSTER).sort());
   for (const [slug, name] of Object.entries(ROSTER)) {
@@ -42,11 +43,16 @@ test('o roster publicado é exatamente o dos 16 apps entregues', () => {
   for (const slug of Object.keys(ROSTER)) assert.ok(sitemap.includes(`/apps/${slug}</loc>`), `sitemap sem ${slug}`);
 });
 
-test('página /downloads lista executáveis para todos os 16 apps', () => {
+test('página /downloads lista executáveis para todos os 17 apps', () => {
   const html = read('downloads/index.html');
   for (const slug of Object.keys(ROSTER)) {
     if (slug === 'altspace') {
       assert.ok(html.includes('AltSpace.dmg'), 'downloads sem AltSpace.dmg');
+      continue;
+    }
+    if (slug === 'homelab-controller') {
+      assert.ok(html.includes('homelab-controller-macos.dmg'), 'downloads sem homelab-controller-macos.dmg');
+      assert.ok(html.includes('homelab-host_1.4_all.deb'), 'downloads sem homelab-host .deb');
       continue;
     }
     assert.ok(html.includes(`${slug}-macos-arm64.tar.gz`), `downloads sem macOS para ${slug}`);

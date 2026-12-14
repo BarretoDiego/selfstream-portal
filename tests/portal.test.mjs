@@ -15,7 +15,7 @@ const canonical = /<link rel="canonical" href="([^"]+)"/;
 const origin = new URL(home.match(canonical)[1]).origin;
 
 test('catálogo, documentação, redirects legados e artefatos de indexação', () => {
-  assert.equal(pages.filter((file) => /^apps\/[^/]+\/index\.html$/.test(file)).length, 16);
+  assert.equal(pages.filter((file) => /^apps\/[^/]+\/index\.html$/.test(file)).length, 17);
   assert.equal(redirects.length, 10);
   assert.equal(pages.filter((file) => /^docs\/[^/]+\/index\.html$/.test(file)).length, 7);
   assert.ok(read('robots.txt').includes(`${origin}/sitemap-index.xml`));

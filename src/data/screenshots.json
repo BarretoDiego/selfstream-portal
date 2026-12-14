@@ -327,6 +327,210 @@
           "height": 1000
         }
       ]
+    },
+    {
+      "file": "01-pareamento.png",
+      "feature": "Companion — Pareamento por QR",
+      "platform": "Celular (simulado)",
+      "alt": "Tela de pareamento do AltSpace Companion no celular com leitura de QR Code ou URI de pareamento",
+      "caption": "Captura simulada (Expo Web): escaneie o QR Code mostrado no AltSpace do Mac ou cole a URI de pareamento.",
+      "variants": [
+        {
+          "file": "/screenshots/altspace/a37bbf08a71c92992e4c.webp",
+          "width": 320,
+          "height": 693
+        },
+        {
+          "file": "/screenshots/altspace/8bce5fc0bd76bbe543f4.webp",
+          "width": 480,
+          "height": 1039
+        },
+        {
+          "file": "/screenshots/altspace/565464dec7bd122399a7.webp",
+          "width": 720,
+          "height": 1558
+        },
+        {
+          "file": "/screenshots/altspace/dc92af37bcf4fd307220.webp",
+          "width": 960,
+          "height": 2078
+        },
+        {
+          "file": "/screenshots/altspace/166f71654c87a7acb3bc.webp",
+          "width": 1170,
+          "height": 2532
+        }
+      ]
+    },
+    {
+      "file": "02-janelas.png",
+      "feature": "Companion — Janelas do Mac",
+      "platform": "Celular (simulado)",
+      "alt": "Aba Janelas do AltSpace Companion no celular agrupando janelas abertas por desktop com busca",
+      "caption": "Captura simulada (Expo Web): todas as janelas abertas no Mac agrupadas por desktop, com busca por janela ou app.",
+      "variants": [
+        {
+          "file": "/screenshots/altspace/090cfdff2ad5a6fb53f4.webp",
+          "width": 320,
+          "height": 693
+        },
+        {
+          "file": "/screenshots/altspace/cad5eea8818c9e8acc40.webp",
+          "width": 480,
+          "height": 1039
+        },
+        {
+          "file": "/screenshots/altspace/9e268ddd7c59579cbda8.webp",
+          "width": 720,
+          "height": 1558
+        },
+        {
+          "file": "/screenshots/altspace/6082b4965650af819081.webp",
+          "width": 960,
+          "height": 2078
+        },
+        {
+          "file": "/screenshots/altspace/896950dd3d035f1c1821.webp",
+          "width": 1170,
+          "height": 2532
+        }
+      ]
+    },
+    {
+      "file": "03-desktops.png",
+      "feature": "Companion — Desktops e trackpad",
+      "platform": "Celular (simulado)",
+      "alt": "Aba Desktops do AltSpace Companion exibindo cartões dos desktops e trackpad de gestos no celular",
+      "caption": "Captura simulada (Expo Web): cartões dos desktops de cada tela e trackpad de gestos para trocar de desktop, Mission Control e Exposé.",
+      "variants": [
+        {
+          "file": "/screenshots/altspace/c5f6cb01fbdd30e67249.webp",
+          "width": 320,
+          "height": 693
+        },
+        {
+          "file": "/screenshots/altspace/1fc22f73413123aa8a83.webp",
+          "width": 480,
+          "height": 1039
+        },
+        {
+          "file": "/screenshots/altspace/b8fe0f82b8139f385f7e.webp",
+          "width": 720,
+          "height": 1558
+        },
+        {
+          "file": "/screenshots/altspace/9193d9ebee818648306d.webp",
+          "width": 960,
+          "height": 2078
+        },
+        {
+          "file": "/screenshots/altspace/b471926003158c3187dc.webp",
+          "width": 1170,
+          "height": 2532
+        }
+      ]
+    },
+    {
+      "file": "04-layout-do-desktop.png",
+      "feature": "Companion — Layout do desktop",
+      "platform": "Celular (simulado)",
+      "alt": "Tela de ajuste de desktop no AltSpace Companion com nome, cor, nota e layouts prontos de janelas",
+      "caption": "Captura simulada (Expo Web): ajuste de nome, cor, nota e layouts prontos para organizar as janelas do desktop.",
+      "variants": [
+        {
+          "file": "/screenshots/altspace/2d7df0299f567c016e32.webp",
+          "width": 320,
+          "height": 693
+        },
+        {
+          "file": "/screenshots/altspace/6651d3e995368756a87a.webp",
+          "width": 480,
+          "height": 1039
+        },
+        {
+          "file": "/screenshots/altspace/9c606f3bb9f4a7fac247.webp",
+          "width": 720,
+          "height": 1558
+        },
+        {
+          "file": "/screenshots/altspace/7ec6fffd82a3a0010b9e.webp",
+          "width": 960,
+          "height": 2078
+        },
+        {
+          "file": "/screenshots/altspace/5aa12a1a8323d75a044a.webp",
+          "width": 1170,
+          "height": 2532
+        }
+      ]
+    },
+    {
+      "file": "05-apps.png",
+      "feature": "Companion — Apps do Mac",
+      "platform": "Celular (simulado)",
+      "alt": "Aba Apps do AltSpace Companion listando aplicativos instalados e abertos no Mac",
+      "caption": "Captura simulada (Expo Web): apps instalados no Mac, com os já abertos em destaque, para abrir qualquer um pelo celular.",
+      "variants": [
+        {
+          "file": "/screenshots/altspace/db52bc732b57f731a02c.webp",
+          "width": 320,
+          "height": 693
+        },
+        {
+          "file": "/screenshots/altspace/873d8dd91ab9b852336d.webp",
+          "width": 480,
+          "height": 1039
+        },
+        {
+          "file": "/screenshots/altspace/9a5065bea2b4d38b5662.webp",
+          "width": 720,
+          "height": 1558
+        },
+        {
+          "file": "/screenshots/altspace/79b3002dcab2c24ff815.webp",
+          "width": 960,
+          "height": 2078
+        },
+        {
+          "file": "/screenshots/altspace/8e04f95461244d7b3d44.webp",
+          "width": 1170,
+          "height": 2532
+        }
+      ]
+    },
+    {
+      "file": "06-mac.png",
+      "feature": "Companion — Controle do Mac e ambientes",
+      "platform": "Celular (simulado)",
+      "alt": "Aba Mac do AltSpace Companion mostrando estado da conexão, atalhos de superfícies e ambientes salvos",
+      "caption": "Captura simulada (Expo Web): estado da conexão, atalhos das superfícies do Mac e ambientes salvos prontos para aplicar.",
+      "variants": [
+        {
+          "file": "/screenshots/altspace/4c971d0739c9bd177e96.webp",
+          "width": 320,
+          "height": 693
+        },
+        {
+          "file": "/screenshots/altspace/6db7c46f79961b29871b.webp",
+          "width": 480,
+          "height": 1039
+        },
+        {
+          "file": "/screenshots/altspace/99427a117bb72739a208.webp",
+          "width": 720,
+          "height": 1558
+        },
+        {
+          "file": "/screenshots/altspace/52e3c53bd1bbc3dcf07f.webp",
+          "width": 960,
+          "height": 2078
+        },
+        {
+          "file": "/screenshots/altspace/c4bb187bc654a2f4ca86.webp",
+          "width": 1170,
+          "height": 2532
+        }
+      ]
     }
   ],
   "bau-drive": [
@@ -1721,6 +1925,95 @@
           "file": "/screenshots/folio/c294e5acc940ce131880.webp",
           "width": 1170,
           "height": 2532
+        }
+      ]
+    }
+  ],
+  "homelab-controller": [
+    {
+      "file": "visao-geral.png",
+      "feature": "Visão geral do host no macOS",
+      "platform": "macOS",
+      "alt": "Janela principal do Home Lab no macOS exibindo saúde do host, CPU, memória, GPU, rede, ações rápidas de RDP/SSH/Docker/Cache, discos, atualizações e serviços",
+      "caption": "Visão geral no macOS com métricas em tempo real (CPU, RAM, GPU, discos e rede), ações rápidas e dock de seções.",
+      "variants": [
+        {
+          "file": "/screenshots/homelab-controller/622a86e6c69f672a34cb.webp",
+          "width": 480,
+          "height": 355
+        },
+        {
+          "file": "/screenshots/homelab-controller/e6bdb6e126a255ee315b.webp",
+          "width": 720,
+          "height": 533
+        },
+        {
+          "file": "/screenshots/homelab-controller/8e65ff87aeec20c39f0e.webp",
+          "width": 960,
+          "height": 710
+        },
+        {
+          "file": "/screenshots/homelab-controller/7a1c723636da566358f2.webp",
+          "width": 1346,
+          "height": 996
+        }
+      ]
+    },
+    {
+      "file": "metricas-e-acoes.png",
+      "feature": "Telemetria e ações rápidas",
+      "platform": "macOS",
+      "alt": "Detalhe do Home Lab mostrando cards de saúde do host, CPU, GPU com VRAM, memória, tráfego de rede e botões de Conectar, Terminal SSH, Cofres, Cache, Docker, RDP e Energia",
+      "caption": "Métricas em tempo real de CPU, GPU/VRAM, RAM e rede acima dos atalhos de um clique para RDP, SSH, cofres, limpeza, Docker e energia.",
+      "variants": [
+        {
+          "file": "/screenshots/homelab-controller/79436a138949b520a70c.webp",
+          "width": 480,
+          "height": 165
+        },
+        {
+          "file": "/screenshots/homelab-controller/078117d6c8839736964f.webp",
+          "width": 720,
+          "height": 248
+        },
+        {
+          "file": "/screenshots/homelab-controller/656cc01df6680846d16d.webp",
+          "width": 960,
+          "height": 330
+        },
+        {
+          "file": "/screenshots/homelab-controller/374d713a7e5de7ceae8c.webp",
+          "width": 1220,
+          "height": 420
+        }
+      ]
+    },
+    {
+      "file": "acesso-discos-servicos.png",
+      "feature": "Acesso remoto, discos e serviços",
+      "platform": "macOS",
+      "alt": "Detalhe do Home Lab exibindo estado do RDP e SSH, pontos de montagem de discos, atualizações pendentes do sistema, containers ativos e barra flutuante de navegação",
+      "caption": "Estado de RDP/SSH (inclusive sem monitor físico), volumes montados, atualizações apt, serviços systemd/Docker e a barra de seções.",
+      "variants": [
+        {
+          "file": "/screenshots/homelab-controller/1fb7ac53ae5e710cb47a.webp",
+          "width": 480,
+          "height": 194
+        },
+        {
+          "file": "/screenshots/homelab-controller/96a19c328fea23057b94.webp",
+          "width": 720,
+          "height": 292
+        },
+        {
+          "file": "/screenshots/homelab-controller/73041c70d3cbdda13097.webp",
+          "width": 960,
+          "height": 389
+        },
+        {
+          "file": "/screenshots/homelab-controller/8d8d9ce64a9aafeed957.webp",
+          "width": 1220,
+          "height": 494
         }
       ]
     }

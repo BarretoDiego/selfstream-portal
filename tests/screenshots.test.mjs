@@ -39,7 +39,7 @@ test('fichas declaram cobertura real e referenciam variantes responsivas válida
       }
     }
   }
-  assert.equal(verifiedApps, 16);
+  assert.equal(verifiedApps, 17);
   assert.equal(PENDING_CAPTURES.size, 0);
 });
 

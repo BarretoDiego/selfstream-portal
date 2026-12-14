@@ -18,7 +18,7 @@ const shelf = apps
   .sort((a, b) => (a.primaryPort ?? 9999) - (b.primaryPort ?? 9999) || a.order - b.order);
 
 // Capturas reais para a seção "Em uso": uma por app, em paisagem, sem nome antigo.
-const inUse = ['revela-photos', 'matine', 'vitrola', 'altspace', 'bau-drive', 'nota-bene', 'folio', 'dita', 'muro', 'sarau', 'lume-books', 'engine-room']
+const inUse = ['revela-photos', 'homelab-controller', 'matine', 'altspace', 'bau-drive', 'nota-bene', 'folio', 'dita', 'muro', 'sarau', 'lume-books', 'engine-room']
   .map((slug) => {
     const app = apps.find((a) => a.slug === slug)!;
     const shot = showcaseFor(slug);
@@ -88,7 +88,7 @@ const installWays = [
   <!-- ABERTURA -->
   <section class="hero">
     <div class="container">
-      <h1 class="hero__title">Dezesseis apps para o servidor da sua casa.</h1>
+      <h1 class="hero__title">Dezessete apps para o servidor da sua casa.</h1>
       <p class="hero__lead">
         Fotos, filmes, música, livros, arquivos, notas e agenda guardados no seu próprio homelab e
         abertos em qualquer aparelho, por uma rede privada Tailscale ou Headscale. Cada app é
@@ -99,7 +99,7 @@ const installWays = [
         <a href="/docs/inicio-rapido" class="btn btn--secondary btn--lg">Guia de instalação</a>
       </div>
 
-      <nav class="shelf" aria-label="Atalhos para os 16 aplicativos">
+      <nav class="shelf" aria-label="Atalhos para os 17 aplicativos">
         <ul>
           {shelf.map((app) => (
             <li>

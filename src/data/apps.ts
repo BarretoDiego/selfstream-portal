@@ -129,6 +129,24 @@ export function binaryDownloadLinks(app: Pick<SuiteApp, 'slug' | 'repoName'>): B
       },
     ];
   }
+  if (app.slug === 'homelab-controller') {
+    return [
+      {
+        os: 'macOS',
+        arch: 'Universal (Apple Silicon + Intel)',
+        label: 'macOS (.dmg)',
+        filename: 'homelab-controller-macos.dmg',
+        url: `${base}/homelab-controller-macos.dmg`,
+      },
+      {
+        os: 'Linux',
+        arch: 'Debian / Ubuntu (.deb)',
+        label: 'Linux (host .deb)',
+        filename: 'homelab-host_1.4_all.deb',
+        url: `${base}/homelab-host_1.4_all.deb`,
+      },
+    ];
+  }
   const links: BinaryDownloadLink[] = [
     {
       os: 'macOS',
@@ -1626,6 +1644,88 @@ export const SUITE_APPS: readonly SuiteApp[] = [
     tailscaleServeCmd: 'tailscale serve --bg --https=8590 http://127.0.0.1:4590',
     caddySnippet: `homelab.mesh.seudominio.com:8590 {\n  reverse_proxy 127.0.0.1:4590\n}`,
     capabilities: ['spaces-overview', 'window-switcher', 'snap-tiling', 'mcp-automation'],
+  },
+  {
+    slug: 'homelab-controller',
+    order: 17,
+    name: 'Home Lab',
+    tagline: 'Cockpit nativo macOS para controlar hosts Linux e Mac via SSH, RDP e Tailscale.',
+    shortDescription:
+      'App de barra de menus e janela completa em SwiftUI para macOS: área de trabalho remota RDP com tela virtual sem monitor físico, CPU/GPU/RAM/SMART, Docker, systemd, manutenção e Wake-on-LAN.',
+    longDescription:
+      `O Home Lab é o cockpit nativo para macOS do ${BRAND.name}, escrito em Swift (SwiftUI + AppKit). Ele monitora e controla máquinas Linux com GNOME e outros Macs pela sua rede privada sem precisar deixar portas abertas: tudo passa por SSH, com área de trabalho remota RDP usando tela virtual (funciona sem monitor ligado no servidor), métricas de CPU/RAM/GPU/discos/SMART, gestão de systemd e containers Docker, limpeza de cache, explorador de memória, orquestrador de dispositivos na LAN com Wake-on-LAN, controle de consoles/TVs e agente de host empacotado em .deb.`,
+    replaces: 'Cockpit Web / Portainer / clientes RDP e SSH separados',
+    category: 'nucleo-infra',
+    categoryLabel: 'Hub & Infraestrutura',
+    tailnetPorts: 'SSH / RDP',
+    primaryPort: null,
+    localEndpoint: 'SSH (:22) + GNOME RDP (:3389 / :3390)',
+    ports: [
+      {
+        tailnetPort: 'SSH / 3389–3390',
+        localPort: 'SSH + GNOME RDP',
+        service: 'Home Lab (controle completo por SSH, túnel automático e sessão RDP com tela virtual)',
+        friendAccess: 'Não (exclusivo do dono)',
+      },
+    ],
+    scheme: 'homelab-controller://',
+    bundleId: 'com.codex.homelab.app',
+    suiteIds: 'em-migracao',
+    friendAccessSummary: 'Não — painel administrativo completo de máquinas e rede, restrito ao dono.',
+    platforms: ['macOS', 'Linux', 'Homelab'],
+    // Conferido em apps/homelab-controller@e488006: app nativo SwiftUI/AppKit universal (arm64 + x86_64) e agentes Python (homelab-host.py / homelab-mac.py).
+    stack: ['App nativo macOS em Swift (SwiftUI + AppKit, universal arm64/x86_64)', 'Agentes de host em Python 3 (Linux .deb e macOS)', 'FreeRDP + SSH com credenciais no Keychain do Mac', 'Auto-atualizador nativo com verificação SHA-256 via GitHub Releases'],
+    repoName: 'homelab-controller',
+    sourcePublic: true,
+    features: [
+      {
+        title: 'RDP com tela virtual (headless)',
+        description:
+          'Conecta na sessão GNOME ativa ou no login remoto escolhendo resolução, múltiplos monitores virtuais ou espelhamento físico — mesmo sem monitor conectado ao servidor.',
+      },
+      {
+        title: 'Saúde do host, GPU, RAM e Hardware SMART',
+        description:
+          'Acompanhe CPU, temperatura, VRAM da GPU, pressão de memória (PSI), pentes por slot, discos SMART/NVMe, sensores, PCI/USB e recomendações de upgrade.',
+      },
+      {
+        title: 'Serviços, Docker, Rede e Manutenção',
+        description:
+          'Controle unidades systemd, containers e imagens Docker, portas abertas com túnel SSH em um clique, UFW, Tailscale Serve, túneis Cloudflare e limpeza de caches.',
+      },
+      {
+        title: 'Orquestrador de LAN, Wake-on-LAN e multiambientes',
+        description:
+          'Gerencie vários servidores Linux, Macs (com desbloqueio de FileVault), Raspberry Pi, Smart TVs e consoles na rede local, cada um com certificado fixado no Keychain.',
+      },
+    ],
+    dependencies: ['tailscale', 'wireguard', 'docker', 'python'],
+    distribution: [
+      { channel: 'Homebrew', status: 'pipeline', note: 'DMG universal publicado em GitHub Releases (v5.6.0) e cask em BarretoDiego/homebrew-tap' },
+      { channel: 'Docker (GHCR)', status: 'nao-aplicavel', note: 'Aplicativo nativo macOS + pacote .deb para hosts Debian/Ubuntu' },
+      { channel: 'App Store', status: 'nao-aplicavel', note: 'Invoca SSH, FreeRDP e Keychain fora do sandbox da Mac App Store' },
+      { channel: 'Google Play', status: 'nao-aplicavel', note: 'Exclusivo para macOS (controlando hosts Linux/Mac)' },
+      { channel: 'F-Droid', status: 'nao-aplicavel', note: 'Exclusivo para macOS' },
+    ],
+    integrations: [
+      {
+        targetSlug: 'engine-room',
+        label: 'Agente HTTP :7420 nos nós',
+        description: 'Conversa com o agente Rust do Engine Room na porta 7420 para análise profunda de disco, jobs em segundo plano, ponte Raspberry Pi e gestão de aparelhos Android.',
+        status: 'ativa',
+      },
+      {
+        targetSlug: 'lobby',
+        label: 'Descoberta na malha',
+        description: 'Integrar os ambientes e saúde dos hosts gerenciados ao painel central do Lobby.',
+        status: 'planejada',
+      },
+    ],
+    tailscaleServeCmd: `# Comunicação direta via SSH na malha (sem expor porta extra)\nbrew install --cask barretodiego/tap/homelab-controller`,
+    caddySnippet: `# O Home Lab fala direto via SSH e FreeRDP dentro da malha Tailscale/Headscale.
+# No host Debian/Ubuntu, opcionalmente instale o pacote:
+# sudo apt install ./homelab-host_1.4_all.deb && homelab-host setup`,
+    capabilities: ['virtual-rdp', 'hardware-smart', 'docker-systemd', 'lan-wol'],
   },
 ];
 

@@ -80,7 +80,7 @@ export const ECOSYSTEM_PROJECTS: readonly EcosystemProject[] = [
     summary: 'Rede mesh privada sobre WireGuard, com MagicDNS e HTTPS automático.',
     roleInSuite:
       'Base do Modo Easy: conecta os aparelhos sem abrir portas no roteador, publica cada app com tailscale serve e isola amigos com Sharing + Grants. O Lobby lê os nós pelo tailscale status.',
-    usedBy: [...ALL_SERVER_APPS, 'altspace'],
+    usedBy: [...ALL_SERVER_APPS, 'altspace', 'homelab-controller'],
   },
   {
     id: 'headscale',
@@ -116,7 +116,7 @@ export const ECOSYSTEM_PROJECTS: readonly EcosystemProject[] = [
     summary: 'Protocolo de VPN moderno, enxuto e auditável.',
     roleInSuite:
       'Transporte criptografado por baixo do Tailscale e do Headscale em todos os nós da malha.',
-    usedBy: [...ALL_SERVER_APPS, 'altspace'],
+    usedBy: [...ALL_SERVER_APPS, 'altspace', 'homelab-controller'],
   },
 
   // Mídia
@@ -381,7 +381,7 @@ export const ECOSYSTEM_PROJECTS: readonly EcosystemProject[] = [
     summary: 'Linguagem de script com biblioteca padrão ampla.',
     roleInSuite:
       'Podcasts e pareamento local do Vitrola, worker de audiobooks do Lume Books e scripts do host (TV, PS4, manutenção) chamados pelo agente do Engine Room.',
-    usedBy: ['vitrola', 'lume-books', 'engine-room'],
+    usedBy: ['vitrola', 'lume-books', 'engine-room', 'homelab-controller'],
   },
   {
     id: 'rust-axum',
@@ -574,7 +574,7 @@ export const ECOSYSTEM_PROJECTS: readonly EcosystemProject[] = [
     summary: 'Empacotamento e orquestração de serviços em contêineres.',
     roleInSuite:
       'Sobe os servidores no homelab (x86_64 e arm64) com volumes isolados e bind em 127.0.0.1. O Engine Room limpa imagens sem uso e reinicia contêineres.',
-    usedBy: ['lobby', 'revela-photos', 'matine', 'vitrola', 'bau-drive', 'nota-bene', 'folio', 'almanaque', 'engine-room', 'enxame', 'sarau', 'muro', 'esteira'],
+    usedBy: ['lobby', 'revela-photos', 'matine', 'vitrola', 'bau-drive', 'nota-bene', 'folio', 'almanaque', 'engine-room', 'enxame', 'sarau', 'muro', 'esteira', 'homelab-controller'],
   },
   {
     id: 'rclone',

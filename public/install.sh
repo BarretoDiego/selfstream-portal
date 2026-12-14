@@ -12,7 +12,7 @@
 set -euo pipefail
 
 APP="${1:-}"
-APPS="lobby revela-photos matine vitrola lume-books dita bau-drive nota-bene folio almanaque engine-room enxame sarau muro esteira altspace"
+APPS="lobby revela-photos matine vitrola lume-books dita bau-drive nota-bene folio almanaque engine-room enxame sarau muro esteira altspace homelab-controller"
 
 say()  { printf '%s\n' "$*"; }
 fail() { printf 'error: %s\n' "$*" >&2; exit 1; }
@@ -36,6 +36,35 @@ esac
 # AltSpace has its own dedicated signed DMG installer
 if [ "$APP" = "altspace" ]; then
   exec bash <(curl -fsSL https://altspace.diegobarreto.dev/install.sh)
+fi
+
+if [ "$APP" = "homelab-controller" ]; then
+  if [ "$(uname -s)" = "Darwin" ]; then
+    DMG_URL="https://github.com/BarretoDiego/homelab-controller/releases/latest/download/homelab-controller-macos.dmg"
+    TMP="$(mktemp -d "${TMPDIR:-/tmp}/homelab-install.XXXXXX")"
+    VOLUME=""
+    cleanup() {
+      if [ -n "$VOLUME" ] && [ -d "$VOLUME" ]; then hdiutil detach -quiet "$VOLUME" >/dev/null 2>&1 || true; fi
+      rm -rf "$TMP"
+    }
+    trap cleanup EXIT INT TERM
+    say "Downloading Home Lab (macOS universal DMG)..."
+    curl -fL --proto '=https' --tlsv1.2 -# "$DMG_URL" -o "$TMP/Home-Lab.dmg"
+    hdiutil attach -nobrowse -readonly -plist "$TMP/Home-Lab.dmg" > "$TMP/attach.plist" 2>/dev/null || fail "could not mount DMG"
+    VOLUME=$(/usr/libexec/PlistBuddy -c 'Print :system-entities:0:mount-point' "$TMP/attach.plist" 2>/dev/null || true)
+    [ -n "$VOLUME" ] && [ -d "$VOLUME/Home Lab.app" ] || fail "Home Lab.app not found in DMG"
+    rm -rf "/Applications/Home Lab.app"
+    /usr/bin/ditto "$VOLUME/Home Lab.app" "/Applications/Home Lab.app"
+    /usr/bin/xattr -dr com.apple.quarantine "/Applications/Home Lab.app" 2>/dev/null || true
+    say "Installed /Applications/Home Lab.app (Gatekeeper quarantine cleared)."
+    /usr/bin/open -a "/Applications/Home Lab.app"
+    exit 0
+  else
+    say "On Debian/Ubuntu Linux, install the host package from GitHub Releases:"
+    say "  curl -fLO https://github.com/BarretoDiego/homelab-controller/releases/latest/download/homelab-host_1.4_all.deb"
+    say "  sudo apt install ./homelab-host_1.4_all.deb && homelab-host setup"
+    exit 0
+  fi
 fi
 
 OS="$(uname -s)"
