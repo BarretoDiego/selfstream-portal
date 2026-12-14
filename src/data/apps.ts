@@ -1555,8 +1555,8 @@ export const SUITE_APPS: readonly SuiteApp[] = [
     shortDescription:
       'Complemento nativo em Swift para macOS 14+: troque de Space sem atraso, visualize todas as janelas, organize telas por monitor e controle pelo Launchpad ou MCP local.',
     longDescription:
-      `O AltSpace é o app complementar de produtividade para macOS do ${BRAND.name}, escrito em Swift (SwiftUI e AppKit) e publicado sob licença aberta (GPL-3.0-or-later) em altspace.diegobarreto.dev. Ele reúne visão geral de todos os Spaces com prévias ao vivo, troca instantânea sem animação lenta, seletor de janelas e apps (⌥Tab / ⌘Tab), Exposé, Snap estilo Rectangle, Launchpad completo, perfis por combinação de monitores e automação local via altspace:// e MCP — sem conta e sem telemetria.`,
-    replaces: 'Mission Control / AltTab / Rectangle / Launchpad',
+      `O AltSpace é o app complementar de produtividade para macOS do ${BRAND.name}, escrito em Swift (SwiftUI e AppKit) e publicado sob licença aberta (GPL-3.0-or-later) em altspace.diegobarreto.dev. Ele reúne visão geral de todos os Spaces com prévias ao vivo, troca instantânea sem animação lenta, seletor de janelas e apps (⌥Tab / ⌘Tab), Exposé, Snap estilo Rectangle com arrasto estilo Swift Shift, Launchpad completo, perfis por combinação de monitores e automação local via altspace:// e MCP — sem conta e sem telemetria.`,
+    replaces: 'Mission Control / AltTab / Rectangle / Swift Shift / Launchpad',
     category: 'produtividade',
     categoryLabel: 'Produtividade & Conhecimento',
     tailnetPorts: '8590–8592',
@@ -1593,7 +1593,7 @@ export const SUITE_APPS: readonly SuiteApp[] = [
       {
         title: 'Exposé, Snap e Launchpad modular',
         description:
-          'Cada recurso é um módulo independente: Snap estilo Rectangle, Exposé por app ou geral e Launchpad com pastas e busca.',
+          'Cada recurso é um módulo independente: Snap estilo Rectangle, arrasto de janelas estilo Swift Shift, Exposé por app ou geral e Launchpad com pastas e busca.',
       },
       {
         title: 'Ambientes por monitor e automação MCP',
