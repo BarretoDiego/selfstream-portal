@@ -58,4 +58,10 @@ const example = examples[entry.id];
   .docs-band :global(.constellation) {
     grid-template-columns: minmax(0, 1fr);
   }
+
+  /* Em coluna única o painel entra no fluxo: com position absolute o contêiner colapsa e o painel cobre o mapa. */
+  .docs-band :global(.panel) {
+    position: static;
+    min-height: 18rem;
+  }
 </style>

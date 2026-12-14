@@ -92,7 +92,7 @@ const shortLabel = (label: string) => label.replace(/^(macOS|Windows|Linux)\s*/,
             <tr>
               <th scope="col">Aplicativo</th>
               {OS_COLUMNS.map((os) => <th scope="col">{os}</th>)}
-              <th scope="col"><span class="visually-hidden">Mais</span></th>
+              <th scope="col">Mais</th>
             </tr>
           </thead>
           <tbody>
@@ -131,10 +131,12 @@ const shortLabel = (label: string) => label.replace(/^(macOS|Windows|Linux)\s*/,
                       </td>
                     );
                   })}
-                  <td class="more">
-                    <a href={releasesUrl(app)} target="_blank" rel="noopener noreferrer">Versões</a>
-                    {repo && <a href={repo} target="_blank" rel="noopener noreferrer">Código</a>}
-                    <span class="port">:{callNumber(app)}</span>
+                  <td>
+                    <div class="more">
+                      <a href={releasesUrl(app)} target="_blank" rel="noopener noreferrer">Versões</a>
+                      {repo && <a href={repo} target="_blank" rel="noopener noreferrer">Código</a>}
+                      <span class="port"><span class="visually-hidden">Porta </span>{callNumber(app)}</span>
+                    </div>
                   </td>
                 </tr>
               );
@@ -261,6 +263,9 @@ const shortLabel = (label: string) => label.replace(/^(macOS|Windows|Linux)\s*/,
     position: relative;
     margin-top: clamp(24px, 4vw, 40px);
     overflow-x: auto;
+    border: 0;
+    border-radius: 0;
+    background: none;
   }
 
   .files {
@@ -332,6 +337,7 @@ const shortLabel = (label: string) => label.replace(/^(macOS|Windows|Linux)\s*/,
     color: var(--ink-3);
     overflow-wrap: anywhere;
     background: none;
+    border: 0;
     padding: 0;
   }
 

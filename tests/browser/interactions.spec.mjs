@@ -79,7 +79,7 @@ for (const width of [390, 1440]) {
     expect(await wrappers.evaluateAll((examples) => examples.every((example) => {
       const block = example.querySelector('pre').getBoundingClientRect();
       const button = example.querySelector('button').getBoundingClientRect();
-      return button.bottom <= block.top;
+      return button.left >= block.right || button.bottom <= block.top;
     }))).toBe(true);
   });
 }

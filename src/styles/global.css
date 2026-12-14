@@ -114,6 +114,17 @@ kbd {
   overflow-wrap: anywhere;
 }
 
+/* Código dentro de título: sem caixa, no peso do título, e quebra só onde precisa. */
+:is(h1, h2, h3, h4) > code {
+  font-size: 0.8em;
+  font-weight: 500;
+  background: none;
+  border: 0;
+  padding: 0;
+  color: var(--ink-2);
+  overflow-wrap: anywhere;
+}
+
 /* Ícones do sprite (Icon.astro): o desenho herda daqui pelo <use>. */
 .icon {
   fill: none;
@@ -395,12 +406,14 @@ kbd {
 }
 
 /* Tables */
+/* Tabelas ficam sem moldura: linhas finas separam as linhas. */
+.table-wrap,
+.prose table {
+  overflow-x: auto;
+}
+
 .table-wrap {
   width: 100%;
-  overflow-x: auto;
-  border: 1px solid var(--line);
-  border-radius: var(--radius-md);
-  background: var(--surface);
 }
 
 .data-table {
@@ -413,7 +426,7 @@ kbd {
 
 .data-table th,
 .data-table td {
-  padding: 13px 16px;
+  padding: 13px 20px 13px 0;
   border-bottom: 1px solid var(--line);
   vertical-align: top;
 }
@@ -422,7 +435,7 @@ kbd {
   font-size: 0.82rem;
   font-weight: 600;
   color: var(--ink-3);
-  background: var(--surface-2);
+  border-bottom-color: var(--line-strong);
 }
 
 .data-table tbody tr:last-child > * {
@@ -471,11 +484,10 @@ pre.code-block {
 
 .code-wrapper {
   display: grid;
-  grid-template-columns: minmax(0, 1fr);
-  gap: 4px;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: start;
   min-width: 0;
   margin: 1.25rem 0;
-  padding-top: 4px;
   border: 1px solid var(--line);
   border-radius: var(--radius-sm);
   background: var(--bg-code);
@@ -484,14 +496,16 @@ pre.code-block {
 .code-wrapper > pre {
   margin: 0;
   border: 0;
-  border-top: 1px solid var(--line);
-  border-radius: 0 0 var(--radius-sm) var(--radius-sm);
+  border-radius: var(--radius-sm);
+  grid-column: 1;
+  grid-row: 1;
 }
 
 .copy-btn {
-  justify-self: end;
-  margin-right: 4px;
-  min-height: 36px;
+  grid-column: 2;
+  grid-row: 1;
+  margin: 8px 8px 0 0;
+  min-height: 32px;
   padding: 4px 10px;
   font-family: var(--font-sans);
   font-size: 0.78rem;
@@ -575,25 +589,21 @@ pre.code-block {
   border-collapse: collapse;
   margin: 1.5rem 0;
   font-size: 0.92rem;
-  border: 1px solid var(--line);
-  border-radius: var(--radius-sm);
   display: block;
-  overflow-x: auto;
-  background: var(--surface);
 }
 
 .prose th,
 .prose td {
-  padding: 10px 14px;
+  padding: 10px 20px 10px 0;
   border-bottom: 1px solid var(--line);
   text-align: left;
   vertical-align: top;
 }
 
 .prose thead th {
-  background: var(--surface-2);
   font-size: 0.84rem;
   color: var(--ink-3);
+  border-bottom-color: var(--line-strong);
 }
 
 .prose hr {
