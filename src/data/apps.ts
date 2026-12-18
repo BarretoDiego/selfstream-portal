@@ -1616,7 +1616,7 @@ export const SUITE_APPS: readonly SuiteApp[] = [
       {
         title: 'Prévia de arquivos na Visualização Rápida',
         description:
-          'A barra de espaço no Finder abre modelos 3D navegáveis (GLB, glTF, OBJ, STL, PLY, FBX), índice de ZIP e TAR, tabelas de bancos SQLite, Markdown, JSON, CSV e código colorido — e um cartão com janela hexadecimal para o resto. As prévias da Apple continuam intactas.',
+          'A barra de espaço no Finder abre modelos 3D navegáveis (GLB, glTF, FBX, Collada, 3MF), índice de ZIP, TAR, IPA e APK, tabelas de bancos SQLite, Markdown, JSON e arquivos sem extensão lidos como texto — e um cartão com janela hexadecimal para o resto. As prévias da Apple continuam intactas.',
       },
       {
         title: 'Ambientes por monitor e automação MCP',
