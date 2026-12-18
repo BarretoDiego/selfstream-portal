@@ -1569,12 +1569,12 @@ export const SUITE_APPS: readonly SuiteApp[] = [
     slug: 'altspace',
     order: 16,
     name: 'AltSpace',
-    tagline: 'Spaces, seletor de janelas, Exposé, Snap e Launchpad no macOS.',
+    tagline: 'Spaces, seletor de janelas, Exposé, Snap, Launchpad e prévia de arquivos no macOS.',
     shortDescription:
-      'Complemento nativo em Swift para macOS 14+: troque de Space sem atraso, visualize todas as janelas, organize telas por monitor e controle pelo Launchpad ou MCP local.',
+      'Complemento nativo em Swift para macOS 14+: troque de Space sem atraso, visualize todas as janelas, organize telas por monitor, abra qualquer arquivo na Visualização Rápida e controle pelo Launchpad ou MCP local.',
     longDescription:
-      `O AltSpace é o app complementar de produtividade para macOS do ${BRAND.name}, escrito em Swift (SwiftUI e AppKit) e publicado sob licença aberta (GPL-3.0-or-later) em altspace.diegobarreto.dev. Ele reúne visão geral de todos os Spaces com prévias ao vivo, troca instantânea sem animação lenta, seletor de janelas e apps (⌥Tab / ⌘Tab), Exposé, Snap estilo Rectangle com arrasto estilo Swift Shift, Launchpad completo, perfis por combinação de monitores e automação local via altspace:// e MCP — sem conta e sem telemetria.`,
-    replaces: 'Mission Control / AltTab / Rectangle / Swift Shift / Launchpad',
+      `O AltSpace é o app complementar de produtividade para macOS do ${BRAND.name}, escrito em Swift (SwiftUI e AppKit) e publicado sob licença aberta (GPL-3.0-or-later) em altspace.diegobarreto.dev. Ele reúne visão geral de todos os Spaces com prévias ao vivo, troca instantânea sem animação lenta, seletor de janelas e apps (⌥Tab / ⌘Tab), Exposé, Snap estilo Rectangle com arrasto estilo Swift Shift, Launchpad completo, prévia na Visualização Rápida para arquivos que o macOS não abre, perfis por combinação de monitores e automação local via altspace:// e MCP — sem conta e sem telemetria.`,
+    replaces: 'Mission Control / AltTab / Rectangle / Swift Shift / Launchpad / plug-ins de Quick Look',
     category: 'produtividade',
     categoryLabel: 'Produtividade & Conhecimento',
     tailnetPorts: '8590–8592',
@@ -1614,6 +1614,11 @@ export const SUITE_APPS: readonly SuiteApp[] = [
           'Cada recurso é um módulo independente: Snap estilo Rectangle, arrasto de janelas estilo Swift Shift, Exposé por app ou geral e Launchpad com pastas e busca.',
       },
       {
+        title: 'Prévia de arquivos na Visualização Rápida',
+        description:
+          'A barra de espaço no Finder abre modelos 3D navegáveis (GLB, glTF, OBJ, STL, PLY, FBX), índice de ZIP e TAR, tabelas de bancos SQLite, Markdown, JSON, CSV e código colorido — e um cartão com janela hexadecimal para o resto. As prévias da Apple continuam intactas.',
+      },
+      {
         title: 'Ambientes por monitor e automação MCP',
         description:
           'Salva layouts por arranjo de monitores, oferece esquema altspace:// e expõe servidor MCP local sem tocar na internet.',
@@ -1643,7 +1648,7 @@ export const SUITE_APPS: readonly SuiteApp[] = [
     ],
     tailscaleServeCmd: 'tailscale serve --bg --https=8590 http://127.0.0.1:4590',
     caddySnippet: `homelab.mesh.seudominio.com:8590 {\n  reverse_proxy 127.0.0.1:4590\n}`,
-    capabilities: ['spaces-overview', 'window-switcher', 'snap-tiling', 'mcp-automation'],
+    capabilities: ['spaces-overview', 'window-switcher', 'snap-tiling', 'file-preview', 'mcp-automation'],
   },
   {
     slug: 'homelab-controller',

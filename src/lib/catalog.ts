@@ -255,6 +255,7 @@ export const CAPABILITIES: Record<string, { label: string; icon: UiIconName }> =
   'spaces-overview': { label: 'Visão geral de Spaces e janelas', icon: 'layers' },
   'window-switcher': { label: 'Seletor de janelas e apps (⌘Tab / ⌥Tab)', icon: 'laptop' },
   'snap-tiling': { label: 'Snap, Exposé e Launchpad no macOS', icon: 'desktop' },
+  'file-preview': { label: 'Prévia de qualquer arquivo na Visualização Rápida', icon: 'scan' },
   'mcp-automation': { label: 'Esquema URL e servidor MCP local', icon: 'terminal' },
   'virtual-rdp': { label: 'RDP com tela virtual sem monitor físico', icon: 'desktop' },
   'hardware-smart': { label: 'Hardware, GPU, RAM, sensores e SMART', icon: 'pulse' },

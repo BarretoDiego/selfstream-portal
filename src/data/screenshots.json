@@ -329,6 +329,35 @@
       ]
     },
     {
+      "file": "preview-pt-BR.png",
+      "feature": "Prévia de arquivos",
+      "platform": "macOS",
+      "alt": "Visualização Rápida do macOS mostrando um modelo 3D aberto pelo AltSpace, com contagem de malhas, triângulos e vértices",
+      "caption": "A barra de espaço no Finder abre modelos 3D navegáveis, compactados, bancos SQLite, Markdown e código — inclusive o que o macOS não sabe mostrar.",
+      "variants": [
+        {
+          "file": "/screenshots/altspace/dc2f97437aa267071db7.webp",
+          "width": 480,
+          "height": 300
+        },
+        {
+          "file": "/screenshots/altspace/900d7fe8f313860fa32e.webp",
+          "width": 720,
+          "height": 450
+        },
+        {
+          "file": "/screenshots/altspace/2d3a2ff3d20f9feb79c8.webp",
+          "width": 960,
+          "height": 600
+        },
+        {
+          "file": "/screenshots/altspace/a0a30de9a64724ceaa66.webp",
+          "width": 1600,
+          "height": 1000
+        }
+      ]
+    },
+    {
       "file": "01-pareamento.png",
       "feature": "Companion — Pareamento por QR",
       "platform": "Celular (simulado)",
