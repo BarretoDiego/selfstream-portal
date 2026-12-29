@@ -1768,6 +1768,8 @@ export const SUITE_APPS: readonly SuiteApp[] = [
       { title: 'Darkroom no computador', description: 'Sincronize pela sua malha, consulte metadados e exporte sidecars XMP. A Darkroom mede exposição, cor e nitidez para sugerir ajustes.' },
       { title: 'Retrato e profundidade', description: 'A edição local de retratos usa segmentação de pessoa no Android. Na Darkroom, aplique desfoque com um mapa de profundidade fornecido e controle a faixa de foco.' },
       { title: 'Integração Android', description: 'Use widgets, atalhos, botão de volume e feedback háptico. A integração com o atalho de câmera e a tela bloqueada depende das opções do aparelho.' },
+      { title: 'Visor ao vivo e elenco de câmeras', description: 'Troque entre as lentes físicas, ative câmeras paralelas com PiP e veja composição, histograma, zebra, foco e efeitos da receita reagirem na hora; no Android, a prévia ao vivo aplica o look de forma simplificada.' },
+      { title: 'Desempenho nativo e háptica', description: 'Telemetria do visor em C++ NEON e revelação RAW em C++20 no aparelho, somadas a obturador usinado, texturas táteis e vibração calibrada para o motor linear do Galaxy S24.' },
     ],
     dependencies: ['tailscale', 'headscale', 'wireguard', 'caddy', 'rust-axum'],
     distribution: [

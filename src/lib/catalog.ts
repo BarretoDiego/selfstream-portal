@@ -308,7 +308,7 @@ export const FEATURE_ICONS: Record<string, UiIconName[]> = {
   esteira: ['terminal', 'server', 'check', 'open-source'],
   altspace: ['layers', 'laptop', 'desktop', 'terminal'],
   'homelab-controller': ['desktop', 'pulse', 'server', 'power'],
-  obtura: ['layers', 'sparkle', 'book', 'desktop', 'scan', 'phone'],
+  obtura: ['layers', 'sparkle', 'book', 'desktop', 'scan', 'phone', 'pulse', 'terminal'],
 };
 
 export function featureIcon(slug: string, index: number): UiIconName {
