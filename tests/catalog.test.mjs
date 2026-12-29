@@ -28,11 +28,12 @@ const ROSTER = {
   esteira: 'Esteira',
   altspace: 'AltSpace',
   'homelab-controller': 'Home Lab',
+  obtura: 'Obtura',
 };
 
 const appPages = pages.filter((file) => /^apps\/[^/]+\/index\.html$/.test(file));
 
-test('o roster publicado é exatamente o dos 17 apps entregues', () => {
+test('o roster publicado é exatamente o dos 18 apps entregues', () => {
   const published = appPages.map((file) => file.split('/')[1]).sort();
   assert.deepEqual(published, Object.keys(ROSTER).sort());
   for (const [slug, name] of Object.entries(ROSTER)) {
@@ -43,7 +44,7 @@ test('o roster publicado é exatamente o dos 17 apps entregues', () => {
   for (const slug of Object.keys(ROSTER)) assert.ok(sitemap.includes(`/apps/${slug}</loc>`), `sitemap sem ${slug}`);
 });
 
-test('página /downloads lista executáveis para todos os 17 apps', () => {
+test('página /downloads lista executáveis para todos os 18 apps', () => {
   const html = read('downloads/index.html');
   for (const slug of Object.keys(ROSTER)) {
     if (slug === 'altspace') {
@@ -53,6 +54,13 @@ test('página /downloads lista executáveis para todos os 17 apps', () => {
     if (slug === 'homelab-controller') {
       assert.ok(html.includes('homelab-controller-macos.dmg'), 'downloads sem homelab-controller-macos.dmg');
       assert.ok(html.includes('homelab-host_1.4_all.deb'), 'downloads sem homelab-host .deb');
+      continue;
+    }
+    if (slug === 'obtura') {
+      assert.ok(html.includes('obtura-android-arm64.apk'), 'downloads sem APK do Obtura');
+      assert.ok(html.includes('obtura-linux-amd64.tar.gz'), 'downloads sem Companion Linux do Obtura');
+      assert.ok(html.includes('obtura-macos-arm64.tar.gz'), 'downloads sem Companion macOS do Obtura');
+      assert.ok(!html.includes('obtura-windows-amd64.zip'), 'Obtura não oferece build Windows');
       continue;
     }
     assert.ok(html.includes(`${slug}-macos-arm64.tar.gz`), `downloads sem macOS para ${slug}`);

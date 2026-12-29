@@ -2,7 +2,7 @@
 
 Site institucional, catálogo otimizado para SEO e central de documentação do **SelfStream Hub** (GNU AGPL-3.0-or-later).
 
-- Apresenta todos os 12 aplicativos da suite e seus papéis no ecossistema privado.
+- Apresenta todos os 18 aplicativos da suite e seus papéis no ecossistema privado.
 - Lista todas as dependências open source essenciais (Tailscale, Headscale, Caddy, Navidrome, FFmpeg, Ollama, Expo, Tauri, rclone, DAVx⁵, etc.) com créditos e links oficiais.
 - Documentação clara cobrindo **Modo Easy (Tailscale)** e **Modo Full Self-Hosted (Headscale + Caddy)**, Pareamento, compartilhamento com amigos e deploy no homelab.
 
@@ -50,3 +50,4 @@ A ficha do Lobby no Portal servido localmente exibe seu catálogo, o pedido de p
 | Engine Room | `1afc61e` | 2 |
 | Enxame | sem captura real ainda | 0 |
 | Lobby | `352a05e` | 3 |
+| Obtura | `4797125` | 6 |

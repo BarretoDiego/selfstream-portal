@@ -12,7 +12,7 @@
 set -euo pipefail
 
 APP="${1:-}"
-APPS="lobby revela-photos matine vitrola lume-books dita bau-drive nota-bene folio almanaque engine-room enxame sarau muro esteira altspace homelab-controller"
+APPS="lobby revela-photos matine vitrola lume-books dita bau-drive nota-bene folio almanaque engine-room enxame sarau muro esteira altspace homelab-controller obtura"
 
 say()  { printf '%s\n' "$*"; }
 fail() { printf 'error: %s\n' "$*" >&2; exit 1; }
@@ -32,6 +32,24 @@ case " $APPS " in
   *" $APP "*) ;;
   *) fail "unknown app '$APP'. Available: $APPS" ;;
 esac
+
+if [ "$APP" = "obtura" ]; then
+  OS="$(uname -s)"
+  ARCH="$(uname -m)"
+  case "$OS:$ARCH" in
+    Darwin:arm64) PKG="obtura-macos-arm64.tar.gz" ;;
+    Linux:x86_64|Linux:amd64) PKG="obtura-linux-amd64.tar.gz" ;;
+    *) fail "Obtura Companion tem pacotes para macOS arm64 e Linux x86_64. No Android, baixe o APK na release." ;;
+  esac
+  DEST="${SELFSTREAM_LIB_DIR:-$HOME/.local/share/obtura}"
+  mkdir -p "$DEST"
+  say "Baixando Obtura Companion (${PKG})..."
+  curl -fL --proto '=https' --tlsv1.2 -# "https://github.com/BarretoDiego/obtura/releases/latest/download/${PKG}" | tar -xz -C "$DEST"
+  say "Companion instalado em $DEST/obtura-companion."
+  say "Inicie com: $DEST/obtura-companion/run.sh"
+  say "APK Android: https://github.com/BarretoDiego/obtura/releases/latest/download/obtura-android-arm64.apk"
+  exit 0
+fi
 
 # AltSpace has its own dedicated signed DMG installer
 if [ "$APP" = "altspace" ]; then

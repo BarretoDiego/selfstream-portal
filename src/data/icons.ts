@@ -8,6 +8,7 @@
 const F = 'fill="currentColor" stroke="none"';
 
 export const APP_ICONS = {
+  obtura: `<circle cx="12" cy="12" r="8.5"/><path d="M8 5.2 13.9 15.4M15.9 5.2 10 15.4M19.9 12H8.2M16 18.8 10.1 8.6M8.1 18.8 14 8.6M4.1 12h11.7"/>`,
   lobby: `<path d="m12 3.5 8.5 4.3-8.5 4.3-8.5-4.3z"/><path d="m3.5 12 8.5 4.3 8.5-4.3"/><path d="m3.5 16.2 8.5 4.3 8.5-4.3"/>`,
   'revela-photos': `<rect x="3" y="4.5" width="18" height="15" rx="2.5"/><circle cx="8.6" cy="9.4" r="1.6"/><path d="m3.5 17 5.2-5 3.6 3.4 2.6-2.4 5.6 5"/>`,
   matine: `<rect x="3" y="4.5" width="18" height="15" rx="3"/><path d="M10 8.8v6.4l5.3-3.2z" ${F}/>`,

@@ -111,6 +111,7 @@ export const APP_COLORS: Record<string, string> = {
   esteira: '#059669',
   altspace: '#3b82f6',
   'homelab-controller': '#6366f1',
+  obtura: '#b46d22',
 };
 
 export function appColor(slug: string): string {
@@ -146,6 +147,7 @@ export const APP_SHELF: Record<string, Shelf> = {
   esteira: 'infra',
   altspace: 'produtividade',
   'homelab-controller': 'infra',
+  obtura: 'criacao',
 };
 
 /** Uma linha que diz o que o app guarda ou faz. */
@@ -166,6 +168,7 @@ export const APP_LINES: Record<string, string> = {
   muro: 'Pintura, spray 3D e vetores',
   esteira: 'CI/CD pessoal e builds locais',
   altspace: 'Spaces, janelas, Exposé e Launchpad no Mac',
+  obtura: 'Câmera, revelação e escola de fotografia',
   'homelab-controller': 'Cockpit macOS para Linux e Mac via SSH/RDP',
 };
 
@@ -260,6 +263,12 @@ export const CAPABILITIES: Record<string, { label: string; icon: UiIconName }> =
   'hardware-smart': { label: 'Hardware, GPU, RAM, sensores e SMART', icon: 'pulse' },
   'docker-systemd': { label: 'Docker, systemd, portas e firewall', icon: 'server' },
   'lan-wol': { label: 'Orquestrador de LAN e Wake-on-LAN', icon: 'power' },
+  camera2: { label: 'Controle manual Camera2 (ISO, obturador, foco e Kelvin)', icon: 'layers' },
+  'raw-dng': { label: 'RAW DNG 12/16-bit e AEB', icon: 'scan' },
+  'film-recipes': { label: '35 receitas de câmera e filme', icon: 'sparkle' },
+  'photo-academy': { label: 'Academia e Atlas de 530 localidades', icon: 'book' },
+  darkroom: { label: 'Companion Rust e Darkroom Web', icon: 'desktop' },
+  'pairing-v2': { label: 'Pareamento v2 e Sync na rede privada', icon: 'qr' },
 };
 
 export function capabilityMeta(id: string) {
@@ -299,6 +308,7 @@ export const FEATURE_ICONS: Record<string, UiIconName[]> = {
   esteira: ['terminal', 'server', 'check', 'open-source'],
   altspace: ['layers', 'laptop', 'desktop', 'terminal'],
   'homelab-controller': ['desktop', 'pulse', 'server', 'power'],
+  obtura: ['layers', 'sparkle', 'book', 'desktop', 'scan', 'phone'],
 };
 
 export function featureIcon(slug: string, index: number): UiIconName {

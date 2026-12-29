@@ -2867,6 +2867,207 @@
       "legacyName": "Caderno"
     }
   ],
+  "obtura": [
+    {
+      "file": "darkroom-demo.png",
+      "feature": "Darkroom do Companion",
+      "platform": "Navegador",
+      "alt": "Darkroom do Obtura com seis cenas de demonstração, análise fotográfica e controles do motor RAW Rust.",
+      "caption": "Darkroom do Companion em modo de demonstração, com cenas sintéticas, análise fotográfica e motor RAW Rust.",
+      "variants": [
+        {
+          "file": "/screenshots/obtura/53c6834aaaf9e7018744.webp",
+          "width": 480,
+          "height": 327
+        },
+        {
+          "file": "/screenshots/obtura/cb82bd953a4ca0ae55a7.webp",
+          "width": 720,
+          "height": 490
+        },
+        {
+          "file": "/screenshots/obtura/6d621ae79d41affd7763.webp",
+          "width": 960,
+          "height": 653
+        },
+        {
+          "file": "/screenshots/obtura/613893b4a5350a3b367b.webp",
+          "width": 1440,
+          "height": 980
+        }
+      ]
+    },
+    {
+      "file": "visor.png",
+      "feature": "Visor Pro",
+      "platform": "Android / Web",
+      "alt": "Visor do Obtura em modo Simples com cena sintética da Avenida Paulista à noite, guia de terços, lentes e obturador usinado.",
+      "caption": "Modo Simples do visor com cena sintética, guia de composição, seletor de lentes e obturador usinado.",
+      "variants": [
+        {
+          "file": "/screenshots/obtura/ee9104895c9acfb1c8ee.webp",
+          "width": 320,
+          "height": 693
+        },
+        {
+          "file": "/screenshots/obtura/bb43339e3bb19c159abe.webp",
+          "width": 480,
+          "height": 1039
+        },
+        {
+          "file": "/screenshots/obtura/ce74f7655beb29ff601c.webp",
+          "width": 720,
+          "height": 1558
+        },
+        {
+          "file": "/screenshots/obtura/c10fe78342578b008e8d.webp",
+          "width": 960,
+          "height": 2078
+        },
+        {
+          "file": "/screenshots/obtura/ca6e87ccb8eaedab1b38.webp",
+          "width": 1170,
+          "height": 2532
+        }
+      ]
+    },
+    {
+      "file": "lab-raw.png",
+      "feature": "Lab RAW e receitas",
+      "platform": "Android / Web",
+      "alt": "Lab RAW do Obtura com a receita Ricoh GR Positive Film aplicada a uma cena sintética, histograma e controles de revelação.",
+      "caption": "Lab RAW com receita Ricoh GR Positive Film, histograma, comparação e controles de revelação.",
+      "variants": [
+        {
+          "file": "/screenshots/obtura/ee852f4e62229a85e3b7.webp",
+          "width": 320,
+          "height": 693
+        },
+        {
+          "file": "/screenshots/obtura/c4af2fb1c50b79ba5c43.webp",
+          "width": 480,
+          "height": 1039
+        },
+        {
+          "file": "/screenshots/obtura/dff22232df2ff777a6da.webp",
+          "width": 720,
+          "height": 1558
+        },
+        {
+          "file": "/screenshots/obtura/e68b7f4549823bed86cd.webp",
+          "width": 960,
+          "height": 2078
+        },
+        {
+          "file": "/screenshots/obtura/318c4d2307a01899b1b6.webp",
+          "width": 1170,
+          "height": 2532
+        }
+      ]
+    },
+    {
+      "file": "academia.png",
+      "feature": "Academia",
+      "platform": "Android / Web",
+      "alt": "Tela da Academia do Obtura com nível atual, próxima micro-aula e trilha de aprendizado.",
+      "caption": "Academia com progressão por níveis, micro-aulas objetivas e missões práticas.",
+      "variants": [
+        {
+          "file": "/screenshots/obtura/94fe5c4a53accdf9a117.webp",
+          "width": 320,
+          "height": 693
+        },
+        {
+          "file": "/screenshots/obtura/1e8748c9ba5b25813f04.webp",
+          "width": 480,
+          "height": 1039
+        },
+        {
+          "file": "/screenshots/obtura/cf90ac6a3a001dca50e9.webp",
+          "width": 720,
+          "height": 1558
+        },
+        {
+          "file": "/screenshots/obtura/b8039a0ab794becfabcf.webp",
+          "width": 960,
+          "height": 2078
+        },
+        {
+          "file": "/screenshots/obtura/d1fdf40752471ce86ad1.webp",
+          "width": 1170,
+          "height": 2532
+        }
+      ]
+    },
+    {
+      "file": "atlas-guia.png",
+      "feature": "Atlas e guia visual",
+      "platform": "Android / Web",
+      "alt": "Guia visual do Viaduto do Chá no Atlas do Obtura com cena sintética de referência e guia de simetria dinâmica sobreposto.",
+      "caption": "Guia visual de um local do Atlas com cena sintética de referência, guia de composição e orientações de foco e ângulo.",
+      "variants": [
+        {
+          "file": "/screenshots/obtura/a2f3f3ca3b761c2259c4.webp",
+          "width": 320,
+          "height": 693
+        },
+        {
+          "file": "/screenshots/obtura/8db46006089c8b878890.webp",
+          "width": 480,
+          "height": 1039
+        },
+        {
+          "file": "/screenshots/obtura/ccf45cf2de24992ee4e4.webp",
+          "width": 720,
+          "height": 1558
+        },
+        {
+          "file": "/screenshots/obtura/261f3d6f5004d1f17a43.webp",
+          "width": 960,
+          "height": 2078
+        },
+        {
+          "file": "/screenshots/obtura/a97634e3059b5bbcbc2b.webp",
+          "width": 1170,
+          "height": 2532
+        }
+      ]
+    },
+    {
+      "file": "rolo.png",
+      "feature": "Rolo e metadados",
+      "platform": "Android / Web",
+      "alt": "Rolo do Obtura com capturas de demonstração de São Paulo, litoral e serra, com etiquetas de RAW e Dual-Cam.",
+      "caption": "Rolo com capturas de demonstração e metadados enriquecidos.",
+      "variants": [
+        {
+          "file": "/screenshots/obtura/5a067c31e2c8758168f3.webp",
+          "width": 320,
+          "height": 693
+        },
+        {
+          "file": "/screenshots/obtura/edddcbff904316b1ca7a.webp",
+          "width": 480,
+          "height": 1039
+        },
+        {
+          "file": "/screenshots/obtura/1c677fb7c9aa7e371463.webp",
+          "width": 720,
+          "height": 1558
+        },
+        {
+          "file": "/screenshots/obtura/98c2be8ebfbfe56c8952.webp",
+          "width": 960,
+          "height": 2078
+        },
+        {
+          "file": "/screenshots/obtura/60a36e2986189d1e4a02.webp",
+          "width": 1170,
+          "height": 2532
+        }
+      ]
+    }
+  ],
   "revela-photos": [
     {
       "file": "web-galeria.png",

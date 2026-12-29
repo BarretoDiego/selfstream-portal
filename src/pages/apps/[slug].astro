@@ -31,6 +31,7 @@ const siteBase = Astro.site?.toString().replace(/\/+$/, '') || SITE.url;
 const color = appColor(app.slug);
 const repoUrl = sourceRepoUrl(app);
 const appDownloads = binaryDownloadLinks(app);
+const apk = appDownloads.find((item) => item.os === 'Android');
 const appReleasesUrl = releasesUrl(app);
 const appBrewCmd = homebrewInstallCmd(app);
 const appTermCmd = terminalInstallCmd(app);
@@ -279,13 +280,15 @@ const jsonLd = [
     <div class="container">
       <header class="head">
         <h2>Baixar {app.name}</h2>
-        <p>
+        {apk ? (
+          <p>Instale o APK ARM64 no Android. Para sincronizar e abrir a Darkroom, extraia o pacote do Companion no computador e siga o <a href={`${repoUrl}/blob/main/README.md`}>guia de configuração</a>.</p>
+        ) : <p>
           Instale por <strong>Homebrew</strong> ou <strong>Terminal</strong> (sem aviso do Gatekeeper
           no macOS), ou baixe o arquivo da sua plataforma. Todos os arquivos estão na
           <a href="/downloads">central de downloads</a>.
-        </p>
+        </p>}
       </header>
-      <div class="snippets">
+      {!apk && <div class="snippets">
         <div>
           <h3>Homebrew, macOS</h3>
           <pre class="code-block" tabindex="0" aria-label={`Comando Homebrew para ${app.name}`}><code>{appBrewCmd}</code></pre>
@@ -294,7 +297,7 @@ const jsonLd = [
           <h3>Terminal, macOS e Linux</h3>
           <pre class="code-block" tabindex="0" aria-label={`Comando Terminal para ${app.name}`}><code>{appTermCmd}</code></pre>
         </div>
-      </div>
+      </div>}
       <div class="table-wrap" tabindex="0" role="region" aria-label={`Arquivos do ${app.name}`}>
         <table class="data-table files">
           <thead>

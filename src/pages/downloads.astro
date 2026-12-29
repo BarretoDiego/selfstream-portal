@@ -16,14 +16,14 @@ const jsonLd = buildBreadcrumbSchema(
   siteBase,
 );
 
-const OS_COLUMNS = ['macOS', 'Windows', 'Linux'] as const;
+const OS_COLUMNS = ['macOS', 'Windows', 'Linux', 'Android'] as const;
 /** Texto curto do link dentro da coluna do sistema: tira o prefixo do SO do rótulo. */
-const shortLabel = (label: string) => label.replace(/^(macOS|Windows|Linux)\s*/, '').replace(/^\((.*)\)$/, '$1');
+const shortLabel = (label: string) => label.replace(/^(macOS|Windows|Linux|Android)\s*/, '').replace(/^\((.*)\)$/, '$1');
 ---
 
 <BaseLayout
-  title="Downloads — Executáveis para macOS, Windows e Linux"
-  description={`Baixe executáveis prontos para macOS, Windows e Linux de todos os 17 aplicativos do ${SITE.name}, conecte ao Lobby e publique na sua rede privada Tailscale ou Headscale.`}
+  title="Downloads para macOS, Windows, Linux e Android"
+  description={`Veja os downloads por app e plataforma no catálogo do ${SITE.name}, conecte ao Lobby e publique na sua rede privada Tailscale ou Headscale.`}
   canonicalPath="/downloads"
   keywords={[
     `download ${SITE.name.toLowerCase()}`,
@@ -48,8 +48,7 @@ const shortLabel = (label: string) => label.replace(/^(macOS|Windows|Linux)\s*/,
       <div class="page-head">
         <h1>Downloads</h1>
         <p class="page-lead">
-          Cada app é um repositório independente, com um servidor compilado para macOS, Windows e
-          Linux. Instale um só ou a suíte inteira e conecte tudo pelo <a href="/apps/lobby">Lobby</a>.
+          Cada app tem um repositório e seus próprios formatos de distribuição. Confira a plataforma de cada build na tabela. Instale um só ou a suíte inteira e conecte tudo pelo <a href="/apps/lobby">Lobby</a>.
         </p>
       </div>
 
@@ -74,7 +73,8 @@ const shortLabel = (label: string) => label.replace(/^(macOS|Windows|Linux)\s*/,
       <p class="note">
         Troque <code>lobby</code> pelo nome do app. Os instaladores por Homebrew e Terminal limpam a
         quarentena do Gatekeeper; o <code>.dmg</code> baixado direto abre com aviso porque ainda não é notarizado.
-        Os arquivos trazem <code>SHA256SUMS.txt</code> em cada versão.
+        Os arquivos trazem <code>SHA256SUMS.txt</code> em cada versão. O Obtura instala o Companion
+        para Linux x86_64 ou macOS arm64 pelo Terminal e oferece o APK Android no GitHub Releases.
       </p>
     </div>
   </section>
@@ -83,7 +83,7 @@ const shortLabel = (label: string) => label.replace(/^(macOS|Windows|Linux)\s*/,
     <div class="container">
       <header class="head">
         <h2>Arquivos por aplicativo</h2>
-        <p>Dita Keyboard, Engine Room, AltSpace e Home Lab não têm build para Windows.</p>
+        <p>Obtura tem APK para Android e um Companion para Linux e macOS.</p>
       </header>
 
       <div class="table-wrap" tabindex="0" role="region" aria-label="Downloads por aplicativo e sistema">

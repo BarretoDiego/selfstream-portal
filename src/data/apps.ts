@@ -91,7 +91,7 @@ export function sourceRepoUrl(app: Pick<SuiteApp, 'repoName' | 'sourcePublic'>):
 }
 
 export interface BinaryDownloadLink {
-  os: 'macOS' | 'Windows' | 'Linux';
+  os: 'macOS' | 'Windows' | 'Linux' | 'Android';
   arch: string;
   label: string;
   filename: string;
@@ -118,6 +118,16 @@ export function releasesUrl(app: Pick<SuiteApp, 'repoName'>): string {
 
 export function binaryDownloadLinks(app: Pick<SuiteApp, 'slug' | 'repoName'>): BinaryDownloadLink[] {
   const base = `${GITHUB_ORG}/${app.repoName}/releases/latest/download`;
+  if (app.slug === 'obtura') {
+    return [
+      { os: 'Android', arch: 'ARM64', label: 'Android (APK ARM64)',
+        filename: 'obtura-android-arm64.apk', url: `${base}/obtura-android-arm64.apk` },
+      { os: 'Linux', arch: 'amd64', label: 'Linux (Companion x64)',
+        filename: 'obtura-linux-amd64.tar.gz', url: `${base}/obtura-linux-amd64.tar.gz` },
+      { os: 'macOS', arch: 'Apple Silicon', label: 'macOS (Companion ARM64)',
+        filename: 'obtura-macos-arm64.tar.gz', url: `${base}/obtura-macos-arm64.tar.gz` },
+    ];
+  }
   if (app.slug === 'altspace') {
     return [
       {
@@ -1726,6 +1736,52 @@ export const SUITE_APPS: readonly SuiteApp[] = [
 # No host Debian/Ubuntu, opcionalmente instale o pacote:
 # sudo apt install ./homelab-host_1.4_all.deb && homelab-host setup`,
     capabilities: ['virtual-rdp', 'hardware-smart', 'docker-systemd', 'lan-wol'],
+  },
+  {
+    slug: 'obtura',
+    order: 18,
+    name: 'Obtura',
+    tagline: 'Câmera Android, laboratório digital e escola de fotografia.',
+    shortDescription: 'Fotografe em RAW, revele com 35 receitas e pratique composição com missões e um atlas de locais.',
+    longDescription: 'O Obtura reúne câmera manual, edição de fotos e formação fotográfica no Android. O Companion leva as capturas à Darkroom no computador pela sua rede privada, com análise e ferramentas de revelação.',
+    replaces: 'Câmera manual, editor de fotos e caderno de campo',
+    category: 'midia',
+    categoryLabel: 'Fotografia',
+    tailnetPorts: '8600',
+    primaryPort: 8600,
+    localEndpoint: '127.0.0.1:4600',
+    ports: [{ tailnetPort: '8600', localPort: '127.0.0.1:4600', service: 'Companion e Darkroom', friendAccess: 'Aparelhos aprovados no pareamento' }],
+    scheme: 'obtura://',
+    bundleId: 'org.selfstream.obtura',
+    suiteIds: 'adotado',
+    friendAccessSummary: 'Acesso individual para aparelhos aprovados na rede privada.',
+    platforms: ['Android', 'Web PWA', 'Linux', 'macOS', 'Homelab'],
+    // Conferido em apps/obtura@4797125: APK ARM64 na release v0.1.0, Companion Rust com Darkroom Web,
+    // 35 receitas e 530 localidades no Atlas; licença AGPL-3.0-or-later.
+    stack: ['React Native e Expo', 'Android Camera2 e Kotlin', 'C++ para telemetria e edição', 'Rust e Axum no Companion'],
+    repoName: 'obtura',
+    sourcePublic: true,
+    features: [
+      { title: 'Câmera no seu ritmo', description: 'Comece no automático ou use os modos Guiado e Pro para ajustar foco, tempo, ISO e balanço de branco. Use RAW DNG, bracketing e câmeras simultâneas conforme as capacidades do aparelho.' },
+      { title: 'Revelação com 35 receitas', description: 'Explore retrato, rua, paisagem, baixa luz, P&B e texturas. Ajuste curvas, cor, grão, difusão e halos, compare Antes/Depois e preserve o original ao salvar.' },
+      { title: 'Academia com prática em campo', description: 'Há 120 microaulas, 24 missões rápidas, estudos de fotógrafos e 530 localidades no Atlas. Encontre referências de composição, luz e ângulos para fotografar.' },
+      { title: 'Darkroom no computador', description: 'Sincronize pela sua malha, consulte metadados e exporte sidecars XMP. A Darkroom mede exposição, cor e nitidez para sugerir ajustes.' },
+      { title: 'Retrato e profundidade', description: 'A edição local de retratos usa segmentação de pessoa no Android. Na Darkroom, aplique desfoque com um mapa de profundidade fornecido e controle a faixa de foco.' },
+      { title: 'Integração Android', description: 'Use widgets, atalhos, botão de volume e feedback háptico. A integração com o atalho de câmera e a tela bloqueada depende das opções do aparelho.' },
+    ],
+    dependencies: ['tailscale', 'headscale', 'wireguard', 'caddy', 'rust-axum'],
+    distribution: [
+      { channel: 'Google Play', status: 'planejado', note: 'A versão Android é distribuída como APK no GitHub Releases.' },
+      { channel: 'F-Droid', status: 'planejado', note: 'O código está disponível para compilação.' },
+      { channel: 'Docker (GHCR)', status: 'pipeline', note: 'Dockerfile e Compose disponíveis no repositório para build do Companion.' },
+    ],
+    integrations: [
+      { targetSlug: 'revela-photos', label: 'Exportação para a inbox do Revela', description: 'O Companion pode entregar cópias à pasta compartilhada configurada pelo operador. A importação e o backup externo são fluxos próprios do Revela.', status: 'ativa' },
+      { targetSlug: 'lobby', label: 'Descoberta do serviço', description: 'O Companion anuncia o manifesto e usa o protocolo de pareamento v2 da Suite.', status: 'ativa' },
+    ],
+    tailscaleServeCmd: 'tailscale serve --bg --https=8600 http://127.0.0.1:4600',
+    caddySnippet: `homelab.mesh.seudominio.com:8600 {\n  reverse_proxy 127.0.0.1:4600\n}`,
+    capabilities: ['camera2', 'raw-dng', 'film-recipes', 'photo-academy', 'darkroom', 'pairing-v2'],
   },
 ];
 

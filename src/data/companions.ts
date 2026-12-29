@@ -53,6 +53,25 @@ export const AVAILABILITY_LABELS: Record<CompanionAvailability, string> = {
 };
 
 export const APP_GUIDES: Record<string, AppGuide> = {
+  obtura: {
+    summary: 'Fotografe no Android, encontre sua própria receita de cor e continue a edição no computador. O Obtura combina ferramentas de câmera com exercícios para sair e fotografar.',
+    howItWorks: [
+      'Instale o APK Android da versão e conceda acesso à câmera ao abrir o visor.',
+      'Escolha Simples, Guiado ou Pro. Em Lab, filtre as receitas pelo tipo de luz ou pela textura.',
+      'Para sincronizar, inicie o Companion no seu computador ou homelab e exponha a porta 8600 exclusivamente pela sua malha.',
+      'Em Sistema, abra o link de pareamento criado pelo Companion e aprove o aparelho conferindo o código de confirmação.',
+      'Abra a Darkroom na rede privada para inspecionar, analisar e editar as capturas sincronizadas.',
+    ],
+    highlights: [
+      'Visor em retrato ou paisagem, controles manuais e leitura das capacidades do sensor.',
+      'Personalização dos looks, processamento local e exportação de cópias da foto.',
+      'Academia e Atlas disponíveis no aparelho durante a sessão de fotografia.',
+    ],
+    companions: [
+      { name: 'Obtura para Android', kind: 'mobile', platforms: ['Android 11 ou superior (ARM64)'], role: 'Câmera, edição, Academia e sincronização.', availability: 'publicado', availabilityNote: 'APK assinado no GitHub Releases.' },
+      { name: 'Darkroom', kind: 'pwa', platforms: ['Navegador', 'Companion para Linux e macOS'], role: 'Mesa de contato e edição no computador pela malha privada.', availability: 'publicado', availabilityNote: 'A interface vem junto do Companion.' },
+    ],
+  },
   "lobby": {
     summary: "O Lobby é a porta de entrada da sua suíte: encontra os apps que estão rodando na sua rede privada, pareia cada celular ou computador por QR Code e controla o que família e amigos podem acessar. É para quem hospeda os apps em casa e quer um único lugar para conectar aparelhos.",
     howItWorks: ["Instale o servidor do Lobby na sua máquina de casa e publique-o na rede privada (Tailscale ou Headscale).", "Abra o painel: o Lobby lista os apps da suíte que encontrou na rede e o estado de cada um.", "Gere um QR Code de pareamento, escaneie no celular e confira o código de seis dígitos nos dois lados.", "Aprove o aparelho no painel: o app recebe uma sessão própria e passa a abrir por link direto.", "Em Amigos, cadastre convidados, escolha o que cada um acessa e copie a política de acesso pronta para a Tailscale ou o Headscale."],
