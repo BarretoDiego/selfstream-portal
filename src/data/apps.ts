@@ -1794,7 +1794,7 @@ export const SUITE_APPS: readonly SuiteApp[] = [
     shortDescription:
       'Registre treinos, consulte 57 exercícios com anatomia, acompanhe volume e prontidão e receba os treinos na agenda.',
     longDescription:
-      `O Cadência é o estúdio pessoal de treino do ${BRAND.name}: guia de 57 exercícios em pt-BR, rotinas A–D em 7 fases (6 meses + manutenção), agenda com notificações e feed .ics para o Almanaque, dupla progressão, volume muscular e prontidão ACWR calculados em C++20, medidas corporais e guia nutricional. O Companion em Rust sincroniza o app mobile e o PWA pela rede privada com Pareamento v2.`,
+      `O Cadência é o estúdio pessoal de treino do ${BRAND.name}: guia de 57 exercícios em pt-BR, rotinas A–D em 7 fases (6 meses + manutenção), agenda com notificações e feed .ics para o Almanaque, dupla progressão, volume muscular e prontidão ACWR calculados em C++20, medidas corporais e guia nutricional. O Companion em Rust sincroniza o app mobile e o PWA pela rede privada com Pareamento v2, e o Cadência Desktop para macOS é um app nativo em Rust (Tauri 2) com Companion, motor e interface embutidos, sem navegador.`,
     replaces: 'Planilhas de treino, apps de fitness e caderno de academia',
     category: 'saude',
     categoryLabel: 'Saúde & Treino',
@@ -1868,9 +1868,9 @@ export const SUITE_APPS: readonly SuiteApp[] = [
           'Plano alimentar flexível de 6 refeições, check-in diário e guia de suplementos baseado em evidências, com hidratação e metas.',
       },
       {
-        title: 'Companion Rust e Pareamento v2',
+        title: 'Companion Rust, app desktop e Pareamento v2',
         description:
-          'Sincronize app e PWA pela malha privada com HMAC-SHA256 (vetor 625877), eventos SSE em tempo real, backup JSON e modo demonstração.',
+          'No macOS, o Cadência Desktop (Rust + Tauri v2) embute Companion, motor C++20 e interface sem navegador. Sincronize app e PWA pela malha privada com HMAC-SHA256 (vetor 625877), SSE em tempo real, backup JSON e modo demonstração.',
       },
     ],
     dependencies: ['tailscale', 'wireguard', 'headscale', 'caddy', 'rust-axum', 'expo'],

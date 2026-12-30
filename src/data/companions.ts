@@ -89,6 +89,7 @@ export const APP_GUIDES: Record<string, AppGuide> = {
     ],
     companions: [
       { name: 'Cadência para Android, iOS e Web', kind: 'mobile', platforms: ['Android', 'iOS', 'Navegador'], role: 'Registro de treinos, guia de exercícios, agenda, evolução e nutrição.', availability: 'so-codigo', availabilityNote: 'Em preparação: o app Expo ainda não tem repositório público nem pacote publicado.' },
+      { name: 'Cadência Desktop para macOS', kind: 'desktop', platforms: ['macOS 12+ (Apple Silicon)'], role: 'App nativo em Rust (Tauri 2) com Companion, motor C++20 e interface embutidos; funciona sem navegador e sem servidor externo.', availability: 'so-codigo', availabilityNote: 'Em preparação: build local em desktop/; distribuição pública ainda não iniciada.' },
       { name: 'Cadência Companion + PWA', kind: 'pwa', platforms: ['Linux', 'macOS', 'Navegador'], role: 'Servidor Rust local, sincronização, backup, feed .ics e interface PWA.', availability: 'so-codigo', availabilityNote: 'Em preparação: compila do código-fonte com Cargo; sem imagem pública.' },
     ],
   },
