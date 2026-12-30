@@ -68,7 +68,8 @@ test('página /downloads lista executáveis para todos os 19 apps', () => {
     if (slug === 'obtura') {
       assert.ok(html.includes('obtura-android-arm64.apk'), 'downloads sem APK do Obtura');
       assert.ok(html.includes('obtura-linux-amd64.tar.gz'), 'downloads sem Companion Linux do Obtura');
-      assert.ok(html.includes('obtura-macos-arm64.tar.gz'), 'downloads sem Companion macOS do Obtura');
+      assert.ok(html.includes('obtura-macos-arm64.dmg'), 'downloads sem app nativo macOS do Obtura');
+      assert.ok(html.includes('obtura-macos-arm64.tar.gz'), 'downloads sem Companion headless macOS do Obtura');
       assert.ok(!html.includes('obtura-windows-amd64.zip'), 'Obtura não oferece build Windows');
       continue;
     }

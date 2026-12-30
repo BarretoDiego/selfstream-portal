@@ -125,7 +125,9 @@ export function binaryDownloadLinks(app: Pick<SuiteApp, 'slug' | 'repoName' | 's
         filename: 'obtura-android-arm64.apk', url: `${base}/obtura-android-arm64.apk` },
       { os: 'Linux', arch: 'amd64', label: 'Linux (Companion x64)',
         filename: 'obtura-linux-amd64.tar.gz', url: `${base}/obtura-linux-amd64.tar.gz` },
-      { os: 'macOS', arch: 'Apple Silicon', label: 'macOS (Companion ARM64)',
+      { os: 'macOS', arch: 'Apple Silicon', label: 'macOS (Obtura.app nativo)',
+        filename: 'obtura-macos-arm64.dmg', url: `${base}/obtura-macos-arm64.dmg` },
+      { os: 'macOS', arch: 'Apple Silicon', label: 'macOS (Companion headless)',
         filename: 'obtura-macos-arm64.tar.gz', url: `${base}/obtura-macos-arm64.tar.gz` },
     ];
   }
