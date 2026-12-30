@@ -745,6 +745,158 @@
       "legacyName": "Arquivoteca"
     }
   ],
+  "cadencia": [
+    {
+      "file": "hoje.png",
+      "feature": "Hoje",
+      "platform": "Navegador",
+      "alt": "Tela Hoje do Cadência com a fase de construção de base, prontidão ACWR, agenda do dia e fichas A–D.",
+      "caption": "Visão do dia com prontidão, agenda de força, esporte e bike e as fichas A–D do plano de 6 meses.",
+      "variants": [
+        {
+          "file": "/screenshots/cadencia/b3b2fdc694c17e0949f7.webp",
+          "width": 480,
+          "height": 300
+        },
+        {
+          "file": "/screenshots/cadencia/5a1a56caa3536ea157cd.webp",
+          "width": 720,
+          "height": 450
+        },
+        {
+          "file": "/screenshots/cadencia/baace758e5f0d764d26e.webp",
+          "width": 960,
+          "height": 600
+        },
+        {
+          "file": "/screenshots/cadencia/6d17720325fa67a15048.webp",
+          "width": 1440,
+          "height": 900
+        }
+      ]
+    },
+    {
+      "file": "guia.png",
+      "feature": "Catálogo Guia",
+      "platform": "Navegador",
+      "alt": "Catálogo Guia do Cadência com 57 exercícios, busca fuzzy e filtros por grupo muscular e aparelho.",
+      "caption": "Biblioteca de 57 exercícios com busca tolerante a acentos, filtros por grupo e aparelho e favoritos.",
+      "variants": [
+        {
+          "file": "/screenshots/cadencia/91a96ae4525b2d9e5f34.webp",
+          "width": 480,
+          "height": 300
+        },
+        {
+          "file": "/screenshots/cadencia/85f5efb317daf8172a24.webp",
+          "width": 720,
+          "height": 450
+        },
+        {
+          "file": "/screenshots/cadencia/dc24ac74918d470722f3.webp",
+          "width": 960,
+          "height": 600
+        },
+        {
+          "file": "/screenshots/cadencia/41aac6928a0e41e1726f.webp",
+          "width": 1440,
+          "height": 900
+        }
+      ]
+    },
+    {
+      "file": "agenda.png",
+      "feature": "Agenda e lembretes",
+      "platform": "Navegador",
+      "alt": "Agenda semanal do Cadência com sessões de força, esportes, bike e horários de lembrete.",
+      "caption": "Semana completa com treinos, lembretes configuráveis e integração RFC 5545 para o Almanaque.",
+      "variants": [
+        {
+          "file": "/screenshots/cadencia/b3bc7ac8160929c859b8.webp",
+          "width": 480,
+          "height": 300
+        },
+        {
+          "file": "/screenshots/cadencia/6dde2659bd58e0771f05.webp",
+          "width": 720,
+          "height": 450
+        },
+        {
+          "file": "/screenshots/cadencia/1b6a5fd26f1b1915cc57.webp",
+          "width": 960,
+          "height": 600
+        },
+        {
+          "file": "/screenshots/cadencia/0546df56ef7f3f20c120.webp",
+          "width": 1440,
+          "height": 900
+        }
+      ]
+    },
+    {
+      "file": "evolucao.png",
+      "feature": "Evolução e prontidão",
+      "platform": "Navegador",
+      "alt": "Tela de Evolução do Cadência com volume semanal por músculo, prontidão ACWR e recomendação de deload.",
+      "caption": "Volume semanal por grupo muscular, prontidão ACWR e alerta de deload calculados pelo motor C++20.",
+      "variants": [
+        {
+          "file": "/screenshots/cadencia/5a0296aa4d9e305fd213.webp",
+          "width": 480,
+          "height": 300
+        },
+        {
+          "file": "/screenshots/cadencia/2d708314e5e1bd06736f.webp",
+          "width": 720,
+          "height": 450
+        },
+        {
+          "file": "/screenshots/cadencia/e704ef8aace055462510.webp",
+          "width": 960,
+          "height": 600
+        },
+        {
+          "file": "/screenshots/cadencia/95061ef8c23571b5529c.webp",
+          "width": 1440,
+          "height": 900
+        }
+      ]
+    },
+    {
+      "file": "celular.png",
+      "feature": "Hoje no celular",
+      "platform": "Android / Web",
+      "alt": "Tela Hoje do Cadência em layout de celular com cabeçalho, cartão de fase e agenda.",
+      "caption": "Layout responsivo do PWA no celular, com navegação inferior e cartões de treino.",
+      "variants": [
+        {
+          "file": "/screenshots/cadencia/11ab362404a315d21b32.webp",
+          "width": 320,
+          "height": 693
+        },
+        {
+          "file": "/screenshots/cadencia/e3926376cfefbfb0cdc3.webp",
+          "width": 480,
+          "height": 1039
+        },
+        {
+          "file": "/screenshots/cadencia/c0ab8bae100a09f74a13.webp",
+          "width": 720,
+          "height": 1558
+        },
+        {
+          "file": "/screenshots/cadencia/bf99b238fd66ac8c5f8c.webp",
+          "width": 960,
+          "height": 2078
+        },
+        {
+          "file": "/screenshots/cadencia/7d08ef377dd71e6f8f00.webp",
+          "width": 1170,
+          "height": 2532
+        }
+      ]
+    }
+  ],
   "dita": [
     {
       "file": "teclado-android-em-uso.png",

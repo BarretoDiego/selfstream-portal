@@ -31,6 +31,7 @@ const siteBase = Astro.site?.toString().replace(/\/+$/, '') || SITE.url;
 const color = appColor(app.slug);
 const repoUrl = sourceRepoUrl(app);
 const appDownloads = binaryDownloadLinks(app);
+const hasDownloads = appDownloads.length > 0;
 const apk = appDownloads.find((item) => item.os === 'Android');
 const appReleasesUrl = releasesUrl(app);
 const appBrewCmd = homebrewInstallCmd(app);
@@ -120,7 +121,11 @@ const jsonLd = [
       <p class="lead">{lead}</p>
 
       <div class="actions">
-        <a href="#baixar" class="btn btn--primary btn--lg"><Icon name="download" size={18} /> Baixar</a>
+        {hasDownloads ? (
+          <a href="#baixar" class="btn btn--primary btn--lg"><Icon name="download" size={18} /> Baixar</a>
+        ) : (
+          <a href="#baixar" class="btn btn--secondary btn--lg"><Icon name="download" size={18} /> Publicação em preparação</a>
+        )}
         {repoUrl && (
           <a href={repoUrl} target="_blank" rel="noopener noreferrer" class="btn btn--secondary btn--lg">
             <Icon name="github" size={18} /> Código no GitHub
@@ -282,13 +287,17 @@ const jsonLd = [
         <h2>Baixar {app.name}</h2>
         {apk ? (
           <p>Instale o APK ARM64 no Android. Para sincronizar e abrir a Darkroom, extraia o pacote do Companion no computador e siga o <a href={`${repoUrl}/blob/main/README.md`}>guia de configuração</a>.</p>
-        ) : <p>
+        ) : hasDownloads ? <p>
           Instale por <strong>Homebrew</strong> ou <strong>Terminal</strong> (sem aviso do Gatekeeper
           no macOS), ou baixe o arquivo da sua plataforma. Todos os arquivos estão na
           <a href="/downloads">central de downloads</a>.
+        </p> : <p>
+          {app.name} está em preparação: o aplicativo e o Companion ainda não têm instaladores
+          nem repositório público. Enquanto isso, veja o <a href="/docs/inicio-rapido">guia de instalação</a>
+          e o <a href="/docs/integracao">contrato de integração da suíte</a>.
         </p>}
       </header>
-      {!apk && <div class="snippets">
+      {hasDownloads && !apk && <div class="snippets">
         <div>
           <h3>Homebrew, macOS</h3>
           <pre class="code-block" tabindex="0" aria-label={`Comando Homebrew para ${app.name}`}><code>{appBrewCmd}</code></pre>
@@ -298,24 +307,26 @@ const jsonLd = [
           <pre class="code-block" tabindex="0" aria-label={`Comando Terminal para ${app.name}`}><code>{appTermCmd}</code></pre>
         </div>
       </div>}
-      <div class="table-wrap" tabindex="0" role="region" aria-label={`Arquivos do ${app.name}`}>
-        <table class="data-table files">
-          <thead>
-            <tr><th scope="col">Plataforma</th><th scope="col">Arquivo</th><th scope="col"><span class="visually-hidden">Ação</span></th></tr>
-          </thead>
-          <tbody>
-            {appDownloads.map((item) => (
-              <tr>
-                <td>{item.label}</td>
-                <td><code>{item.filename}</code></td>
-                <td class="files__go"><a href={item.url} target="_blank" rel="noopener noreferrer">Baixar</a></td>
-              </tr>
-            ))}
-          </tbody>
-        </table>
-      </div>
+      {hasDownloads && (
+        <div class="table-wrap" tabindex="0" role="region" aria-label={`Arquivos do ${app.name}`}>
+          <table class="data-table files">
+            <thead>
+              <tr><th scope="col">Plataforma</th><th scope="col">Arquivo</th><th scope="col"><span class="visually-hidden">Ação</span></th></tr>
+            </thead>
+            <tbody>
+              {appDownloads.map((item) => (
+                <tr>
+                  <td>{item.label}</td>
+                  <td><code>{item.filename}</code></td>
+                  <td class="files__go"><a href={item.url} target="_blank" rel="noopener noreferrer">Baixar</a></td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
+      )}
       <p class="note">
-        <a href={appReleasesUrl} target="_blank" rel="noopener noreferrer">Todas as versões e SHA256SUMS no GitHub</a>
+        {hasDownloads && <a href={appReleasesUrl} target="_blank" rel="noopener noreferrer">Todas as versões e SHA256SUMS no GitHub</a>}
         <a href="/docs/inicio-rapido">Guia de instalação</a>
       </p>
     </div>

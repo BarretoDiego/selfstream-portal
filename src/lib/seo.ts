@@ -88,6 +88,7 @@ export function buildSoftwareAppSchema(
     'nucleo-infra': 'UtilitiesApplication',
     midia: 'MultimediaApplication',
     produtividade: 'ProductivityApplication',
+    saude: 'HealthApplication',
   };
 
   return {

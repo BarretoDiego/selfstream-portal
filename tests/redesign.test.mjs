@@ -24,10 +24,10 @@ const allCss = () => [
 const meta = (html, attr, key) =>
   html.match(new RegExp(`<meta ${attr}="${key}" content="([^"]*)"`))?.[1];
 
-test('o catálogo declara exatamente 18 apps com slugs únicos', () => {
-  assert.equal(slugs.length, 18);
-  assert.equal(new Set(slugs).size, 18);
-  assert.equal(names.length, 18);
+test('o catálogo declara exatamente 19 apps com slugs únicos', () => {
+  assert.equal(slugs.length, 19);
+  assert.equal(new Set(slugs).size, 19);
+  assert.equal(names.length, 19);
   assert.ok(!slugs.includes('network-console'), 'network-console descontinuado não deve constar');
 });
 
@@ -168,7 +168,7 @@ test('home traz benefícios, três passos numerados e a constelação', () => {
   assert.equal((steps.match(/<li(?: class="[^"]*")?>/g) ?? []).length, 3);
   const principles = home.slice(home.indexOf('class="principles'), home.indexOf('id="modos-de-rede"'));
   assert.equal((principles.match(/<li(?: class="[^"]*")?>/g) ?? []).length, 4, 'quatro benefícios');
-  assert.match(home, /nav class="shelf(?: astro-[a-z0-9]+)?"/, 'fileira com os 18 apps');
+  assert.match(home, /nav class="shelf(?: astro-[a-z0-9]+)?"/, 'fileira com os 19 apps');
 });
 
 test('cada ficha de app lista ao menos três recursos', () => {

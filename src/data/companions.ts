@@ -72,6 +72,26 @@ export const APP_GUIDES: Record<string, AppGuide> = {
       { name: 'Darkroom', kind: 'pwa', platforms: ['Navegador', 'Companion para Linux e macOS'], role: 'Mesa de contato e edição no computador pela malha privada.', availability: 'publicado', availabilityNote: 'A interface vem junto do Companion.' },
     ],
   },
+  cadencia: {
+    summary: 'O Cadência reúne seus treinos de força, ciclismo e esporte, um guia de 57 exercícios com anatomia, agenda de lembretes e acompanhamento de volume, prontidão e nutrição. O Companion em Rust sincroniza tudo entre celular e computador pela sua rede privada.',
+    howItWorks: [
+      'Inicie o Companion no computador ou homelab e publique a porta 8610 exclusivamente pela malha Tailscale ou Headscale.',
+      'Abra https://<seu-no>:8610 para usar o PWA, ou pareie o app mobile em Conectar pelo QR Code e código de 6 dígitos.',
+      'Em Hoje, escolha uma rotina A–D para registrar séries e cargas, ou veja a agenda de força, esporte e bike do dia.',
+      'Use Guia para consultar os 57 exercícios por músculo, aparelho ou busca; em Evolução acompanhe volume muscular, prontidão ACWR e o simulador de dupla progressão.',
+      'Assine o feed .ics no Almanaque ou no seu calendário para receber os treinos e lembretes na agenda — os dados ficam no seu Companion.',
+    ],
+    highlights: [
+      'Motor C++20 para dupla progressão, 1RM, volume semanal e prontidão EWMA/ACWR, com busca fuzzy em português.',
+      'Rotinas A–D em 7 fases (6 meses até a manutenção), agenda com notificações e integração RFC 5545 com VALARM.',
+      'Nutrição flexível de 6 refeições, check-in diário, medidas corporais e guia de suplementos baseado em evidências.',
+      'Pareamento v2 com HMAC-SHA256 e tokens revogáveis por aparelho, SSE em tempo real e backup completo em JSON.',
+    ],
+    companions: [
+      { name: 'Cadência para Android, iOS e Web', kind: 'mobile', platforms: ['Android', 'iOS', 'Navegador'], role: 'Registro de treinos, guia de exercícios, agenda, evolução e nutrição.', availability: 'so-codigo', availabilityNote: 'Em preparação: o app Expo ainda não tem repositório público nem pacote publicado.' },
+      { name: 'Cadência Companion + PWA', kind: 'pwa', platforms: ['Linux', 'macOS', 'Navegador'], role: 'Servidor Rust local, sincronização, backup, feed .ics e interface PWA.', availability: 'so-codigo', availabilityNote: 'Em preparação: compila do código-fonte com Cargo; sem imagem pública.' },
+    ],
+  },
   "lobby": {
     summary: "O Lobby é a porta de entrada da sua suíte: encontra os apps que estão rodando na sua rede privada, pareia cada celular ou computador por QR Code e controla o que família e amigos podem acessar. É para quem hospeda os apps em casa e quer um único lugar para conectar aparelhos.",
     howItWorks: ["Instale o servidor do Lobby na sua máquina de casa e publique-o na rede privada (Tailscale ou Headscale).", "Abra o painel: o Lobby lista os apps da suíte que encontrou na rede e o estado de cada um.", "Gere um QR Code de pareamento, escaneie no celular e confira o código de seis dígitos nos dois lados.", "Aprove o aparelho no painel: o app recebe uma sessão própria e passa a abrir por link direto.", "Em Amigos, cadastre convidados, escolha o que cada um acessa e copie a política de acesso pronta para a Tailscale ou o Headscale."],

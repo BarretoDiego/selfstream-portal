@@ -112,6 +112,7 @@ export const APP_COLORS: Record<string, string> = {
   altspace: '#3b82f6',
   'homelab-controller': '#6366f1',
   obtura: '#b46d22',
+  cadencia: '#1d4a38',
 };
 
 export function appColor(slug: string): string {
@@ -119,12 +120,13 @@ export function appColor(slug: string): string {
 }
 
 /** Prateleiras usadas nos filtros do catálogo. */
-export type Shelf = 'midia' | 'conhecimento' | 'produtividade' | 'criacao' | 'infra';
+export type Shelf = 'midia' | 'conhecimento' | 'produtividade' | 'saude' | 'criacao' | 'infra';
 
 export const SHELVES: Array<{ id: Shelf; label: string }> = [
   { id: 'midia', label: 'Mídia' },
   { id: 'conhecimento', label: 'Conhecimento' },
   { id: 'produtividade', label: 'Produtividade' },
+  { id: 'saude', label: 'Saúde & Treino' },
   { id: 'criacao', label: 'Criação' },
   { id: 'infra', label: 'Infra' },
 ];
@@ -148,6 +150,7 @@ export const APP_SHELF: Record<string, Shelf> = {
   altspace: 'produtividade',
   'homelab-controller': 'infra',
   obtura: 'criacao',
+  cadencia: 'saude',
 };
 
 /** Uma linha que diz o que o app guarda ou faz. */
@@ -169,6 +172,7 @@ export const APP_LINES: Record<string, string> = {
   esteira: 'CI/CD pessoal e builds locais',
   altspace: 'Spaces, janelas, Exposé e Launchpad no Mac',
   obtura: 'Câmera, revelação e escola de fotografia',
+  cadencia: 'Treino, biomecânica e agenda de saúde',
   'homelab-controller': 'Cockpit macOS para Linux e Mac via SSH/RDP',
 };
 
@@ -183,6 +187,11 @@ export const CATEGORY_META: Record<AppCategory, { label: string; drawer: string;
     drawer: 'Papéis, notas, leituras e compromissos',
     summary: 'Documentos, anotações e agenda com busca local, OCR e sincronização entre aparelhos.',
   },
+  saude: {
+    label: 'Saúde & Treino',
+    drawer: 'Treino, nutrição e evolução pessoal',
+    summary: 'Rotinas de força e cardio, métricas corporais, prontidão e alimentação guardados na sua rede privada.',
+  },
   'nucleo-infra': {
     label: 'Hub & Infraestrutura',
     drawer: 'A casa que guarda o acervo',
@@ -190,7 +199,7 @@ export const CATEGORY_META: Record<AppCategory, { label: string; drawer: string;
   },
 };
 
-export const CATEGORY_ORDER: AppCategory[] = ['midia', 'produtividade', 'nucleo-infra'];
+export const CATEGORY_ORDER: AppCategory[] = ['midia', 'produtividade', 'saude', 'nucleo-infra'];
 
 export const CAPABILITIES: Record<string, { label: string; icon: UiIconName }> = {
   'suite-discovery': { label: 'Descoberta dos serviços na rede', icon: 'discovery' },
@@ -269,6 +278,11 @@ export const CAPABILITIES: Record<string, { label: string; icon: UiIconName }> =
   'photo-academy': { label: 'Academia e Atlas de 530 localidades', icon: 'book' },
   darkroom: { label: 'Companion Rust e Darkroom Web', icon: 'desktop' },
   'pairing-v2': { label: 'Pareamento v2 e Sync na rede privada', icon: 'qr' },
+  'workout-catalog': { label: 'Guia de 57 exercícios com anatomia', icon: 'book' },
+  'double-progression': { label: 'Dupla progressão e 1RM em C++20', icon: 'check' },
+  'acwr-readiness': { label: 'Volume muscular e prontidão ACWR', icon: 'pulse' },
+  'ics-calendar': { label: 'Feed .ics para Almanaque e calendários', icon: 'contacts' },
+  'nutrition-guide': { label: 'Nutrição flexível e suplementos', icon: 'scan' },
 };
 
 export function capabilityMeta(id: string) {
@@ -309,6 +323,7 @@ export const FEATURE_ICONS: Record<string, UiIconName[]> = {
   altspace: ['layers', 'laptop', 'desktop', 'terminal'],
   'homelab-controller': ['desktop', 'pulse', 'server', 'power'],
   obtura: ['layers', 'sparkle', 'book', 'desktop', 'scan', 'phone', 'pulse', 'terminal'],
+  cadencia: ['book', 'layers', 'contacts', 'mail', 'pulse', 'scan', 'qr'],
 };
 
 export function featureIcon(slug: string, index: number): UiIconName {

@@ -83,7 +83,7 @@ const shortLabel = (label: string) => label.replace(/^(macOS|Windows|Linux|Andro
     <div class="container">
       <header class="head">
         <h2>Arquivos por aplicativo</h2>
-        <p>Obtura tem APK para Android e um Companion para Linux e macOS.</p>
+        <p>Obtura tem APK para Android e um Companion para Linux e macOS. Dita Keyboard, Engine Room, AltSpace e Home Lab não têm build para Windows. O Cadência ainda está em preparação, sem builds públicos.</p>
       </header>
 
       <div class="table-wrap" tabindex="0" role="region" aria-label="Downloads por aplicativo e sistema">
@@ -133,8 +133,12 @@ const shortLabel = (label: string) => label.replace(/^(macOS|Windows|Linux|Andro
                   })}
                   <td>
                     <div class="more">
-                      <a href={releasesUrl(app)} target="_blank" rel="noopener noreferrer">Versões</a>
-                      {repo && <a href={repo} target="_blank" rel="noopener noreferrer">Código</a>}
+                      {repo ? (
+                        <>
+                          <a href={releasesUrl(app)} target="_blank" rel="noopener noreferrer">Versões</a>
+                          <a href={repo} target="_blank" rel="noopener noreferrer">Código</a>
+                        </>
+                      ) : <span class="none">Em preparação</span>}
                       <span class="port"><span class="visually-hidden">Porta </span>{callNumber(app)}</span>
                     </div>
                   </td>

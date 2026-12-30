@@ -1,4 +1,4 @@
-export type AppCategory = 'nucleo-infra' | 'midia' | 'produtividade';
+export type AppCategory = 'nucleo-infra' | 'midia' | 'produtividade' | 'saude';
 
 export type Platform =
   | 'Web PWA'
@@ -116,7 +116,8 @@ export function releasesUrl(app: Pick<SuiteApp, 'repoName'>): string {
   return `${GITHUB_ORG}/${app.repoName}/releases`;
 }
 
-export function binaryDownloadLinks(app: Pick<SuiteApp, 'slug' | 'repoName'>): BinaryDownloadLink[] {
+export function binaryDownloadLinks(app: Pick<SuiteApp, 'slug' | 'repoName' | 'sourcePublic'>): BinaryDownloadLink[] {
+  if (app.slug === 'cadencia' || !app.sourcePublic) return [];
   const base = `${GITHUB_ORG}/${app.repoName}/releases/latest/download`;
   if (app.slug === 'obtura') {
     return [
@@ -1785,6 +1786,148 @@ export const SUITE_APPS: readonly SuiteApp[] = [
     caddySnippet: `homelab.mesh.seudominio.com:8600 {\n  reverse_proxy 127.0.0.1:4600\n}`,
     capabilities: ['camera2', 'raw-dng', 'film-recipes', 'photo-academy', 'darkroom', 'pairing-v2'],
   },
+  {
+    slug: 'cadencia',
+    order: 19,
+    name: 'Cadência',
+    tagline: 'Treino de força, ciclismo e saúde com biomecânica em C++20.',
+    shortDescription:
+      'Registre treinos, consulte 57 exercícios com anatomia, acompanhe volume e prontidão e receba os treinos na agenda.',
+    longDescription:
+      `O Cadência é o estúdio pessoal de treino do ${BRAND.name}: guia de 57 exercícios em pt-BR, rotinas A–D em 7 fases (6 meses + manutenção), agenda com notificações e feed .ics para o Almanaque, dupla progressão, volume muscular e prontidão ACWR calculados em C++20, medidas corporais e guia nutricional. O Companion em Rust sincroniza o app mobile e o PWA pela rede privada com Pareamento v2.`,
+    replaces: 'Planilhas de treino, apps de fitness e caderno de academia',
+    category: 'saude',
+    categoryLabel: 'Saúde & Treino',
+    tailnetPorts: '8610–8612',
+    primaryPort: 8610,
+    localEndpoint: '127.0.0.1:4610',
+    ports: [
+      {
+        tailnetPort: '8610',
+        localPort: '127.0.0.1:4610',
+        service: 'Cadência Companion Hub (API REST + motor C++20 + Web PWA + SSE + Pareamento v2 + feed .ics)',
+        friendAccess: 'Aparelhos aprovados no pareamento',
+      },
+      {
+        tailnetPort: '8611',
+        localPort: '127.0.0.1:4611',
+        service: 'Cadência Analytics / Worker (reservado)',
+        friendAccess: 'Não (exclusivo do dono)',
+      },
+      {
+        tailnetPort: '8612',
+        localPort: '127.0.0.1:4612',
+        service: 'Cadência Admin (reservado)',
+        friendAccess: 'Não (exclusivo do dono)',
+      },
+    ],
+    scheme: 'cadencia://',
+    bundleId: 'org.selfstream.cadencia',
+    suiteIds: 'adotado',
+    friendAccessSummary: 'Acesso individual para aparelhos aprovados na rede privada.',
+    platforms: ['Android', 'iOS', 'Web PWA', 'Linux', 'macOS', 'Homelab'],
+    // Conferido em apps/cadencia@local: pasta local ainda sem repositório público em 2026-12-29;
+    // motor C++20, Companion Rust + axum, app Expo e PWA Web servido pelo Companion.
+    stack: [
+      'Motor nativo C++20 (dupla progressão, volume, ACWR e busca fuzzy)',
+      'Servidor Companion em Rust + Axum com FFI C++ e JNI',
+      'App React Native + Expo (Android, iOS e Web)',
+      'PWA Web zero-dependência servido pelo Companion',
+    ],
+    repoName: 'cadencia',
+    sourcePublic: false,
+    features: [
+      {
+        title: 'Guia de 57 exercícios',
+        description:
+          'Catálogo em português com músculos primário/secundário/terciário, cadência recomendada, respiração, erros comuns, variações e busca fuzzy tolerante a acentos.',
+      },
+      {
+        title: 'Rotinas A–D e 7 fases',
+        description:
+          'Plano de 6 meses até a manutenção, com dupla progressão automática, registro de séries, cargas sugeridas e descanso guiado.',
+      },
+      {
+        title: 'Agenda e lembretes',
+        description:
+          'Organize força, esporte e bike por dia e horário, remarque sessões e receba notificações nativas e lembretes antes do treino.',
+      },
+      {
+        title: 'Feed .ics para o Almanaque',
+        description:
+          'Assine o calendário RFC 5545 com VALARM no Almanaque, Apple Calendar ou Google Agenda para levar os treinos para a sua agenda.',
+      },
+      {
+        title: 'Métricas, volume e prontidão',
+        description:
+          'Acompanhe volume semanal por músculo, estimativa de 1RM, prontidão EWMA/ACWR, medidas corporais, sono e energia com o motor C++20.',
+      },
+      {
+        title: 'Nutrição e suplementos',
+        description:
+          'Plano alimentar flexível de 6 refeições, check-in diário e guia de suplementos baseado em evidências, com hidratação e metas.',
+      },
+      {
+        title: 'Companion Rust e Pareamento v2',
+        description:
+          'Sincronize app e PWA pela malha privada com HMAC-SHA256 (vetor 625877), eventos SSE em tempo real, backup JSON e modo demonstração.',
+      },
+    ],
+    dependencies: ['tailscale', 'wireguard', 'headscale', 'caddy', 'rust-axum', 'expo'],
+    distribution: [
+      {
+        channel: 'Google Play',
+        status: 'planejado',
+        note: 'Em preparação: app Expo compila localmente; publicação ainda não iniciada.',
+      },
+      {
+        channel: 'F-Droid',
+        status: 'planejado',
+        note: 'Em preparação, sem publicação de APK.',
+      },
+      {
+        channel: 'App Store',
+        status: 'planejado',
+        note: 'Em preparação, sem publicação.',
+      },
+      {
+        channel: 'Docker (GHCR)',
+        status: 'planejado',
+        note: 'Compose presente no repositório; imagem ainda não publicada.',
+      },
+      {
+        channel: 'Homebrew',
+        status: 'nao-aplicavel',
+        note: 'O Companion roda como binário do servidor e o PWA é servido por ele.',
+      },
+    ],
+    integrations: [
+      {
+        targetSlug: 'almanaque',
+        label: 'Agenda via feed .ics',
+        description:
+          'O Companion publica /v1/calendar.ics em RFC 5545 com VALARM para assinatura direta no Almanaque, Apple Calendar ou Google Agenda.',
+        status: 'ativa',
+      },
+      {
+        targetSlug: 'lobby',
+        label: 'Descoberta e pareamento',
+        description:
+          'Anuncia /.well-known/suite-service.json e usa o protocolo de pareamento v2 da suíte para conectar aparelhos.',
+        status: 'ativa',
+      },
+    ],
+    tailscaleServeCmd: 'tailscale serve --bg --https=8610 http://127.0.0.1:4610',
+    caddySnippet: `homelab.mesh.seudominio.com:8610 {\n  reverse_proxy 127.0.0.1:4610\n}`,
+    capabilities: [
+      'workout-catalog',
+      'double-progression',
+      'acwr-readiness',
+      'ics-calendar',
+      'nutrition-guide',
+      'pairing-v2',
+    ],
+  },
 ];
 
 export function getAppBySlug(slug: string): SuiteApp | undefined {
@@ -1796,4 +1939,5 @@ export const APP_CATEGORIES = [
   { id: 'nucleo-infra', label: 'Hub & Infraestrutura' },
   { id: 'midia', label: 'Mídia & Cultura' },
   { id: 'produtividade', label: 'Produtividade & Conhecimento' },
+  { id: 'saude', label: 'Saúde & Treino' },
 ] as const;

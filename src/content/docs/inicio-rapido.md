@@ -25,7 +25,7 @@ O **{{marca}}** foi projetado para rodar em hardware comum que você já possui 
 
 ## Escolha o seu modo de rede
 
-Os 18 aplicativos da suite operam de forma idêntica nos dois modos. A diferença está apenas em quem coordena a troca de chaves WireGuard e emite os certificados HTTPS:
+Os 19 aplicativos da suite operam de forma idêntica nos dois modos. A diferença está apenas em quem coordena a troca de chaves WireGuard e emite os certificados HTTPS:
 
 | Aspecto | Modo Easy (Tailscale) | Modo Full Self-Hosted (Headscale + Caddy) |
 |---|---|---|
@@ -56,13 +56,13 @@ tailscale up --login-server https://headscale.seudominio.com
 
 ### 2. Baixe os executáveis (macOS, Windows ou Linux) ou suba via Docker em `127.0.0.1`
 
-Você não precisa subir os 18 apps de uma vez. Comece pelo [Lobby](/apps/lobby) (o hub central que descobre e pareia os outros serviços) e pelos apps mais úteis no seu dia a dia (por exemplo, [Revela Photos](/apps/revela-photos), [Nota Bene](/apps/nota-bene) ou [Vitrola](/apps/vitrola)):
+Você não precisa subir os 19 apps de uma vez. Comece pelo [Lobby](/apps/lobby) (o hub central que descobre e pareia os outros serviços) e pelos apps mais úteis no seu dia a dia (por exemplo, [Revela Photos](/apps/revela-photos), [Nota Bene](/apps/nota-bene) ou [Vitrola](/apps/vitrola)):
 
 - **Executáveis prontos:** baixe para **macOS, Windows ou Linux** na [Central de Downloads](/downloads) e rode o binário diretamente.
 - **Docker Compose ou código-fonte completo (submódulos):**
 
 ```bash
-# Clonar a suíte inteira com todos os 18 apps + Portal como submódulos
+# Clonar a suíte inteira com todos os 19 apps + Portal como submódulos
 git clone --recurse-submodules https://github.com/BarretoDiego/selfstream-hub.git
 cd selfstream-hub/apps/lobby
 

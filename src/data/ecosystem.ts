@@ -67,6 +67,7 @@ const ALL_SERVER_APPS = [
   'muro',
   'esteira',
   'obtura',
+  'cadencia',
 ];
 
 export const ECOSYSTEM_PROJECTS: readonly EcosystemProject[] = [
@@ -93,7 +94,7 @@ export const ECOSYSTEM_PROJECTS: readonly EcosystemProject[] = [
     summary: 'Servidor de coordenação compatível com o Tailscale, auto-hospedado.',
     roleInSuite:
       'Base do Modo Full Self-Hosted: substitui o plano de controle da Tailscale por um servidor seu, com MagicDNS no seu domínio. O Lobby gera as ACLs em HuJSON.',
-    usedBy: ['lobby', 'obtura'],
+    usedBy: ['lobby', 'obtura', 'cadencia'],
   },
   {
     id: 'caddy',
@@ -105,7 +106,7 @@ export const ECOSYSTEM_PROJECTS: readonly EcosystemProject[] = [
     summary: 'Servidor web e proxy reverso com HTTPS automático via Let’s Encrypt.',
     roleInSuite:
       'No Modo Full Self-Hosted, termina o TLS no seu domínio para os serviços que escutam em 127.0.0.1. O Lobby exporta um Caddyfile pronto.',
-    usedBy: ['lobby', 'revela-photos', 'matine', 'vitrola', 'lume-books', 'bau-drive', 'nota-bene', 'folio', 'almanaque', 'sarau', 'muro', 'esteira', 'altspace', 'obtura'],
+    usedBy: ['lobby', 'revela-photos', 'matine', 'vitrola', 'lume-books', 'bau-drive', 'nota-bene', 'folio', 'almanaque', 'sarau', 'muro', 'esteira', 'altspace', 'obtura', 'cadencia'],
   },
   {
     id: 'wireguard',
@@ -393,8 +394,8 @@ export const ECOSYSTEM_PROJECTS: readonly EcosystemProject[] = [
     license: 'MIT OR Apache-2.0 (Rust) / MIT (axum e Tokio)',
     summary: 'Linguagem de sistemas com servidor HTTP assíncrono.',
     roleInSuite:
-      'Servidores do Revela Photos, do Baú Drive e o Companion do Obtura, além do agente dos nós do Engine Room. A CLI e o servidor MCP do Enxame também são escritos em Rust.',
-    usedBy: ['revela-photos', 'bau-drive', 'engine-room', 'sarau', 'obtura'],
+      'Servidores do Revela Photos, do Baú Drive e os Companions do Obtura e do Cadência, além do agente dos nós do Engine Room. A CLI e o servidor MCP do Enxame também são escritos em Rust.',
+    usedBy: ['revela-photos', 'bau-drive', 'engine-room', 'sarau', 'obtura', 'cadencia'],
   },
   {
     id: 'rust-hyper',
@@ -528,7 +529,7 @@ export const ECOSYSTEM_PROJECTS: readonly EcosystemProject[] = [
     summary: 'Ecossistema para apps nativos de iOS e Android.',
     roleInSuite:
       'Base dos apps móveis, com Keychain/Keystore para os tokens de pareamento e módulos nativos próprios (Swift e Kotlin) onde é preciso.',
-    usedBy: ['lobby', 'revela-photos', 'matine', 'vitrola', 'bau-drive', 'nota-bene', 'folio', 'almanaque', 'engine-room', 'enxame', 'sarau', 'esteira'],
+    usedBy: ['lobby', 'revela-photos', 'matine', 'vitrola', 'bau-drive', 'nota-bene', 'folio', 'almanaque', 'engine-room', 'enxame', 'sarau', 'esteira', 'cadencia'],
   },
   {
     id: 'kotlin-compose',

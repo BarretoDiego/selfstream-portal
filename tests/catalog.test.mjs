@@ -29,11 +29,12 @@ const ROSTER = {
   altspace: 'AltSpace',
   'homelab-controller': 'Home Lab',
   obtura: 'Obtura',
+  cadencia: 'Cadência',
 };
 
 const appPages = pages.filter((file) => /^apps\/[^/]+\/index\.html$/.test(file));
 
-test('o roster publicado é exatamente o dos 18 apps entregues', () => {
+test('o roster publicado é exatamente o dos 19 apps entregues', () => {
   const published = appPages.map((file) => file.split('/')[1]).sort();
   assert.deepEqual(published, Object.keys(ROSTER).sort());
   for (const [slug, name] of Object.entries(ROSTER)) {
@@ -44,9 +45,17 @@ test('o roster publicado é exatamente o dos 18 apps entregues', () => {
   for (const slug of Object.keys(ROSTER)) assert.ok(sitemap.includes(`/apps/${slug}</loc>`), `sitemap sem ${slug}`);
 });
 
-test('página /downloads lista executáveis para todos os 18 apps', () => {
+test('página /downloads lista executáveis para todos os 19 apps', () => {
   const html = read('downloads/index.html');
   for (const slug of Object.keys(ROSTER)) {
+    if (slug === 'cadencia') {
+      assert.ok(html.includes('href="/apps/cadencia"'), 'downloads sem link para cadencia');
+      assert.ok(html.includes('Em preparação'), 'downloads sem aviso de preparação para cadencia');
+      for (const os of ['macos', 'windows', 'linux', 'android']) {
+        assert.ok(!html.includes(`cadencia-${os}`), `cadencia ainda não tem build público para ${os}`);
+      }
+      continue;
+    }
     if (slug === 'altspace') {
       assert.ok(html.includes('AltSpace.dmg'), 'downloads sem AltSpace.dmg');
       continue;

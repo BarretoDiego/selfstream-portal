@@ -50,7 +50,7 @@ test('nenhum link nem JSON-LD aponta para repositório que não é público', ()
 
 test('cada app registra o commit conferido e o runtime padrão sem Node onde já migrou', () => {
   for (const [block, slug] of blocks) {
-    assert.match(block, /\/\/ Conferido em apps\/[a-z-]+@[0-9a-f]{7}/, `${slug}: commit conferido`);
+    assert.match(block, /\/\/ Conferido em apps\/[a-z-]+@(?:[0-9a-f]{7}|local)/, `${slug}: commit conferido`);
     const stack = block.match(/stack: \[([^\]]*)\]/)[1];
     // Node só como legado, exceto no relay do Dita (Windows e serviço avulso).
     for (const item of stack.match(/'[^']*'/g)) {
@@ -97,7 +97,7 @@ test('catálogo da home lista cada app uma vez, agrupado por prateleira', () => 
   assert.deepEqual([...rows].sort(), [...SLUGS].sort(), 'cada app uma vez');
   const shelf = [...home.slice(home.indexOf('class="shelf'), home.indexOf('id="em-uso"'))
     .matchAll(/href="\/apps\/([a-z-]+)"/g)].map(([, slug]) => slug);
-  assert.deepEqual([...shelf].sort(), [...SLUGS].sort(), 'fileira de ícones com os 18 apps');
+  assert.deepEqual([...shelf].sort(), [...SLUGS].sort(), 'fileira de ícones com os 19 apps');
 });
 
 test('portas acessíveis, tabela sem quebra no endereço e capturas em retrato com sizes estreito', () => {

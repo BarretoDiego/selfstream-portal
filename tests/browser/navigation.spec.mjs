@@ -63,9 +63,9 @@ test.describe('Navegação no celular', () => {
 test('o catálogo abre as fichas, o guia de instalação e o protocolo de pareamento', async ({ page, request }) => {
   await page.goto('/apps');
   const cards = page.locator('.catalog [data-slug]');
-  await expect(cards).toHaveCount(18);
+  await expect(cards).toHaveCount(19);
   const links = await cards.getByRole('link').evaluateAll((items) => items.map((link) => link.getAttribute('href')));
-  expect(new Set(links).size).toBe(18);
+  expect(new Set(links).size).toBe(19);
   for (const route of links) await expect(await request.get(route)).toBeOK();
 
   await cards.getByRole('link', { name: 'Lobby', exact: true }).click();
@@ -83,7 +83,7 @@ test('sem JavaScript, celular mantém navegação, catálogo e índice do guia',
     await page.goto('/');
     const menu = page.getByRole('navigation', { name: 'Navegação no celular' });
     await expect(page.getByRole('button', { name: 'Abrir menu' })).toBeHidden();
-    await expect(page.locator('#catalogo [data-shelf]:visible')).toHaveCount(18);
+    await expect(page.locator('#catalogo [data-shelf]:visible')).toHaveCount(19);
     await menu.getByRole('link', { name: 'Documentação' }).click();
     const title = page.getByRole('heading', { level: 1 });
     await expect(title).toHaveText(/Início Rápido/);
